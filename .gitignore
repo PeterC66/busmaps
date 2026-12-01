@@ -1,0 +1,6 @@
+# build inputs and outputs never go in git: the sheets live in an object store
+*.sqlite
+*.zip
+*.pbf
+__pycache__/
+/build/
