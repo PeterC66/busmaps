@@ -52,9 +52,9 @@ From the repository's **Actions** tab, choose *Build the catalogue*, then *Run w
 
 The same from a terminal, from any folder, with no placeholders: `gh workflow run build.yml --repo PeterC66/busmaps -f scope=built -f dry_run=true`.
 
-## The schedule: recommended, not yet enabled
+## The schedule: enabled 2 December 2026
 
-**Recommendation: twice a week, Tuesday and Friday at 06:17 UTC, building the twelve `built` towns until stage D, then every town.** As a line under `on:` in the workflow:
+**Twice a week, Tuesday and Friday at 06:17 UTC, building the twelve `built` towns until stage D, then every town.** Peter agreed it on 2 December 2026, and it is these lines under `on:` in the workflow, with the repository variable `SCHEDULE_SCOPE` left unset:
 
 ```yaml
   schedule:

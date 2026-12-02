@@ -13,7 +13,7 @@
 #            however the tiles ended, so EVERY run commits: the sixty-day rule (pipeline/README.md).
 #
 # Until C12, the sheets are kept as an artifact of the run (sheets-<tile>, 90 days), not published.
-# How to run it, what each trigger means and the recommended schedule: pipeline/README.md.
+# How to run it, what each trigger means and why the schedule is what it is: pipeline/README.md.
 name: Build the catalogue
 
 on:
@@ -31,8 +31,10 @@ on:
         description: Build and gate, but commit nothing and touch no issue (always so from a branch other than main)
         default: false
         type: boolean
-  # No schedule yet. The recommended one is in pipeline/README.md, and is added only once Peter
-  # agrees it, because a schedule on a public repository is what starts the sixty-day clock.
+  # Tuesday and Friday at 06:17 UTC, agreed by Peter on 2 December 2026; why these times, and
+  # the sixty-day clock a schedule starts, are in pipeline/README.md.
+  schedule:
+    - cron: "17 6 * * 2,5"
 
 permissions:
   contents: read
