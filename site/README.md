@@ -61,6 +61,24 @@ python -I build_site.py --state <state folder> --towns <towns csv> --engine <eng
 
 It exits 0 when written, 1 when written but a town published as drawn had no sheets under `--sheets` (it is named, and shown without maps), and 2 on bad arguments. The same state always gives the same bytes: nothing reads the clock.
 
+## Viewing a version on the laptop
+
+**Every version of the site is kept in one place, `C:\Buses\site-previews\`, and one page lists them all, newest first: `file:///C:/Buses/site-previews/index.html`.** [`preview.py`](preview.py) builds a version into its own dated folder there, writes what it was built from into the folder's `preview.json`, and rewrites the list. Peter asked for this on 2 December 2026, so **a session that changes the site runs it and gives Peter the link**. A version is the site code of one commit, or of the files on disk, marked *uncommitted*; the build inputs are not part of it, and until the scheduled build has published real state and sheets they default to the C11 proof's 28 towns in `C:\Buses\runs\c11-proof_2026-12-02\`. Building the same commit from the same inputs again replaces its folder; a build of the files on disk always adds one. Nothing is published, and the folder is in no repository.
+
+From any folder; `<git ref>` is a branch, tag or commit of this repository (omit `--ref` to build the files on disk in the checkout the script is in) and `<words>` is a short note for the list; there are no other placeholders:
+
+```bash
+python -I preview.py --ref <git ref> --label "<words>"
+```
+
+Opened from disk, every page works except *Towns near me*, because browsers give a location only to `https` or `localhost`. To look at them through `http://localhost:8765/`, serve the folder until you stop it with Ctrl+C:
+
+```bash
+python -I preview.py --serve --no-build
+```
+
+The other options (`--root`, `--state`, `--sheets`, `--towns`, `--engine`, `--port`) and their defaults are in the script's docstring. It exits 0 built, 1 built but the generator found towns without sheets, 2 on bad arguments or a failed build.
+
 ## How it was proved, 2 December 2026
 
 On 28 towns built with engine `f1721c6` from feed `20261127_042338`: the four engine 1.0.1 rebuilds of plan C6 (Leyburn, Castle Cary, Waterlooville, Wootton (Bedford)) and the 24 towns of the C3 proof's national build, which add every kind of town without maps. Their build roots were joined and taken through the workflow's own steps on the laptop, `tiles.py`, `plan_run.py`, `sample_build.py classify`, `tile_record.py rehash`, `sample_build.py gate`, `fingerprint.py` on the national database, `tile_record.py pack` and `publish.py --dry-run`, so the site was built from a real `state/`: 18 towns with maps, and 10 without (3 RED, 6 refused by the checks, Horsham refused for route 398 ending on 18 December). Every one of the 36 sheets' footer addresses is a page the site made, every page's dated line is the date its sheets print, the pages were read in a browser at desktop and phone width against the mock, and a second run gave identical bytes. The proof's folders are on the laptop at `C:\Buses\runs\c11-proof_2026-12-02\`.
