@@ -20,19 +20,24 @@ THE EXTRACT. The OpenStreetMap index is kept in the Actions cache, keyed by extr
 because Geofabrik served the 1.7 GB extract at 0.6 MB/s to a runner (47 minutes). It is refreshed
 when the newest cached index for this engine is --osm-max-age days old or older, or when a matched
 request is newer than the extract, since a request usually follows a fix in OpenStreetMap. An
-extract is named england-YYMMDD from its own replication timestamp.
+extract is named england-YYMMDD from its own replication timestamp. Only an index saved on a ref
+this run can restore from counts (--cache-refs): GitHub scopes a cache to the branch that saved
+it, and the first run on main listed the C3 proof's index, saved on its branch, then missed it.
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
     python -I plan_run.py --towns <town list.csv> --tiles <tiles folder> --scope <scope>
            --issues <issues.json> --osm-caches <caches.json> --engine <engine commit>
            --today <YYYY-MM-DD> --out <plan.json> [--force] [--osm-max-age 28] [--min-routes 2]
+           [--cache-refs "<ref> <ref>"]
 
   <town list.csv>   towns/town-count_<date>.csv in this repository
   <tiles folder>    tiles.py's output for the same list
   <scope>           as SCOPE above
   <issues.json>     `gh issue list --label rebuild --state open --json number,title,createdAt`
-  <caches.json>     `gh cache list --key osm-index- --json key,createdAt`
+  <caches.json>     `gh cache list --key osm-index- --json key,createdAt,ref`
+  --cache-refs      the refs whose caches this run can restore, separated by spaces: its own ref
+                    and the default branch's (refs/heads/main); without it every ref counts
   <engine commit>   the full SHA of the engine commit this run builds with
   <plan.json>       receives the plan the tile and publish jobs read
 
@@ -66,7 +71,9 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--osm-max-age", type=int, default=28)
     ap.add_argument("--min-routes", type=int, default=2)
+    ap.add_argument("--cache-refs", default="")
     a = ap.parse_args(argv)
+    refs = set(a.cache_refs.split())
     today = dt.date.fromisoformat(a.today)
     with open(a.towns, encoding="utf-8", newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if int(r["routes_1.0km"] or 0) >= a.min_routes]
@@ -109,7 +116,7 @@ def main(argv=None):
     mine = []
     for c in caches:
         m = OSM_KEY.match(c.get("key") or "")
-        if m and m.group(3) == a.engine:
+        if m and m.group(3) == a.engine and (not refs or c.get("ref") in refs):
             mine.append((m.group(2), m.group(1), c["key"]))
     mine.sort(reverse=True)
     refresh, why, extract, key = True, "no cached index for this engine", None, None

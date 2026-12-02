@@ -90,16 +90,17 @@ jobs:
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           W="$HOME/w/in"; mkdir -p "$W"
           python -I busmaps/pipeline/tiles.py --towns "busmaps/$TOWNS_CSV" --k "$K" --out "$W/tiles"
           gh issue list --repo "$GITHUB_REPOSITORY" --label rebuild --state open \
             --json number,title,createdAt --limit 1000 > "$W/requests.json" || echo '[]' > "$W/requests.json"
-          gh cache list --repo "$GITHUB_REPOSITORY" --key osm-index- --json key,createdAt --limit 100 > "$W/osm-caches.json"
+          gh cache list --repo "$GITHUB_REPOSITORY" --key osm-index- --json key,createdAt,ref --limit 100 > "$W/osm-caches.json"
           F=(); [ "$FORCE" = true ] && F=(--force)
           python -I busmaps/pipeline/plan_run.py --towns "busmaps/$TOWNS_CSV" --tiles "$W/tiles" --scope "$SCOPE" \
             --issues "$W/requests.json" --osm-caches "$W/osm-caches.json" --engine "$ENGINE_SHA" \
-            --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}"
+            --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}"             --cache-refs "$GITHUB_REF refs/heads/$DEFAULT_BRANCH"
 
       - name: The OpenStreetMap index, is the cached one there?
         id: osmlook
@@ -346,7 +347,7 @@ jobs:
             --plan "$HOME/w/plan/plan.json" --held "$HOME/w/held.json" --run-url "$RUN_URL" "${D[@]}"
 
       - name: Commit state/ to main
-        if: env.DRY_RUN != 'true'
+        if: always() && env.DRY_RUN != 'true' && hashFiles('busmaps/commit-message.txt') != ''
         run: |
           cd busmaps
           git config user.name "github-actions[bot]"

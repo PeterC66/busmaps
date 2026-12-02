@@ -33,7 +33,7 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
            --held <held issues.json> --run-url <url> [--dry-run] [--repo <owner/name>]
 
   <state folder>      state/ in a checkout of this repository; created if missing
-  <records folder>    holds each tile job's artifact, one folder each with record.json inside
+  <records folder>    holds each tile job's artifact, a record.json at any depth
   <plan.json>         plan_run.py's output for this run
   <held issues.json>  `gh issue list --label held --state open --json number,title`
   <url>               this run's page, quoted in issues and in last-run.json
@@ -43,7 +43,8 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
 It also writes actions.json (the issue actions, done or not) and commit-message.txt beside
 <state folder>, and, when
 GITHUB_STEP_SUMMARY is set, a summary for the run's page.
-Exit 0 written, 1 an issue action failed, 2 bad arguments.
+Exit 0 written, 1 written but a planned tile left no record or an issue action failed (the run
+shows red, and the state is still committed), 2 bad arguments.
 """
 import argparse
 import datetime as dt
@@ -111,7 +112,9 @@ def main(argv=None):
 
     records, reported = {}, []
     inputs, feed = None, None
-    for f in sorted(glob.glob(os.path.join(a.records, "*", "record.json"))):
+    # At any depth: download-artifact puts a lone matching artifact straight into the folder and
+    # several into one folder each (run 46836787852, one tile, folded nothing until this read both).
+    for f in sorted(glob.glob(os.path.join(a.records, "**", "record.json"), recursive=True)):
         doc = load_json(f)
         meta = doc.pop("_tile", {})
         reported.append(meta.get("tile"))
@@ -216,7 +219,9 @@ def main(argv=None):
     if summ:
         with open(summ, "a", encoding="utf-8") as fh:
             fh.write("\n".join(lines) + "\n")
-    return 1 if failed else 0
+    if missing:
+        print(f"::error::no record from {', '.join(missing)}: those towns were not folded in", file=sys.stderr)
+    return 1 if failed or missing else 0
 
 
 if __name__ == "__main__":
