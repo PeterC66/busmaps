@@ -1,0 +1,150 @@
+# C3 (T7) PROOF, not the production job. One tile of towns built end to end on a stock
+# GitHub-hosted runner from public downloads, to measure what the split-by-area design needs:
+# disk at its peak, the time of each step, and the time per town. Plan C3 in buses-data,
+# `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`.
+#
+# It runs on a push to the c3/split-by-area branch only, and has no schedule, so it starts no
+# sixty-day clock and nothing on main. The production workflow is C8's, built after the design
+# is agreed.
+name: C3 proof - one tile on a runner
+
+on:
+  push:
+    branches: [c3/split-by-area]
+    paths: [".github/workflows/c3-proof.yml", "pipeline/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: c3-proof
+  cancel-in-progress: false
+
+env:
+  ENGINE_SHA: f1721c615539dee7ddba2d9ff99dcfa5c6326062   # engine-1.0.1's drawing, plus #437's gate
+  K: "20"
+  TILE: tile-06
+  OSM_EXTRACT: england-261128                            # the extract the laptop's index was built from
+  OSM_MD5: f4bd8df04f9f51d24893199dcf257920
+  IPN_URL: https://www.arcgis.com/sharing/rest/content/items/208d9884575647c29f0dd5a1184e711a/data
+  BODS_URL: https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/
+
+jobs:
+  tile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: The runner as given
+        run: |
+          nproc; free -g; df -h
+          mkdir -p "$HOME/w/rec"
+          df -B1 --output=source,size,used,avail,target > "$HOME/w/rec/df-start.txt"
+          # sample the root filesystem's use every 10 s, so the peak is measured, not guessed
+          nohup bash -c 'while true; do echo "$(date +%s) $(df -B1 --output=used "$HOME/w" | tail -1)"; sleep 10; done' \
+            > "$HOME/w/rec/disk-samples.txt" 2>/dev/null &
+          echo "$(date +%s) start" > "$HOME/w/rec/steps.txt"
+
+      - uses: actions/checkout@v7
+        with:
+          path: busmaps
+
+      - uses: actions/checkout@v7
+        with:
+          repository: PeterC66/claude-skills
+          ref: ${{ env.ENGINE_SHA }}
+          path: skills
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Engine dependencies
+        run: |
+          npm --prefix skills/make-bus-leaflet ci
+          pip install -r skills/make-bus-leaflet/requirements.txt
+          echo "$(date +%s) deps" >> "$HOME/w/rec/steps.txt"
+
+      - name: The tile's towns
+        run: |
+          python -I busmaps/pipeline/tiles.py --towns busmaps/towns/town-count_2026-11-27.csv --k "$K" --out "$HOME/w/tiles"
+          cp "$HOME/w/tiles/tiles.json" "$HOME/w/rec/"
+          wc -l "$HOME/w/tiles/$TILE.csv"
+
+      - name: The bus feed, and the tile's slice of it
+        run: |
+          cd "$HOME/w"
+          curl -sSL --fail -o all_gtfs.zip "$BODS_URL"
+          echo "$(date +%s) feed-downloaded $(stat -c %s all_gtfs.zip)" >> rec/steps.txt
+          unzip -p all_gtfs.zip feed_info.txt | tee rec/bods_feed_info.txt
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/region_feed_build.py" --zip all_gtfs.zip \
+            --towns "tiles/$TILE.csv" --engine "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets" --out slice
+          echo "$(date +%s) sliced $(stat -c %s slice/bus.sqlite)" >> rec/steps.txt
+          cp slice/feed_info.json rec/slice_feed_info.json
+          rm all_gtfs.zip
+
+      - name: The OpenStreetMap index (England, whole)
+        run: |
+          cd "$HOME/w" && mkdir -p osm && cd osm
+          curl -sSL --fail -o "$OSM_EXTRACT.osm.pbf" "https://download.geofabrik.de/europe/united-kingdom/england/$OSM_EXTRACT.osm.pbf"
+          echo "$OSM_MD5  $OSM_EXTRACT.osm.pbf" | md5sum -c
+          echo "$(date +%s) osm-downloaded" >> ../rec/steps.txt
+          python -I "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets/osm_index.py" --pbf "$OSM_EXTRACT.osm.pbf" --out "$OSM_EXTRACT.osm.sqlite"
+          echo "$(date +%s) osm-indexed $(stat -c %s $OSM_EXTRACT.osm.sqlite)" >> ../rec/steps.txt
+          rm "$OSM_EXTRACT.osm.pbf"
+
+      - name: The NaPTAN register and the ONS index
+        run: |
+          cd "$HOME/w"
+          mkdir -p naptan naproot/_gtfs ons
+          echo '{"regions":{}}' > naproot/_gtfs/regions.json   # naptan_build.py --all still reads it
+          python -I "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets/naptan_build.py" --all --root naproot --out naptan/naptan.sqlite
+          cp naptan/feed_info_naptan.json naptan/feed_info.json   # sample_build.py reads feed_info.json
+          python -I - <<'EOF' | tee rec/naptan_content.txt
+          import sqlite3, hashlib, os
+          c = sqlite3.connect(os.path.expanduser("~/w/naptan/naptan.sqlite"))
+          m = hashlib.sha256(); n = 0
+          for row in c.execute("SELECT * FROM naptan ORDER BY ATCOCode"):
+              m.update(repr(row).encode()); n += 1
+          print(n, m.hexdigest()[:16])
+          EOF
+          curl -sSL --fail -o ons/ipn.zip "$IPN_URL"
+          (cd ons && unzip -o -q ipn.zip && ls -la && sha256sum IPN_GB_2024.csv | tee ../rec/ipn_sha256.txt)
+          echo "$(date +%s) naptan-ons" >> rec/steps.txt
+          df -h "$HOME/w"
+
+      - name: Build the tile
+        run: |
+          cd "$HOME/w"
+          python -I "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets/sample_build.py" run \
+            --sample "tiles/$TILE.csv" --engine "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets" --root build \
+            --db slice/bus.sqlite --naptan naptan/naptan.sqlite --ipn ons/IPN_GB_2024.csv \
+            --osm-db "osm/$OSM_EXTRACT.osm.sqlite" --offline --dead-proxy
+          echo "$(date +%s) built" >> rec/steps.txt
+
+      - name: Classify and gate
+        if: always()
+        run: |
+          cd "$HOME/w"
+          A="$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets"
+          python -I "$A/sample_build.py" classify --sample "tiles/$TILE.csv" --root build
+          set +e
+          python -I "$A/sample_build.py" gate --published "$GITHUB_WORKSPACE/busmaps/pipeline/proof/$TILE-laptop-outcomes.json" \
+            --outcomes build/outcomes.json
+          echo "gate exit $?" | tee rec/gate_exit.txt
+          set -e
+          echo "$(date +%s) classified" >> rec/steps.txt
+          du -sb build slice osm naptan ons > rec/du.txt || true
+          df -B1 --output=source,size,used,avail,target > rec/df-end.txt
+          cp build/runs.json build/outcomes.json build/gate.json rec/ 2>/dev/null || true
+          tar -czf rec/logs.tgz -C build logs
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: c3-proof-${{ env.TILE }}
+          path: ~/w/rec
+          retention-days: 14

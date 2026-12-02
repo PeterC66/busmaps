@@ -1,0 +1,853 @@
+{
+ "Almodington": {
+  "band": "two",
+  "count": [
+   "53",
+   "52"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 15,
+  "centre": "ons",
+  "kept": [
+   "52",
+   "53",
+   "614",
+   "615"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "48ae5d181f04b78ec78fb4a4ac134bae178964adab9d9c3d95e60e2cd201e3fa",
+   "external.svg": "26c9e0450f0754b7677a99bc4885a94a9c23caa59168e380d11684dfea04a877"
+  }
+ },
+ "Telscombe Cliffs": {
+  "band": "6+",
+  "count": [
+   "12",
+   "14",
+   "12X",
+   "23",
+   "N14",
+   "N12"
+  ],
+  "kind": "RED",
+  "exit": 0,
+  "secs": 32,
+  "centre": "ons",
+  "kept": [
+   "12",
+   "14",
+   "23",
+   "47",
+   "123",
+   "12X",
+   "13X",
+   "494",
+   "76A",
+   "N12",
+   "N14"
+  ],
+  "missing": [],
+  "t6": [],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {}
+ },
+ "East Grinstead": {
+  "band": "6+",
+  "count": [
+   "400",
+   "500",
+   "291",
+   "270",
+   "281",
+   "409",
+   "84"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 23,
+  "centre": "ons",
+  "kept": [
+   "84",
+   "270",
+   "281",
+   "291",
+   "400",
+   "409",
+   "485",
+   "500",
+   "609",
+   "624",
+   "638",
+   "643",
+   "646",
+   "648"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "b340cb93485c0c86e6fc092b0b6f0f257b8e115b5acb1971e505681e7d0f71e6",
+   "external.svg": "fa86279bc054d4381f8fe1dc90afb33bb427d7585f2cce0e00baa7e10dc03213"
+  }
+ },
+ "Water Oakley": {
+  "band": "two",
+  "count": [
+   "37",
+   "16"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 16,
+  "centre": "ons",
+  "kept": [
+   "16",
+   "37",
+   "37M"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "b3cc02acc637ffc1be117d3f0bc766670276cb978866560c221ed4f82861399c",
+   "external.svg": "1ee382fb1765bc57ec661d1bdbb467bee21b9100605249ab411552ee1c4283d2"
+  }
+ },
+ "North Chailey": {
+  "band": "3-5",
+  "count": [
+   "121",
+   "31",
+   "31A"
+  ],
+  "kind": "T6",
+  "exit": 1,
+  "secs": 18,
+  "centre": "ons",
+  "kept": [
+   "21",
+   "31",
+   "121",
+   "31A",
+   "31B"
+  ],
+  "missing": [],
+  "t6": [
+   "FAIL (wrong-arm)"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "b9797c1333f3e948413fb62141c07def83c062af7ec0fc433c1849cfcc0f01dc",
+   "external.svg": "c08f693eea4bfa10a65db0ce1d62e21ad1da8e6895f0f11acf2f5545eeed0e30"
+  }
+ },
+ "Chapel Green": {
+  "band": "two",
+  "count": [
+   "121",
+   "125"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 12,
+  "centre": "ons",
+  "kept": [
+   "121",
+   "125",
+   "125A",
+   "125B"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "5c0ac37e4329b6e0ea1607ae10ed6fcf19b03408bfbc5c8129b5ba73e2fa3aed",
+   "external.svg": "72431ebcf514c936ef4e862e249eaacc6f29d8f67a58728d852f7216fa7fda66"
+  }
+ },
+ "Lingfield": {
+  "band": "3-5",
+  "count": [
+   "409",
+   "281",
+   "315"
+  ],
+  "kind": "T6",
+  "exit": 1,
+  "secs": 17,
+  "centre": "ons",
+  "kept": [
+   "231",
+   "233",
+   "236",
+   "281",
+   "315",
+   "409",
+   "609",
+   "646",
+   "410A"
+  ],
+  "missing": [],
+  "t6": [
+   "FAIL (text-clipped)"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "b36e681823a82e95c4ac2bc89a29de9ea292555ce338d7b9ef51fb77c6b757d5",
+   "external.svg": "f5459dca471010dbf0b190000938d505d594ac6e32fb70b0993c099330c6abf2"
+  }
+ },
+ "Lingfield Common": {
+  "band": "3-5",
+  "count": [
+   "409",
+   "281",
+   "315"
+  ],
+  "kind": "T6",
+  "exit": 1,
+  "secs": 17,
+  "centre": "ons",
+  "kept": [
+   "231",
+   "233",
+   "236",
+   "281",
+   "315",
+   "409",
+   "609",
+   "646",
+   "410A"
+  ],
+  "missing": [],
+  "t6": [
+   "FAIL (text-clipped, edge-crowd)"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "ffcaf3faf4b3f3729877a8e546f5d5f441e96d7ae1c2f8e63e5d0a060033f54d",
+   "external.svg": "9844343173846708e464d1f8deffd607f1afa1a52b74bea64a7242c8cf730efd"
+  }
+ },
+ "Wokingham": {
+  "band": "3-5",
+  "count": [
+   "4",
+   "4a",
+   "121",
+   "151"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 30,
+  "centre": "name",
+  "kept": [
+   "3",
+   "4",
+   "4a",
+   "121",
+   "122",
+   "123",
+   "124",
+   "125",
+   "129",
+   "151",
+   "125A",
+   "125B",
+   "151A"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "12f97ced7d730f98e0249426dc235a976ea87785c588acbc69bde623a78b0965",
+   "external.svg": "0d7a816f0fd1ca8d74d84225f0ecf1284ba9b593ff2f686ad3a7e6252d02b4de"
+  }
+ },
+ "Kingston near Lewes": {
+  "band": "3-5",
+  "count": [
+   "28",
+   "29",
+   "29A",
+   "123",
+   "N29"
+  ],
+  "kind": "T6",
+  "exit": 1,
+  "secs": 22,
+  "centre": "ons",
+  "kept": [
+   "23",
+   "28",
+   "29",
+   "123",
+   "29A",
+   "29B",
+   "N29"
+  ],
+  "missing": [],
+  "t6": [
+   "FAIL (text-clipped, edge-crowd)"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "15da29dd1e82ef55d5d42d1a15cb09d7ca1240dbd530d794e483abfe0cbfe2fd",
+   "external.svg": "4e816afa1614d2d65df2f089df438b387eb8709487a08d00a611cb37a3b86312"
+  }
+ },
+ "Colnbrook": {
+  "band": "6+",
+  "count": [
+   "81",
+   "703",
+   "A4",
+   "7",
+   "H5H",
+   "5",
+   "704"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 35,
+  "centre": "ons",
+  "kept": [
+   "5",
+   "7",
+   "81",
+   "A4",
+   "681",
+   "703",
+   "704",
+   "A60",
+   "H5H",
+   "CCC2"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "8fdc6c9454bca0754554024a52372f772abedeb0a69d59034b1fd1d0f5ac5b08",
+   "external.svg": "1dc6cbf5eeb44ba8348080975690ea58944da87ea4fdf79a90a1e75172cff6ae"
+  }
+ },
+ "Datchet": {
+  "band": "3-5",
+  "count": [
+   "5",
+   "10",
+   "10A"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 19,
+  "centre": "ons",
+  "kept": [
+   "5",
+   "10",
+   "10A"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "a1291e72f0179045fc5cb76066e5028d05ef577e25d74ef44f3129b4817989e2",
+   "external.svg": "30ec04cf8606a1138ef76f15c28167d2c4b13ae510bf78a0eda10b41022cb8e6"
+  }
+ },
+ "Hersham": {
+  "band": "3-5",
+  "count": [
+   "458",
+   "459",
+   "515",
+   "564"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 14,
+  "centre": "ons",
+  "kept": [
+   "458",
+   "459",
+   "514",
+   "515",
+   "564",
+   "663",
+   "881"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "55cc2c1eb6491d6a9181645e1939a55be64a3a0077fc39f3d60139c64de925c6",
+   "external.svg": "6ddafcb43a9e7d4f6a1c767780a2952d62335b5668c30db7c1107060fa847d52"
+  }
+ },
+ "Horley (Reigate and Banstead)": {
+  "band": "6+",
+  "count": [
+   "10",
+   "GH1",
+   "20",
+   "100",
+   "3",
+   "200",
+   "4",
+   "5",
+   "400",
+   "460",
+   "HB1",
+   "500",
+   "424",
+   "OXF",
+   "LGW",
+   "420",
+   "GH2"
+  ],
+  "kind": "T6",
+  "exit": 1,
+  "secs": 53,
+  "centre": "name",
+  "kept": [
+   "10",
+   "20",
+   "22",
+   "26",
+   "100",
+   "200",
+   "324",
+   "400",
+   "420",
+   "424",
+   "460",
+   "624",
+   "GH1",
+   "GH2"
+  ],
+  "missing": [
+   "3",
+   "4",
+   "5",
+   "HB1",
+   "500",
+   "OXF",
+   "LGW"
+  ],
+  "t6": [
+   "FAIL (text-clipped)"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "db39491dc6446da7cb0c70ccc0c9dae5cf6a1a71669827b652ebdad2af55bd29",
+   "external.svg": "fc0854532130b782c1b9b59e3bca7b4f2a8431a999492b9187b61ebed680f473"
+  }
+ },
+ "Merstham": {
+  "band": "3-5",
+  "count": [
+   "405",
+   "435",
+   "430"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 18,
+  "centre": "name",
+  "kept": [
+   "405",
+   "411",
+   "430",
+   "435",
+   "611",
+   "657",
+   "658"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "849abd435a246c0a46c9b1e7c3d5bc6cc3eb3f804a3e5befca05c075d455893e",
+   "external.svg": "cc9b267186f5b1bd96cefe94f6d78a8d7377390ff7cb678c2c670d4440882684"
+  }
+ },
+ "Artington": {
+  "band": "6+",
+  "count": [
+   "53",
+   "71",
+   "70",
+   "32",
+   "63",
+   "72",
+   "42",
+   "24"
+  ],
+  "kind": "RED",
+  "exit": 0,
+  "secs": 52,
+  "centre": "ons",
+  "kept": [
+   "8",
+   "24",
+   "32",
+   "42",
+   "53",
+   "63",
+   "70",
+   "71",
+   "72",
+   "625",
+   "SP3",
+   "SP4"
+  ],
+  "missing": [],
+  "t6": [],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {}
+ },
+ "Felbridge": {
+  "band": "3-5",
+  "count": [
+   "400",
+   "500",
+   "291",
+   "281"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 17,
+  "centre": "ons",
+  "kept": [
+   "281",
+   "291",
+   "400",
+   "500",
+   "624",
+   "638",
+   "643",
+   "648"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "03c513be1aedb925a1590569a9bfde6a5413731ec442492b49206ec7e2fff1d9",
+   "external.svg": "0af73e06aae8dc71f9116f6df806e3f78e7be733c3aaff12363ef1e2d03d1741"
+  }
+ },
+ "Pulborough": {
+  "band": "two",
+  "count": [
+   "100",
+   "1"
+  ],
+  "kind": "T6",
+  "exit": 1,
+  "secs": 18,
+  "centre": "ons",
+  "kept": [
+   "1",
+   "69",
+   "71",
+   "100"
+  ],
+  "missing": [],
+  "t6": [
+   "FAIL (panel-no-spoke)"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "b3657d6d05de302bf802aaac6b7b0b81ba4877f1cef5284a72f711d5094d13a9",
+   "external.svg": "782552fa7a96b428768201c01f86023405dbd290aba141323eee87e3fcd1dc04"
+  }
+ },
+ "Godstone": {
+  "band": "3-5",
+  "count": [
+   "400",
+   "410",
+   "409"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 15,
+  "centre": "ons",
+  "kept": [
+   "400",
+   "409",
+   "410",
+   "611",
+   "612",
+   "410A"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "aa05ca8e2bfa7b02d2a220c4b9a669302612eca4b918059e149b64a59ce0d5b4",
+   "external.svg": "314b5f1f27d8b6ff3fb058c97b6d40b9d5d3bfa49cfb721d53b499af1a7a345c"
+  }
+ },
+ "Egham": {
+  "band": "3-5",
+  "count": [
+   "441",
+   "RHU",
+   "8",
+   "442",
+   "500"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 22,
+  "centre": "ons",
+  "kept": [
+   "8",
+   "441",
+   "442",
+   "500",
+   "566",
+   "567",
+   "656",
+   "RHU"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "3cfd8594a4363a5f3a3fdea4f55209d0416814e6153ef458accef93c490b796b",
+   "external.svg": "6f0902cd90483ac3b6b3a1bef1f8e3bdd740ce0c0116fdd273ffa08674a2fb97"
+  }
+ },
+ "Horsham": {
+  "band": "6+",
+  "count": [
+   "98",
+   "200",
+   "23",
+   "17",
+   "65",
+   "71",
+   "68",
+   "61",
+   "100",
+   "23X"
+  ],
+  "kind": "census",
+  "exit": 1,
+  "secs": 25,
+  "centre": "ons",
+  "kept": [
+   "17",
+   "23",
+   "51",
+   "52",
+   "61",
+   "63",
+   "64",
+   "65",
+   "68",
+   "71",
+   "74",
+   "89",
+   "93",
+   "98",
+   "100",
+   "200",
+   "23X",
+   "662",
+   "690",
+   "74A",
+   "74B",
+   "W18"
+  ],
+  "missing": [],
+  "t6": [],
+  "sanityHard": [],
+  "lost": [
+   "398 (Metrobus)"
+  ],
+  "tail": "",
+  "sheets": {}
+ },
+ "Brighton and Hove": {
+  "band": "6+",
+  "count": [
+   "1",
+   "700",
+   "1X",
+   "6",
+   "2",
+   "49",
+   "46",
+   "16",
+   "25",
+   "N700",
+   "N1"
+  ],
+  "kind": "RED",
+  "exit": 0,
+  "secs": 68,
+  "centre": "ons",
+  "kept": [
+   "1",
+   "2",
+   "6",
+   "16",
+   "1X",
+   "25",
+   "2B",
+   "46",
+   "49",
+   "55",
+   "59",
+   "60",
+   "71",
+   "93",
+   "95",
+   "96",
+   "98",
+   "N1",
+   "025",
+   "16A",
+   "59A",
+   "700",
+   "95A",
+   "N700"
+  ],
+  "missing": [],
+  "t6": [],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {}
+ },
+ "Dorking": {
+  "band": "3-5",
+  "count": [
+   "465",
+   "32",
+   "93",
+   "21"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 21,
+  "centre": "ons",
+  "kept": [
+   "21",
+   "22",
+   "32",
+   "93",
+   "465"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "f8250d221f127c8a1ba9ea989064718e4e27de6196d7a2f4cc5dae8fea52658c",
+   "external.svg": "f8217ece44a175791287131e5a1eb0f3d7e266077f2d62fdb7baebc363483890"
+  }
+ },
+ "North Mundham": {
+  "band": "two",
+  "count": [
+   "51",
+   "600"
+  ],
+  "kind": "S5",
+  "exit": 0,
+  "secs": 14,
+  "centre": "ons",
+  "kept": [
+   "51",
+   "600",
+   "651",
+   "725"
+  ],
+  "missing": [],
+  "t6": [
+   "PASS"
+  ],
+  "sanityHard": [],
+  "lost": [],
+  "tail": "",
+  "sheets": {
+   "internal.svg": "f85b2739ba70c866d38f32faf13568277c55237b57354d5598574d4b656f9646",
+   "external.svg": "d22dc4557fa1a4d800f7ebb346bee617116f11fe0e86c74a02d867eb9daac460"
+  }
+ }
+}
