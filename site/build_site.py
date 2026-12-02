@@ -421,7 +421,10 @@ def about_page(last):
 <h2 id="england">England only</h2>
 <p>The Bus Open Data Service covers England, so these maps do too. Scotland and Wales are not in it, and no maps are drawn there.</p>
 <h2>Reusing the maps</h2>
-<p>The maps are © BusMaps.uk and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from. The program that draws them and the pipeline that builds this site are open source, under the MIT licence, at <a href="https://github.com/PeterC66/busmaps">github.com/PeterC66/busmaps</a>, which also keeps the record of every town's last build.</p>"""
+<p>The maps are © BusMaps.uk and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from. The program that draws them and the pipeline that builds this site are open source, under the MIT licence, at <a href="https://github.com/PeterC66/busmaps">github.com/PeterC66/busmaps</a>, which also keeps the record of every town's last build.</p>
+<h2 id="who">Who is behind this</h2>
+<p>BusMaps.uk is run by me, Peter Cooper, as a volunteer, with no funding and no company behind it. I started it because good bus maps make buses easier to use, and many towns in England don't have a current one. I also enjoy using AI to do useful things. The maps on this site are a starting point. A program draws them with no person checking them, so they will sometimes be wrong or awkward, and I hope to make them better over time.</p>
+<p>One person can only take this so far, so I'd love to hear from anyone who might want to take the whole project on and carry it forward. I'd also like to hear from anyone who cares about the map for their own town, whether that's a council, a bus operator, a community group or a keen local. My original idea was maps checked and shaped by the people who know the town, and I can't promise anything, but it may still be worth doing. If either sounds like you, or if you've found a mistake, please email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""
     return page("About | BusMaps.uk", body, 1)
 
 
