@@ -6,8 +6,8 @@
 #            when the cached one is old or a rebuild request is newer), the twenty tiles, and the
 #            plan (scope, rebuild requests). The large inputs go to the cache for the tile jobs.
 #   tile     one job per tile, all at once: cut the tile's slice of the feed, fingerprint every
-#            town, rebuild the towns a trigger names with engine f1721c6 (engine-1.0.1's drawing
-#            plus the change gate of #437), classify, gate against the published outcomes, and
+#            town, rebuild the towns a trigger names with engine 4d0bbd1 (engine-1.0.2: main roads
+#            cased grey and named with a road sign, claude-skills #438), classify, gate against the published outcomes, and
 #            hand on a record and the sheets of every town the gate publishes.
 #   publish  fold the records into state/, open and close issues, commit state/ to main. It runs
 #            however the tiles ended, so EVERY run commits: the sixty-day rule (pipeline/README.md).
@@ -44,7 +44,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ENGINE_SHA: f1721c615539dee7ddba2d9ff99dcfa5c6326062   # engine-1.0.1 (6638e91) plus #437's gate and input record
+  ENGINE_SHA: 4d0bbd157eea56e40564edce8e98f711f026308e   # engine-1.0.2 (claude-skills #438): main roads cased grey, named with a road sign
   TOWNS_CSV: towns/town-count_2026-11-27.csv
   K: "20"
   OSM_MAX_AGE_DAYS: "28"
