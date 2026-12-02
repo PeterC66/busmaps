@@ -8,22 +8,26 @@ in buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.
 
 THE FINGERPRINT of a town is a SHA-256 over every route that calls at a stop within --radius-km of
 the town's centre (the centre its last build chose, or its ONS point before it has one): for each
-route, keyed by operator name and route number, over a 28-day window from --today: for each
-weekday and each stop sequence the route runs, the MOST trips running that sequence on any one
-date of that weekday in the window; and whether every service of the route ends inside the
-window. So it moves when a route appears or goes, changes its days, its termini or its stops, or
-runs a pattern more or less often -- what the sheets draw -- and when a route's end comes within
-28 days, which is the census's own horizon. It does not move with times shifted by a few
-minutes, nor with a new feed version that says the same thing.
+route, keyed by operator name and route number, over a 28-day window from --today, and for each
+day type (weekdays, Saturdays, Sundays): whether it runs on a typical day of that type, its trips
+on a typical day as a doubling band (1, 2-3, 4-7, ...), and the set of stops served by the stop
+sequences that run on a typical day; plus whether every service of the route ends inside the
+window. "Typical" is the upper median over the window's dates of that type, so a sequence or a
+route counts when it runs on at least half of them. So it moves when a route appears or goes,
+changes its days, its stops or its termini, or moves a frequency band -- what the sheets draw --
+and when a route's end comes within 28 days, which is the census's own horizon.
 
   * The radius is wider than the census's 1.0 km and S1's 1.6 km, so a change at the edge is a
     rebuild rather than a miss. A spare rebuild costs about 13 seconds; a missed one leaves a
     wrong map up.
-  * Why 28 days and the most trips, not one literal week: the feed carries school holidays and
-    Christmas as separate dated calendars (on feed 20261127_042338, tile 6 had calendars ending
-    or starting in every week of December and January). A one-week fingerprint moved at every
-    half-term and twice over Christmas, rebuilding most towns each time; over four weeks the
-    term-time weeks set the maximum and a holiday week does not move it.
+  * Why a typical day, a band and the stops served, measured on feed 20261127_042338, tile 6's
+    164 towns. The feed carries holidays as separate dated calendars, and overlapping old and
+    new timetables double the trips on the dates they share. Fingerprinted by the most trips
+    per stop sequence, 101 of 164 towns moved one week on; most of it was single-date counts
+    and short workings coming and going. As built, from 11 January 2027, 9 of 164 move one week
+    on (21 at two weeks, 29 at four, as the feed's later weeks thin out). Across Christmas most
+    towns still move, because the typical day really changes: from 9 December half of a 28-day
+    window's weekdays are school holidays.
   * Days come from `calendar` (weekday flags and date range). `calendar_dates` is read only to
     ADD days to a service with no `calendar` row; its removals (bank holidays) are ignored.
   * The later windows start 7, 14, 21 and 28 days after --today. The first whose hash differs
@@ -103,6 +107,20 @@ def ymd(d):
     return d.strftime("%Y%m%d")
 
 
+DAY_TYPE = ("weekday",) * 5 + ("saturday", "sunday")
+
+
+def median(xs):
+    """The upper median: a pattern or a route counts only when it runs on at least half the dates."""
+    s = sorted(xs)
+    return s[len(s) // 2] if s else 0
+
+
+def band(n):
+    """Trips a day as a doubling band (1, 2-3, 4-7, ...): a frequency tier moves it, a trip or two does not."""
+    return max(0, int(n)).bit_length()
+
+
 def chunks(seq, n=CHUNK):
     seq = list(seq)
     for i in range(0, len(seq), n):
@@ -177,22 +195,25 @@ def main(argv=None):
     all_dates = sorted({d for ds in windows.values() for d in ds})
     svc, svc_last = service_days(con, all_dates)
 
-    # Each town's routes: every route_id with a trip calling within the radius.
-    town_routes, centres = {}, {}
+    # Each town's routes: every route_id with a trip calling within the radius. The stops of every
+    # town are read in one pass on the stop index, and trips map to routes in memory: a JOIN per
+    # town took about a second a town (profiled on tile 6, 2 December 2026).
+    town_near, centres = {}, {}
     for r in rows:
         prev = state.get(r["name"]) or {}
         c = prev.get("centre") or [float(r["lat"]), float(r["lon"])]
         centres[r["name"]] = c
         dlat = a.radius_km / 111.0
         dlon = a.radius_km / (111.0 * max(0.1, math.cos(math.radians(c[0]))))
-        near = [s for s, la, lo in stops
-                if abs(la - c[0]) <= dlat and abs(lo - c[1]) <= dlon and km(c[0], c[1], la, lo) <= a.radius_km]
-        rids = set()
-        for part in chunks(near):
-            q = (f"SELECT DISTINCT t.route_id FROM stop_times st JOIN trips t ON t.trip_id = st.trip_id "
-                 f"WHERE st.stop_id IN ({','.join('?' * len(part))})")
-            rids.update(x for (x,) in con.execute(q, part))
-        town_routes[r["name"]] = rids
+        town_near[r["name"]] = [s for s, la, lo in stops if abs(la - c[0]) <= dlat and abs(lo - c[1]) <= dlon
+                                and km(c[0], c[1], la, lo) <= a.radius_km]
+    trip_route = dict(con.execute("SELECT trip_id, route_id FROM trips"))
+    stop_routes = defaultdict(set)
+    for part in chunks({s for v in town_near.values() for s in v}):
+        for stop, tid in con.execute(f"SELECT stop_id, trip_id FROM stop_times "
+                                     f"WHERE stop_id IN ({','.join('?' * len(part))})", part):
+            stop_routes[stop].add(trip_route.get(tid))
+    town_routes = {n: {rid for s in near for rid in stop_routes.get(s, ()) if rid} for n, near in town_near.items()}
     # every route_id sharing a key with a near one: one route number, however many registrations
     by_key = defaultdict(set)
     for rid, k in route_key.items():
@@ -213,7 +234,12 @@ def main(argv=None):
         for tid, stop, n in con.execute(f"SELECT trip_id, stop_id, stop_sequence FROM stop_times "
                                         f"WHERE trip_id IN ({','.join('?' * len(part))})", part):
             seqs[tid].append((int(n or 0), stop))
-    pattern = {t: hashlib.sha1("|".join(s for _, s in sorted(v)).encode()).hexdigest()[:16] for t, v in seqs.items()}
+    pattern, stops_of = {}, {}
+    for t, v in seqs.items():
+        seq = tuple(s for _, s in sorted(v))
+        p = hashlib.sha1("|".join(seq).encode()).hexdigest()[:16]
+        pattern[t] = p
+        stops_of[p] = seq
     con.close()
 
     # Each route's trips per date and pattern, once for the tile: neighbouring towns share routes.
@@ -234,19 +260,25 @@ def main(argv=None):
         return route_days[k]
 
     def fp(name, w):
-        wd = {ymd(d): d.weekday() for d in windows[w]}
+        types = defaultdict(list)                     # day type -> the window's dates of that type
+        for d in windows[w]:
+            types[DAY_TYPE[d.weekday()]].append(ymd(d))
         end = ymd(windows[w][-1])
         prof = {}
         for k in sorted({route_key.get(rid, rid) for rid in town_routes[name]}):
             per_date, last = per_route(k)
-            most = Counter()                          # (weekday, pattern) -> most trips on one date
-            for day, c in per_date.items():
-                if day in wd:
-                    for p, n in c.items():
-                        key = f"{wd[day]}:{p}"
-                        most[key] = max(most[key], n)
-            if most:
-                prof[k] = {"days": sorted(most.items()), "endsInside": last < end}
+            entry = {}
+            for t, dates in sorted(types.items()):
+                total = [sum(per_date[d].values()) if d in per_date else 0 for d in dates]
+                n = median(total)
+                if not n:
+                    continue                          # does not run on a typical day of this type
+                pats = {p for d in dates if d in per_date for p in per_date[d]}
+                typical = [p for p in pats if median([per_date[d][p] if d in per_date else 0 for d in dates])]
+                served = sorted({stop for p in typical for stop in stops_of[p]})
+                entry[t] = [band(n), hashlib.sha1("|".join(served).encode()).hexdigest()[:16]]
+            if entry:
+                prof[k] = {"days": entry, "endsInside": last < end}
         canon = json.dumps(prof, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(canon.encode()).hexdigest(), sorted(prof)
 
