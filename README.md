@@ -16,7 +16,9 @@ Each sheet carries the date it was made and says it was generated automatically 
 |---|---|
 | The town list and the script that makes it | [`towns/`](towns/) here |
 | The engine that draws the sheets | [`make-bus-leaflet`](https://github.com/PeterC66/claude-skills/tree/engine-1.0.1/make-bus-leaflet) in `PeterC66/claude-skills`, tag `engine-1.0.1` |
-| The build job, its records and the town pages | Here, as they are built |
+| The build job | [`.github/workflows/build.yml`](.github/workflows/build.yml), with its scripts and how it runs in [`pipeline/`](pipeline/README.md) |
+| What each town was last built from, and what is published | [`state/`](state/), committed by every run |
+| The town pages | Here, as they are built |
 | The sheets themselves | An object store, never git: a full catalogue is several gigabytes and is rebuilt every few months |
 
 ## The town list

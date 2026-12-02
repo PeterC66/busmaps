@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""tile_record.py -- a tile job's record: sheet hashes the gate can compare across days, then one
+record per town for the publish job, and the sheets of the towns the gate publishes.
+
+WHY. Two sub-commands around the engine's `sample_build.py classify` and `gate` (plan C8 and C9,
+buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`):
+
+  rehash  `classify` hashes each drawn sheet with its build-date stamps masked, so that a sheet
+          rebuilt on another day from the same data hashes the same and `gate` can call it
+          "unchanged". Engine 1.0.1's footer added a stamp that mask does not know, "Generated
+          automatically on 2 December 2026", so without this every rebuild on a later day is
+          "redrawn" and a rebuild request could never be answered "nothing changed". This
+          re-hashes the same files with that stamp masked as well, and rewrites `sheets` in
+          outcomes.json. Run it after classify and before gate, on every run, so the published
+          hashes and the new ones are always made the same way.
+  pack    After gate: one record per town in the run's scope -- its fingerprint and reasons from
+          fingerprint.py, and for a rebuilt town its outcome, the gate's decision, the centre the
+          build chose, the feed and engine it was built on, and the route a census refusal was
+          for when that route ends inside 28 days (trigger 5) -- into <out>/record.json, and each
+          published town's sheets into <sheets>/<town>/.
+
+Run from any folder; every <...> is a path you choose, and there are no other placeholders:
+
+    python -I tile_record.py rehash --root <build root> --outcomes <outcomes.json>
+    python -I tile_record.py pack --select <select.json> --root <build root> --tile <tile name>
+           --out <folder> --sheets <folder>
+
+  <build root>    sample_build.py run's --root (Areas/, logs/, runs.json); for pack it may not
+                  exist, when the tile had nothing to rebuild
+  <outcomes.json> classify's output for that root
+  <select.json>   fingerprint.py's output for the tile
+  <tile name>     e.g. tile-06
+  --out           receives record.json; --sheets receives one folder per published town
+
+Exit 0 written, 1 failed, 2 bad arguments.
+"""
+import argparse
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+
+# The engine's own masks (sample_build.py DATE_STAMPS at engine f1721c6), and engine 1.0.1's line.
+DATE_STAMPS = [
+    (re.compile(r"build (\d+\.\d+) · \d{1,2} [A-Z][a-z]{2} \d{4}"), r"build \1 · <date>"),
+    (re.compile(r"\(from [A-Z][a-z]+ \d{4}\)"), "(from <month>)"),
+    (re.compile(r"Valid from [A-Z][a-z]+ \d{4}"), "Valid from <month>"),
+    (re.compile(r"Generated automatically on \d{1,2} [A-Z][a-z]+ \d{4}"), "Generated automatically on <date>"),
+]
+LOST_DATED = re.compile(r"^\s*LOST (\S+) \(([^)]*)\): .*?; ends (\d{8}), inside 28 days", re.M)
+
+
+def load_json(p, default=None):
+    if p and os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    return default
+
+
+def dump_json(obj, p):
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(obj, fh, indent=1, ensure_ascii=False, sort_keys=True)
+        fh.write("\n")
+    os.replace(tmp, p)
+
+
+def town_name(n):
+    return re.sub(r"\s*\(.*\)", "", n).strip()
+
+
+def mask(text):
+    for rx, sub in DATE_STAMPS:
+        text = rx.sub(sub, text)
+    return text
+
+
+def newest_s4(root, town):
+    runs = sorted(glob.glob(os.path.join(root, "Areas", town, "S4-generate", "*", "")))
+    return runs[-1] if runs else None
+
+
+def sheet_hashes(root, town):
+    d = newest_s4(root, town)
+    out = {}
+    for name in ("internal.svg", "external.svg"):
+        f = d and os.path.join(d, name)
+        if f and os.path.exists(f):
+            with open(f, encoding="utf-8") as fh:
+                out[name] = hashlib.sha256(mask(fh.read()).encode("utf-8")).hexdigest()
+    return out
+
+
+def cmd_rehash(a):
+    o = load_json(a.outcomes)
+    if not isinstance(o, dict):
+        print(f"--outcomes {a.outcomes!r} is not an outcomes file", file=sys.stderr)
+        return 2
+    n = 0
+    for name, cur in o.items():
+        if name.startswith("_") or not cur.get("sheets"):
+            continue
+        cur["sheets"] = sheet_hashes(a.root, town_name(name))
+        n += 1
+    dump_json(o, a.outcomes)
+    print(f"re-hashed the sheets of {n} places with engine 1.0.1's date line masked")
+    return 0
+
+
+def cmd_pack(a):
+    sel = load_json(a.select)
+    if not isinstance(sel, dict):
+        print(f"--select {a.select!r} is not fingerprint.py's output", file=sys.stderr)
+        return 2
+    meta = sel.get("_select", {})
+    runs = load_json(os.path.join(a.root, "runs.json"), {}) or {}
+    outcomes = load_json(os.path.join(a.root, "outcomes.json"), {}) or {}
+    gate = load_json(os.path.join(a.root, "gate.json"), {}) or {}
+    run = runs.get("_run") or {}
+    os.makedirs(a.out, exist_ok=True)
+    os.makedirs(a.sheets, exist_ok=True)
+    towns, published = {}, 0
+    for name, s in sel.items():
+        if name.startswith("_"):
+            continue
+        rec = {"fingerprint": s["fingerprint"], "changeComing": s["changeComing"], "routes": s["routes"],
+               "reasons": s["reasons"], "checkedAt": meta.get("today"), "feedVersion": meta.get("feedVersion")}
+        if s["reasons"]:
+            o, g, r = outcomes.get(name), gate.get(name), runs.get(name)
+            if o is None or g is None:
+                rec["built"] = False            # selected, but this tile did not finish it
+            else:
+                log = os.path.join(a.root, "logs", town_name(name) + ".log")
+                text = ""
+                if os.path.exists(log):
+                    with open(log, encoding="utf-8", errors="replace") as fh:
+                        text = fh.read()
+                dated = [f"{m.group(1)} ({m.group(2)}) ends {m.group(3)}" for m in LOST_DATED.finditer(text)]
+                rec.update(built=True, outcome=o, gate=g,
+                           centre=((r or {}).get("centre") or {}).get("centre") or s["centre"],
+                           builtAt=meta.get("today"), builtFeed=run.get("feedVersion"),
+                           builtEngine=run.get("engineCommit"),
+                           datedEnd=dated if o.get("kind") == "census" and dated else None)
+                if g.get("decision") == "publish":
+                    src = os.path.join(a.root, "Areas", town_name(name), "_latest")
+                    dst = os.path.join(a.sheets, name)
+                    if os.path.isdir(src):
+                        shutil.copytree(src, dst, symlinks=False, dirs_exist_ok=True)
+                        s4 = newest_s4(a.root, town_name(name))
+                        for extra in ("landmarks.json",):
+                            f = s4 and os.path.join(s4, extra)
+                            if f and os.path.exists(f):
+                                shutil.copy2(f, dst)
+                        published += 1
+                    else:
+                        rec["gate"] = dict(g, decision="none", why=g.get("why", "") + "; no _latest folder to publish")
+        towns[name] = rec
+    dump_json({"_tile": {"tile": a.tile, **meta, "run": {k: run.get(k) for k in ("feedVersion", "engineCommit")},
+                         "inputs": run.get("inputs")}, **towns}, os.path.join(a.out, "record.json"))
+    built = sum(1 for t in towns.values() if t.get("built"))
+    print(f"{a.tile}: {len(towns)} towns recorded, {built} built, {published} with sheets to publish")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("rehash")
+    r.add_argument("--root", required=True)
+    r.add_argument("--outcomes", required=True)
+    p = sub.add_parser("pack")
+    p.add_argument("--select", required=True)
+    p.add_argument("--root", required=True)
+    p.add_argument("--tile", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--sheets", required=True)
+    a = ap.parse_args(argv)
+    return {"rehash": cmd_rehash, "pack": cmd_pack}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

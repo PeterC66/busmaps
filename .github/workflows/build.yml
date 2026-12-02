@@ -1,0 +1,380 @@
+# The catalogue build (plan C8, buses-data's `BusMapsUK/Every English town, unattended - the plan
+# 2026-11-30.md`). Three jobs:
+#
+#   prepare  the national inputs, once: the BODS feed, the NaPTAN register, the ONS index, the
+#            OpenStreetMap index (from the Actions cache, or built from Geofabrik's latest extract
+#            when the cached one is old or a rebuild request is newer), the twenty tiles, and the
+#            plan (scope, rebuild requests). The large inputs go to the cache for the tile jobs.
+#   tile     one job per tile, all at once: cut the tile's slice of the feed, fingerprint every
+#            town, rebuild the towns a trigger names with engine f1721c6 (engine-1.0.1's drawing
+#            plus the change gate of #437), classify, gate against the published outcomes, and
+#            hand on a record and the sheets of every town the gate publishes.
+#   publish  fold the records into state/, open and close issues, commit state/ to main. It runs
+#            however the tiles ended, so EVERY run commits: the sixty-day rule (pipeline/README.md).
+#
+# Until C12, the sheets are kept as an artifact of the run (sheets-<tile>, 90 days), not published.
+# How to run it, what each trigger means and the recommended schedule: pipeline/README.md.
+name: Build the catalogue
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Towns: "all", "built" (the twelve built by hand, C13), or names as spelt in the town list, separated by ";"'
+        default: built
+        type: string
+      force:
+        description: Rebuild every town in scope, whatever its fingerprint says
+        default: false
+        type: boolean
+      dry_run:
+        description: Build and gate, but commit nothing and touch no issue (always so from a branch other than main)
+        default: false
+        type: boolean
+  # No schedule yet. The recommended one is in pipeline/README.md, and is added only once Peter
+  # agrees it, because a schedule on a public repository is what starts the sixty-day clock.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-catalogue
+  cancel-in-progress: false
+
+env:
+  ENGINE_SHA: f1721c615539dee7ddba2d9ff99dcfa5c6326062   # engine-1.0.1 (6638e91) plus #437's gate and input record
+  TOWNS_CSV: towns/town-count_2026-11-27.csv
+  K: "20"
+  OSM_MAX_AGE_DAYS: "28"
+  OSM_URL: https://download.geofabrik.de/europe/united-kingdom/england-latest.osm.pbf
+  IPN_URL: https://www.arcgis.com/sharing/rest/content/items/208d9884575647c29f0dd5a1184e711a/data
+  BODS_URL: https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/
+  # A scheduled run has no inputs: it builds the repository variable SCHEDULE_SCOPE, or the twelve
+  # "built" towns while that is unset, so a schedule cannot start the whole catalogue before stage D.
+  SCOPE: ${{ inputs.scope || vars.SCHEDULE_SCOPE || 'built' }}
+  FORCE: ${{ inputs.force && 'true' || 'false' }}
+  DRY_RUN: ${{ (inputs.dry_run || github.ref != 'refs/heads/main') && 'true' || 'false' }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    outputs:
+      tiles: ${{ steps.plan.outputs.tiles }}
+      inputs_key: inputs-${{ github.run_id }}
+      osm_extract: ${{ steps.osm.outputs.extract }}
+      osm_key: ${{ steps.osm.outputs.key }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: busmaps
+
+      - uses: actions/checkout@v7
+        with:
+          repository: PeterC66/claude-skills
+          ref: ${{ env.ENGINE_SHA }}
+          path: skills
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Engine dependencies (Python)
+        run: pip install -r skills/make-bus-leaflet/requirements.txt
+
+      - name: The tiles and the plan
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          W="$HOME/w/in"; mkdir -p "$W"
+          python -I busmaps/pipeline/tiles.py --towns "busmaps/$TOWNS_CSV" --k "$K" --out "$W/tiles"
+          gh issue list --repo "$GITHUB_REPOSITORY" --label rebuild --state open \
+            --json number,title,createdAt --limit 1000 > "$W/requests.json" || echo '[]' > "$W/requests.json"
+          gh cache list --repo "$GITHUB_REPOSITORY" --key osm-index- --json key,createdAt --limit 100 > "$W/osm-caches.json"
+          F=(); [ "$FORCE" = true ] && F=(--force)
+          python -I busmaps/pipeline/plan_run.py --towns "busmaps/$TOWNS_CSV" --tiles "$W/tiles" --scope "$SCOPE" \
+            --issues "$W/requests.json" --osm-caches "$W/osm-caches.json" --engine "$ENGINE_SHA" \
+            --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}"
+
+      - name: The OpenStreetMap index, is the cached one there?
+        id: osmlook
+        if: steps.plan.outputs.osm_refresh == 'false'
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/w/osm/${{ steps.plan.outputs.osm_extract }}.osm.sqlite
+          key: ${{ steps.plan.outputs.osm_key }}
+          lookup-only: true
+
+      # Geofabrik served the extract at 0.6 MB/s to a runner (47 minutes), so this costs about an
+      # hour, once per extract. The extract is named by its own replication date.
+      - name: The OpenStreetMap index, built from the latest extract
+        id: osmbuild
+        if: steps.plan.outputs.osm_refresh == 'true' || steps.osmlook.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/w/osm" && cd "$HOME/w/osm"
+          for i in 1 2; do
+            curl -sSL --fail -o latest.md5 "$OSM_URL.md5"
+            curl -sSL --fail -o latest.osm.pbf "$OSM_URL"
+            [ "$(cut -d' ' -f1 latest.md5)" = "$(md5sum latest.osm.pbf | cut -d' ' -f1)" ] && break
+            [ "$i" = 2 ] && { echo "::error::the extract changed while it downloaded, twice"; exit 1; }
+          done
+          python -I "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets/osm_index.py" --pbf latest.osm.pbf --out latest.osm.sqlite
+          rm latest.osm.pbf
+          BASE=$(python -I -c "import sqlite3; print(dict(sqlite3.connect('latest.osm.sqlite').execute('SELECT key, value FROM meta')).get('osm_base') or '')")
+          [ -n "$BASE" ] || { echo "::error::the index records no osm_base"; exit 1; }
+          EXTRACT="england-$(date -u -d "$BASE" +%y%m%d)"
+          mv latest.osm.sqlite "$EXTRACT.osm.sqlite"
+          echo "extract=$EXTRACT" >> "$GITHUB_OUTPUT"
+          echo "key=osm-index-$EXTRACT-$ENGINE_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the index for the next run
+        if: steps.osmbuild.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/w/osm/${{ steps.osmbuild.outputs.extract }}.osm.sqlite
+          key: ${{ steps.osmbuild.outputs.key }}
+
+      - name: The index this run uses
+        id: osm
+        env:
+          EXTRACT: ${{ steps.osmbuild.outputs.extract || steps.plan.outputs.osm_extract }}
+          KEY: ${{ steps.osmbuild.outputs.key || steps.plan.outputs.osm_key }}
+        run: |
+          echo "extract=$EXTRACT" >> "$GITHUB_OUTPUT"
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          P="$HOME/w/in/plan.json"
+          jq --arg e "$EXTRACT" --arg k "$KEY" '.osm.extract = $e | .osm.key = $k' "$P" > "$P.tmp" && mv "$P.tmp" "$P"
+          rm -f "$HOME/w/osm/"*.osm.sqlite   # the tiles restore it from the cache; it is not carried twice
+
+      - name: The bus feed
+        run: |
+          cd "$HOME/w/in"
+          curl -sSL --fail -o all_gtfs.zip "$BODS_URL"
+          unzip -p all_gtfs.zip feed_info.txt | tee bods_feed_info.txt
+          ls -l all_gtfs.zip
+
+      - name: The NaPTAN register and the ONS index
+        run: |
+          cd "$HOME/w/in"
+          mkdir -p naptan naproot/_gtfs ons
+          echo '{"regions":{}}' > naproot/_gtfs/regions.json      # naptan_build.py --all still reads it
+          python -I "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets/naptan_build.py" --all --root naproot --out naptan/naptan.sqlite
+          cp naptan/feed_info_naptan.json naptan/feed_info.json    # sample_build.py reads feed_info.json
+          rm -rf naproot
+          curl -sSL --fail -o ons/ipn.zip "$IPN_URL"
+          (cd ons && unzip -o -q ipn.zip && rm ipn.zip && sha256sum IPN_GB_2024.csv)
+          df -h "$HOME/w"
+
+      - name: Hand the inputs to the tiles
+        uses: actions/cache/save@v6
+        with:
+          path: ~/w/in
+          key: inputs-${{ github.run_id }}
+
+      - name: Hand the plan to the publish job
+        uses: actions/upload-artifact@v7
+        with:
+          name: plan
+          path: |
+            ~/w/in/plan.json
+            ~/w/in/tiles/tiles.json
+            ~/w/in/bods_feed_info.txt
+          retention-days: 30
+
+  tile:
+    needs: prepare
+    if: needs.prepare.outputs.tiles != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        tile: ${{ fromJSON(needs.prepare.outputs.tiles) }}
+    env:
+      TILE: ${{ matrix.tile }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: busmaps
+
+      - uses: actions/checkout@v7
+        with:
+          repository: PeterC66/claude-skills
+          ref: ${{ env.ENGINE_SHA }}
+          path: skills
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Engine dependencies
+        run: |
+          npm --prefix skills/make-bus-leaflet ci
+          pip install -r skills/make-bus-leaflet/requirements.txt
+
+      - name: The inputs
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/w/in
+          key: ${{ needs.prepare.outputs.inputs_key }}
+          fail-on-cache-miss: true
+
+      - name: The OpenStreetMap index
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/w/osm/${{ needs.prepare.outputs.osm_extract }}.osm.sqlite
+          key: ${{ needs.prepare.outputs.osm_key }}
+          fail-on-cache-miss: true
+
+      - name: The tile's slice of the feed
+        run: |
+          cd "$HOME/w"
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/region_feed_build.py" --zip in/all_gtfs.zip \
+            --towns "in/tiles/$TILE.csv" --engine "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets" --out slice
+          rm in/all_gtfs.zip
+
+      - name: Fingerprint the towns, and choose which to rebuild
+        id: select
+        run: |
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/fingerprint.py" --db "$HOME/w/slice/bus.sqlite" \
+            --tile-csv "$HOME/w/in/tiles/$TILE.csv" --tile "$TILE" --plan "$HOME/w/in/plan.json" \
+            --state "$GITHUB_WORKSPACE/busmaps/state/fingerprints.json" --engine "$ENGINE_SHA" --out "$HOME/w/sel"
+
+      # Every path ABSOLUTE: sample_build.py runs each draft with the engine folder as its working
+      # folder and passes these paths on as given (plan C3: a relative one refused all 164 towns).
+      - name: Build the chosen towns
+        if: steps.select.outputs.rebuild != '0'
+        env:
+          OSM_EXTRACT: ${{ needs.prepare.outputs.osm_extract }}
+        run: |
+          W="$HOME/w"; A="$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets"
+          python -I "$A/sample_build.py" run --sample "$W/sel/rebuild.csv" --engine "$A" --root "$W/build" \
+            --db "$W/slice/bus.sqlite" --naptan "$W/in/naptan/naptan.sqlite" --ipn "$W/in/ons/IPN_GB_2024.csv" \
+            --osm-db "$W/osm/$OSM_EXTRACT.osm.sqlite" --offline --dead-proxy
+          # `run` exits 0 whatever each place did. Twenty or more places and not one drawn is a
+          # broken build (a path, a module), not twenty refusals, so it fails the job.
+          python -I -c "import json,sys; d=json.load(open('$W/build/runs.json')); \
+            r=[v for k,v in d.items() if not k.startswith('_')]; ok=sum(1 for v in r if v.get('exit')==0); \
+            print(f'{len(r)} places, {ok} exit 0'); sys.exit(1 if len(r) >= 20 and not ok else 0)"
+
+      - name: Classify and gate
+        if: steps.select.outputs.rebuild != '0'
+        run: |
+          W="$HOME/w"; A="$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets"
+          python -I "$A/sample_build.py" classify --sample "$W/sel/rebuild.csv" --root "$W/build"
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/tile_record.py" rehash --root "$W/build" --outcomes "$W/build/outcomes.json"
+          PUB="$GITHUB_WORKSPACE/busmaps/state/published-outcomes.json"
+          [ -f "$PUB" ] || { echo '{}' > "$W/published.json"; PUB="$W/published.json"; }
+          set +e
+          python -I "$A/sample_build.py" gate --published "$PUB" --outcomes "$W/build/outcomes.json"
+          rc=$?
+          set -e
+          [ "$rc" -le 1 ] || exit "$rc"     # 1 is a hold, which publish turns into an issue
+
+      - name: The tile's record
+        run: |
+          W="$HOME/w"
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/tile_record.py" pack --select "$W/sel/select.json" \
+            --root "$W/build" --tile "$TILE" --out "$W/out" --sheets "$W/sheets"
+          cp "$W/sel/select.json" "$W/out/"
+          for f in runs.json outcomes.json gate.json; do [ -f "$W/build/$f" ] && cp "$W/build/$f" "$W/out/"; done
+          [ -d "$W/build/logs" ] && tar -czf "$W/out/logs.tgz" -C "$W/build" logs
+          df -h "$HOME/w"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tile-${{ matrix.tile }}
+          path: ~/w/out
+          retention-days: 30
+
+      # Until C12 puts them in an object store, the sheets the gate publishes are kept here.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sheets-${{ matrix.tile }}
+          path: ~/w/sheets
+          if-no-files-found: ignore
+          retention-days: 90
+
+  publish:
+    needs: [prepare, tile]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: busmaps
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: plan
+          path: ~/w/plan
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tile-*
+          path: ~/w/records
+
+      - name: Fold the records into state/, and the issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue list --repo "$GITHUB_REPOSITORY" --label held --state open --json number,title --limit 1000 \
+            > "$HOME/w/held.json" || echo '[]' > "$HOME/w/held.json"
+          D=(); [ "$DRY_RUN" = true ] && D=(--dry-run)
+          python -I busmaps/pipeline/publish.py --state busmaps/state --records "$HOME/w/records" \
+            --plan "$HOME/w/plan/plan.json" --held "$HOME/w/held.json" --run-url "$RUN_URL" "${D[@]}"
+
+      - name: Commit state/ to main
+        if: env.DRY_RUN != 'true'
+        run: |
+          cd busmaps
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          git commit -q -F commit-message.txt
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: state
+          path: |
+            busmaps/state
+            busmaps/actions.json
+          retention-days: 30
+
+      - name: Free the inputs cache when every tile reported
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if jq -e '.tilesNotReported == []' busmaps/state/last-run.json > /dev/null; then
+            gh cache delete "inputs-${{ github.run_id }}" --repo "$GITHUB_REPOSITORY" || true
+          else
+            echo "a tile did not report, so the inputs stay for a re-run of the failed jobs"
+          fi

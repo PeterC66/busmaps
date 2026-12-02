@@ -1,0 +1,68 @@
+# The build pipeline
+
+The workflow [`.github/workflows/build.yml`](../.github/workflows/build.yml) builds the catalogue: every qualifying town in [`towns/`](../towns/), drawn by the engine in [`PeterC66/claude-skills`](https://github.com/PeterC66/claude-skills), rebuilt only when one of the triggers below names it, gated so that a broken feed cannot replace good sheets, and recorded in [`state/`](../state/). It is stage C8 of the plan *Every English town, unattended* (`BusMapsUK/Every English town, unattended - the plan 2026-11-30.md` in the private buses-data repository), and the design it follows is that plan's C3: twenty tiles of towns, each job cutting its own slice of the national bus feed.
+
+## What one run does
+
+| Job | What it does |
+|---|---|
+| prepare | Downloads the national BODS feed and builds the NaPTAN register and the ONS index. Restores the OpenStreetMap index from the Actions cache, or builds it from Geofabrik's latest England extract when the cached one is 28 days old or a rebuild request is newer than it (about an hour, because Geofabrik serves a runner at about 0.6 MB/s). Splits the town list into twenty tiles (`tiles.py`) and writes the plan (`plan_run.py`): the scope, the open rebuild requests, the extract. |
+| tile, one per tile in scope, all at once | Cuts the tile's slice of the feed (`region_feed_build.py`), fingerprints every town in scope (`fingerprint.py`), and builds the towns a trigger names with `sample_build.py run`, then `classify`, then `gate` against `state/published-outcomes.json`. `tile_record.py` re-hashes the sheets before the gate and packs a record after it. |
+| publish | Folds every tile's record into `state/` (`publish.py`), opens an issue for each town the gate held, closes the held issues of towns that now pass, answers the rebuild requests, and commits `state/` to `main`. It runs however the tile jobs ended, so every run commits. |
+
+The engine is pinned by commit in the workflow's `ENGINE_SHA`: `f1721c6`, which is the `engine-1.0.1` tag (`6638e91`) plus claude-skills #437, the change gate and the record of each run's inputs. The tag itself has no `gate`. Every path handed to the engine is absolute, because `sample_build.py` runs each draft with the engine folder as its working folder.
+
+**Until C12 the sheets are not published anywhere public.** Each tile keeps the sheets of the towns the gate publishes as a run artifact, `sheets-<tile>`, for 90 days. C12 replaces that step with an upload to the object store, and C11 makes the pages.
+
+## The triggers
+
+A town in scope is rebuilt when any of these holds; each run's `state/last-run.json` counts them.
+
+| Reason | When | Plan trigger |
+|---|---|---|
+| `new` | The town has never been built by this job | — |
+| `services` | Its fingerprint moved since its last build | 1, services changed |
+| `asked` | An open issue labelled `rebuild` is titled `Rebuild: <town>`, the town spelt as in the list | 3, anyone asks |
+| `age` | Its last build is 90 days old or older | 4, ninety days old |
+| `datedEnd` | The census refused it for a route ending inside 28 days, and the feed version has changed since | 5, refused for a dated end |
+| `engine` | It was drawn by another engine commit | — |
+| `force` | The run was started with *force* | — |
+
+**The fingerprint** of a town is a hash over every route calling within 2 km of the town's centre: per route (operator and number), per weekday and per stop sequence, the most trips run on any one date in the next 28 days, and whether every service of the route ends inside those 28 days. It moves when what a sheet draws changes, and when a route's end comes inside the census's 28-day horizon. It is taken over four weeks rather than one because the feed carries school holidays and Christmas as separate dated calendars, so a one-week fingerprint moved at every half-term. `fingerprint.py`'s own header says the rest.
+
+**Trigger 2, a change is coming, is recorded but not built.** Each town's `changeComing` in `state/fingerprints.json` is the first of the next four weeks whose fingerprint differs from today's. Building the map as it will be on that date needs `draft_town.py --asof`, which engine 1.0.1 does not have, and showing it beside the current map needs C11. Until then the town rebuilds through trigger 1 once the change reaches today's window.
+
+**A rebuild request's answer.** The request is closed with what the rebuild found: new sheets drawn, nothing changed (and where to correct the data at source), held by the gate, or not drawn. "Nothing changed" is possible only because `tile_record.py rehash` masks engine 1.0.1's line *Generated automatically on &lt;date&gt;*, which the engine's own `classify` mask predates. A request naming no town in the list is closed saying so. An issue title is anyone's text, so it is compared in Python and never reaches a shell.
+
+## The state
+
+| File | What it holds |
+|---|---|
+| `state/fingerprints.json` | Per town: the fingerprint and routes of its last build, that build's date, feed version, engine commit and centre, its outcome and the gate's decision, a census refusal's dated route, and the latest `changeComing` and `checkedAt` |
+| `state/published-outcomes.json` | Per town, the outcome now published, which the next gate compares with. A held town keeps its old outcome, because its old sheets stay |
+| `state/last-run.json` | The last run: when, the data and engine, the scope, what each trigger selected, the gate's tally, any tile that did not report, and the issues touched |
+
+## Running it by hand
+
+From the repository's **Actions** tab, choose *Build the catalogue*, then *Run workflow*. It takes three inputs:
+
+- **scope**: `built` (the default: the twelve towns built by hand before this pipeline, plan C13), `all` (every qualifying town), or town names exactly as spelt in the town list, separated by `;`. A name not in the list stops the run before anything is built.
+- **force**: rebuild every town in scope whatever its fingerprint says.
+- **dry_run**: build and gate, but commit nothing and touch no issue. A run started from any branch other than `main` is always a dry run. The state it would have committed is kept as the run's `state` artifact.
+
+The same from a terminal, from any folder, with no placeholders: `gh workflow run build.yml --repo PeterC66/busmaps -f scope=built -f dry_run=true`.
+
+## The schedule: recommended, not yet enabled
+
+**Recommendation: twice a week, Tuesday and Friday at 06:17 UTC, building the twelve `built` towns until stage D, then every town.** As a line under `on:` in the workflow:
+
+```yaml
+  schedule:
+    - cron: "17 6 * * 2,5"
+```
+
+- **Twice a week, not once.** The Actions cache evicts an entry unused for seven days, so a weekly run would usually find the 3.9 GB OpenStreetMap index gone and spend an hour rebuilding it from Geofabrik every week. Runs three and four days apart keep it, and an unchanged run costs only free minutes: about twenty minutes of preparation and a ten-minute slice per tile.
+- **Not daily.** BODS republishes daily, but a rebuild request promises no time, the census horizon is 28 days, and a change coming is seen four weeks ahead, so a three-to-four-day delay loses nothing a reader would notice. Daily runs would be seven twenty-job runs a week on a free account whose terms allow excessive use to be restricted.
+- **06:17 UTC.** After BODS writes the day's feed (the feed of 27 November is stamped 04:23), and off the hour, when GitHub says scheduled runs are delayed most and may be dropped.
+- **The twelve towns first.** A scheduled run has no inputs; it builds the repository variable `SCHEDULE_SCOPE`, or `built` while that is unset. The first build of every town is stage D, on a feed published after Christmas, so seasonal 28-day refusals do not fill it. Set `SCHEDULE_SCOPE` to `all` then, under *Settings → Secrets and variables → Actions → Variables*.
+- **The sixty-day rule.** Every run commits `state/last-run.json`, so a run that succeeds at least once in sixty days keeps the schedule alive. Whether GitHub counts a commit made by the workflow's own token as activity is not documented, which is what C13 (T9) reads back.

@@ -1,0 +1,16 @@
+name: Rebuild a town's map
+description: You fixed something in OpenStreetMap and want the town's map redrawn from the latest data
+title: "Rebuild: "
+labels: [rebuild]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Put the town's name after `Rebuild: ` in the title, spelt exactly as on its page. The next scheduled run redraws the map from the latest bus data and OpenStreetMap, and closes this issue saying whether anything changed. If neither source has changed, the map comes out the same. No time is promised.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you fix? (optional)
+      description: For example, a place you added or renamed in OpenStreetMap.
+    validations:
+      required: false

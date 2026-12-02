@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""publish.py -- the publish job: fold every tile's record into the state this repository keeps,
+open an issue for each town the change gate held, and answer the rebuild requests.
+
+WHY. Plan C8 and C9, buses-data's `BusMapsUK/Every English town, unattended - the plan
+2026-11-30.md`. The state is small and committed on EVERY run, because GitHub disables a public
+repository's scheduled workflows after sixty days without "activity" and does not say what counts;
+a commit is the activity the plan relies on, and C13 (T9) proves it.
+
+THE STATE, in <state folder>:
+
+  fingerprints.json        per town: the fingerprint and routes it was last built from, the date,
+                           feed and engine of that build, its centre, its outcome and the gate's
+                           decision, the route a census refusal was for when that route ends
+                           inside 28 days, and the latest changeComing and checkedAt
+  published-outcomes.json  per town, the outcome now published (sample_build.py classify's shape,
+                           sheet hashes as tile_record.py rehash makes them): what the next run's
+                           gate compares with. A held town keeps its old outcome, because its old
+                           sheets stay. Until C12 puts the sheets in an object store this file is
+                           the "last published build" C9 names
+  last-run.json            this run: when, which data and engine, what each trigger selected, the
+                           gate's tally, which tiles did not report, and the issues touched
+
+ISSUES, unless --dry-run. A held town gets one open issue labelled `held` (none is opened while
+one is open for it); it is closed with a note when a later rebuild passes the gate. A `rebuild`
+request is closed with what the rebuild found: new sheets, nothing changed (with where to correct
+the data at source), held, or not drawn. A request naming no town in the list is closed saying so.
+A request for a town that was in scope but not rebuilt (its tile failed) is left open.
+
+Run from any folder; every <...> is a path you choose, and there are no other placeholders:
+
+    python -I publish.py --state <state folder> --records <records folder> --plan <plan.json>
+           --held <held issues.json> --run-url <url> [--dry-run] [--repo <owner/name>]
+
+  <state folder>      state/ in a checkout of this repository; created if missing
+  <records folder>    holds each tile job's artifact, one folder each with record.json inside
+  <plan.json>         plan_run.py's output for this run
+  <held issues.json>  `gh issue list --label held --state open --json number,title`
+  <url>               this run's page, quoted in issues and in last-run.json
+  --dry-run           write the state and actions.json, touch no issue
+  --repo              passed to gh; defaults to GITHUB_REPOSITORY
+
+It also writes actions.json (the issue actions, done or not) and commit-message.txt beside
+<state folder>, and, when
+GITHUB_STEP_SUMMARY is set, a summary for the run's page.
+Exit 0 written, 1 an issue action failed, 2 bad arguments.
+"""
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import subprocess
+import sys
+from collections import Counter
+
+SOURCES = ("bus routes and times are corrected by the operator in the Bus Open Data Service, and places "
+           "by anyone in OpenStreetMap (https://www.openstreetmap.org)")
+
+
+def load_json(p, default=None):
+    if p and os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            return json.load(fh)
+    return default
+
+
+def dump_json(obj, p):
+    os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(obj, fh, indent=1, ensure_ascii=False, sort_keys=True)
+        fh.write("\n")
+    os.replace(tmp, p)
+
+
+def answer(name, rec, feed, extract):
+    g = rec["gate"]
+    data = f"the bus data of feed {feed} and OpenStreetMap as of {extract}"
+    if g["decision"] == "publish":
+        return f"Rebuilt {name} from {data}. New sheets were drawn: {g['why']}."
+    if g["decision"] == "unchanged":
+        return (f"Rebuilt {name} from {data}. Nothing changed: the map drawn now is the same as the one "
+                f"already made. If something on it is still wrong, it needs correcting at source: {SOURCES}.")
+    if g["decision"] == "hold":
+        return (f"Rebuilt {name} from {data}, but the change gate held the new sheets ({g['why']}), so the "
+                f"published ones stay. The held issue for {name} says more.")
+    return (f"Rebuilt {name} from {data}. The engine does not draw this town "
+            f"({rec['outcome'].get('kind')}), as before, so it has no sheets.")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--state", required=True)
+    ap.add_argument("--records", required=True)
+    ap.add_argument("--plan", required=True)
+    ap.add_argument("--held", required=True)
+    ap.add_argument("--run-url", required=True)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"))
+    a = ap.parse_args(argv)
+    plan = load_json(a.plan)
+    if not isinstance(plan, dict):
+        print(f"--plan {a.plan!r} is not plan_run.py's output", file=sys.stderr)
+        return 2
+    fp_path = os.path.join(a.state, "fingerprints.json")
+    pub_path = os.path.join(a.state, "published-outcomes.json")
+    fps = (load_json(fp_path, {}) or {}).get("towns", {})
+    published = load_json(pub_path, {}) or {}
+    held_open = load_json(a.held, []) or []
+
+    records, reported = {}, []
+    inputs, feed = None, None
+    for f in sorted(glob.glob(os.path.join(a.records, "*", "record.json"))):
+        doc = load_json(f)
+        meta = doc.pop("_tile", {})
+        reported.append(meta.get("tile"))
+        feed = feed or meta.get("feedVersion")
+        inputs = inputs or meta.get("inputs")
+        records.update(doc)
+    missing = sorted(set(plan["tiles"]) - set(reported))
+    extract = plan["osm"].get("extract") or ((inputs or {}).get("osm") or {}).get("osmBase") or "unknown"
+
+    reasons, tally, results = Counter(), Counter(), {}
+    for name, rec in records.items():
+        reasons.update(rec["reasons"])
+        st = fps.get(name)
+        if not rec.get("built"):
+            if st is not None:
+                st.update(changeComing=rec["changeComing"], checkedAt=rec["checkedAt"])
+            if rec["reasons"]:
+                tally["notFinished"] += 1
+            continue
+        g, o = rec["gate"], rec["outcome"]
+        st = fps.setdefault(name, {})
+        st.update({k: rec[k] for k in ("fingerprint", "routes", "changeComing", "checkedAt", "centre",
+                                       "builtAt", "builtFeed", "builtEngine", "datedEnd")})
+        st.update(kind=o.get("kind"), decision=g["decision"], why=g.get("why"), reasons=rec["reasons"])
+        tally[g["decision"]] += 1
+        if g["decision"] != "hold":
+            published[name] = o
+        results[name] = rec
+
+    actions = []
+    for name, rec in sorted(results.items()):
+        g = rec["gate"]
+        mine = [i for i in held_open if (i.get("title") or "").startswith(f"Rebuild held: {name} - ")]
+        if g["decision"] == "hold" and not mine:
+            iss = g.get("issue") or {"title": f"Rebuild held: {name} - {g['why']}", "body": g["why"]}
+            actions.append({"do": "open", "label": "held", "title": iss["title"],
+                            "body": iss["body"] + f"\n\nRun: {a.run_url}"})
+        elif g["decision"] in ("publish", "unchanged"):
+            for i in mine:
+                actions.append({"do": "close", "number": i["number"],
+                                "body": f"A later rebuild of {name} passed the change gate ({g['why']}), so its "
+                                        f"sheets are current again.\n\nRun: {a.run_url}"})
+    for r in plan.get("requests", []):
+        if r["town"] is None:
+            actions.append({"do": "close", "number": r["number"],
+                            "body": "This request does not name a town in the list, so nothing was rebuilt. "
+                                    "The title should read `Rebuild: <town>`, with the town spelt as on its "
+                                    "page; the list is in towns/ in this repository."})
+        elif r["inScope"] and r["town"] in results:
+            actions.append({"do": "close", "number": r["number"],
+                            "body": answer(r["town"], results[r["town"]], feed, extract) + f"\n\nRun: {a.run_url}"})
+
+    failed = 0
+    if not a.dry_run:
+        for label, colour, desc in (("held", "d93f0b", "A rebuild the change gate held"),
+                                    ("rebuild", "0e8a16", "A request to rebuild a town's map")):
+            subprocess.run(["gh", "label", "create", label, "--repo", a.repo, "--color", colour,
+                            "--description", desc, "--force"], capture_output=True, text=True)
+        for act in actions:
+            if act["do"] == "open":
+                cmd = ["gh", "issue", "create", "--repo", a.repo, "--title", act["title"], "--body-file", "-",
+                       "--label", act["label"]]
+            else:
+                # an argument list, never a shell: the issue's text is anyone's
+                cmd = ["gh", "issue", "close", str(act["number"]), "--repo", a.repo, "--comment", act["body"]]
+            p = subprocess.run(cmd, input=act["body"] if act["do"] == "open" else None,
+                               capture_output=True, text=True)
+            act["done"] = p.returncode == 0
+            if p.returncode:
+                act["error"] = (p.stderr or p.stdout).strip()[-500:]
+                failed += 1
+
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    dump_json({"_about": "Per town: what its map was last built from, and the fingerprint that decides the next "
+                         "rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
+               "towns": fps}, fp_path)
+    dump_json(published, pub_path)
+    last = {"at": now, "run": a.run_url, "dryRun": a.dry_run, "today": plan["today"], "feedVersion": feed,
+            "osm": plan["osm"], "engine": plan["engine"],
+            "scope": plan["scope"] if plan["scope"] == "all" else f"{len(plan['scope'])} towns",
+            "force": plan["force"], "tilesPlanned": len(plan["tiles"]), "tilesNotReported": missing,
+            "townsChecked": len(records), "selected": dict(sorted(reasons.items())),
+            "gate": dict(sorted(tally.items())),
+            "issues": Counter(f"{x['do']}{'' if x.get('done', a.dry_run) else ' FAILED'}" for x in actions)}
+    dump_json(last, os.path.join(a.state, "last-run.json"))
+    side = os.path.dirname(os.path.abspath(a.state))
+    dump_json(actions, os.path.join(side, "actions.json"))
+    with open(os.path.join(side, "commit-message.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"Build run {plan['today']}: {len(records)} towns checked on feed {feed}; "
+                 + (", ".join(f"{k} {n}" for k, n in sorted(tally.items())) or "nothing rebuilt")
+                 + (f"; no record from {len(missing)} tiles" if missing else "") + f"\n\n{a.run_url}\n")
+
+    lines = [f"**{len(records)} towns checked** in {len(reported)} of {len(plan['tiles'])} tiles"
+             + (f" (no record from {', '.join(missing)})" if missing else ""),
+             f"- feed {feed}, OpenStreetMap {extract}, engine {plan['engine'][:7]}",
+             "- selected: " + (", ".join(f"{k} {n}" for k, n in sorted(reasons.items())) or "nothing"),
+             "- gate: " + (", ".join(f"{k} {n}" for k, n in sorted(tally.items())) or "nothing built"),
+             f"- issues: {len(actions)} actions" + (" (dry run, none taken)" if a.dry_run else
+                                                    f", {failed} failed")]
+    print("\n".join(lines))
+    summ = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summ:
+        with open(summ, "a", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

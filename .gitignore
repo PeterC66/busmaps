@@ -4,3 +4,5 @@
 *.pbf
 __pycache__/
 /build/
+/actions.json
+/commit-message.txt
