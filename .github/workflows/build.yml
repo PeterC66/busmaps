@@ -7,13 +7,18 @@
 #            plan (scope, rebuild requests). The large inputs go to the cache for the tile jobs.
 #   tile     one job per tile, all at once: cut the tile's slice of the feed, fingerprint every
 #            town, rebuild the towns a trigger names with engine 4d0bbd1 (engine-1.0.2: main roads
-#            cased grey and named with a road sign, claude-skills #438), classify, gate against the published outcomes, and
-#            hand on a record and the sheets of every town the gate publishes.
-#   publish  fold the records into state/, open and close issues, commit state/ to main. It runs
-#            however the tiles ended, so EVERY run commits: the sixty-day rule (pipeline/README.md).
+#            cased grey and named with a road sign, claude-skills #438), classify, gate against the published outcomes,
+#            print each published town's sheets to PDF and check them against its JPG (C12), and
+#            hand on a record and the PDFs and previews of every town the gate publishes.
+#   publish  upload the new sheets to the R2 bucket and read them back (C12), fold the records into
+#            state/, open and close issues, commit state/ to main. It runs however the tiles ended,
+#            so EVERY run commits: the sixty-day rule (pipeline/README.md).
+#   site     build the pages from state/ and deploy them to GitHub Pages (C12); on main only, never
+#            on a dry run, and only once the repository variable SHEETS_URL says where the sheets are.
 #
-# Until C12, the sheets are kept as an artifact of the run (sheets-<tile>, 90 days), not published.
-# How to run it, what each trigger means and why the schedule is what it is: pipeline/README.md.
+# Plan C12 (agreed 2 December 2026): the pages on GitHub Pages, the sheets in one R2 bucket. Until
+# the store's secrets and variables exist, the upload is skipped and says so, and no town's
+# published outcome moves. How to run it, the triggers, the schedule and the store: pipeline/README.md.
 name: Build the catalogue
 
 on:
@@ -220,10 +225,13 @@ jobs:
         with:
           python-version: "3.13"
 
+      # Pillow and poppler are the PDF check's (C12, pipeline/print_sheets.py); Chrome is on the image.
       - name: Engine dependencies
         run: |
           npm --prefix skills/make-bus-leaflet ci
-          pip install -r skills/make-bus-leaflet/requirements.txt
+          pip install -r skills/make-bus-leaflet/requirements.txt pillow==12.2.0
+          command -v pdftoppm > /dev/null || { sudo apt-get update -q && sudo apt-get install -y -q poppler-utils; }
+          google-chrome --version; pdftoppm -v 2>&1 | head -1
 
       - name: The inputs
         uses: actions/cache/restore@v6
@@ -284,13 +292,26 @@ jobs:
           set -e
           [ "$rc" -le 1 ] || exit "$rc"     # 1 is a hold, which publish turns into an issue
 
+      # Plan C12: a town publishes a vector PDF pair and a 2400-pixel preview pair, never the 300 dpi
+      # JPG. Chrome prints each sheet, and each PDF is checked against the build's own JPG (one A4
+      # page, Arial or Liberation Sans only, no garbled text, the pixels drawn back); a town that
+      # fails is held in gate.json, like a gate hold. Exit 1 is a hold; 3 is a broken step.
+      - name: Print the sheets to PDF, and check each against its JPG
+        if: steps.select.outputs.rebuild != '0'
+        run: |
+          set +e
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/print_sheets.py" --root "$HOME/w/build" --chrome "$(command -v google-chrome)"
+          rc=$?
+          set -e
+          [ "$rc" -le 1 ] || exit "$rc"
+
       - name: The tile's record
         run: |
           W="$HOME/w"
           python -I "$GITHUB_WORKSPACE/busmaps/pipeline/tile_record.py" pack --select "$W/sel/select.json" \
             --root "$W/build" --tile "$TILE" --out "$W/out" --sheets "$W/sheets"
           cp "$W/sel/select.json" "$W/out/"
-          for f in runs.json outcomes.json gate.json; do [ -f "$W/build/$f" ] && cp "$W/build/$f" "$W/out/"; done
+          for f in runs.json outcomes.json gate.json print.json; do [ -f "$W/build/$f" ] && cp "$W/build/$f" "$W/out/"; done
           [ -d "$W/build/logs" ] && tar -czf "$W/out/logs.tgz" -C "$W/build" logs
           df -h "$HOME/w"
 
@@ -300,7 +321,8 @@ jobs:
           path: ~/w/out
           retention-days: 30
 
-      # Until C12 puts them in an object store, the sheets the gate publishes are kept here.
+      # The PDFs and previews of the towns the gate publishes, handed to the publish job, which
+      # uploads them to the store (C12); kept 90 days, so a run's sheets can be read after it.
       - uses: actions/upload-artifact@v7
         with:
           name: sheets-${{ matrix.tile }}
@@ -323,6 +345,12 @@ jobs:
           path: busmaps
           fetch-depth: 0
 
+      - uses: actions/checkout@v7
+        with:
+          repository: PeterC66/claude-skills
+          ref: ${{ env.ENGINE_SHA }}
+          path: skills
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -337,6 +365,29 @@ jobs:
           pattern: tile-*
           path: ~/w/records
 
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: sheets-*
+          path: ~/w/sheets
+          merge-multiple: true
+
+      # Plan C12. Only this step names the store's secrets. Each published town's PDFs, previews and
+      # landmarks.json go to <bucket>/<slug>/ under fixed names and are read back; uploaded.json lists
+      # the towns that are live, and only those move in state/. With no secrets or variables yet, or
+      # on a dry run, nothing is uploaded and it says so. The step never stops the job: publish.py
+      # reads a missing uploaded.json as a failed upload, and the state is still committed.
+      - name: Upload the new sheets to the store, and read them back
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          S=(); [ "$DRY_RUN" = true ] && S=(--skip "a dry run publishes nothing")
+          python -I busmaps/pipeline/upload_sheets.py --sheets "$HOME/w/sheets" \
+            --engine "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets" --out busmaps/uploaded.json \
+            --account "$R2_ACCOUNT_ID" --bucket "$R2_BUCKET" "${S[@]}" || echo "upload_sheets.py exited $?"
+
       - name: Fold the records into state/, and the issues
         env:
           GH_TOKEN: ${{ github.token }}
@@ -346,7 +397,8 @@ jobs:
             > "$HOME/w/held.json" || echo '[]' > "$HOME/w/held.json"
           D=(); [ "$DRY_RUN" = true ] && D=(--dry-run)
           python -I busmaps/pipeline/publish.py --state busmaps/state --records "$HOME/w/records" \
-            --plan "$HOME/w/plan/plan.json" --held "$HOME/w/held.json" --run-url "$RUN_URL" "${D[@]}"
+            --plan "$HOME/w/plan/plan.json" --held "$HOME/w/held.json" --run-url "$RUN_URL" \
+            --uploaded busmaps/uploaded.json "${D[@]}"
 
       - name: Commit state/ to main
         if: always() && env.DRY_RUN != 'true' && hashFiles('busmaps/commit-message.txt') != ''
@@ -369,6 +421,7 @@ jobs:
           path: |
             busmaps/state
             busmaps/actions.json
+            busmaps/uploaded.json
           retention-days: 30
 
       - name: Free the inputs cache when every tile reported
@@ -381,3 +434,53 @@ jobs:
           else
             echo "a tile did not report, so the inputs stay for a re-run of the failed jobs"
           fi
+
+  # Plan C12: the pages on GitHub Pages, built from the state/ the publish job has just committed
+  # (so main, not the commit the run started on) and linking the sheets in the store. On main
+  # only, never on a dry run, and only once the repository variable SHEETS_URL is set: it is the
+  # last of the store's settings to be made, so the pages never link sheets that are not there.
+  # It needs Pages turned on with "GitHub Actions" as the source. It runs however the publish job
+  # ended, because a red run still commits its state.
+  site:
+    needs: publish
+    if: always() && (needs.publish.result == 'success' || needs.publish.result == 'failure') && !inputs.dry_run && github.ref == 'refs/heads/main' && vars.SHEETS_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: busmaps
+          ref: main
+
+      - uses: actions/checkout@v7
+        with:
+          repository: PeterC66/claude-skills
+          ref: ${{ env.ENGINE_SHA }}
+          path: skills
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Build the pages
+        env:
+          SHEETS_URL: ${{ vars.SHEETS_URL }}
+        run: |
+          [ -f busmaps/state/fingerprints.json ] || { echo "no state/ on main yet, so no pages to build"; exit 1; }
+          python -I busmaps/site/build_site.py --state busmaps/state --towns "busmaps/$TOWNS_CSV" \
+            --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL"
+          du -sh site-out; find site-out -type f | wc -l
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site-out
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

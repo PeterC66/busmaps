@@ -57,7 +57,10 @@ python -I build_site.py --state <state folder> --towns <towns csv> --engine <eng
 - `<towns csv>`: `towns/town-count_2026-11-27.csv`, the town list the build runs on.
 - `<engine assets>`: the `make-bus-leaflet/assets` folder of the engine the build ran (the workflow's `ENGINE_SHA` of `PeterC66/claude-skills`), for `public_page()`.
 - `<site folder>`: receives the site. Every link in it is relative, so it can be opened from disk or served from any host or folder.
-- `<sheets folder>`: the published sheets, one folder per town as the build job's `sheets-<tile>` artifacts hold them (`<town>/internal.jpg`, `external.jpg`, `landmarks.json`, and any PDF). They are copied beside each page. In place of `--sheets`, `--sheets-url <url>` links `<url>/<slug>/internal.jpg` and the rest without copying anything, for when C12 has put the sheets in an object store.
+- `<sheets folder>`: the published sheets, one folder per town as the build job's `sheets-<tile>` artifacts hold them since C12: `<town>/internal.pdf` and `external.pdf` (the print files), `internal.jpg` and `external.jpg` (the 2400-pixel previews) and `landmarks.json`. They are copied beside each page. A folder of the older kind, with the 300 dpi JPGs and no PDF, still works and offers the JPG.
+- `--sheets-url <url>`, in place of `--sheets`, is what the workflow uses: the pages link `<url>/<slug>/internal.jpg` and the rest, the layout [`pipeline/upload_sheets.py`](../pipeline/upload_sheets.py) writes into the R2 bucket, and nothing is copied. The landmark rule is then stated with the engine's own numbers (30 places, 500 m), since `landmarks.json` is not read.
+
+A town page shows the two previews and offers the two PDFs, "A4 PDF, to print"; there is no JPG download (plan C12, agreed by Peter on 2 December 2026). Every link to a sheet ends `?v=<the date it was drawn>`, because the files keep fixed names in the store and a cache must not serve the old sheet after a redraw.
 
 It exits 0 when written, 1 when written but a town published as drawn had no sheets under `--sheets` (it is named, and shown without maps), and 2 on bad arguments. The same state always gives the same bytes: nothing reads the clock.
 
@@ -85,7 +88,5 @@ On 28 towns built with engine `f1721c6` from feed `20261127_042338`: the four en
 
 ## Not done here
 
-- **The workflow does not run it yet.** Building the site in the publish job, and uploading the pages and sheets, is C12, once the host and the store are chosen.
-- **No web-sized previews.** A page shows each A4 sheet's full 3508 × 2480 JPG, about a megabyte each, loaded lazily. Smaller previews are a job for the upload step.
-- **No PDFs.** The engine renders JPGs only; a page offers a PDF beside the JPG once one is in the sheets folder.
+- **The workflow builds and deploys it** (C12) in its `site` job, to GitHub Pages, on `main` only, never on a dry run, and only once the repository variable `SHEETS_URL` is set: [the pipeline's README](../pipeline/README.md#where-the-sheets-and-pages-go-c12) says what has to exist first. Until then nothing is deployed.
 - **Trigger 2, a change coming**, is not shown: building the map as it will be needs `draft_town.py --asof`.

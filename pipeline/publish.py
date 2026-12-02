@@ -19,8 +19,8 @@ THE STATE, in <state folder>:
   published-outcomes.json  per town, the outcome now published (sample_build.py classify's shape,
                            sheet hashes as tile_record.py rehash makes them): what the next run's
                            gate compares with. A held town keeps its old outcome, because its old
-                           sheets stay. Until C12 puts the sheets in an object store this file is
-                           the "last published build" C9 names
+                           sheets stay. It is the "last published build" C9 names, so with
+                           --uploaded it moves only for a town whose upload was read back (C12)
   last-run.json            this run: when, which data and engine, what each trigger selected, the
                            gate's tally, which tiles did not report, and the issues touched
 
@@ -30,24 +30,34 @@ request is closed with what the rebuild found: new sheets, nothing changed (with
 the data at source), held, or not drawn. A request naming no town in the list is closed saying so.
 A request for a town that was in scope but not rebuilt (its tile failed) is left open.
 
+NOT LIVE, with --uploaded (plan C12). A town the gate publishes whose sheets are not in
+<uploaded.json> -- the upload failed, or was skipped because no store is configured or the run is
+a dry run -- is folded as if its tile had not finished it: its fingerprint, build and outcome are
+NOT recorded, so every trigger that chose it fires again at the next run; its published outcome and
+dated line stay as they were; and its rebuild request stays open. A failed upload makes the run
+red; a skipped one does not, and says why. Without --uploaded every publish decision is taken as
+live, as before C12.
+
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
     python -I publish.py --state <state folder> --records <records folder> --plan <plan.json>
-           --held <held issues.json> --run-url <url> [--dry-run] [--repo <owner/name>]
+           --held <held issues.json> --run-url <url> [--uploaded <uploaded.json>] [--dry-run]
+           [--repo <owner/name>]
 
   <state folder>      state/ in a checkout of this repository; created if missing
   <records folder>    holds each tile job's artifact, a record.json at any depth
   <plan.json>         plan_run.py's output for this run
   <held issues.json>  `gh issue list --label held --state open --json number,title`
   <url>               this run's page, quoted in issues and in last-run.json
-  --dry-run           write the state and actions.json, touch no issue
+  <uploaded.json>     upload_sheets.py's output; a missing file counts as a failed upload
+  --dry-run          write the state and actions.json, touch no issue
   --repo              passed to gh; defaults to GITHUB_REPOSITORY
 
 It also writes actions.json (the issue actions, done or not) and commit-message.txt beside
 <state folder>, and, when
 GITHUB_STEP_SUMMARY is set, a summary for the run's page.
-Exit 0 written, 1 written but a planned tile left no record or an issue action failed (the run
-shows red, and the state is still committed), 2 bad arguments.
+Exit 0 written, 1 written but a planned tile left no record, an upload failed or an issue action
+failed (the run shows red, and the state is still committed), 2 bad arguments.
 """
 import argparse
 import datetime as dt
@@ -100,9 +110,14 @@ def main(argv=None):
     ap.add_argument("--plan", required=True)
     ap.add_argument("--held", required=True)
     ap.add_argument("--run-url", required=True)
+    ap.add_argument("--uploaded")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"))
     a = ap.parse_args(argv)
+    uploaded = None
+    if a.uploaded:
+        uploaded = load_json(a.uploaded) or {"_upload": {"status": "failed", "why": f"{a.uploaded} was not written"}}
+    upload = (uploaded or {}).get("_upload") or {}
     plan = load_json(a.plan)
     if not isinstance(plan, dict):
         print(f"--plan {a.plan!r} is not plan_run.py's output", file=sys.stderr)
@@ -127,15 +142,20 @@ def main(argv=None):
     missing = sorted(set(plan["tiles"]) - set(reported))
     extract = plan["osm"].get("extract") or ((inputs or {}).get("osm") or {}).get("osmBase") or "unknown"
 
-    reasons, tally, results = Counter(), Counter(), {}
+    reasons, tally, results, not_live = Counter(), Counter(), {}, []
     for name, rec in records.items():
         reasons.update(rec["reasons"])
         st = fps.get(name)
+        if (uploaded is not None and rec.get("built") and rec["gate"]["decision"] == "publish"
+                and name not in uploaded):
+            # New sheets drawn but not live: folded as unfinished, so the next run tries again.
+            not_live.append(name)
+            rec = dict(rec, built=False)
         if not rec.get("built"):
             if st is not None:
                 st.update(changeComing=rec["changeComing"], checkedAt=rec["checkedAt"])
             if rec["reasons"]:
-                tally["notFinished"] += 1
+                tally["notLive" if name in not_live else "notFinished"] += 1
             continue
         g, o = rec["gate"], rec["outcome"]
         st = fps.setdefault(name, {})
@@ -210,6 +230,9 @@ def main(argv=None):
             "force": plan["force"], "tilesPlanned": len(plan["tiles"]), "tilesNotReported": missing,
             "townsChecked": len(records), "selected": dict(sorted(reasons.items())),
             "gate": dict(sorted(tally.items())),
+            "upload": None if uploaded is None else {
+                "status": upload.get("status"), "why": upload.get("why"), "bucket": upload.get("bucket"),
+                "uploaded": sorted(n for n in uploaded if not n.startswith("_")), "notLive": sorted(not_live)},
             "issues": Counter(f"{x['do']}{'' if x.get('done', a.dry_run) else ' FAILED'}" for x in actions)}
     dump_json(last, os.path.join(a.state, "last-run.json"))
     side = os.path.dirname(os.path.abspath(a.state))
@@ -226,6 +249,12 @@ def main(argv=None):
              "- gate: " + (", ".join(f"{k} {n}" for k, n in sorted(tally.items())) or "nothing built"),
              f"- issues: {len(actions)} actions" + (" (dry run, none taken)" if a.dry_run else
                                                     f", {failed} failed")]
+    # A failed upload is red; a skipped one (no store yet, or a dry run) is said, not red.
+    upload_failed = bool(not_live) and upload.get("status") != "skipped"
+    if uploaded is not None:
+        lines.append(f"- sheets: {len(uploaded) - 1} towns uploaded and read back"
+                     + (f"; NOT LIVE, so folded as unfinished: {', '.join(sorted(not_live))}" if not_live else "")
+                     + (f" (upload skipped: {upload.get('why')})" if upload.get("status") == "skipped" else ""))
     print("\n".join(lines))
     summ = os.environ.get("GITHUB_STEP_SUMMARY")
     if summ:
@@ -233,7 +262,11 @@ def main(argv=None):
             fh.write("\n".join(lines) + "\n")
     if missing:
         print(f"::error::no record from {', '.join(missing)}: those towns were not folded in", file=sys.stderr)
-    return 1 if failed or missing else 0
+    if upload_failed:
+        print(f"::error::new sheets of {', '.join(sorted(not_live))} are not live ({upload.get('why') or 'upload failed'}"
+              f"{': ' + '; '.join(f'{k}: {v}' for k, v in (upload.get('failed') or {}).items()) if upload.get('failed') else ''}"
+              "): their old sheets and outcomes stay, and the next run tries again", file=sys.stderr)
+    return 1 if failed or missing or upload_failed else 0
 
 
 if __name__ == "__main__":

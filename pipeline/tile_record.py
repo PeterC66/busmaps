@@ -13,13 +13,15 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
           re-hashes the same files with that stamp masked as well, and rewrites `sheets` in
           outcomes.json. Run it after classify and before gate, on every run, so the published
           hashes and the new ones are always made the same way.
-  pack    After gate: one record per town in the run's scope -- its fingerprint and reasons from
-          fingerprint.py, and for a rebuilt town its outcome, the gate's decision, the centre the
+  pack    After gate and print_sheets.py: one record per town in the run's scope -- its
+          fingerprint and reasons from fingerprint.py, and for a rebuilt town its outcome, the gate's decision, the centre the
           build chose, the feed and engine it was built on, and the route a census refusal was
           for when that route ends inside 28 days (trigger 5), and `drawnOn`, the date in the name
           of the S4 folder that drew the sheets, which is the date the sheet's own footer prints
           and the date the town page states (C11) -- into <out>/record.json, and each
-          published town's sheets into <sheets>/<town>/.
+          published town's sheets into <sheets>/<town>/: the two vector PDFs and the two
+          2400-pixel previews (internal.jpg, external.jpg) that print_sheets.py wrote and checked
+          in <build root>/print/<town>/, and landmarks.json (plan C12). Never a 300 dpi JPG.
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
@@ -52,6 +54,9 @@ DATE_STAMPS = [
     (re.compile(r"Valid from [A-Z][a-z]+ \d{4}"), "Valid from <month>"),
     (re.compile(r"Generated automatically on \d{1,2} [A-Z][a-z]+ \d{4}"), "Generated automatically on <date>"),
 ]
+# The files a published town hands on (plan C12): the vector PDFs and the 2400-pixel previews that
+# print_sheets.py made and checked. landmarks.json comes from the S4 folder beside them.
+PUBLISHED = ("internal.pdf", "external.pdf", "internal.jpg", "external.jpg")
 LOST_DATED = re.compile(r"^\s*LOST (\S+) \(([^)]*)\): .*?; ends (\d{8}), inside 28 days", re.M)
 
 
@@ -150,18 +155,21 @@ def cmd_pack(a):
                            builtEngine=run.get("engineCommit"),
                            datedEnd=dated if o.get("kind") == "census" and dated else None)
                 if g.get("decision") == "publish":
-                    src = os.path.join(a.root, "Areas", town_name(name), "_latest")
+                    # What is published (C12): print_sheets.py's checked PDFs and 2400-pixel
+                    # previews, never the 300 dpi JPGs, which stay in the build.
+                    src = os.path.join(a.root, "print", name)
                     dst = os.path.join(a.sheets, name)
-                    if os.path.isdir(src):
-                        shutil.copytree(src, dst, symlinks=False, dirs_exist_ok=True)
-                        s4 = newest_s4(a.root, town_name(name))
-                        for extra in ("landmarks.json",):
-                            f = s4 and os.path.join(s4, extra)
-                            if f and os.path.exists(f):
-                                shutil.copy2(f, dst)
+                    if all(os.path.isfile(os.path.join(src, f)) for f in PUBLISHED):
+                        os.makedirs(dst, exist_ok=True)
+                        for f in PUBLISHED:
+                            shutil.copy2(os.path.join(src, f), dst)
+                        f = s4 and os.path.join(s4, "landmarks.json")
+                        if f and os.path.exists(f):
+                            shutil.copy2(f, dst)
                         published += 1
                     else:
-                        rec["gate"] = dict(g, decision="none", why=g.get("why", "") + "; no _latest folder to publish")
+                        rec["gate"] = dict(g, decision="none",
+                                           why=g.get("why", "") + "; no printed sheets to publish (print_sheets.py)")
         towns[name] = rec
     dump_json({"_tile": {"tile": a.tile, **meta, "run": {k: run.get(k) for k in ("feedVersion", "engineCommit")},
                          "inputs": run.get("inputs")}, **towns}, os.path.join(a.out, "record.json"))

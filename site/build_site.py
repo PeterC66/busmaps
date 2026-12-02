@@ -28,11 +28,17 @@ WHERE EACH THING COMES FROM.
     and checking the district (buses-data's bustimes_gap.py), so their address cannot be made
     from a name, and nothing here fetches from bustimes.org.
 
-THE SHEETS. Until C12 chooses a store, --sheets is a folder laid out as tile_record.py pack
-leaves it (<town name>/internal.jpg, external.jpg, landmarks.json, and any PDF), and the files
-are copied beside each page. With --sheets-url the pages link <url>/<slug>/<file> instead and
-nothing is copied; the files are then assumed to be there under those names, and the landmark
-rule is stated with the engine's own numbers (30 places, 500 m) since landmarks.json is not read.
+THE SHEETS (plan C12, agreed 2 December 2026). A town publishes two vector PDFs, the print files,
+and two 2400-pixel previews named internal.jpg and external.jpg, which the page shows; there is
+no 300 dpi JPG and no JPG download. With --sheets-url, as the build job runs it, the pages link
+<url>/<slug>/<file>, the layout pipeline/upload_sheets.py writes into the R2 bucket, and nothing
+is copied; the landmark rule is then stated with the engine's own numbers (30 places, 500 m),
+since landmarks.json is not read. With --sheets, for a look on the laptop, it is a folder laid
+out as tile_record.py pack leaves it (<town name>/internal.pdf, external.pdf, internal.jpg,
+external.jpg, landmarks.json), and the files are copied beside each page. A folder of the older
+kind, with the 300 dpi JPGs and no PDF, still works and offers the JPG. Every link to a sheet ends
+?v=<the date it was drawn>, so a cache that kept the old file is bypassed when a town is redrawn
+under the same name.
 
 Every link is relative, so the output works from disk and on any host. The output is a function
 of the inputs only (no clock), so two runs on the same state give the same bytes.
@@ -78,6 +84,8 @@ NOT_DRAWN = {
     "sanity": "the automatic checks found a fault in the map it drew.",
     "centre": "the town centre could not be placed with confidence from the open data.",
     "other": "the automatic build did not finish.",
+    # drawn, but held before it was ever published (the change gate, or C12's check of the PDF)
+    "S5": "its first map is waiting to be checked by a person before it is published.",
 }
 
 
@@ -224,24 +232,27 @@ def town_page(t, auth, repo, files, lm, up="../"):
             f'The maps are redrawn when it changes.</p>') if checked and checked != (pub.get("drawnOn") or "") else ""
     held = ""
     if st.get("decision") == "hold":
+        because = ("its printed copy did not match the map drawn" if (st.get("why") or "").startswith("the PDF check")
+                   else f'it differs a lot from these ({E(st.get("why") or "")})')
         held = (f'<p class="note">A newer rebuild of these maps, from {long_date(st.get("builtAt"))}, is waiting to be '
-                f'checked, because it differs a lot from these ({E(st.get("why") or "")}). These are the maps '
+                f'checked, because {because}. These are the maps '
                 f'published before it. <a href="https://github.com/{repo}/issues?q=is%3Aissue+is%3Aopen+label%3Aheld">'
                 f'Held rebuilds</a></p>')
     figs = ""
+    v = "?" + urllib.parse.urlencode({"v": pub.get("drawnOn") or st.get("builtAt") or ""})
     for side, cap in SHEETS:
         cap = cap.format(name=b)
-        jpg = files.get(f"{side}.jpg")
+        jpg = files.get(f"{side}.jpg") + v
         pdf = files.get(f"{side}.pdf")
-        dl = [f'<a href="{E(jpg)}" download="busmaps-{t["slug"]}-{side}.jpg">A4 JPG</a>']
-        if pdf:
-            dl.append(f'<a href="{E(pdf)}" download="busmaps-{t["slug"]}-{side}.pdf">A4 PDF</a>')
-        figs += (f'<figure><a href="{E(jpg)}"><img src="{E(jpg)}" alt="{E(cap)}: an A4 bus map" width="3508" '
-                 f'height="2480" loading="lazy"></a><figcaption><span>{E(cap)}</span>'
-                 f'<span class="dl">{" · ".join(dl)}</span></figcaption></figure>')
+        # The PDF is the print file (C12); a folder of the older kind has only the 300 dpi JPG.
+        dl = (f'<a href="{E(pdf + v)}" download="busmaps-{t["slug"]}-{side}.pdf">A4 PDF, to print</a>' if pdf else
+              f'<a href="{E(jpg)}" download="busmaps-{t["slug"]}-{side}.jpg">A4 JPG</a>')
+        figs += (f'<figure><a href="{E(jpg)}"><img src="{E(jpg)}" alt="{E(cap)}: an A4 bus map" width="2400" '
+                 f'height="1697" loading="lazy"></a><figcaption><span>{E(cap)}</span>'
+                 f'<span class="dl">{dl}</span></figcaption></figure>')
     report = issue_url(repo, "mistake.yml", f"Mistake: {name}", town=name)
     rebuild = issue_url(repo, "rebuild.yml", f"Rebuild: {name}")
-    data = (f' The places considered for this map are <a href="{E(files["landmarks.json"])}">published as data</a>.'
+    data = (f' The places considered for this map are <a href="{E(files["landmarks.json"] + v)}">published as data</a>.'
             if files.get("landmarks.json") else "")
     body = f"""<p class="crumb">{crumb}</p>
 <h1>Bus maps for {E(b)}</h1>
@@ -486,7 +497,8 @@ def main(argv=None):
             files = {}
             if a.sheets_url:
                 base = a.sheets_url.rstrip("/") + "/" + t["slug"] + "/"
-                files = {f: base + f for f in ("internal.jpg", "external.jpg", "landmarks.json")}
+                files = {f: base + f for f in ("internal.jpg", "external.jpg", "internal.pdf", "external.pdf",
+                                               "landmarks.json")}
             else:
                 src = os.path.join(a.sheets or "", t["name"])
                 if not (a.sheets and os.path.exists(os.path.join(src, "internal.jpg"))
