@@ -58,3 +58,29 @@ ul.az li { break-inside: avoid; margin-bottom: 4px; }
 .lta h2 { margin-top: 18px; }
 footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 footer a { color: var(--muted); }
+/* The home page: the words on the left and the map of towns on the right; stacked on a phone. */
+.home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 8px 48px; align-items: start; }
+@media (max-width: 860px) { .home { grid-template-columns: minmax(0, 1fr); } }
+.find .btn { display: block; margin: 10px 0 0; font: inherit; font-weight: 700; cursor: pointer; }
+.find .btn[hidden] { display: none; }
+.find .btn[disabled] { opacity: .7; cursor: progress; }
+.townmap { position: relative; margin: 24px 0 0; }
+.townmap svg { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.townmap svg.zoomed { touch-action: none; cursor: grab; }
+.townmap .land { fill: var(--tint); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.townmap .coast { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.townmap .dot.no { fill: var(--muted); opacity: .5; }
+.townmap .dot.yes { fill: var(--brand); }
+.townmap .ring { fill: none; stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.townmap .me { fill: var(--note-fg); stroke: var(--bg); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.townmap .tip { position: absolute; left: 0; top: 0; max-width: 80%; background: var(--fg); color: var(--bg); padding: 4px 10px; border-radius: 4px; font-size: 15px; text-decoration: none; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.townmap .tip.pinned { pointer-events: auto; text-decoration: underline; }
+.tm-zoom { position: absolute; top: 0; right: 0; display: flex; gap: 4px; }
+.tm-zoom button { font: inherit; font-size: 15px; font-weight: 700; min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.tm-zoom button:disabled { color: var(--muted); cursor: default; }
+.tm-zoom button:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+.townmap figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: flex-start; font-size: 15px; }
+.townmap figcaption .small { flex-basis: 100%; margin: 0; }
+.key { display: inline-block; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.key.yes { width: 10px; height: 10px; background: var(--brand); }
+.key.no { width: 7px; height: 7px; background: var(--muted); opacity: .55; }

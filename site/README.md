@@ -6,7 +6,7 @@
 
 | Page | Address | What is on it |
 |---|---|---|
-| Home | `index.html` | What the maps are, a search over every town checked, how many have maps, the date of the last check |
+| Home | `index.html` | What the maps are, a search over every town checked, *Towns near me*, a map of England with a dot for every town checked, how many have maps, the date of the last check |
 | A town with maps | `<slug>/index.html` | The dated line, the two A4 sheets with downloads, *Report a mistake*, *Fixed a place in OpenStreetMap? Rebuild this map*, what the maps do not show with a bustimes.org link, and the landmark rule in two sentences, with `landmarks.json` linked as data |
 | A town without maps | `<slug>/index.html` | Why the engine did not draw it, in plain words (too crowded, a route ending soon, a fault the checks found, no confident centre), its council's own maps from the directory, and bustimes.org |
 | All towns | `towns/index.html` | Every town checked, A to Z, marking those with no map yet |
@@ -27,6 +27,8 @@ The layout is the town-page mock Peter agreed on 1 December 2026, with his decis
 | The landmark rule's numbers | The town's `landmarks.json` `rule` (`sheetCap`, `walkM`) |
 | The council | The town list's district, through [`data/lad-to-lta.json`](data/lad-to-lta.json), to a row of [`data/bus-map-directory.json`](data/bus-map-directory.json) |
 | bustimes.org | A search for the town's name: that site's place pages are found by searching and checking the district, so their address cannot be made from a name. Nothing here fetches from bustimes.org |
+| A town's dot on the home page map | The `centre` its last build chose, in `fingerprints.json`; else its ONS point in the town list |
+| England's outline on that map | [`data/england-outline.json`](data/england-outline.json), drawn from the OpenStreetMap England extract by [`make_outline.py`](make_outline.py) |
 | The two buttons | The issue forms in [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/), which apply the `rebuild` and `mistake` labels themselves |
 
 **Why the buttons use issue forms.** The build only answers an issue labelled `rebuild` and titled `Rebuild: <town>`. A new-issue link carrying `labels=rebuild` returns *404 Not Found* to anyone without permission to label issues (GitHub's *Creating an issue*, read 2 December 2026), which is everyone the button is for. So the link names the form with `template=rebuild.yml` and fills in the title, and the form adds the label. GitHub documents field prefill by `id` for forms but not choosing a form by `template=` with a `.yml` name, so the first real request from someone outside the repository is what proves it (plan C13).
@@ -34,6 +36,14 @@ The layout is the town-page mock Peter agreed on 1 December 2026, with his decis
 **The data files are copies of public files.** `bus-map-directory.json` and `lad-to-lta.json` are copied byte for byte from the public `PeterC66/community-bus-maps` repository (`public/data/bus-map-directory.json` and `src/search/data/lad-to-lta.json`, at its commit `8aa8551`, whose `sync-directory.mjs --check` said both were in step with their source that day). The directory there is a projection of a survey kept in the private buses-data repository: links only, without the survey's notes about each council's website. To refresh them, copy the two files again from a portal checkout whose `npm run sync:directory -- --check` passes. The ONS index spells some district names differently (*Bristol, City of*) and truncates one (*Bournemouth, Christchurch an*); `build_site.py` matches both.
 
 **The assets** are BusMaps.uk's logo, symbol and favicon, from buses-data's `BusMapsUK/brand/logo/`, and Atkinson Hyperlegible Regular and Bold under the SIL Open Font License ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)), served from the site rather than from a font service. The logo is the project's mark and is not covered by the MIT licence of the code.
+
+**The home page map** is SVG drawn at build time, not a slippy map: no tile server, no third-party script, nothing fetched, so it still works from disk and stays byte-stable. `build_site.py` writes England's outline into the page, and [`assets/townmap.js`](assets/townmap.js) draws a dot per town from the same index the search reads (`[name, slug, hasMaps, lat, lon]`), a green dot for a town with maps and a small grey one for a town checked without. Pointing at a dot names the town and a click opens its page; a tap on a phone pins the name as a link, so a tap never opens a page by accident. The buttons, the mouse wheel and, once zoomed in, two fingers zoom; at the full view one finger still scrolls the page. The dots are deliberately not links, because seven thousand tab stops would bury the page for a keyboard or a screen reader, which have the search and the A to Z. *Towns near me* asks the browser for its location, uses it only in the page, lists the five nearest towns in miles and frames them on the map; browsers offer it only on `https` or `localhost`, and the page suggests the search when the browser declines. Without the script, the map stays hidden and the page is as it was. Proved on 2 December 2026 on the 28-town state below, and with all 7,101 towns of the town list loaded into the page in the browser, which drew in 82 ms and zoomed in about 20 ms a step. One trap is recorded in `townmap.js`: drawing each dot as a zero-length round cap on one shared path looked cheaper, but Chrome drew only a few hundred of the 7,101, so each dot is its own `<circle>`.
+
+**Recutting the outline** is needed only if the outline should change, never per run. The coastline runs up each estuary and the Welsh and Scottish borders meet it part way along, so the script joins the pieces across gaps of up to 10 km to close the mainland as land. From any folder; `<england .osm.pbf>` is Geofabrik's England extract (on the laptop, `C:/Buses/osm/england-261128/england-261128.osm.pbf`) and `<outline json>` is `data/england-outline.json` in this folder; there are no other placeholders. It takes about two and a half minutes. `-E -P` rather than `-I`, because pyosmium is in the user site:
+
+```bash
+python -E -P make_outline.py --pbf <england .osm.pbf> --out <outline json>
+```
 
 ## Running it
 

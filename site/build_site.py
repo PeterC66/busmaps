@@ -296,21 +296,72 @@ def refused_page(t, auth, repo, up="../"):
                 description=f"Why there is no BusMaps.uk map of {b} yet, and where to find its buses.")
 
 
-def home_page(towns, last):
+# The home page's map. A plain equirectangular projection with longitude shrunk by cos(53.5 N),
+# England's middle: across 50 to 56 N it is out by a few per cent at the ends, which a map for
+# pointing at a town does not show. Units are hundredths of a degree of latitude. townmap.js reads
+# the same three numbers from the <svg>, so the dots it draws land on the outline drawn here.
+MAP_K, MAP_LON0, MAP_LAT1 = 0.5948, -6.5, 56.0
+
+
+def town_point(fp, listed):
+    """Where a town's dot goes: the centre its last build chose, else its ONS point."""
+    c = (fp or {}).get("centre")
+    if c:
+        return round(float(c[0]), 3), round(float(c[1]), 3)
+    if listed and listed.get("lat") and listed.get("lon"):
+        return round(float(listed["lat"]), 3), round(float(listed["lon"]), 3)
+    return None
+
+
+def outline_svg(outline):
+    """The outline as two path strings (land rings filled, open coast stroked) and a viewBox."""
+    def pt(p):
+        return f"{(p[1] - MAP_LON0) * MAP_K * 100:.1f} {(MAP_LAT1 - p[0]) * 100:.1f}"
+    rings = (outline or {}).get("rings", [])
+    lines = (outline or {}).get("lines", [])
+    fill = "".join("M" + "L".join(pt(p) for p in r) + "Z" for r in rings)
+    stroke = "".join("M" + "L".join(pt(p) for p in r) for r in lines)
+    allp = [p for r in rings + lines for p in r] or [[50.0, -6.0], [55.8, 1.8]]
+    xs = [(p[1] - MAP_LON0) * MAP_K * 100 for p in allp]
+    ys = [(MAP_LAT1 - p[0]) * 100 for p in allp]
+    pad = 6
+    box = f"{min(xs) - pad:.0f} {min(ys) - pad:.0f} {max(xs) - min(xs) + 2 * pad:.0f} {max(ys) - min(ys) + 2 * pad:.0f}"
+    return fill, stroke, box
+
+
+def home_page(towns, last, outline=None):
     drawn = sum(1 for t in towns if t["drawn"])
-    index = json.dumps([[t["name"], t["slug"], 1 if t["drawn"] else 0] for t in towns], ensure_ascii=False,
-                       separators=(",", ":")).replace("</", "<\\/")
+    index = json.dumps([[t["name"], t["slug"], 1 if t["drawn"] else 0] + list(t["at"] or (None, None))
+                        for t in towns], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     run = (f'<p class="small">The bus data was last checked for changes on {long_date(last.get("today"))}.</p>'
            if last.get("today") else "")
-    body = f"""<h1>Bus maps for towns in England</h1>
+    fill, stroke, box = outline_svg(outline)
+    # The map's figure is hidden until townmap.js has drawn its dots, so without the script the page is
+    # the search and the A to Z, as before. The dots are not links (townmap.js says why).
+    tmap = f"""<figure id="tm" class="townmap" hidden>
+<svg id="tm-svg" viewBox="{box}" data-k="{MAP_K}" data-lon0="{MAP_LON0}" data-lat1="{MAP_LAT1}" role="img" aria-label="A map of England with a dot for each town checked. To find a town by name, use the search or the A to Z.">
+<path class="land" d="{fill}"/><path class="coast" d="{stroke}"/>
+<g id="tm-no" class="dot no"></g><g id="tm-yes" class="dot yes"></g>
+<circle id="tm-ring" class="ring" r="0" style="display:none"/><circle id="tm-me" class="me" r="0" style="display:none"/>
+</svg>
+<div class="tm-zoom"><button type="button" id="tm-in" aria-label="Zoom in">+</button><button type="button" id="tm-out" aria-label="Zoom out">−</button><button type="button" id="tm-reset" disabled>All of England</button></div>
+<a id="tm-tip" class="tip" hidden></a>
+<figcaption><span><span class="key yes"></span>Maps</span> <span><span class="key no"></span>Checked, no map yet</span> <span class="small">Point at a town, or tap it. Zoom with the buttons, the mouse wheel or two fingers. Outline © OpenStreetMap contributors.</span></figcaption>
+</figure>"""
+    body = f"""<div class="home"><div>
+<h1>Bus maps for towns in England</h1>
 <p class="lead">Two A4 maps for each town, the buses within it and the buses to nearby places, drawn automatically from open data and free to print, share and reuse.</p>
 <form class="find" role="search" action="towns/index.html" onsubmit="return false">
 <label for="q">Find a town</label>
 <input id="q" type="search" autocomplete="off" placeholder="Town name" aria-describedby="hits">
+<button type="button" id="near" class="btn ghost" hidden>Towns near me</button>
 </form>
 <ul id="hits" class="hits" aria-live="polite"></ul>
 <p>{drawn:,} town{'s' if drawn != 1 else ''} {'have' if drawn != 1 else 'has'} maps, of {len(towns):,} checked. <a href="towns/index.html">All towns, A to Z</a>. For a town without a map, <a href="directory/index.html">the council bus maps</a> lists what each local transport authority publishes.</p>
 {run}
+</div>
+{tmap}
+</div>
 <script>
 var T={index};
 var q=document.getElementById("q"),h=document.getElementById("hits");
@@ -321,7 +372,8 @@ var li=document.createElement("li"),a=document.createElement("a");a.href=T[i][1]
 li.appendChild(a);if(!T[i][2]){{var s=document.createElement("span");s.className="nomap";s.textContent=" no map yet";li.appendChild(s)}}
 h.appendChild(li);n++}}}}
 if(!n){{var li=document.createElement("li");li.textContent="No town of that name has been checked yet.";h.appendChild(li)}}}});
-</script>"""
+</script>
+<script src="assets/townmap.js"></script>"""
     return page("BusMaps.uk: bus maps for towns in England", body, 0,
                 description="Free A4 bus maps for towns in England, drawn automatically from open data.")
 
@@ -398,7 +450,9 @@ def main(argv=None):
     published = load_json(os.path.join(a.state, "published-outcomes.json"), {}) or {}
     last = load_json(os.path.join(a.state, "last-run.json"), {}) or {}
     with open(a.towns, encoding="utf-8") as fh:
-        district = {r["name"]: r["district"] for r in csv.DictReader(fh)}
+        listed = {r["name"]: r for r in csv.DictReader(fh)}
+    district = {n: r["district"] for n, r in listed.items()}
+    outline = load_json(os.path.join(a.data, "england-outline.json"))
     try:
         public_page = import_public_page(a.engine)
     except ImportError as e:
@@ -411,7 +465,7 @@ def main(argv=None):
         slug = public_page(name).split("/", 1)[1]
         o = published.get(name) or {}
         towns.append({"name": name, "slug": slug, "state": fps[name], "ltas": auth.ltas(district.get(name, "")),
-                      "drawn": o.get("kind") == "S5"})
+                      "drawn": o.get("kind") == "S5", "at": town_point(fps[name], listed.get(name))})
     slugs = {}
     for t in towns:
         if t["slug"] in slugs:
@@ -448,7 +502,7 @@ def main(argv=None):
                 continue
         write(out, refused_page(t, auth, a.repo))
 
-    write(os.path.join(a.out, "index.html"), home_page(towns, last))
+    write(os.path.join(a.out, "index.html"), home_page(towns, last, outline))
     write(os.path.join(a.out, "towns", "index.html"), az_page(towns))
     write(os.path.join(a.out, "directory", "index.html"), directory_page(auth, towns))
     write(os.path.join(a.out, "about", "index.html"), about_page(last))
