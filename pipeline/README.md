@@ -12,7 +12,7 @@ The workflow [`.github/workflows/build.yml`](../.github/workflows/build.yml) bui
 
 The engine is pinned by commit in the workflow's `ENGINE_SHA`: `f1721c6`, which is the `engine-1.0.1` tag (`6638e91`) plus claude-skills #437, the change gate and the record of each run's inputs. The tag itself has no `gate`. Every path handed to the engine is absolute, because `sample_build.py` runs each draft with the engine folder as its working folder.
 
-**Until C12 the sheets are not published anywhere public.** Each tile keeps the sheets of the towns the gate publishes as a run artifact, `sheets-<tile>`, for 90 days. C12 replaces that step with an upload to the object store, and C11 makes the pages.
+**Until C12 the sheets are not published anywhere public.** Each tile keeps the sheets of the towns the gate publishes as a run artifact, `sheets-<tile>`, for 90 days. C12 replaces that step with an upload to the object store. The pages are made from `state/` and those sheets by [`site/build_site.py`](../site/build_site.py) (C11, [`site/README.md`](../site/README.md)), which the workflow does not run until C12 chooses where they go.
 
 ## The triggers
 
@@ -32,13 +32,15 @@ A town in scope is rebuilt when any of these holds; each run's `state/last-run.j
 
 **Trigger 2, a change is coming, is recorded but not built.** Each town's `changeComing` in `state/fingerprints.json` is the first of the next four weeks whose fingerprint differs from today's. Building the map as it will be on that date needs `draft_town.py --asof`, which engine 1.0.1 does not have, and showing it beside the current map needs C11. Until then the town rebuilds through trigger 1 once the change reaches today's window.
 
+**How a request arrives.** Each town page's *Rebuild this map* button opens the issue form [`rebuild.yml`](../.github/ISSUE_TEMPLATE/rebuild.yml) with the title filled in, and the form applies the `rebuild` label, because a `labels=` parameter in a link gives a 404 to anyone who cannot label issues. *Report a mistake* opens [`mistake.yml`](../.github/ISSUE_TEMPLATE/mistake.yml), labelled `mistake`, which the build does not read. `publish.py` creates all three labels on every run, since a form's label is applied only if it exists.
+
 **A rebuild request's answer.** The request is closed with what the rebuild found: new sheets drawn, nothing changed (and where to correct the data at source), held by the gate, or not drawn. "Nothing changed" is possible only because `tile_record.py rehash` masks engine 1.0.1's line *Generated automatically on &lt;date&gt;*, which the engine's own `classify` mask predates. A request naming no town in the list is closed saying so. An issue title is anyone's text, so it is compared in Python and never reaches a shell.
 
 ## The state
 
 | File | What it holds |
 |---|---|
-| `state/fingerprints.json` | Per town: the fingerprint and routes of its last build, that build's date, feed version, engine commit and centre, its outcome and the gate's decision, a census refusal's dated route, and the latest `changeComing` and `checkedAt` |
+| `state/fingerprints.json` | Per town: the fingerprint and routes of its last build, that build's date, feed version, engine commit and centre, its outcome and the gate's decision, a census refusal's dated route, and the latest `changeComing` and `checkedAt`; and `published`, the day the published sheets were drawn and their feed and engine, which only a `publish` decision moves, so an unchanged or held rebuild leaves the town page's date alone |
 | `state/published-outcomes.json` | Per town, the outcome now published, which the next gate compares with. A held town keeps its old outcome, because its old sheets stay |
 | `state/last-run.json` | The last run: when, the data and engine, the scope, what each trigger selected, the gate's tally, any tile that did not report, and the issues touched |
 

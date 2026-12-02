@@ -16,7 +16,9 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
   pack    After gate: one record per town in the run's scope -- its fingerprint and reasons from
           fingerprint.py, and for a rebuilt town its outcome, the gate's decision, the centre the
           build chose, the feed and engine it was built on, and the route a census refusal was
-          for when that route ends inside 28 days (trigger 5) -- into <out>/record.json, and each
+          for when that route ends inside 28 days (trigger 5), and `drawnOn`, the date in the name
+          of the S4 folder that drew the sheets, which is the date the sheet's own footer prints
+          and the date the town page states (C11) -- into <out>/record.json, and each
           published town's sheets into <sheets>/<town>/.
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
@@ -139,9 +141,12 @@ def cmd_pack(a):
                     with open(log, encoding="utf-8", errors="replace") as fh:
                         text = fh.read()
                 dated = [f"{m.group(1)} ({m.group(2)}) ends {m.group(3)}" for m in LOST_DATED.finditer(text)]
+                s4 = newest_s4(a.root, town_name(name))
+                drawn = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(os.path.dirname(s4))) if s4 else None
                 rec.update(built=True, outcome=o, gate=g,
                            centre=((r or {}).get("centre") or {}).get("centre") or s["centre"],
-                           builtAt=meta.get("today"), builtFeed=run.get("feedVersion"),
+                           builtAt=meta.get("today"), drawnOn=drawn.group(1) if drawn else meta.get("today"),
+                           builtFeed=run.get("feedVersion"),
                            builtEngine=run.get("engineCommit"),
                            datedEnd=dated if o.get("kind") == "census" and dated else None)
                 if g.get("decision") == "publish":

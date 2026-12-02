@@ -1,0 +1,63 @@
+# The public site
+
+[`build_site.py`](build_site.py) makes the website from what the build job commits to [`state/`](../state/) and the sheets it publishes: a home page with a town search, one page per town, an A to Z of towns, the council bus maps directory and an about page. It is stage C11 of the plan *Every English town, unattended* (`BusMapsUK/Every English town, unattended - the plan 2026-11-30.md` in the private buses-data repository). **Where the site is hosted, and where the sheets are stored, is C12 and is not decided**; nothing here deploys anything.
+
+## What it makes
+
+| Page | Address | What is on it |
+|---|---|---|
+| Home | `index.html` | What the maps are, a search over every town checked, how many have maps, the date of the last check |
+| A town with maps | `<slug>/index.html` | The dated line, the two A4 sheets with downloads, *Report a mistake*, *Fixed a place in OpenStreetMap? Rebuild this map*, what the maps do not show with a bustimes.org link, and the landmark rule in two sentences, with `landmarks.json` linked as data |
+| A town without maps | `<slug>/index.html` | Why the engine did not draw it, in plain words (too crowded, a route ending soon, a fault the checks found, no confident centre), its council's own maps from the directory, and bustimes.org |
+| All towns | `towns/index.html` | Every town checked, A to Z, marking those with no map yet |
+| Council bus maps | `directory/index.html` | Each of England's 76 local transport authorities: its network map, town maps or bus information page, and our maps in its area |
+| About | `about/index.html` | How the maps are made, the sources, England only, the licences |
+
+The layout is the town-page mock Peter agreed on 1 December 2026, with his decision of 2 December that the page states the landmark rule rather than listing the places left off. `<slug>` is `public_page()` from the engine's `draft_town.py`, imported rather than copied, so a page is always at the address its sheets' footer prints ("Spotted a mistake? busmaps.uk/wootton-bedford").
+
+## Where each thing comes from
+
+| On the page | From |
+|---|---|
+| Which towns have a page | `state/fingerprints.json`: every town a run has built. A town no run has built has none |
+| Whether it has maps | `state/published-outcomes.json`, kind `S5`. A held town keeps the maps published before the hold, with a note saying a newer rebuild is held |
+| *Generated automatically on …* | `published.drawnOn` in `fingerprints.json`: the day the published sheets were drawn, the date their own footer prints. Only a `publish` decision moves it |
+| *Last checked for changes on …* | `checkedAt`, the last run that fingerprinted the town; shown when it differs from the drawn date |
+| Why a town has no map | Its `kind` (`RED`, `census`, `T6`, `sanity`, `centre`, `other`), and for a census refusal its `datedEnd`, which names the route and the date it ends |
+| The landmark rule's numbers | The town's `landmarks.json` `rule` (`sheetCap`, `walkM`) |
+| The council | The town list's district, through [`data/lad-to-lta.json`](data/lad-to-lta.json), to a row of [`data/bus-map-directory.json`](data/bus-map-directory.json) |
+| bustimes.org | A search for the town's name: that site's place pages are found by searching and checking the district, so their address cannot be made from a name. Nothing here fetches from bustimes.org |
+| The two buttons | The issue forms in [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/), which apply the `rebuild` and `mistake` labels themselves |
+
+**Why the buttons use issue forms.** The build only answers an issue labelled `rebuild` and titled `Rebuild: <town>`. A new-issue link carrying `labels=rebuild` returns *404 Not Found* to anyone without permission to label issues (GitHub's *Creating an issue*, read 2 December 2026), which is everyone the button is for. So the link names the form with `template=rebuild.yml` and fills in the title, and the form adds the label. GitHub documents field prefill by `id` for forms but not choosing a form by `template=` with a `.yml` name, so the first real request from someone outside the repository is what proves it (plan C13).
+
+**The data files are copies of public files.** `bus-map-directory.json` and `lad-to-lta.json` are copied byte for byte from the public `PeterC66/community-bus-maps` repository (`public/data/bus-map-directory.json` and `src/search/data/lad-to-lta.json`, at its commit `8aa8551`, whose `sync-directory.mjs --check` said both were in step with their source that day). The directory there is a projection of a survey kept in the private buses-data repository: links only, without the survey's notes about each council's website. To refresh them, copy the two files again from a portal checkout whose `npm run sync:directory -- --check` passes. The ONS index spells some district names differently (*Bristol, City of*) and truncates one (*Bournemouth, Christchurch an*); `build_site.py` matches both.
+
+**The assets** are BusMaps.uk's logo, symbol and favicon, from buses-data's `BusMapsUK/brand/logo/`, and Atkinson Hyperlegible Regular and Bold under the SIL Open Font License ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)), served from the site rather than from a font service. The logo is the project's mark and is not covered by the MIT licence of the code.
+
+## Running it
+
+From any folder; every `<...>` is a path you choose, and there are no other placeholders:
+
+```bash
+python -I build_site.py --state <state folder> --towns <towns csv> --engine <engine assets> --out <site folder> --sheets <sheets folder>
+```
+
+- `<state folder>`: `state/` in a checkout of this repository.
+- `<towns csv>`: `towns/town-count_2026-11-27.csv`, the town list the build runs on.
+- `<engine assets>`: the `make-bus-leaflet/assets` folder of the engine the build ran (the workflow's `ENGINE_SHA` of `PeterC66/claude-skills`), for `public_page()`.
+- `<site folder>`: receives the site. Every link in it is relative, so it can be opened from disk or served from any host or folder.
+- `<sheets folder>`: the published sheets, one folder per town as the build job's `sheets-<tile>` artifacts hold them (`<town>/internal.jpg`, `external.jpg`, `landmarks.json`, and any PDF). They are copied beside each page. In place of `--sheets`, `--sheets-url <url>` links `<url>/<slug>/internal.jpg` and the rest without copying anything, for when C12 has put the sheets in an object store.
+
+It exits 0 when written, 1 when written but a town published as drawn had no sheets under `--sheets` (it is named, and shown without maps), and 2 on bad arguments. The same state always gives the same bytes: nothing reads the clock.
+
+## How it was proved, 2 December 2026
+
+On 28 towns built with engine `f1721c6` from feed `20261127_042338`: the four engine 1.0.1 rebuilds of plan C6 (Leyburn, Castle Cary, Waterlooville, Wootton (Bedford)) and the 24 towns of the C3 proof's national build, which add every kind of town without maps. Their build roots were joined and taken through the workflow's own steps on the laptop, `tiles.py`, `plan_run.py`, `sample_build.py classify`, `tile_record.py rehash`, `sample_build.py gate`, `fingerprint.py` on the national database, `tile_record.py pack` and `publish.py --dry-run`, so the site was built from a real `state/`: 18 towns with maps, and 10 without (3 RED, 6 refused by the checks, Horsham refused for route 398 ending on 18 December). Every one of the 36 sheets' footer addresses is a page the site made, every page's dated line is the date its sheets print, the pages were read in a browser at desktop and phone width against the mock, and a second run gave identical bytes. The proof's folders are on the laptop at `C:\Buses\runs\c11-proof_2026-12-02\`.
+
+## Not done here
+
+- **The workflow does not run it yet.** Building the site in the publish job, and uploading the pages and sheets, is C12, once the host and the store are chosen.
+- **No web-sized previews.** A page shows each A4 sheet's full 3508 × 2480 JPG, about a megabyte each, loaded lazily. Smaller previews are a job for the upload step.
+- **No PDFs.** The engine renders JPGs only; a page offers a PDF beside the JPG once one is in the sheets folder.
+- **Trigger 2, a change coming**, is not shown: building the map as it will be needs `draft_town.py --asof`.

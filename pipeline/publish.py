@@ -12,7 +12,10 @@ THE STATE, in <state folder>:
   fingerprints.json        per town: the fingerprint and routes it was last built from, the date,
                            feed and engine of that build, its centre, its outcome and the gate's
                            decision, the route a census refusal was for when that route ends
-                           inside 28 days, and the latest changeComing and checkedAt
+                           inside 28 days, and the latest changeComing and checkedAt; and
+                           `published`, the date the published sheets were drawn and their feed
+                           and engine, which only a `publish` decision moves (the town page's
+                           dated line, site/build_site.py)
   published-outcomes.json  per town, the outcome now published (sample_build.py classify's shape,
                            sheet hashes as tile_record.py rehash makes them): what the next run's
                            gate compares with. A held town keeps its old outcome, because its old
@@ -142,6 +145,13 @@ def main(argv=None):
         tally[g["decision"]] += 1
         if g["decision"] != "hold":
             published[name] = o
+        # What the town page dates (C11): the sheets now published, which an "unchanged" or held
+        # rebuild does not replace, so builtAt above is the wrong date for them.
+        if g["decision"] == "publish":
+            st["published"] = {"drawnOn": rec.get("drawnOn") or rec["builtAt"], "feed": rec["builtFeed"],
+                               "engine": rec["builtEngine"]}
+        elif g["decision"] != "hold" and o.get("kind") != "S5":
+            st.pop("published", None)
         results[name] = rec
 
     actions = []
@@ -170,7 +180,9 @@ def main(argv=None):
     failed = 0
     if not a.dry_run:
         for label, colour, desc in (("held", "d93f0b", "A rebuild the change gate held"),
-                                    ("rebuild", "0e8a16", "A request to rebuild a town's map")):
+                                    ("rebuild", "0e8a16", "A request to rebuild a town's map"),
+                                    # the issue forms' labels apply only if the label exists already
+                                    ("mistake", "fbca04", "A mistake reported on a town's map")):
             subprocess.run(["gh", "label", "create", label, "--repo", a.repo, "--color", colour,
                             "--description", desc, "--force"], capture_output=True, text=True)
         for act in actions:

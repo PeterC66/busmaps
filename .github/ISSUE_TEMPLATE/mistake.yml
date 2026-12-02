@@ -1,0 +1,33 @@
+# A mistake someone has spotted on a map. The town pages link here with the town filled in.
+name: Report a mistake on a map
+description: Something on a town's bus map is wrong
+title: "Mistake: "
+labels: ["mistake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These maps are drawn automatically from open data, so most mistakes are fixed at the source: the bus operator corrects a bus in the Bus Open Data Service, and anyone can correct a place in [OpenStreetMap](https://www.openstreetmap.org/). The map is redrawn by itself when the bus data changes. Tell us what is wrong and we will say where it comes from.
+  - type: input
+    id: town
+    attributes:
+      label: Town
+    validations:
+      required: true
+  - type: dropdown
+    id: sheet
+    attributes:
+      label: Where is the mistake?
+      options:
+        - The town map (Buses within ...)
+        - The places map (Buses from ... to nearby places)
+        - Both
+        - The web page
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
