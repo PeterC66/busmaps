@@ -86,7 +86,17 @@ jobs:
           cp slice/feed_info.json rec/slice_feed_info.json
           rm all_gtfs.zip
 
-      - name: The OpenStreetMap index (England, whole)
+      # Geofabrik served the extract at 0.6 MB/s on the first proof run (47 minutes for 1.7 GB),
+      # so the index is built once per extract and kept in the Actions cache, as the design says.
+      - name: The OpenStreetMap index, from the cache
+        id: osmcache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/w/osm/${{ env.OSM_EXTRACT }}.osm.sqlite
+          key: osm-index-${{ env.OSM_EXTRACT }}-${{ env.ENGINE_SHA }}
+
+      - name: The OpenStreetMap index (England, whole), when the cache has none
+        if: steps.osmcache.outputs.cache-hit != 'true'
         run: |
           cd "$HOME/w" && mkdir -p osm && cd osm
           curl -sSL --fail -o "$OSM_EXTRACT.osm.pbf" "https://download.geofabrik.de/europe/united-kingdom/england/$OSM_EXTRACT.osm.pbf"
@@ -95,6 +105,16 @@ jobs:
           python -I "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets/osm_index.py" --pbf "$OSM_EXTRACT.osm.pbf" --out "$OSM_EXTRACT.osm.sqlite"
           echo "$(date +%s) osm-indexed $(stat -c %s $OSM_EXTRACT.osm.sqlite)" >> ../rec/steps.txt
           rm "$OSM_EXTRACT.osm.pbf"
+
+      - name: Keep the index for the next run
+        if: steps.osmcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/w/osm/${{ env.OSM_EXTRACT }}.osm.sqlite
+          key: osm-index-${{ env.OSM_EXTRACT }}-${{ env.ENGINE_SHA }}
+
+      - name: Note the index
+        run: echo "$(date +%s) osm-ready cache-hit=${{ steps.osmcache.outputs.cache-hit }}" >> "$HOME/w/rec/steps.txt"
 
       - name: The NaPTAN register and the ONS index
         run: |
@@ -116,14 +136,21 @@ jobs:
           echo "$(date +%s) naptan-ons" >> rec/steps.txt
           df -h "$HOME/w"
 
+      # Every path ABSOLUTE: sample_build.py runs each draft with the engine folder as its
+      # working folder and passes these paths on as given, so a relative one points nowhere
+      # (the first proof run: all 164 towns refused in 17 seconds and `run` still exited 0).
       - name: Build the tile
         run: |
-          cd "$HOME/w"
+          W="$HOME/w"
           python -I "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets/sample_build.py" run \
-            --sample "tiles/$TILE.csv" --engine "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets" --root build \
-            --db slice/bus.sqlite --naptan naptan/naptan.sqlite --ipn ons/IPN_GB_2024.csv \
-            --osm-db "osm/$OSM_EXTRACT.osm.sqlite" --offline --dead-proxy
-          echo "$(date +%s) built" >> rec/steps.txt
+            --sample "$W/tiles/$TILE.csv" --engine "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets" --root "$W/build" \
+            --db "$W/slice/bus.sqlite" --naptan "$W/naptan/naptan.sqlite" --ipn "$W/ons/IPN_GB_2024.csv" \
+            --osm-db "$W/osm/$OSM_EXTRACT.osm.sqlite" --offline --dead-proxy
+          echo "$(date +%s) built" >> "$W/rec/steps.txt"
+          # `run` exits 0 whatever each place did, so ask the records whether anything was drawn
+          python -I -c "import json,sys; d=json.load(open('$W/build/runs.json')); \
+            r=[v for k,v in d.items() if not k.startswith('_')]; ok=sum(1 for v in r if v.get('exit')==0); \
+            print(f'{len(r)} places, {ok} exit 0'); sys.exit(0 if ok else 1)"
 
       - name: Classify and gate
         if: always()
