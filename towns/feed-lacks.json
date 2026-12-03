@@ -1,0 +1,122 @@
+{
+ "_about": "Buses the bus feed lacks, per catalogue town, as buses-data's service-facts register words them for a sheet. Written by pipeline/feed_lacks.py; read by every build.",
+ "source": {
+  "file": "service-facts.json",
+  "sha256": "6806e48e67c9514f7c23d7ff36997459b90067d87255256fcab858787d5d102f",
+  "exported": "2026-12-03"
+ },
+ "towns": {
+  "Chatteris": [
+   {
+    "id": "SF-013",
+    "route": "DIAL-A-RIDEFENLAND",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked door-to-door minibus: members only, join first, 01354 661234"
+   },
+   {
+    "id": "SF-015",
+    "route": "TIGERONDEMAND",
+    "operator": "Tiger on Demand (Cambridgeshire & Peterborough Combined Authority demand-responsive service)",
+    "line": "Tiger on Demand, a bookable minibus, Mon–Sat 06:30–19:00, no membership needed: 01480 595 440"
+   }
+  ],
+  "Great Shelford and Stapleford": [
+   {
+    "id": "SF-018",
+    "route": "TIGERONDEMAND",
+    "operator": "Tiger on Demand (Cambridgeshire & Peterborough Combined Authority demand-responsive service)",
+    "line": "Tiger on Demand, a bookable minibus, Mon–Sat 06:30–19:00, no membership needed: 01480 595 440"
+   }
+  ],
+  "Huntingdon": [
+   {
+    "id": "SF-011",
+    "route": "DIAL-A-RIDE",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked shopper bus: members only, join first, 01354 661234"
+   },
+   {
+    "id": "SF-017",
+    "route": "TIGERONDEMAND",
+    "operator": "Tiger on Demand (Cambridgeshire & Peterborough Combined Authority demand-responsive service)",
+    "line": "Tiger on Demand, a bookable minibus, Mon–Sat 06:30–19:00, no membership needed: 01480 595 440"
+   }
+  ],
+  "Little Shelford": [
+   {
+    "id": "SF-018",
+    "route": "TIGERONDEMAND",
+    "operator": "Tiger on Demand (Cambridgeshire & Peterborough Combined Authority demand-responsive service)",
+    "line": "Tiger on Demand, a bookable minibus, Mon–Sat 06:30–19:00, no membership needed: 01480 595 440"
+   }
+  ],
+  "March": [
+   {
+    "id": "SF-013",
+    "route": "DIAL-A-RIDEFENLAND",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked door-to-door minibus: members only, join first, 01354 661234"
+   },
+   {
+    "id": "SF-015",
+    "route": "TIGERONDEMAND",
+    "operator": "Tiger on Demand (Cambridgeshire & Peterborough Combined Authority demand-responsive service)",
+    "line": "Tiger on Demand, a bookable minibus, Mon–Sat 06:30–19:00, no membership needed: 01480 595 440"
+   }
+  ],
+  "Ramsey": [
+   {
+    "id": "SF-011",
+    "route": "DIAL-A-RIDE",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked shopper bus: members only, join first, 01354 661234"
+   }
+  ],
+  "Soham": [
+   {
+    "id": "SF-016",
+    "route": "DIAL-A-RIDEEASTCAMBS",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked shopper bus: members only, join first, 01354 661234"
+   }
+  ],
+  "St Ives (Huntingdonshire)": [
+   {
+    "id": "SF-011",
+    "route": "DIAL-A-RIDE",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked shopper bus: members only, join first, 01354 661234"
+   }
+  ],
+  "St Neots": [
+   {
+    "id": "SF-011",
+    "route": "DIAL-A-RIDE",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked shopper bus: members only, join first, 01354 661234"
+   },
+   {
+    "id": "SF-017",
+    "route": "TIGERONDEMAND",
+    "operator": "Tiger on Demand (Cambridgeshire & Peterborough Combined Authority demand-responsive service)",
+    "line": "Tiger on Demand, a bookable minibus, Mon–Sat 06:30–19:00, no membership needed: 01480 595 440"
+   }
+  ],
+  "Whittlesey": [
+   {
+    "id": "SF-013",
+    "route": "DIAL-A-RIDEFENLAND",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked door-to-door minibus: members only, join first, 01354 661234"
+   }
+  ],
+  "Wisbech": [
+   {
+    "id": "SF-013",
+    "route": "DIAL-A-RIDEFENLAND",
+    "operator": "FACT Community Transport",
+    "line": "Dial-a-Ride (FACT), a pre-booked door-to-door minibus: members only, join first, 01354 661234"
+   }
+  ]
+ }
+}

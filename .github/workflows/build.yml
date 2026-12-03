@@ -6,8 +6,8 @@
 #            when the cached one is old or a rebuild request is newer), the twenty tiles, and the
 #            plan (scope, rebuild requests). The large inputs go to the cache for the tile jobs.
 #   tile     one job per tile, all at once: cut the tile's slice of the feed, fingerprint every
-#            town, rebuild the towns a trigger names with engine 4d0bbd1 (engine-1.0.2: main roads
-#            cased grey and named with a road sign, claude-skills #438), classify, gate against the published outcomes,
+#            town, rebuild the towns a trigger names with engine fedcc0b (engine-1.1: the hand maps'
+#            house style, claude-skills #439), classify, gate against the published outcomes,
 #            print each published town's sheets to PDF and check them against its JPG (C12), and
 #            hand on a record and the PDFs and previews of every town the gate publishes.
 #   publish  upload the new sheets to the R2 bucket and read them back (C12), fold the records into
@@ -49,7 +49,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ENGINE_SHA: 4d0bbd157eea56e40564edce8e98f711f026308e   # engine-1.0.2 (claude-skills #438): main roads cased grey, named with a road sign
+  ENGINE_SHA: fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1   # engine-1.1 (claude-skills #439): the hand maps' house style - chequer railway, colour register, edge captions, feed-lacks note, frequency tiers, via subtitles
   TOWNS_CSV: towns/town-count_2026-11-27.csv
   K: "20"
   OSM_MAX_AGE_DAYS: "28"
@@ -271,7 +271,7 @@ jobs:
           W="$HOME/w"; A="$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets"
           python -I "$A/sample_build.py" run --sample "$W/sel/rebuild.csv" --engine "$A" --root "$W/build" \
             --db "$W/slice/bus.sqlite" --naptan "$W/in/naptan/naptan.sqlite" --ipn "$W/in/ons/IPN_GB_2024.csv" \
-            --osm-db "$W/osm/$OSM_EXTRACT.osm.sqlite" --offline --dead-proxy
+            --osm-db "$W/osm/$OSM_EXTRACT.osm.sqlite" --offline --dead-proxy             --colours "$GITHUB_WORKSPACE/busmaps/state/colours.json"             --feed-lacks "$GITHUB_WORKSPACE/busmaps/towns/feed-lacks.json"
           # `run` exits 0 whatever each place did. Twenty or more places and not one drawn is a
           # broken build (a path, a module), not twenty refusals, so it fails the job.
           python -I -c "import json,sys; d=json.load(open('$W/build/runs.json')); \
@@ -287,7 +287,11 @@ jobs:
           PUB="$GITHUB_WORKSPACE/busmaps/state/published-outcomes.json"
           [ -f "$PUB" ] || { echo '{}' > "$W/published.json"; PUB="$W/published.json"; }
           set +e
-          python -I "$A/sample_build.py" gate --published "$PUB" --outcomes "$W/build/outcomes.json"
+          # Plan C15: the colour register as committed before this run. A published route drawn in
+          # another colour is held unless a person's edit to state/colours.json gave it that colour.
+          REG="$GITHUB_WORKSPACE/busmaps/state/colours.json"
+          [ -f "$REG" ] || { echo '{}' > "$W/colours.json"; REG="$W/colours.json"; }
+          python -I "$A/sample_build.py" gate --published "$PUB" --outcomes "$W/build/outcomes.json" --register "$REG"
           rc=$?
           set -e
           [ "$rc" -le 1 ] || exit "$rc"     # 1 is a hold, which publish turns into an issue

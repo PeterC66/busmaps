@@ -21,6 +21,14 @@ THE STATE, in <state folder>:
                            gate compares with. A held town keeps its old outcome, because its old
                            sheets stay. It is the "last published build" C9 names, so with
                            --uploaded it moves only for a town whose upload was read back (C12)
+  colours.json             per town, its colour register (plan C15 item 2; the engine's
+                           colour_register.py says what an entry holds): which colour each route
+                           is drawn in, since when, and the colours of withdrawn routes held back
+                           before reuse. A town's entry moves only when its new sheets are live
+                           (publish or unchanged, drawn), so it always describes the sheets up;
+                           a held town keeps its old entry. The next run's drafts read it, and
+                           its gate holds a rebuild that recolours a published route unless a
+                           person has edited this file to say so: the one way to recolour.
   last-run.json            this run: when, which data and engine, what each trigger selected, the
                            gate's tally, which tiles did not report, and the issues touched
 
@@ -126,6 +134,8 @@ def main(argv=None):
     pub_path = os.path.join(a.state, "published-outcomes.json")
     fps = (load_json(fp_path, {}) or {}).get("towns", {})
     published = load_json(pub_path, {}) or {}
+    col_path = os.path.join(a.state, "colours.json")
+    colours = load_json(col_path, {}) or {}
     held_open = load_json(a.held, []) or []
 
     records, reported = {}, []
@@ -164,7 +174,10 @@ def main(argv=None):
         st.update(kind=o.get("kind"), decision=g["decision"], why=g.get("why"), reasons=rec["reasons"])
         tally[g["decision"]] += 1
         if g["decision"] != "hold":
-            published[name] = o
+            # the register lives in colours.json, not twice; the gate compares only `colours`
+            published[name] = {k: v for k, v in o.items() if k != "register"}
+            if o.get("kind") == "S5" and o.get("register"):
+                colours[name] = o["register"]
         # What the town page dates (C11): the sheets now published, which an "unchanged" or held
         # rebuild does not replace, so builtAt above is the wrong date for them.
         if g["decision"] == "publish":
@@ -224,6 +237,7 @@ def main(argv=None):
                          "rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
                "towns": fps}, fp_path)
     dump_json(published, pub_path)
+    dump_json(dict(sorted(colours.items())), col_path)
     last = {"at": now, "run": a.run_url, "dryRun": a.dry_run, "today": plan["today"], "feedVersion": feed,
             "osm": plan["osm"], "engine": plan["engine"],
             "scope": plan["scope"] if plan["scope"] == "all" else f"{len(plan['scope'])} towns",

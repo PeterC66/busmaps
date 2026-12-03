@@ -11,7 +11,7 @@ The workflow [`.github/workflows/build.yml`](../.github/workflows/build.yml) bui
 | publish | Uploads each published town's PDFs, previews and `landmarks.json` to the R2 bucket and reads them back (`upload_sheets.py`, C12). Folds every tile's record into `state/` (`publish.py --uploaded`), moving a town's published outcome only if its upload was read back. Opens an issue for each town held, closes the held issues of towns that now pass, answers the rebuild requests, and commits `state/` to `main`. It runs however the tile jobs ended, so every run commits. |
 | site | Builds the pages from the `state/` just committed (`site/build_site.py --sheets-url`) and deploys them to GitHub Pages (C12). On `main` only, never on a dry run, and only once `SHEETS_URL` is set. |
 
-The engine is pinned by commit in the workflow's `ENGINE_SHA`: `f1721c6`, which is the `engine-1.0.1` tag (`6638e91`) plus claude-skills #437, the change gate and the record of each run's inputs. The tag itself has no `gate`. Every path handed to the engine is absolute, because `sample_build.py` runs each draft with the engine folder as its working folder.
+The engine is pinned by commit in the workflow's `ENGINE_SHA`: `fedcc0b`, the `engine-1.1` tag (claude-skills #439), which carries the change gate, the colour register and the house style a drafted town carries. Every path handed to the engine is absolute, because `sample_build.py` runs each draft with the engine folder as its working folder.
 
 **Where the sheets and the pages go** is C12, [below](#where-the-sheets-and-pages-go-c12): the sheets in one Cloudflare R2 bucket, the pages on GitHub Pages. Until the bucket's secrets and variables exist, nothing is uploaded or deployed, and no town's published outcome moves; each tile still keeps its PDFs and previews as the run artifact `sheets-<tile>` for 90 days.
 
@@ -43,7 +43,20 @@ A town in scope is rebuilt when any of these holds; each run's `state/last-run.j
 |---|---|
 | `state/fingerprints.json` | Per town: the fingerprint and routes of its last build, that build's date, feed version, engine commit and centre, its outcome and the gate's decision, a census refusal's dated route, and the latest `changeComing` and `checkedAt`; and `published`, the day the published sheets were drawn and their feed and engine, which only a `publish` decision moves, so an unchanged or held rebuild leaves the town page's date alone |
 | `state/published-outcomes.json` | Per town, the outcome now published, which the next gate compares with. A held town keeps its old outcome, because its old sheets stay |
+| `state/colours.json` | Per town, its colour register (C15): which of the twelve colours each route is drawn in and since when, and the colours of withdrawn routes held back for 182 days before reuse. A town's entry moves only when its new sheets go live, so it always describes the sheets that are up. Recolouring a route is done by editing this file and nothing else; see below |
 | `state/last-run.json` | The last run: when, the data and engine, the scope, what each trigger selected, the gate's tally, any tile that did not report, and the issues touched |
+
+## The house style (C15)
+
+Engine 1.1 draws a town the way the hand-made maps do, and two of its parts need something from this repository.
+
+**The colour register, `state/colours.json`.** Each draft reads its town's entry and keeps every route in the colour it already has. A new route takes the free colour most distinct from the routes that share its roads, and a withdrawn route's colour is held back for 182 days before another route may have it. The palette has twelve colours and no colour is drawn twice, so a town with more than twelve routes is not drawn: it is refused (`kind: colours`) and keeps whatever it had. The gate holds a rebuild that draws a published route in another colour unless this file, as committed before the run, already gives it that colour, so **the one way to recolour a route is to edit its `colour` here and commit**; the next rebuild then publishes and says "recoloured by the register". An edit that would put one colour on two routes is refused, never drawn.
+
+**The buses the feed lacks, `towns/feed-lacks.json`.** Some towns have buses the open data does not carry (a dial-a-ride, a community minibus, a council-run service). The private repository records them, one entry each, in its `service-facts.json`; nothing public reads that repository, so [`feed_lacks.py`](feed_lacks.py) exports the entries decided as to be drawn with a line for the sheet, keyed by town as `towns/` spells it, and the export is committed here. A town with entries gets a short "Also serving" note on its map; every public sheet also carries one standing sentence in its footer saying that dial-a-ride and community buses not in the open data are not shown. Re-export after the private register changes, from the root of this repository; both paths are real on the laptop that holds both repositories, and there are no placeholders:
+
+```bash
+python -I pipeline/feed_lacks.py --facts "C:/Buses/buses-data/service-facts.json" --towns towns/town-count_2026-11-27.csv --out towns/feed-lacks.json
+```
 
 ## Running it by hand
 
