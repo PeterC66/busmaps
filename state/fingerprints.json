@@ -1,0 +1,417 @@
+{
+ "_about": "Per town: what its map was last built from, and the fingerprint that decides the next rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
+ "towns": {
+  "Beaconsfield": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    51.61066,
+    -0.65046
+   ],
+   "changeComing": "2026-12-09",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "none",
+   "fingerprint": "eb371ecb7b61e7daf93b33b0c6af26f1d33a56d2ff79efca8344202e6bc94286",
+   "kind": "RED",
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Carousel Buses|102",
+    "Carousel Buses|103",
+    "Carousel Buses|104",
+    "Carousel Buses|105",
+    "Carousel Buses|31",
+    "Carousel Buses|604",
+    "Carousel Buses|623",
+    "Carousel Buses|624",
+    "Carousel Buses|631",
+    "Imperial Coaches Ltd|BHS1",
+    "Imperial Coaches Ltd|BHS2",
+    "Imperial Coaches Ltd|BS1",
+    "Thomas Murphy|222",
+    "Thomas Murphy|662",
+    "Thomas Murphy|808",
+    "Thomas Murphy|BHS01",
+    "Thomas Murphy|RGS02A",
+    "Thomas Murphy|RGS02B",
+    "Thomas Murphy|RGS02C"
+   ],
+   "why": "no sheets before or now (RED)"
+  },
+  "Chatteris": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.45488,
+    0.04729
+   ],
+   "changeComing": null,
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "publish",
+   "fingerprint": "707d4d01de756ad42fdb7e443fa4e1640bc2f7f64e2b342b6f1ffa17fcb0a4a4",
+   "kind": "S5",
+   "published": {
+    "drawnOn": "2026-12-03",
+    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+    "feed": "20261127_042338"
+   },
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Dews Coaches|302",
+    "Dews Coaches|303",
+    "Dews Coaches|ZIP2",
+    "Dews Coaches|ZIP3",
+    "Stagecoach East Midlands|T7"
+   ],
+   "why": "new sheets"
+  },
+  "Great Shelford and Stapleford": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.15028,
+    0.13935
+   ],
+   "changeComing": "2026-12-09",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "none",
+   "fingerprint": "3c87b4f2da747b008a58596a3648afcd0e818edddfc747ec564d760b8f1ba604",
+   "kind": "T6",
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "A2B Bus and Coach|132",
+    "A2B Bus and Coach|17",
+    "A2B Bus and Coach|7A",
+    "Stagecoach East|7",
+    "Stagecoach East|T3"
+   ],
+   "why": "no sheets before or now (T6)"
+  },
+  "High Wycombe": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    51.63108,
+    -0.75622
+   ],
+   "changeComing": "2026-12-09",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "none",
+   "fingerprint": "e50a244b6f803cda6206253f3889a1ed8a247dc2f69db07748aaa16bd9ba33e1",
+   "kind": "RED",
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Carousel Buses|1",
+    "Carousel Buses|102",
+    "Carousel Buses|103",
+    "Carousel Buses|104",
+    "Carousel Buses|105",
+    "Carousel Buses|158",
+    "Carousel Buses|1A",
+    "Carousel Buses|1B",
+    "Carousel Buses|1S",
+    "Carousel Buses|30",
+    "Carousel Buses|31",
+    "Carousel Buses|32",
+    "Carousel Buses|32A",
+    "Carousel Buses|33",
+    "Carousel Buses|34",
+    "Carousel Buses|34A",
+    "Carousel Buses|35",
+    "Carousel Buses|36",
+    "Carousel Buses|36S",
+    "Carousel Buses|37",
+    "Carousel Buses|37M",
+    "Carousel Buses|38",
+    "Carousel Buses|41",
+    "Carousel Buses|604",
+    "Carousel Buses|643",
+    "Carousel Buses|644",
+    "Carousel Buses|654",
+    "Carousel Buses|850",
+    "First Berkshire & The Thames Valley|M40",
+    "First Berkshire & The Thames Valley|X74",
+    "Oxford Bus Company|LGW",
+    "Oxford Bus Company|LHR",
+    "Oxford Bus Company|OXF",
+    "Red Eagle|29",
+    "Red Eagle|331",
+    "Red Rose Travel|40",
+    "Redline|130",
+    "Redline|300",
+    "Thames Valley Buses|20"
+   ],
+   "why": "no sheets before or now (RED)"
+  },
+  "Huntingdon": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.33904,
+    -0.18406
+   ],
+   "changeComing": "2026-12-09",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "publish",
+   "fingerprint": "7db4f32f42d0cf351f2d3e7563a8e6e8e26b9e47e7398e23383782111f8a6131",
+   "kind": "S5",
+   "published": {
+    "drawnOn": "2026-12-03",
+    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+    "feed": "20261127_042338"
+   },
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Dews Coaches|303",
+    "Dews Coaches|305",
+    "Dews Coaches|400",
+    "Dews Coaches|401",
+    "Dews Coaches|AW1",
+    "Dews Coaches|AW1X",
+    "Stagecoach East|904",
+    "Stagecoach East|B",
+    "Whippet Coaches|66",
+    "Whippet Coaches|T1",
+    "Whippet Coaches|X2",
+    "Whippet Coaches|X3"
+   ],
+   "why": "new sheets"
+  },
+  "March": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.54757,
+    0.09578
+   ],
+   "changeComing": "2026-12-16",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "publish",
+   "fingerprint": "6b7b6481eb5eadf5d3b09a7b953d9d065c2d6e7bdf453a79197cb13b87977767",
+   "kind": "S5",
+   "published": {
+    "drawnOn": "2026-12-03",
+    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+    "feed": "20261127_042338"
+   },
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Dews Coaches|302",
+    "Dews Coaches|32",
+    "Dews Coaches|X32",
+    "Dews Coaches|ZIP2",
+    "Stagecoach East Midlands|56",
+    "Stagecoach East|46"
+   ],
+   "why": "new sheets"
+  },
+  "Ramsey": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.45031,
+    -0.10797
+   ],
+   "changeComing": null,
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "none",
+   "fingerprint": "31146f3d537f0a78b40703462e28c3fee09b61433b12e2fae04a731057a42fdd",
+   "kind": "RED",
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Dews Coaches|301",
+    "Dews Coaches|301S",
+    "Dews Coaches|301V",
+    "Dews Coaches|301X",
+    "Dews Coaches|303",
+    "Dews Coaches|305",
+    "Dews Coaches|32",
+    "Dews Coaches|X31"
+   ],
+   "why": "no sheets before or now (RED)"
+  },
+  "Soham": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.33541,
+    0.33738
+   ],
+   "changeComing": "2026-12-09",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "publish",
+   "fingerprint": "1a5f82d698b30e9decd292ca323eaee5261f0c0172df0b7430d97d616a21958c",
+   "kind": "S5",
+   "published": {
+    "drawnOn": "2026-12-03",
+    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+    "feed": "20261127_042338"
+   },
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "A2B Bus and Coach|T5",
+    "Konectbus|B2",
+    "Star Cabs|12",
+    "Stephensons of Essex|112"
+   ],
+   "why": "new sheets"
+  },
+  "St Ives (Huntingdonshire)": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.33303,
+    -0.07426
+   ],
+   "changeComing": "2026-12-09",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "none",
+   "fingerprint": "8e5e908e3dbd281037ffb944440e91afc078309df1878ee3e7ce7f629d3c0b40",
+   "kind": "T6",
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Dews Coaches|300",
+    "Dews Coaches|301",
+    "Dews Coaches|301S",
+    "Dews Coaches|301V",
+    "Dews Coaches|301X",
+    "Dews Coaches|302",
+    "Stagecoach East|A",
+    "Stagecoach East|B",
+    "Stephensons of Essex|5A",
+    "Stephensons of Essex|69"
+   ],
+   "why": "no sheets before or now (T6)"
+  },
+  "St Neots": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.23085,
+    -0.25468
+   ],
+   "changeComing": null,
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "none",
+   "fingerprint": "7708b70fa8f34a3547dbf00b94767723dd85e0ac93ad9009a55d1c7499a2c924",
+   "kind": "T6",
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Dews Coaches|150",
+    "Stagecoach East|905",
+    "Stephensons of Essex|61",
+    "Stephensons of Essex|69",
+    "Whippet Coaches|18",
+    "Whippet Coaches|18A",
+    "Whippet Coaches|66"
+   ],
+   "why": "no sheets before or now (T6)"
+  },
+  "Whittlesey": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.55771,
+    -0.12331
+   ],
+   "changeComing": "2026-12-16",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "publish",
+   "fingerprint": "c3adc846a5aec6b1122777f71f0856bce2e2a428f4237dbe6f03a585d42e4360",
+   "kind": "S5",
+   "published": {
+    "drawnOn": "2026-12-03",
+    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+    "feed": "20261127_042338"
+   },
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "Dews Coaches|32",
+    "Dews Coaches|X32",
+    "Stagecoach East|33"
+   ],
+   "why": "new sheets"
+  },
+  "Wisbech": {
+   "builtAt": "2026-12-02",
+   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtFeed": "20261127_042338",
+   "centre": [
+    52.66479,
+    0.16139
+   ],
+   "changeComing": "2026-12-09",
+   "checkedAt": "2026-12-02",
+   "datedEnd": null,
+   "decision": "publish",
+   "fingerprint": "4c0c36efc7c178dd710ae0796b7fd50efc4b9e2530ae237a750b433caefb8b4f",
+   "kind": "S5",
+   "published": {
+    "drawnOn": "2026-12-03",
+    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+    "feed": "20261127_042338"
+   },
+   "reasons": [
+    "new"
+   ],
+   "routes": [
+    "First Norfolk & Suffolk|A",
+    "First Norfolk & Suffolk|B",
+    "First Norfolk & Suffolk|C",
+    "Go To Town|52",
+    "Lynx|46",
+    "Lynx|60",
+    "Lynx|X46",
+    "Stagecoach East Midlands|50",
+    "Stagecoach East Midlands|56",
+    "Stagecoach East Midlands|66",
+    "Stagecoach East Midlands|T7",
+    "Stagecoach East|46"
+   ],
+   "why": "new sheets"
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "Beaconsfield": {
+  "band": "3-5",
+  "centre": "ons",
+  "count": [
+   "102",
+   "103",
+   "31",
+   "104",
+   "105"
+  ],
+  "exit": 0,
+  "kept": [
+   "31",
+   "102",
+   "103",
+   "104",
+   "105",
+   "222",
+   "380",
+   "604",
+   "624",
+   "631",
+   "662",
+   "808",
+   "BHS1",
+   "BHS2",
+   "BHS01",
+   "RGS02A",
+   "RGS02C"
+  ],
+  "kind": "RED",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 6,
+  "sheets": {},
+  "t6": [],
+  "tail": ""
+ },
+ "Chatteris": {
+  "band": "3-5",
+  "centre": "ons",
+  "count": [
+   "T7",
+   "302",
+   "ZIP2",
+   "ZIP3",
+   "303"
+  ],
+  "exit": 0,
+  "kept": [
+   "T7",
+   "302",
+   "303",
+   "ZIP2",
+   "ZIP3"
+  ],
+  "kind": "S5",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 9,
+  "sheets": {
+   "external.svg": "da46d53df6a5e4e3c63dbb93d176b329caa43d0268a0284206921380b75c81cb",
+   "internal.svg": "1c41c1cf48542af0cbefc3db02b910484f2efdb3b114b22f085919f87685c103"
+  },
+  "t6": [
+   "PASS"
+  ],
+  "tail": ""
+ },
+ "Great Shelford and Stapleford": {
+  "band": "3-5",
+  "centre": "ons",
+  "count": [
+   "7",
+   "T3",
+   "17"
+  ],
+  "exit": 1,
+  "kept": [
+   "7",
+   "17",
+   "7A",
+   "T3",
+   "132"
+  ],
+  "kind": "T6",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 8,
+  "sheets": {
+   "external.svg": "13207fd5a3535880261209d37cdee415da3c523c22f1f4349b1e0148e8d6f9c9",
+   "internal.svg": "b8bae5cb8466fc2e9fca1b81ac2ef8435ea27d201887eecd4abeab8c9ea2d6c6"
+  },
+  "t6": [
+   "FAIL (text-clipped)"
+  ],
+  "tail": ""
+ },
+ "High Wycombe": {
+  "band": "6+",
+  "centre": "name",
+  "count": [
+   "33",
+   "850",
+   "32",
+   "34",
+   "20",
+   "32A",
+   "34A",
+   "38"
+  ],
+  "exit": 0,
+  "kept": [
+   "1",
+   "1A",
+   "1B",
+   "1S",
+   "20",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "40",
+   "41",
+   "102",
+   "103",
+   "104",
+   "105",
+   "130",
+   "158",
+   "300",
+   "32A",
+   "331",
+   "333",
+   "334",
+   "34A",
+   "36S",
+   "37M",
+   "643",
+   "644",
+   "654",
+   "850",
+   "M40",
+   "X74"
+  ],
+  "kind": "RED",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 8,
+  "sheets": {},
+  "t6": [],
+  "tail": ""
+ },
+ "Huntingdon": {
+  "band": "3-5",
+  "centre": "ons",
+  "count": [
+   "B",
+   "904",
+   "AW1",
+   "303",
+   "305"
+  ],
+  "exit": 0,
+  "kept": [
+   "9",
+   "B",
+   "66",
+   "T1",
+   "X2",
+   "X3",
+   "303",
+   "305",
+   "400",
+   "401",
+   "904",
+   "AW1",
+   "AW1X"
+  ],
+  "kind": "S5",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 13,
+  "sheets": {
+   "external.svg": "c04fb801e4b8783c936e6af8bb136794a37cb83301b1822b1907abfe8c0ba0f9",
+   "internal.svg": "aab9d2460d529af40867c4fb356cb1d7bf09167dc2cad09fc7565e5dd832f6e6"
+  },
+  "t6": [
+   "PASS"
+  ],
+  "tail": ""
+ },
+ "March": {
+  "band": "6+",
+  "centre": "ons",
+  "count": [
+   "56",
+   "46",
+   "302",
+   "ZIP2",
+   "X32",
+   "32"
+  ],
+  "exit": 0,
+  "kept": [
+   "32",
+   "46",
+   "56",
+   "302",
+   "X32",
+   "ZIP2"
+  ],
+  "kind": "S5",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 9,
+  "sheets": {
+   "external.svg": "9b9d3ec4f775ff871e5d846c5ce241af3286b96c99e14f6737efe368699e2196",
+   "internal.svg": "eff6fccca4ed0112d99ddd2e05d03f9ec34790331214ab483f9dc67d5474b77a"
+  },
+  "t6": [
+   "PASS"
+  ],
+  "tail": ""
+ },
+ "Ramsey": {
+  "band": "3-5",
+  "centre": "ons",
+  "count": [
+   "X31",
+   "303",
+   "305",
+   "32",
+   "301"
+  ],
+  "exit": 0,
+  "kept": [
+   "32",
+   "301",
+   "303",
+   "305",
+   "X31",
+   "301S",
+   "301V",
+   "301X"
+  ],
+  "kind": "RED",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 5,
+  "sheets": {},
+  "t6": [],
+  "tail": ""
+ },
+ "Soham": {
+  "band": "two",
+  "centre": "ons",
+  "count": [
+   "112",
+   "T5"
+  ],
+  "exit": 0,
+  "kept": [
+   "12",
+   "B2",
+   "T5",
+   "112",
+   "117"
+  ],
+  "kind": "S5",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 9,
+  "sheets": {
+   "external.svg": "d9354c21b87444d6c461edc5fbf3089f4ba7ae800875b8fe30e7e4533792ccab",
+   "internal.svg": "0ab65cc4ef7289a4302b3318e264f4017af3dfcf5b54dd4f52dcaaa8957d1b32"
+  },
+  "t6": [
+   "PASS"
+  ],
+  "tail": ""
+ },
+ "St Ives (Huntingdonshire)": {
+  "band": "3-5",
+  "centre": "ons",
+  "count": [
+   "A",
+   "B",
+   "302",
+   "300"
+  ],
+  "exit": 1,
+  "kept": [
+   "9",
+   "A",
+   "B",
+   "5A",
+   "69",
+   "300",
+   "301",
+   "302",
+   "301S",
+   "301V",
+   "301X"
+  ],
+  "kind": "T6",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 11,
+  "sheets": {
+   "external.svg": "ea2c4fd3dcd46becd62592a23865cb933aa34ed1de3b24e31f25b85a9620ee76",
+   "internal.svg": "b8c4b120749e96f6146c901285a281b31ebf59796495d8b8275e19b89ffaea1a"
+  },
+  "t6": [
+   "FAIL (panel-no-spoke)"
+  ],
+  "tail": ""
+ },
+ "St Neots": {
+  "band": "3-5",
+  "centre": "name",
+  "count": [
+   "61",
+   "150",
+   "18"
+  ],
+  "exit": 1,
+  "kept": [
+   "18",
+   "61",
+   "65",
+   "66",
+   "C2",
+   "150",
+   "18A",
+   "905"
+  ],
+  "kind": "T6",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 13,
+  "sheets": {
+   "external.svg": "f3bf3384727d4aa596ba0f1f95d71dd5cea9d4865e89a761bf3cf8985a7bb09e",
+   "internal.svg": "ca58ced6b66de2070a203043c393853e6384e0d799b298e70b0a8e02f1ba1a06"
+  },
+  "t6": [
+   "FAIL (panel-no-spoke)"
+  ],
+  "tail": ""
+ },
+ "Whittlesey": {
+  "band": "3-5",
+  "centre": "ons",
+  "count": [
+   "33",
+   "X32",
+   "32"
+  ],
+  "exit": 0,
+  "kept": [
+   "32",
+   "33",
+   "X32"
+  ],
+  "kind": "S5",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 9,
+  "sheets": {
+   "external.svg": "f6c867e6b0619b660bdb116e0734673186d376cebf5d5a5853905b0e39efd3af",
+   "internal.svg": "99c9f0af0a0e47f72532a173b14f10a8ab0736070b86da7e1c725edacb9ee6cd"
+  },
+  "t6": [
+   "PASS"
+  ],
+  "tail": ""
+ },
+ "Wisbech": {
+  "band": "6+",
+  "centre": "ons",
+  "count": [
+   "B",
+   "A",
+   "C",
+   "46",
+   "T7",
+   "60",
+   "56",
+   "66",
+   "50"
+  ],
+  "exit": 0,
+  "kept": [
+   "A",
+   "B",
+   "C",
+   "46",
+   "50",
+   "52",
+   "56",
+   "60",
+   "66",
+   "T7",
+   "43A",
+   "X46"
+  ],
+  "kind": "S5",
+  "lost": [],
+  "missing": [],
+  "sanityHard": [],
+  "secs": 15,
+  "sheets": {
+   "external.svg": "b33a1d5dab0e9ab8cf2901394623f60dca00dad842ff1097abb68722024bddc4",
+   "internal.svg": "fd7e07ff4023b699fb072a85cf231ced219134164941fd9c0e16eaceb11d367b"
+  },
+  "t6": [
+   "PASS"
+  ],
+  "tail": ""
+ }
+}

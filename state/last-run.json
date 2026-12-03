@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-03T00:33:58+00:00",
+ "dryRun": false,
+ "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+ "feedVersion": "20261127_042338",
+ "force": false,
+ "gate": {
+  "none": 6,
+  "publish": 6
+ },
+ "issues": {},
+ "osm": {
+  "extract": "england-261201",
+  "key": "osm-index-england-261201-4d0bbd157eea56e40564edce8e98f711f026308e",
+  "refresh": true,
+  "why": "no cached index for this engine"
+ },
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/46995508726",
+ "scope": "12 towns",
+ "selected": {
+  "new": 12
+ },
+ "tilesNotReported": [],
+ "tilesPlanned": 4,
+ "today": "2026-12-02",
+ "townsChecked": 12,
+ "upload": {
+  "bucket": "busmapsuk01",
+  "notLive": [],
+  "status": "done",
+  "uploaded": [
+   "Chatteris",
+   "Huntingdon",
+   "March",
+   "Soham",
+   "Whittlesey",
+   "Wisbech"
+  ],
+  "why": null
+ }
+}
