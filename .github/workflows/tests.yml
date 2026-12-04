@@ -1,0 +1,24 @@
+# The unit tests in tests/: site/build_site.py over a four-town fixture, pipeline/fingerprint.py,
+# publish.py's decisions and tile_record.landmarks_licensed(). Standard library only (unittest),
+# no network beyond the checkout, and no engine checkout: tests/fixtures/site/engine holds a copy
+# of the one engine function the site imports. How to run them on the laptop: README.md, "Tests".
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Run the tests
+        run: python -I -m unittest discover -s tests -v

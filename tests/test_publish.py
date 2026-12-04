@@ -1,0 +1,128 @@
+"""pipeline/publish.py folding one tile's record into state/: what a `publish`, a `hold` and a
+`none` decision each do to the published outcome and the town page's dated line, and what happens
+to a publish whose sheets did not reach the store (C12). Always --dry-run, so no `gh` is called.
+"""
+import contextlib
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+import publish  # noqa: E402
+
+TODAY = "2026-12-04"
+OLD_ENGINE, NEW_ENGINE = "o" * 40, "n" * 40
+OLD = {"drawnOn": "2026-11-20", "engine": OLD_ENGINE, "feed": "20261113_040000"}
+SERVICES = [{"route": "1", "operator": "Test Buses", "where": "A – B", "days": "Mon-Sat", "notes": [],
+             "colour": "#4477AA", "textOn": "#fff"}]
+
+
+def town_state(kind):
+    return {"fingerprint": "old", "routes": ["Test Buses|1"], "builtAt": "2026-11-20", "builtFeed": OLD["feed"],
+            "builtEngine": OLD_ENGINE, "kind": kind, "decision": "publish", "published": dict(OLD)}
+
+
+def record(decision, kind, why):
+    return {"fingerprint": "new", "routes": ["Test Buses|1"], "reasons": ["engine"], "changeComing": None,
+            "checkedAt": TODAY, "feedVersion": "20261127_042338", "built": True,
+            "outcome": {"kind": kind, "sheets": {"internal.svg": "x-" + kind} if kind == "S5" else {},
+                        "register": {"1": "#4477AA"} if kind == "S5" else None},
+            "gate": {"decision": decision, "why": why}, "centre": [52.0, 0.0], "builtAt": TODAY,
+            "drawnOn": TODAY, "builtFeed": "20261127_042338", "builtEngine": NEW_ENGINE, "datedEnd": None,
+            "services": SERVICES if kind == "S5" else None}
+
+
+class Publish(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = self.tmp.name
+        self.state = os.path.join(d, "state")
+        os.makedirs(self.state)
+        towns = {"Pubton": town_state("S5"), "Holdby": town_state("S5"), "Noneham": town_state("S5")}
+        self.old_outcomes = {n: {"kind": "S5", "sheets": {"internal.svg": "old-" + n}} for n in towns}
+        self.write(os.path.join(self.state, "fingerprints.json"), {"towns": towns})
+        self.write(os.path.join(self.state, "published-outcomes.json"), self.old_outcomes)
+        recs = {"_tile": {"tile": "tile-01", "feedVersion": "20261127_042338"},
+                "Pubton": record("publish", "S5", "redrawn, 1 route before and 1 now"),
+                "Holdby": record("hold", "S5", "lost more than half its routes"),
+                "Noneham": record("none", "RED", "sheets before, none now (RED)")}
+        self.records = os.path.join(d, "records")
+        self.write(os.path.join(self.records, "record-tile-01", "record.json"), recs)
+        self.plan = os.path.join(d, "plan.json")
+        self.write(self.plan, {"today": TODAY, "tiles": {"tile-01": ["Pubton", "Holdby", "Noneham"]},
+                               "osm": {"extract": "england-261203"}, "engine": NEW_ENGINE, "scope": "all",
+                               "force": False, "requests": []})
+        self.held = os.path.join(d, "held.json")
+        self.write(self.held, [])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    @staticmethod
+    def write(p, obj):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(obj, fh, ensure_ascii=False)
+
+    def read(self, name):
+        with open(os.path.join(self.state, name), encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def run_publish(self, *extra):
+        argv = ["--state", self.state, "--records", self.records, "--plan", self.plan, "--held", self.held,
+                "--run-url", "https://example.invalid/run/1", "--dry-run", "--repo", "test/test", *extra]
+        env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "GITHUB_OUTPUT")}
+        with mock.patch.dict(os.environ, env, clear=True), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return publish.main(argv)
+
+    def test_publish_moves_the_outcome_and_the_dated_line(self):
+        self.assertEqual(self.run_publish(), 0)
+        fps, pub = self.read("fingerprints.json")["towns"], self.read("published-outcomes.json")
+        self.assertEqual(pub["Pubton"], {"kind": "S5", "sheets": {"internal.svg": "x-S5"}})
+        self.assertEqual(fps["Pubton"]["decision"], "publish")
+        self.assertEqual(fps["Pubton"]["published"]["drawnOn"], TODAY)
+        self.assertEqual(fps["Pubton"]["published"]["engine"], NEW_ENGINE)
+        self.assertEqual(fps["Pubton"]["published"]["services"], SERVICES)
+        self.assertEqual(self.read("colours.json")["Pubton"], {"1": "#4477AA"})
+
+    def test_hold_keeps_the_published_sheets_and_opens_an_issue(self):
+        self.assertEqual(self.run_publish(), 0)
+        fps, pub = self.read("fingerprints.json")["towns"], self.read("published-outcomes.json")
+        self.assertEqual(pub["Holdby"], self.old_outcomes["Holdby"])
+        self.assertEqual(fps["Holdby"]["decision"], "hold")
+        self.assertEqual(fps["Holdby"]["published"], OLD)
+        self.assertEqual(fps["Holdby"]["fingerprint"], "new")       # what it was checked against moves
+        self.assertNotIn("Holdby", self.read("colours.json"))
+        with open(os.path.join(self.tmp.name, "actions.json"), encoding="utf-8") as fh:
+            actions = json.load(fh)
+        self.assertEqual([(a["do"], a.get("label"), a.get("title")) for a in actions],
+                         [("open", "held", "Rebuild held: Holdby - lost more than half its routes")])
+
+    def test_none_takes_the_sheets_down(self):
+        self.assertEqual(self.run_publish(), 0)
+        fps, pub = self.read("fingerprints.json")["towns"], self.read("published-outcomes.json")
+        self.assertEqual(pub["Noneham"]["kind"], "RED")
+        self.assertEqual(fps["Noneham"]["decision"], "none")
+        self.assertNotIn("published", fps["Noneham"])
+
+    def test_publish_not_uploaded_is_not_live(self):
+        """A failed upload: the gate said publish, but the sheets are not in the store, so nothing
+        about the town moves and the run is red."""
+        up = os.path.join(self.tmp.name, "uploaded.json")
+        self.write(up, {"_upload": {"status": "failed", "why": "the store refused"}})
+        self.assertEqual(self.run_publish("--uploaded", up), 1)
+        fps, pub = self.read("fingerprints.json")["towns"], self.read("published-outcomes.json")
+        self.assertEqual(pub["Pubton"], self.old_outcomes["Pubton"])
+        self.assertEqual(fps["Pubton"]["published"], OLD)
+        self.assertEqual(fps["Pubton"]["fingerprint"], "old")
+        self.assertEqual(self.read("last-run.json")["upload"]["notLive"], ["Pubton"])
+
+
+if __name__ == "__main__":
+    unittest.main()

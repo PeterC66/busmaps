@@ -1,0 +1,6 @@
+{
+ "Beaconsfield": {"kind": "RED", "sheets": {}},
+ "Chatteris": {"kind": "S5", "sheets": {"external.svg": "1", "internal.svg": "2"}},
+ "Leyburn": {"kind": "S5", "sheets": {"external.svg": "3", "internal.svg": "4"}},
+ "Wootton (Bedford)": {"kind": "census", "sheets": {}}
+}

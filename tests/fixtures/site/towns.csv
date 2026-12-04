@@ -1,0 +1,5 @@
+code,name,district,lat,lon,built,routes_0.6km,routes_1.0km,routes_1.6km,routes_1.0km_list
+E63004769,Beaconsfield,Buckinghamshire,51.61066,-0.65046,yes,5,5,5,102 (496/wk); 103 (456/wk)
+E63002918,Chatteris,Fenland,52.45488,0.04729,yes,5,5,5,T7 (110/wk); 302 (62/wk)
+E63000405,Leyburn,North Yorkshire,54.31064,-1.82492,,2,2,2,159 (78/wk); 155 (54/wk)
+E63003723,Wootton (Bedford),Bedford / Central Bedfordshire,52.09631,-0.52920,,3,3,3,2W (272/wk); C1 (99/wk)

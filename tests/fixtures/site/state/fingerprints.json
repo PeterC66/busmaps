@@ -1,0 +1,31 @@
+{
+ "_about": "A fixture for tests/test_build_site.py: four towns, one of each kind the site draws.",
+ "towns": {
+  "Beaconsfield": {
+   "builtAt": "2026-12-04", "checkedAt": "2026-12-04", "centre": [51.61066, -0.65046],
+   "decision": "none", "kind": "RED", "why": "no sheets before or now (RED)"
+  },
+  "Chatteris": {
+   "builtAt": "2026-12-04", "checkedAt": "2026-12-04", "centre": [52.45488, 0.04729],
+   "decision": "publish", "kind": "S5", "why": "redrawn, 2 routes before and 2 now",
+   "published": {
+    "drawnOn": "2026-12-04", "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1", "feed": "20261127_042338",
+    "files": {"external.jpg": 241170, "external.pdf": 125928, "internal.jpg": 323338, "internal.pdf": 397759, "landmarks.json": 3444},
+    "services": [
+     {"route": "T7", "operator": "Stagecoach East Midlands", "where": "Chatteris – Wisbech", "days": "Mon-Sat", "notes": ["via Manea"], "colour": "#4477AA", "textOn": "#fff"},
+     {"route": "302", "operator": "Dews Coaches", "where": "Chatteris – St Ives", "days": "Mon-Sat", "notes": [], "colour": "#CCBB44", "textOn": "#111"}
+    ]
+   }
+  },
+  "Leyburn": {
+   "builtAt": "2026-12-04", "checkedAt": "2026-12-04", "centre": [54.31064, -1.82492],
+   "decision": "hold", "kind": "S5", "why": "the PDF check found 3 pages",
+   "published": {"drawnOn": "2026-11-20", "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1", "feed": "20261113_040000"}
+  },
+  "Wootton (Bedford)": {
+   "builtAt": "2026-12-04", "checkedAt": "2026-12-04", "centre": [52.09631, -0.5292],
+   "decision": "none", "kind": "census", "why": "no sheets before or now (census)",
+   "datedEnd": ["C2 (Grant Palmer) ends 20261218"]
+  }
+ }
+}

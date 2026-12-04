@@ -20,6 +20,7 @@ Each sheet carries the date it was made and says it was generated automatically 
 | What each town was last built from, and what is published | [`state/`](state/), committed by every run |
 | The town pages | Generated from `state/` and the sheets by [`site/build_site.py`](site/README.md); where they are hosted is not yet decided |
 | The sheets themselves | An object store, never git: a full catalogue is several gigabytes and is rebuilt every few months |
+| The tests, and the workflow that runs them on every push and pull request | [`tests/`](tests/) and [`.github/workflows/tests.yml`](.github/workflows/tests.yml); see [Tests](#tests) |
 
 ## The town list
 
@@ -32,6 +33,29 @@ python -I town-count_2026-11-27.py --ipn "<IPN csv>" --gtfs "<all_gtfs.zip>" --w
 ```
 
 `<IPN csv>` is `IPN_GB_2024.csv` from the ONS Index of Place Names 2024; `<all_gtfs.zip>` is the national GTFS file from the [Bus Open Data Service](https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/); `--week` is the Monday of the week the routes are counted in; and `<dir>` is the folder that receives `town-count.csv` and `sample.csv`. A later feed gives different counts.
+
+## Tests
+
+[`tests/`](tests/) holds unit tests for four pieces of the pipeline and the site. They use the standard library only (`unittest`, no pytest), touch no network and need no engine checkout. [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs them on every push and pull request.
+
+- `test_build_site.py` builds the site twice from a fixture of four towns in [`tests/fixtures/site/`](tests/fixtures/site/). One town is published, one is held, one is too busy to draw and one was refused by the census. The tests check that every page asks not to be indexed while the site's address is on github.io, and that only `404.html` does at busmaps.uk. They check that each town's `landmarks.json` download is offered under the ODbL with the OpenStreetMap credit. They check that About quotes each source's statement and links the Open Government Licence, and that `services.json` and `towns.json` carry the statements. They check that no sentence claims the MIT licence for the engine or the data, and that a second build of the same state gives identical bytes. The fixture's `engine/draft_town.py` is a copy of the engine's `public_page()`, the one engine function the site imports; change it if the engine's address rule changes.
+- `test_fingerprint.py` builds a two-town feed slice in SQLite and checks that a town whose services are unchanged is skipped, a town whose services changed is rebuilt while its neighbour is not, and a new engine rebuilds every town.
+- `test_publish.py` folds one tile's record into a state folder with `--dry-run`. It checks what a `publish`, a `hold` and a `none` decision each do to the published outcome and the town page's date, and that a publish whose sheets did not reach the store changes nothing.
+- `test_tile_record.py` checks `landmarks_licensed()` and that `pack` publishes `landmarks.json` with the ODbL in it.
+
+To run them, from the root of a checkout of this repository (there are no placeholders):
+
+```
+python -I -m unittest discover -s tests -v
+```
+
+A test never seen to fail proves nothing. The tests of the site readiness fixes (commit 1c7e7e6) were run against 10913c8, the commit before those fixes, and failed there. For the rest, [`tests/prove_red.py`](tests/prove_red.py) breaks the code one way at a time in a temporary copy and requires the matching test to fail, after a control run of the whole suite has passed. Run it from the same folder, also with no placeholders:
+
+```
+python -I tests/prove_red.py
+```
+
+If a change to the code means one of its breaks no longer matches, it reports that instead of passing quietly. Update the break when you change the code.
 
 ## Licences
 
