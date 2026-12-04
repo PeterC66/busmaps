@@ -1,28 +1,32 @@
 {
- "at": "2026-12-03T00:33:58+00:00",
+ "at": "2026-12-04T08:55:07+00:00",
  "dryRun": false,
- "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+ "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
  "feedVersion": "20261127_042338",
  "force": false,
  "gate": {
+  "hold": 1,
   "none": 6,
-  "publish": 6
+  "publish": 5
  },
- "issues": {},
+ "issues": {
+  "open": 1
+ },
  "osm": {
-  "extract": "england-261201",
-  "key": "osm-index-england-261201-4d0bbd157eea56e40564edce8e98f711f026308e",
+  "extract": "england-261203",
+  "key": "osm-index-england-261203-fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
   "refresh": true,
   "why": "no cached index for this engine"
  },
- "run": "https://github.com/PeterC66/busmaps/actions/runs/46995508726",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/47292942995",
  "scope": "12 towns",
  "selected": {
-  "new": 12
+  "engine": 12,
+  "services": 2
  },
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-02",
+ "today": "2026-12-04",
  "townsChecked": 12,
  "upload": {
   "bucket": "busmapsuk01",
@@ -30,7 +34,6 @@
   "status": "done",
   "uploaded": [
    "Chatteris",
-   "Huntingdon",
    "March",
    "Soham",
    "Whittlesey",

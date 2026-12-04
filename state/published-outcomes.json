@@ -2,6 +2,7 @@
  "Beaconsfield": {
   "band": "3-5",
   "centre": "ons",
+  "colours": {},
   "count": [
    "102",
    "103",
@@ -33,7 +34,7 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 6,
+  "secs": 7,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -41,6 +42,12 @@
  "Chatteris": {
   "band": "3-5",
   "centre": "ons",
+  "colours": {
+   "302": "#CCBB44",
+   "303": "#332288",
+   "T7": "#4477AA",
+   "ZIP2": "#CC3311"
+  },
   "count": [
    "T7",
    "302",
@@ -62,8 +69,8 @@
   "sanityHard": [],
   "secs": 9,
   "sheets": {
-   "external.svg": "da46d53df6a5e4e3c63dbb93d176b329caa43d0268a0284206921380b75c81cb",
-   "internal.svg": "1c41c1cf48542af0cbefc3db02b910484f2efdb3b114b22f085919f87685c103"
+   "external.svg": "176397c15db17cffb666d061edd9358d024199349dcdaf3d45a8c0eec2786379",
+   "internal.svg": "92e78fc8b2892ebe23ebb5d289e4d430859a35de0971e7d8a9a5e20dd0a645e7"
   },
   "t6": [
    "PASS"
@@ -73,6 +80,13 @@
  "Great Shelford and Stapleford": {
   "band": "3-5",
   "centre": "ons",
+  "colours": {
+   "132": "#228833",
+   "17": "#CCBB44",
+   "7": "#4477AA",
+   "7A": "#CC3311",
+   "T3": "#CC79A7"
+  },
   "count": [
    "7",
    "T3",
@@ -90,10 +104,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 10,
   "sheets": {
-   "external.svg": "13207fd5a3535880261209d37cdee415da3c523c22f1f4349b1e0148e8d6f9c9",
-   "internal.svg": "b8bae5cb8466fc2e9fca1b81ac2ef8435ea27d201887eecd4abeab8c9ea2d6c6"
+   "external.svg": "3aac07774a1bd222c9b0ddcbe0b23922f7c1dd9cf644d6bc3d3c1c0cde51b3ce",
+   "internal.svg": "88bf29032c62dc7a791b70074a004201160874e73c6e2007b9ad0a7cccd112fe"
   },
   "t6": [
    "FAIL (text-clipped)"
@@ -103,6 +117,7 @@
  "High Wycombe": {
   "band": "6+",
   "centre": "name",
+  "colours": {},
   "count": [
    "33",
    "850",
@@ -157,7 +172,7 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 10,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -205,6 +220,14 @@
  "March": {
   "band": "6+",
   "centre": "ons",
+  "colours": {
+   "302": "#228833",
+   "32": "#4477AA",
+   "46": "#CCBB44",
+   "56": "#EE6677",
+   "X32": "#CC3311",
+   "ZIP2": "#332288"
+  },
   "count": [
    "56",
    "46",
@@ -228,8 +251,8 @@
   "sanityHard": [],
   "secs": 9,
   "sheets": {
-   "external.svg": "9b9d3ec4f775ff871e5d846c5ce241af3286b96c99e14f6737efe368699e2196",
-   "internal.svg": "eff6fccca4ed0112d99ddd2e05d03f9ec34790331214ab483f9dc67d5474b77a"
+   "external.svg": "00c48b0edeec5337697d5509bc6164e06e497329794a86a68ad7d6d1545d473f",
+   "internal.svg": "0400b8dba65f876e770ac125661ffce3ef4a6a8cd576d2a37603dcfea9d375c5"
   },
   "t6": [
    "PASS"
@@ -239,6 +262,7 @@
  "Ramsey": {
   "band": "3-5",
   "centre": "ons",
+  "colours": {},
   "count": [
    "X31",
    "303",
@@ -269,6 +293,13 @@
  "Soham": {
   "band": "two",
   "centre": "ons",
+  "colours": {
+   "112": "#CC79A7",
+   "117": "#228833",
+   "12": "#4477AA",
+   "B2": "#CCBB44",
+   "T5": "#CC3311"
+  },
   "count": [
    "112",
    "T5"
@@ -285,10 +316,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 9,
+  "secs": 10,
   "sheets": {
-   "external.svg": "d9354c21b87444d6c461edc5fbf3089f4ba7ae800875b8fe30e7e4533792ccab",
-   "internal.svg": "0ab65cc4ef7289a4302b3318e264f4017af3dfcf5b54dd4f52dcaaa8957d1b32"
+   "external.svg": "965d52f693fe70503872469f9d1ab8d6c7b0e9c809c417334b2993262c398374",
+   "internal.svg": "306233746a1517c3d1a620d85d40503f27f6459a3de78291c77f8d013df3969b"
   },
   "t6": [
    "PASS"
@@ -298,6 +329,19 @@
  "St Ives (Huntingdonshire)": {
   "band": "3-5",
   "centre": "ons",
+  "colours": {
+   "300": "#EE6677",
+   "301": "#228833",
+   "301S": "#AA3377",
+   "301V": "#EE7733",
+   "301X": "#009988",
+   "302": "#E69F00",
+   "5A": "#CC3311",
+   "69": "#CC79A7",
+   "9": "#4477AA",
+   "A": "#CCBB44",
+   "B": "#332288"
+  },
   "count": [
    "A",
    "B",
@@ -322,10 +366,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 13,
   "sheets": {
-   "external.svg": "ea2c4fd3dcd46becd62592a23865cb933aa34ed1de3b24e31f25b85a9620ee76",
-   "internal.svg": "b8c4b120749e96f6146c901285a281b31ebf59796495d8b8275e19b89ffaea1a"
+   "external.svg": "b14fdc4705028fccb0d97d98edc0c479e25c09d8e467039d0bb911617236a3ca",
+   "internal.svg": "41b8ee149c1bb310cd442bc51703e2b12a930aa33542f5b4e46052436cb25d3b"
   },
   "t6": [
    "FAIL (panel-no-spoke)"
@@ -335,6 +379,16 @@
  "St Neots": {
   "band": "3-5",
   "centre": "name",
+  "colours": {
+   "150": "#228833",
+   "18": "#4477AA",
+   "18A": "#AA3377",
+   "61": "#CCBB44",
+   "65": "#CC3311",
+   "66": "#CC79A7",
+   "905": "#009988",
+   "C2": "#332288"
+  },
   "count": [
    "61",
    "150",
@@ -355,10 +409,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 13,
+  "secs": 16,
   "sheets": {
-   "external.svg": "f3bf3384727d4aa596ba0f1f95d71dd5cea9d4865e89a761bf3cf8985a7bb09e",
-   "internal.svg": "ca58ced6b66de2070a203043c393853e6384e0d799b298e70b0a8e02f1ba1a06"
+   "external.svg": "f7b7bef59820fe247caf55b43467b0860a062a9d0059bfbaf9faf17d1120d573",
+   "internal.svg": "be846e1d0d94752d2aed4d30dccf81099dc545255bb68be5fb4429c2e4aa15a4"
   },
   "t6": [
    "FAIL (panel-no-spoke)"
@@ -368,6 +422,11 @@
  "Whittlesey": {
   "band": "3-5",
   "centre": "ons",
+  "colours": {
+   "32": "#4477AA",
+   "33": "#CCBB44",
+   "X32": "#CC3311"
+  },
   "count": [
    "33",
    "X32",
@@ -383,10 +442,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 9,
+  "secs": 13,
   "sheets": {
-   "external.svg": "f6c867e6b0619b660bdb116e0734673186d376cebf5d5a5853905b0e39efd3af",
-   "internal.svg": "99c9f0af0a0e47f72532a173b14f10a8ab0736070b86da7e1c725edacb9ee6cd"
+   "external.svg": "2db46363fb2d6653f6eb94ceaacdfaab3b1dcf80bff21103b673913847385721",
+   "internal.svg": "6dade3c015ec1d1e17eff8a42481a88f08d98812a013b34b46ededed4f5345b7"
   },
   "t6": [
    "PASS"
@@ -396,6 +455,20 @@
  "Wisbech": {
   "band": "6+",
   "centre": "ons",
+  "colours": {
+   "43A": "#E69F00",
+   "46": "#228833",
+   "50": "#AA3377",
+   "52": "#CC3311",
+   "56": "#CC79A7",
+   "60": "#009988",
+   "66": "#332288",
+   "A": "#4477AA",
+   "B": "#EE6677",
+   "C": "#CCBB44",
+   "T7": "#EE7733",
+   "X46": "#66CCEE"
+  },
   "count": [
    "B",
    "A",
@@ -428,8 +501,8 @@
   "sanityHard": [],
   "secs": 15,
   "sheets": {
-   "external.svg": "b33a1d5dab0e9ab8cf2901394623f60dca00dad842ff1097abb68722024bddc4",
-   "internal.svg": "fd7e07ff4023b699fb072a85cf231ced219134164941fd9c0e16eaceb11d367b"
+   "external.svg": "4b3b6f1741ca0f9c69bd79f846ebaf5cf0c4ede2688c91c52be473973b111ded",
+   "internal.svg": "06addbd64cbb3d951398c28067817d329bbf4ccc30b177efd25ed6dbe8c30c4f"
   },
   "t6": [
    "PASS"

@@ -1,1 +1,152 @@
-{}
+{
+ "Chatteris": {
+  "heldBack": {},
+  "palette": "busmaps-12",
+  "routes": {
+   "302": {
+    "colour": "#CCBB44",
+    "since": "2026-12-04"
+   },
+   "303": {
+    "colour": "#332288",
+    "since": "2026-12-04"
+   },
+   "T7": {
+    "colour": "#4477AA",
+    "since": "2026-12-04"
+   },
+   "ZIP2": {
+    "colour": "#CC3311",
+    "since": "2026-12-04"
+   }
+  }
+ },
+ "March": {
+  "heldBack": {},
+  "palette": "busmaps-12",
+  "routes": {
+   "302": {
+    "colour": "#228833",
+    "since": "2026-12-04"
+   },
+   "32": {
+    "colour": "#4477AA",
+    "since": "2026-12-04"
+   },
+   "46": {
+    "colour": "#CCBB44",
+    "since": "2026-12-04"
+   },
+   "56": {
+    "colour": "#EE6677",
+    "since": "2026-12-04"
+   },
+   "X32": {
+    "colour": "#CC3311",
+    "since": "2026-12-04"
+   },
+   "ZIP2": {
+    "colour": "#332288",
+    "since": "2026-12-04"
+   }
+  }
+ },
+ "Soham": {
+  "heldBack": {},
+  "palette": "busmaps-12",
+  "routes": {
+   "112": {
+    "colour": "#CC79A7",
+    "since": "2026-12-04"
+   },
+   "117": {
+    "colour": "#228833",
+    "since": "2026-12-04"
+   },
+   "12": {
+    "colour": "#4477AA",
+    "since": "2026-12-04"
+   },
+   "B2": {
+    "colour": "#CCBB44",
+    "since": "2026-12-04"
+   },
+   "T5": {
+    "colour": "#CC3311",
+    "since": "2026-12-04"
+   }
+  }
+ },
+ "Whittlesey": {
+  "heldBack": {},
+  "palette": "busmaps-12",
+  "routes": {
+   "32": {
+    "colour": "#4477AA",
+    "since": "2026-12-04"
+   },
+   "33": {
+    "colour": "#CCBB44",
+    "since": "2026-12-04"
+   },
+   "X32": {
+    "colour": "#CC3311",
+    "since": "2026-12-04"
+   }
+  }
+ },
+ "Wisbech": {
+  "heldBack": {},
+  "palette": "busmaps-12",
+  "routes": {
+   "43A": {
+    "colour": "#E69F00",
+    "since": "2026-12-04"
+   },
+   "46": {
+    "colour": "#228833",
+    "since": "2026-12-04"
+   },
+   "50": {
+    "colour": "#AA3377",
+    "since": "2026-12-04"
+   },
+   "52": {
+    "colour": "#CC3311",
+    "since": "2026-12-04"
+   },
+   "56": {
+    "colour": "#CC79A7",
+    "since": "2026-12-04"
+   },
+   "60": {
+    "colour": "#009988",
+    "since": "2026-12-04"
+   },
+   "66": {
+    "colour": "#332288",
+    "since": "2026-12-04"
+   },
+   "A": {
+    "colour": "#4477AA",
+    "since": "2026-12-04"
+   },
+   "B": {
+    "colour": "#EE6677",
+    "since": "2026-12-04"
+   },
+   "C": {
+    "colour": "#CCBB44",
+    "since": "2026-12-04"
+   },
+   "T7": {
+    "colour": "#EE7733",
+    "since": "2026-12-04"
+   },
+   "X46": {
+    "colour": "#66CCEE",
+    "since": "2026-12-04"
+   }
+  }
+ }
+}

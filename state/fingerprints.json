@@ -2,21 +2,21 @@
  "_about": "Per town: what its map was last built from, and the fingerprint that decides the next rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
  "towns": {
   "Beaconsfield": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     51.61066,
     -0.65046
    ],
-   "changeComing": "2026-12-09",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-11",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "eb371ecb7b61e7daf93b33b0c6af26f1d33a56d2ff79efca8344202e6bc94286",
    "kind": "RED",
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "Carousel Buses|102",
@@ -42,26 +42,82 @@
    "why": "no sheets before or now (RED)"
   },
   "Chatteris": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.45488,
     0.04729
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "publish",
    "fingerprint": "707d4d01de756ad42fdb7e443fa4e1640bc2f7f64e2b342b6f1ffa17fcb0a4a4",
    "kind": "S5",
    "published": {
-    "drawnOn": "2026-12-03",
-    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
-    "feed": "20261127_042338"
+    "drawnOn": "2026-12-04",
+    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "feed": "20261127_042338",
+    "files": {
+     "external-1200.jpg": 94576,
+     "external.jpg": 241170,
+     "external.pdf": 125928,
+     "internal-1200.jpg": 119517,
+     "internal.jpg": 323338,
+     "internal.pdf": 397759,
+     "landmarks.json": 3444
+    },
+    "services": [
+     {
+      "colour": "#4477AA",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Manea & Christchurch"
+      ],
+      "operator": "Stagecoach East Midlands",
+      "route": "T7",
+      "textOn": "#fff",
+      "where": "Chatteris – Wisbech"
+     },
+     {
+      "colour": "#CCBB44",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Warboys & Fenton End"
+      ],
+      "operator": "Dews Coaches",
+      "route": "302",
+      "textOn": "#111",
+      "where": "Chatteris – St Ives / March"
+     },
+     {
+      "colour": "#332288",
+      "days": "Mon-Sat",
+      "notes": [
+       "gaps of over two hours"
+      ],
+      "operator": "Dews Coaches",
+      "route": "303",
+      "textOn": "#fff",
+      "where": "Chatteris – Huntingdon"
+     },
+     {
+      "colour": "#CC3311",
+      "days": "Mon-Fri",
+      "notes": [
+       "via Mepal & Sutton",
+       "gaps of over two hours"
+      ],
+      "operator": "Dews Coaches",
+      "route": "ZIP2",
+      "textOn": "#fff",
+      "where": "Chatteris – March / Ely"
+     }
+    ]
    },
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -70,24 +126,24 @@
     "Dews Coaches|ZIP3",
     "Stagecoach East Midlands|T7"
    ],
-   "why": "new sheets"
+   "why": "redrawn, 5 routes before and 5 now"
   },
   "Great Shelford and Stapleford": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.15028,
     0.13935
    ],
-   "changeComing": "2026-12-09",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-11",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "3c87b4f2da747b008a58596a3648afcd0e818edddfc747ec564d760b8f1ba604",
    "kind": "T6",
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "A2B Bus and Coach|132",
@@ -99,21 +155,22 @@
    "why": "no sheets before or now (T6)"
   },
   "High Wycombe": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     51.63108,
     -0.75622
    ],
-   "changeComing": "2026-12-09",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-11",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "e50a244b6f803cda6206253f3889a1ed8a247dc2f69db07748aaa16bd9ba33e1",
+   "fingerprint": "f874fbfde07be34cda39fc745e6060c5a7e4ca49b3c7a02575a1f5ceb33ceabb",
    "kind": "RED",
    "reasons": [
-    "new"
+    "services",
+    "engine"
    ],
    "routes": [
     "Carousel Buses|1",
@@ -140,6 +197,7 @@
     "Carousel Buses|38",
     "Carousel Buses|41",
     "Carousel Buses|604",
+    "Carousel Buses|631",
     "Carousel Buses|643",
     "Carousel Buses|644",
     "Carousel Buses|654",
@@ -154,31 +212,35 @@
     "Red Rose Travel|40",
     "Redline|130",
     "Redline|300",
-    "Thames Valley Buses|20"
+    "Thames Valley Buses|20",
+    "Thomas Murphy|RGS01",
+    "Thomas Murphy|RGS02A",
+    "Thomas Murphy|RGS02B",
+    "Thomas Murphy|RGS02C"
    ],
    "why": "no sheets before or now (RED)"
   },
   "Huntingdon": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.33904,
     -0.18406
    ],
-   "changeComing": "2026-12-09",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-11",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "hold",
    "fingerprint": "7db4f32f42d0cf351f2d3e7563a8e6e8e26b9e47e7398e23383782111f8a6131",
-   "kind": "S5",
+   "kind": "colours",
    "published": {
     "drawnOn": "2026-12-03",
     "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
     "feed": "20261127_042338"
    },
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|303",
@@ -194,29 +256,107 @@
     "Whippet Coaches|X2",
     "Whippet Coaches|X3"
    ],
-   "why": "new sheets"
+   "why": "no longer drawn (colours)"
   },
   "March": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.54757,
     0.09578
    ],
-   "changeComing": "2026-12-16",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-18",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "publish",
    "fingerprint": "6b7b6481eb5eadf5d3b09a7b953d9d065c2d6e7bdf453a79197cb13b87977767",
    "kind": "S5",
    "published": {
-    "drawnOn": "2026-12-03",
-    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
-    "feed": "20261127_042338"
+    "drawnOn": "2026-12-04",
+    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "feed": "20261127_042338",
+    "files": {
+     "external-1200.jpg": 92675,
+     "external.jpg": 236177,
+     "external.pdf": 113913,
+     "internal-1200.jpg": 127475,
+     "internal.jpg": 347126,
+     "internal.pdf": 438165,
+     "landmarks.json": 6147
+    },
+    "services": [
+     {
+      "colour": "#4477AA",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Turves & Coates",
+       "ends mid-afternoon"
+      ],
+      "operator": "Dews Coaches",
+      "route": "32",
+      "textOn": "#fff",
+      "where": "March – Ramsey"
+     },
+     {
+      "colour": "#CCBB44",
+      "days": "Mon-Sat",
+      "notes": [],
+      "operator": "Stagecoach East",
+      "route": "46",
+      "textOn": "#111",
+      "where": "March – Wisbech"
+     },
+     {
+      "colour": "#EE6677",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Wimblington & Boots Bridge"
+      ],
+      "operator": "Stagecoach East Midlands",
+      "route": "56",
+      "textOn": "#fff",
+      "where": "March – Wisbech / Manea"
+     },
+     {
+      "colour": "#228833",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Wimblington",
+       "gaps of over two hours"
+      ],
+      "operator": "Dews Coaches",
+      "route": "302",
+      "textOn": "#fff",
+      "where": "March – St Ives"
+     },
+     {
+      "colour": "#CC3311",
+      "days": "Mon-Sat",
+      "notes": [
+       "morning and evening only"
+      ],
+      "operator": "Dews Coaches",
+      "route": "X32",
+      "textOn": "#fff",
+      "where": "March – Whittlesey"
+     },
+     {
+      "colour": "#332288",
+      "days": "Mon-Fri",
+      "notes": [
+       "via Wimblington",
+       "gaps of over two hours"
+      ],
+      "operator": "Dews Coaches",
+      "route": "ZIP2",
+      "textOn": "#fff",
+      "where": "March – Ely"
+     }
+    ]
    },
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -226,24 +366,24 @@
     "Stagecoach East Midlands|56",
     "Stagecoach East|46"
    ],
-   "why": "new sheets"
+   "why": "redrawn, 6 routes before and 6 now"
   },
   "Ramsey": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.45031,
     -0.10797
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "31146f3d537f0a78b40703462e28c3fee09b61433b12e2fae04a731057a42fdd",
    "kind": "RED",
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|301",
@@ -258,26 +398,94 @@
    "why": "no sheets before or now (RED)"
   },
   "Soham": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.33541,
     0.33738
    ],
-   "changeComing": "2026-12-09",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-11",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "publish",
    "fingerprint": "1a5f82d698b30e9decd292ca323eaee5261f0c0172df0b7430d97d616a21958c",
    "kind": "S5",
    "published": {
-    "drawnOn": "2026-12-03",
-    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
-    "feed": "20261127_042338"
+    "drawnOn": "2026-12-04",
+    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "feed": "20261127_042338",
+    "files": {
+     "external-1200.jpg": 92135,
+     "external.jpg": 233646,
+     "external.pdf": 101776,
+     "internal-1200.jpg": 126533,
+     "internal.jpg": 344174,
+     "internal.pdf": 416758,
+     "landmarks.json": 2918
+    },
+    "services": [
+     {
+      "colour": "#4477AA",
+      "days": "Mon-Fri",
+      "notes": [
+       "via Fordham",
+       "a few journeys a day"
+      ],
+      "operator": "Star Cabs",
+      "route": "12",
+      "textOn": "#fff",
+      "where": "Soham – Ely / Newmarket"
+     },
+     {
+      "colour": "#CCBB44",
+      "days": "Mon-Fri",
+      "notes": [
+       "via Fordham",
+       "morning and evening only"
+      ],
+      "operator": "Konectbus",
+      "route": "B2",
+      "textOn": "#111",
+      "where": "Soham – Bury St Edmunds"
+     },
+     {
+      "colour": "#CC3311",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Fordham & Burwell"
+      ],
+      "operator": "A2B Bus and Coach",
+      "route": "T5",
+      "textOn": "#fff",
+      "where": "Soham – Cambridge"
+     },
+     {
+      "colour": "#CC79A7",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Fordham"
+      ],
+      "operator": "Stephensons of Essex",
+      "route": "112",
+      "textOn": "#111",
+      "where": "Soham – Ely / Newmarket"
+     },
+     {
+      "colour": "#228833",
+      "days": "Thu",
+      "notes": [
+       "daytime only"
+      ],
+      "operator": "Lord's Travel",
+      "route": "117",
+      "textOn": "#fff",
+      "where": "Soham – Ely / Wicken"
+     }
+    ]
    },
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "A2B Bus and Coach|T5",
@@ -285,24 +493,24 @@
     "Star Cabs|12",
     "Stephensons of Essex|112"
    ],
-   "why": "new sheets"
+   "why": "redrawn, 5 routes before and 5 now"
   },
   "St Ives (Huntingdonshire)": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.33303,
     -0.07426
    ],
-   "changeComing": "2026-12-09",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-11",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "8e5e908e3dbd281037ffb944440e91afc078309df1878ee3e7ce7f629d3c0b40",
    "kind": "T6",
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|300",
@@ -319,27 +527,28 @@
    "why": "no sheets before or now (T6)"
   },
   "St Neots": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.23085,
     -0.25468
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "7708b70fa8f34a3547dbf00b94767723dd85e0ac93ad9009a55d1c7499a2c924",
+   "fingerprint": "0f897bfbc43e3eb465fda9fa8e744eeb697b460b60257b78cbb4d8ff98c2d214",
    "kind": "T6",
    "reasons": [
-    "new"
+    "services",
+    "engine"
    ],
    "routes": [
     "Dews Coaches|150",
+    "Dews Coaches|65",
     "Stagecoach East|905",
     "Stephensons of Essex|61",
-    "Stephensons of Essex|69",
     "Whippet Coaches|18",
     "Whippet Coaches|18A",
     "Whippet Coaches|66"
@@ -347,55 +556,247 @@
    "why": "no sheets before or now (T6)"
   },
   "Whittlesey": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.55771,
     -0.12331
    ],
-   "changeComing": "2026-12-16",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-18",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "publish",
    "fingerprint": "c3adc846a5aec6b1122777f71f0856bce2e2a428f4237dbe6f03a585d42e4360",
    "kind": "S5",
    "published": {
-    "drawnOn": "2026-12-03",
-    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
-    "feed": "20261127_042338"
+    "drawnOn": "2026-12-04",
+    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "feed": "20261127_042338",
+    "files": {
+     "external-1200.jpg": 76682,
+     "external.jpg": 195647,
+     "external.pdf": 76731,
+     "internal-1200.jpg": 121176,
+     "internal.jpg": 322141,
+     "internal.pdf": 412685,
+     "landmarks.json": 4237
+    },
+    "services": [
+     {
+      "colour": "#4477AA",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Pondersbridge",
+       "ends mid-afternoon"
+      ],
+      "operator": "Dews Coaches",
+      "route": "32",
+      "textOn": "#fff",
+      "where": "Whittlesey – March / Ramsey"
+     },
+     {
+      "colour": "#CCBB44",
+      "days": "Daily",
+      "notes": [
+       "via Kings Delph"
+      ],
+      "operator": "Stagecoach East",
+      "route": "33",
+      "textOn": "#111",
+      "where": "Whittlesey – Peterborough"
+     },
+     {
+      "colour": "#CC3311",
+      "days": "Mon-Sat",
+      "notes": [
+       "morning and evening only"
+      ],
+      "operator": "Dews Coaches",
+      "route": "X32",
+      "textOn": "#fff",
+      "where": "Whittlesey – March"
+     }
+    ]
    },
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|32",
     "Dews Coaches|X32",
     "Stagecoach East|33"
    ],
-   "why": "new sheets"
+   "why": "redrawn, 3 routes before and 3 now"
   },
   "Wisbech": {
-   "builtAt": "2026-12-02",
-   "builtEngine": "4d0bbd157eea56e40564edce8e98f711f026308e",
+   "builtAt": "2026-12-04",
+   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
    "builtFeed": "20261127_042338",
    "centre": [
     52.66479,
     0.16139
    ],
-   "changeComing": "2026-12-09",
-   "checkedAt": "2026-12-02",
+   "changeComing": "2026-12-11",
+   "checkedAt": "2026-12-04",
    "datedEnd": null,
    "decision": "publish",
    "fingerprint": "4c0c36efc7c178dd710ae0796b7fd50efc4b9e2530ae237a750b433caefb8b4f",
    "kind": "S5",
    "published": {
-    "drawnOn": "2026-12-03",
-    "engine": "4d0bbd157eea56e40564edce8e98f711f026308e",
-    "feed": "20261127_042338"
+    "drawnOn": "2026-12-04",
+    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "feed": "20261127_042338",
+    "files": {
+     "external-1200.jpg": 119398,
+     "external.jpg": 302324,
+     "external.pdf": 151959,
+     "internal-1200.jpg": 187938,
+     "internal.jpg": 515218,
+     "internal.pdf": 560651,
+     "landmarks.json": 13196
+    },
+    "services": [
+     {
+      "colour": "#4477AA",
+      "days": "Daily",
+      "notes": [
+       "morning and evening only"
+      ],
+      "operator": "First Norfolk & Suffolk",
+      "route": "A",
+      "textOn": "#fff",
+      "where": "Wisbech – Kings Lynn"
+     },
+     {
+      "colour": "#EE6677",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Guyhirn & Thorney Toll"
+      ],
+      "operator": "First Norfolk & Suffolk",
+      "route": "B",
+      "textOn": "#fff",
+      "where": "Wisbech – Kings Lynn / Peterborough"
+     },
+     {
+      "colour": "#CCBB44",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Guyhirn & Thorney Toll"
+      ],
+      "operator": "First Norfolk & Suffolk",
+      "route": "C",
+      "textOn": "#111",
+      "where": "Wisbech – Kings Lynn / Peterborough"
+     },
+     {
+      "colour": "#228833",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Wisbech St Mary & Bunkers Hill"
+      ],
+      "operator": "Lynx / Stagecoach East",
+      "route": "46",
+      "textOn": "#fff",
+      "where": "Wisbech – March"
+     },
+     {
+      "colour": "#AA3377",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Leverington",
+       "gaps of over two hours"
+      ],
+      "operator": "Stagecoach East Midlands",
+      "route": "50",
+      "textOn": "#fff",
+      "where": "Wisbech – Long Sutton"
+     },
+     {
+      "colour": "#CC3311",
+      "days": "Mon-Fri",
+      "notes": [
+       "via Emneth",
+       "a few journeys a day"
+      ],
+      "operator": "Go To Town",
+      "route": "52",
+      "textOn": "#fff",
+      "where": "Wisbech – Easton College"
+     },
+     {
+      "colour": "#CC79A7",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Emneth & Friday Bridge"
+      ],
+      "operator": "Stagecoach East Midlands",
+      "route": "56",
+      "textOn": "#111",
+      "where": "Wisbech – Manea"
+     },
+     {
+      "colour": "#009988",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Emneth & Outwell"
+      ],
+      "operator": "Lynx",
+      "route": "60",
+      "textOn": "#fff",
+      "where": "Wisbech – Upwell"
+     },
+     {
+      "colour": "#332288",
+      "days": "Mon-Sat",
+      "notes": [
+       "ends mid-afternoon"
+      ],
+      "operator": "Stagecoach East Midlands",
+      "route": "66",
+      "textOn": "#fff",
+      "where": "Wisbech Town Service"
+     },
+     {
+      "colour": "#EE7733",
+      "days": "Mon-Sat",
+      "notes": [
+       "via Emneth & Outwell"
+      ],
+      "operator": "Stagecoach East Midlands",
+      "route": "T7",
+      "textOn": "#fff",
+      "where": "Wisbech – Chatteris"
+     },
+     {
+      "colour": "#E69F00",
+      "days": "Thu",
+      "notes": [
+       "via Leverington & Bellamys Bridge",
+       "daytime only"
+      ],
+      "operator": "Brylaine Travel",
+      "route": "43A",
+      "textOn": "#111",
+      "where": "Wisbech – Sutton St James"
+     },
+     {
+      "colour": "#66CCEE",
+      "days": "Mon-Fri",
+      "notes": [
+       "via Emneth & Outwell",
+       "a few journeys a day"
+      ],
+      "operator": "Lynx",
+      "route": "X46",
+      "textOn": "#111",
+      "where": "Wisbech – Kings Lynn / Upwell"
+     }
+    ]
    },
    "reasons": [
-    "new"
+    "engine"
    ],
    "routes": [
     "First Norfolk & Suffolk|A",
@@ -411,7 +812,7 @@
     "Stagecoach East Midlands|T7",
     "Stagecoach East|46"
    ],
-   "why": "new sheets"
+   "why": "redrawn, 12 routes before and 12 now"
   }
  }
 }
