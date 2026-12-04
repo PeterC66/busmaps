@@ -79,6 +79,10 @@ E = html.escape
 # sets it: the workflow passes where Pages serves the site, so it is right before and after the
 # domain moves (stage E); busmaps.uk is the address every sheet's footer prints.
 SITE = "https://busmaps.uk/"
+# Where the two buttons go. --report-url (the repository variable REPORT_URL) is the address of the
+# Worker in worker/, which opens the same GitHub issues for a reader with no GitHub account; unset,
+# the buttons open GitHub's issue forms, which need one. worker/README.md says how to set it up.
+REPORT = ""
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
 # landmarks.json is the OpenStreetMap places each map considered, a derivative database, so it is
 # offered under the ODbL alone, never CC BY (site readiness review L-01, 4 December 2026).
@@ -262,6 +266,26 @@ def issue_url(repo, template, title, **fields):
     return f"https://github.com/{repo}/issues/new?" + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
 
 
+def ask_url(repo, kind, name, sheet=None):
+    """The address of a button: kind "mistake" or "rebuild". With REPORT set it is the Worker's page,
+    which needs no account; without it, GitHub's issue form, which does."""
+    extra = {"sheet": sheet} if sheet else {}
+    if REPORT:
+        q = {"town": name, **extra}
+        return f"{REPORT}{kind}?" + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
+    if kind == "rebuild":
+        return issue_url(repo, "rebuild.yml", f"Rebuild: {name}")
+    return issue_url(repo, "mistake.yml", f"Mistake: {name}", town=name, **extra)
+
+
+def where_it_goes():
+    """One sentence on where a report goes, true of whichever door the buttons open."""
+    if REPORT:
+        return ("The report button opens a short form. What you write is published on GitHub, where these "
+                "maps are built, and you do not need an account.")
+    return "The report button opens a public issue on GitHub."
+
+
 def bustimes(name):
     return "https://bustimes.org/search?" + urllib.parse.urlencode({"q": bare(name)})
 
@@ -366,8 +390,8 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
                  f'<a class="sheet" href="{E(jpg)}"><img src="{E(jpg)}"{srcset} alt="{E(cap)}: an A4 bus map.{listed}" '
                  f'width="2400" height="1697"{lazy}></a>'
                  f'<figcaption>{dl}<a class="full" href="{E(jpg)}">Open full size</a></figcaption></figure>')
-    report = issue_url(repo, "mistake.yml", f"Mistake: {name}", town=name)
-    rebuild = issue_url(repo, "rebuild.yml", f"Rebuild: {name}")
+    report = ask_url(repo, "mistake", name)
+    rebuild = ask_url(repo, "rebuild", name)
     data = (f' The places considered for this map are <a href="{E(files["landmarks.json"] + v)}">published as data</a>, © OpenStreetMap contributors, under the <a href="{ODBL}">Open Database Licence</a>.'
             if files.get("landmarks.json") else "")
     body = f"""<p class="crumb">{crumb}</p>
@@ -382,7 +406,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
 <p>A program drew both maps on {drawn} from the Bus Open Data Service and OpenStreetMap, and nobody checks them before they go up. You can print, share and change them under <a href="{LICENCE}">CC BY 4.0</a>, saying they came from BusMaps.uk.</p>
 {seen}
 <h3>Fixing a mistake</h3>
-<p>The report button opens a public issue on GitHub. Most mistakes have to be fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the bus data changes.</p>
+<p>{E(where_it_goes())} Most mistakes have to be fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the bus data changes.</p>
 <p><a class="btn ghost" href="{E(rebuild)}">Fixed a place in OpenStreetMap? Rebuild this map</a></p>
 <p>The next scheduled run redraws both maps from the latest data and closes the request with a note saying whether anything changed.</p>
 <h3>Which places are drawn</h3>
@@ -476,7 +500,7 @@ def refused_page(t, auth, repo, up="../"):
                         f"{long_date(dt.datetime.strptime(m.group(3), '%Y%m%d').date().isoformat())}")
     if kind == "census" and ends:
         why = "; ".join(ends) + ", so a map drawn now would soon be wrong. It is tried again when the bus data changes."
-    report = issue_url(repo, "mistake.yml", f"Mistake: {name}", town=name, sheet="The web page")
+    report = ask_url(repo, "mistake", name, sheet="The web page")
     after = (f'<p class="small">They will be back here once the mistake is put right.</p>' if kind == "withdrawn" else
              f'<p class="small">Last checked on {long_date(st.get("checkedAt") or st.get("builtAt"))}. {E(b)} is checked '
              'again at every scheduled run, and its maps will appear here once they draw cleanly.</p>')
@@ -490,7 +514,7 @@ def refused_page(t, auth, repo, up="../"):
 <p>Every bus in the open data, with times, is on <a href="{E(bustimes(name))}">bustimes.org</a>.</p></div>
 <div><h2>Something wrong here?</h2>
 <p><a class="btn ghost" href="{E(report)}">Report a mistake</a></p>
-<p class="small">This opens a public issue on GitHub. Or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p></div>
+<p class="small">{E(where_it_goes())} Or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p></div>
 </div>"""
     return page(f"{name} buses | BusMaps.uk", body, 1,
                 description=f"Why there is no BusMaps.uk map of {b} yet, and where to find its buses.",
@@ -733,7 +757,7 @@ def write(path, text):
 
 
 def main(argv=None):
-    global SITE
+    global SITE, REPORT
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--state", required=True)
     ap.add_argument("--towns", required=True)
@@ -745,11 +769,16 @@ def main(argv=None):
     ap.add_argument("--repo", default="PeterC66/busmaps")
     ap.add_argument("--data", default=os.path.join(HERE, "data"))
     ap.add_argument("--site-url", default=SITE)
+    ap.add_argument("--report-url", default="")
     a = ap.parse_args(argv)
     if not re.match(r"^https?://[^/]+(/.*)?$", a.site_url):
         print(f"--site-url {a.site_url!r} is not an http(s) address", file=sys.stderr)
         return 2
     SITE = a.site_url.rstrip("/") + "/"
+    if a.report_url and not re.match(r"^https://[^/]+(/.*)?$", a.report_url):
+        print(f"--report-url {a.report_url!r} is not an https address", file=sys.stderr)
+        return 2
+    REPORT = a.report_url.rstrip("/") + "/" if a.report_url else ""
     fps = (load_json(os.path.join(a.state, "fingerprints.json")) or {}).get("towns")
     if fps is None:
         print(f"--state {a.state!r} has no fingerprints.json", file=sys.stderr)

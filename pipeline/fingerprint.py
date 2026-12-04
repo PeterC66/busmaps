@@ -175,7 +175,8 @@ def main(argv=None):
         print(f"--tile {a.tile} is not in the plan", file=sys.stderr)
         return 2
     in_scope = set(plan["tiles"][a.tile])
-    asked = {r["town"] for r in plan.get("requests", []) if r.get("town")}
+    # a request plan_run.py deferred past --max-requests waits for a later run
+    asked = {r["town"] for r in plan.get("requests", []) if r.get("town") and not r.get("deferred")}
     released = set(plan.get("releases") or {})       # review O-01: a person released it
     suppressed = set(plan.get("suppressed") or [])   # review O-05: never rebuilt while suppressed
     today = dt.date.fromisoformat(plan["today"])

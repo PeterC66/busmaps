@@ -14,7 +14,11 @@ A name not in the list is refused (exit 2), so a typo never becomes a silent emp
 REQUESTS (trigger 3). Every open issue labelled `rebuild` whose title is "Rebuild: <name>", the
 name as spelt in the list (case is ignored). An issue's title is written by anyone, so it is
 compared here and never passed to a shell. A request naming no town in the list is answered by
-the publish job; one naming a town outside the scope is left open for a later run.
+the publish job; one naming a town outside the scope is left open for a later run. At most
+--max-requests towns are rebuilt because somebody asked, the oldest requests first; a town counts
+once however many requests name it. The rest are marked `deferred`, so this run neither rebuilds
+them nor answers them, and they wait, open, for the next. Anyone can ask without a GitHub account
+(worker/), and an unchanged town rebuilds to the same bytes, so the cap bounds what asking costs.
 
 THE EXTRACT. The OpenStreetMap index is kept in the Actions cache, keyed by extract and engine,
 because Geofabrik served the 1.7 GB extract at 0.6 MB/s to a runner (47 minutes). It is refreshed
@@ -41,7 +45,7 @@ Run from any folder; every <...> is a path or value you choose, and there are no
     python -I plan_run.py --towns <town list.csv> --tiles <tiles folder> --scope <scope>
            --issues <issues.json> --osm-caches <caches.json> --engine <engine commit>
            --today <YYYY-MM-DD> --out <plan.json> [--force] [--osm-max-age 28] [--min-routes 2]
-           [--cache-refs "<ref> <ref>"] [--suppressed <suppressed.json>]
+           [--cache-refs "<ref> <ref>"] [--suppressed <suppressed.json>] [--max-requests 25]
            [--release "<town>=<why>; ..." --actor <login> --releasers "<login> <login>"]
 
   <town list.csv>   towns/town-count_<date>.csv in this repository
@@ -117,6 +121,7 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--osm-max-age", type=int, default=28)
     ap.add_argument("--min-routes", type=int, default=2)
+    ap.add_argument("--max-requests", type=int, default=25)
     ap.add_argument("--cache-refs", default="")
     ap.add_argument("--suppressed")
     ap.add_argument("--release", default="")
@@ -177,6 +182,13 @@ def main(argv=None):
         town = lower.get(m.group(1).lower()) if m else None
         requests.append({"number": it["number"], "createdAt": it.get("createdAt"), "town": town,
                          "inScope": bool(town and town in scope)})
+    taken = []
+    for r in sorted((r for r in requests if r["inScope"]), key=lambda r: (r.get("createdAt") or "", r["number"])):
+        if r["town"] not in taken and len(taken) < a.max_requests:
+            taken.append(r["town"])
+    for r in requests:
+        if r["inScope"] and r["town"] not in taken:
+            r["inScope"], r["deferred"] = False, True
 
     with open(a.osm_caches, encoding="utf-8") as fh:
         caches = json.load(fh)
@@ -206,7 +218,8 @@ def main(argv=None):
         json.dump(plan, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     print(f"scope {len(scope)} towns in {len(tiles)} tiles; {len(requests)} open rebuild requests "
-          f"({sum(r['inScope'] for r in requests)} in scope); {len(releases)} released, {len(suppressed)} "
+          f"({sum(r['inScope'] for r in requests)} in scope, {sum(bool(r.get('deferred')) for r in requests)} deferred "
+          f"past {a.max_requests} towns); {len(releases)} released, {len(suppressed)} "
           f"suppressed; OpenStreetMap: "
           f"{'refresh' if refresh else 'reuse'} ({why})")
     gh = os.environ.get("GITHUB_OUTPUT")

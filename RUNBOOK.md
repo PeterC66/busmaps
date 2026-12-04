@@ -99,6 +99,10 @@ The store keeps no earlier sheets, and the 90-day `sheets-*` artifacts of each r
 
 In Cloudflare: *R2 → Manage R2 API tokens*, create a token with *Object Read & Write* on the bucket only, and note its expiry. Here: replace the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` under *Settings → Secrets and variables → Actions*. Then delete the old token in Cloudflare. The next run's upload reads every object back, which proves the new token. An expired token shows as every town failing to upload; the old sheets stay up meanwhile.
 
+## Spam through the report form
+
+The report Worker ([`worker/README.md`](worker/README.md)) lets anyone open a `rebuild` or `mistake` issue without a GitHub account, behind Cloudflare Turnstile and its own caps: one open request per town, 50 open requests in all, 20 reports a day. If junk gets through anyway, close the issues (as *not planned*); a junk rebuild request costs only Actions time, because an unchanged town rebuilds to the same bytes and a run takes at most 25 asked-for towns. To stop the forms at once, delete the Worker's secret `TURNSTILE_SECRET` in Cloudflare (*Workers & Pages*, `busmaps-report`, *Settings*, *Variables and secrets*): every form page then says it is not working and gives the email address. To send the buttons back to GitHub's issue forms, delete the repository variable `REPORT_URL` and run **site_only**. A report that names or describes a private person: edit the issue to remove it, or delete the issue (*Delete issue* at the foot of its sidebar, which needs admin).
+
 ## Move the nameservers and the mail
 
 Not built yet: it is the plan's stage E, when busmaps.uk moves to Cloudflare and points at these pages. When it is written, it goes here. Until then, the mail for the domain and its records stay where they are, and nothing in this repository touches them.
