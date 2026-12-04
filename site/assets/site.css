@@ -1,10 +1,10 @@
 /* BusMaps.uk public site (plan C11; design pass C18, 3 December 2026). Colours from buses-data's
    BusMapsUK/brand/logo/colours.json: green #24594A, ink #1E2925, muted #5C6B64, marigold #E8A33D (an
    accent only: never text on a light ground, 2.0:1), paper #FAF6EE. The page is paper and each sheet
-   sits on it in white, as a printed leaflet would. Atkinson Hyperlegible is served from here as WOFF
+   sits on it in white, as a printed leaflet would. Atkinson Hyperlegible is served from here as WOFF2, with WOFF behind it,
    cut by make_fonts.py (SIL OFL, fonts/OFL.txt); its slashed zero is kept on purpose (make_fonts.py). */
-@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.woff2") format("woff2"), url("fonts/AtkinsonHyperlegible-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.woff2") format("woff2"), url("fonts/AtkinsonHyperlegible-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
 :root { --bg: #faf6ee; --sheet: #ffffff; --fg: #1e2925; --muted: #5c6b64; --line: #dfd8c9; --brand: #24594a; --on-brand: #ffffff;
   --accent: #e8a33d; --tint: #eef0e8; --note: #fbecc9; --note-fg: #6b4700; color-scheme: light;
   --font: "Atkinson Hyperlegible", system-ui, sans-serif; }

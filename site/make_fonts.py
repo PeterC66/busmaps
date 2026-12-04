@@ -8,10 +8,11 @@ Latin Extended-A and the punctuation the pages print (dashes, curly quotes, the 
 breadcrumb's arrow, the minus on the zoom button), they are a fraction of that; a character outside
 the cut falls back to the next font in the stack, so a name with a rare letter still prints.
 
-WOFF2 needs the brotli module, which is not installed on the laptop (3 December 2026) and was not
-installed for this, because nothing new is installed without Peter's yes. Without it the script writes
-WOFF, which every browser the site supports reads; with it, it writes both, and site.css should then
-list the .woff2 first. The slashed zero stays: Atkinson Hyperlegible has no plain-zero alternate (its
+WOFF2 needs the brotli module, which Peter agreed to on 4 December 2026 and which is installed in the
+laptop's user site (brotli 1.2.1, `python -m pip install --user brotli`). With it the script writes
+both, and site.css lists the .woff2 first with the .woff behind it; without it, only WOFF, which every
+browser the site supports reads, and the .woff2 files already in assets/fonts/ are left as they are.
+The slashed zero stays: Atkinson Hyperlegible has no plain-zero alternate (its
 GSUB has only `zero` and the tabular `zero.tf`, which is the same slashed glyph), and the slash is the
 reason the brand chose the face -- 0 and O cannot be confused in a route number such as X40.
 
