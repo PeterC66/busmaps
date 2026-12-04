@@ -23,7 +23,9 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
           2400-pixel previews (internal.jpg, external.jpg) that print_sheets.py wrote and checked
           in <build root>/print/<town>/, and landmarks.json (plan C12). Never a 300 dpi JPG.
           A drawn town's record also carries `services`, its sheet's Services panel as data,
-          read from the routes.json its S4 folder drew from (plan C18; services_of says how).
+          read from the routes.json its S4 folder drew from (plan C18; services_of says how),
+          and `places`, the places its external sheet names, spoke by spoke (plan C19;
+          places_of says how).
           It also carries what the near-copy rule compares (plan C10, near_copies.py):
           `reachStops`, the ids of the feed's stops within 1.2 km of the centre the build drew
           round, read from the tile's slice of the feed (--db), and `ownStops`, the active NaPTAN
@@ -201,6 +203,43 @@ def own_stops(name, centre_rec, centre, a):
                 .get("nameCentre") or {}).get("stops", 0) for part in parts)
 
 
+def places_of(s4):
+    """The places the town's external sheet names, spoke by spoke (plan C19), from the routes.json
+    and the labeller's record of the S4 folder that drew it, so the town page can never name a place
+    the sheet does not: a list, in the sheet's spoke order, of {"routes": the badges on the spoke,
+    "places": the names along it outward, the terminus last}. It follows gen_external_radial.js at
+    engine 1.2.1: a spoke's ticks are `stops` but the last, its lozenge is `label`, its badges are
+    `routes` or else `route`; a spoke whose `route` belongs to an operator in overrides.json's
+    `hiddenOperators` is not drawn; and a tick name the labeller could not place
+    (unplaced-external.json, id "stop:<name>@<spoke key>#<i>") is not printed, so it is left off
+    that spoke. A name printed once for two spokes (the engine's dedupe) is credited to both, as the
+    sheet's two ticks say. Bus stop names are never read. None when the S4 folder has no routes.json
+    or no external spokes."""
+    r = load_json(os.path.join(s4, "routes.json")) if s4 else None
+    if not isinstance(r, dict) or not isinstance(r.get("external"), list):
+        return None
+    hidden_ops = set((load_json(os.path.join(s4, "overrides.json"), {}) or {}).get("hiddenOperators") or [])
+    hidden = {str(x) for o in r.get("operators") or [] if o.get("name") in hidden_ops for x in o.get("routes") or []}
+    ext = [b for b in r["external"] if str(b.get("route")) not in hidden]
+    unplaced = {u.get("id") for u in (load_json(os.path.join(s4, "unplaced-external.json"), []) or [])
+                if isinstance(u, dict)}
+    count, seen, out = {}, {}, []
+    for b in ext:
+        count[str(b.get("route"))] = count.get(str(b.get("route")), 0) + 1
+    for b in ext:
+        route = str(b.get("route"))
+        seen[route] = seen.get(route, 0) + 1
+        key = f"{route}#{seen[route]}" if count[route] > 1 else route   # the engine's _keyOf
+        stops = [str(s) for s in b.get("stops") or []]
+        ticks = [s for i, s in enumerate(stops[:-1]) if f"stop:{s}@{key}#{i}" not in unplaced]
+        names = []
+        for p in ticks + [str(b.get("label") or (stops[-1] if stops else ""))]:
+            if p.strip() and p not in names:
+                names.append(p)
+        out.append({"routes": [str(x) for x in (b.get("routes") or [route])], "places": names})
+    return out or None
+
+
 def sheet_hashes(root, town):
     d = newest_s4(root, town)
     out = {}
@@ -276,6 +315,10 @@ def cmd_pack(a):
                 if o.get("kind") == "S5" and stops is not None and rec["centre"]:
                     rec["reachStops"] = reach_stops(stops, rec["centre"])
                     rec["ownStops"] = own_stops(town_name(name), (r or {}).get("centre"), rec["centre"], a)
+                # The external sheet's places (C19), carried the same way as the services.
+                plc = places_of(s4) if o.get("kind") == "S5" else None
+                if plc is not None:
+                    rec["places"] = plc
                 if g.get("decision") == "publish":
                     # What is published (C12): print_sheets.py's checked PDFs and 2400-pixel
                     # previews, never the 300 dpi JPGs, which stay in the build.

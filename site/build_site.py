@@ -28,6 +28,11 @@ WHERE EACH THING COMES FROM.
     the page is always at the address the sheet's footer prints ("Spotted a mistake?
     busmaps.uk/<town>"). busmaps.uk/<slug> is written here as <out>/<slug>/index.html.
   * The landmark rule's numbers: the town's landmarks.json `rule` (walkM, sheetCap).
+  * The places you can reach by bus (plan C19): fingerprints.json's `published.places`, the external
+    sheet's spokes as tile_record.py places_of read them, so the page names no place the sheet does
+    not. One row a place, A to Z, with every bus whose spoke names it; no via list. It is the
+    external sheet's text alternative (site readiness review A-03), and since a village has no page
+    of its own, it is how a search for a village finds the town that serves it.
   * The authority: the town list's district, through data/lad-to-lta.json, to a row of
     data/bus-map-directory.json. Both are copies of community-bus-maps' public files, which are
     themselves a projection of buses-data's private directory (data/README.md).
@@ -398,6 +403,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
                 f'published before it. <a href="https://github.com/{repo}/issues?q=is%3Aissue+is%3Aopen+label%3Aheld">'
                 f'Held rebuilds</a></p>')
     svcs = pub.get("services")
+    reach = place_rows(b, pub.get("places"), svcs)
     figs = ""
     v = "?" + urllib.parse.urlencode({"v": drawn_iso or ""})
     for side, cap in SHEETS:
@@ -416,7 +422,8 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
               f'Download to print <span>A4 PDF{mb}</span></a>' if pdf else
               f'<a class="dl" href="{E(jpg)}" download="busmaps-{t["slug"]}-{side}.jpg">'
               f'Download to print <span>A4 picture{mb}</span></a>')
-        listed = " The buses on it are listed below." if svcs and side == "internal" else ""
+        listed = (" The buses on it are listed below." if svcs and side == "internal" else
+                  " The places it reaches are listed below." if reach and side == "external" else "")
         lazy = "" if side == "internal" else ' loading="lazy"'   # the first map is the page's main image
         figs += (f'<figure class="{side}"><h2 class="sheet">{E(cap)}</h2>'
                  f'<a class="sheet" href="{E(jpg)}"><img src="{E(jpg)}"{srcset} alt="{E(cap)}: an A4 bus map.{listed}" '
@@ -432,7 +439,8 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
 {held}
 {copy}
 <div class="maps"><div class="sheets">{figs}</div>
-{f'<section class="svc">{services_html(b, svcs)}</section>' if svcs else ""}</div>
+{f'<section class="svc">{services_html(b, svcs)}</section>' if svcs else ""}
+{f'<section class="reach">{places_html(b, reach, svcs)}</section>' if reach else ""}</div>
 <p class="missing">Not shown: school, community and pre-booked buses missing from the open data. <a href="{E(bustimes(name))}">bustimes.org</a> may list them.</p>
 <p class="mistake"><a class="btn" href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a></p>
 <details class="how"><summary>How these maps are made</summary>
@@ -493,8 +501,7 @@ def services_html(b, svcs):
     or an agent can read without the picture. The number wears the sheet's own colour."""
     rows = ""
     for s in svcs:
-        col = s.get("colour") or ""
-        style = f' style="background:{col};color:{ink_on(col)}"' if HEX.match(col) else ""
+        style = chip(s.get("colour") or "")
         # "East Grinstead – Crawley" on every row says the town fourteen times; the page is the town's.
         where = re.sub(r"^" + re.escape(b) + r"\s*[–—-]\s*", "", s.get("where") or "")
         notes = " · ".join(s.get("notes") or [])
@@ -508,15 +515,69 @@ def services_html(b, svcs):
             f'<p class="small">The list printed on the map, also <a href="services.json">published as data</a>.</p>')
 
 
+def service_places(route, places):
+    """One service's places (plan C19), in order outward from the town: the names along every spoke
+    that carries its badge, in the sheet's spoke order, each once. A service drawn only on the
+    internal sheet has none."""
+    out = []
+    for sp in places or []:
+        if str(route) in sp.get("routes", []):
+            out += [p for p in sp.get("places", []) if p not in out]
+    return out
+
+
+def place_rows(b, places, svcs):
+    """The page's "Places you can reach by bus" (plan C19): [(place, [route, ...])], A to Z, each
+    place's buses in the Services panel's order and then any other badge in spoke order. The town
+    itself is left out; a name on several spokes is one row."""
+    order = [s["route"] for s in svcs or []]
+    rows = {}
+    for sp in places or []:
+        for p in sp.get("places", []):
+            if p.strip().lower() == b.lower():
+                continue
+            rs = rows.setdefault(p, [])
+            rs += [r for r in sp.get("routes", []) if r not in rs]
+    def rank(r):
+        return order.index(r) if r in order else len(order)   # stable: other badges keep spoke order
+    return [(p, sorted(rs, key=rank)) for p, rs in sorted(rows.items(), key=lambda kv: (kv[0].lower(), kv[0]))]
+
+
+def places_html(b, rows, svcs):
+    """The places the external sheet names as a table, one row a place with its buses (plan C19):
+    the sheet's text alternative (review A-03), and what a search for a village finds. No via list:
+    a long row hides the table's columns, and the sheet's own order is in services.json."""
+    colour = {s["route"]: s.get("colour") or "" for s in svcs or []}
+    body = ""
+    for p, rs in rows:
+        nums = " ".join(f'<span class="num"{chip(colour.get(r, ""))}>{E(r)}</span>' for r in rs)
+        body += f'<tr><th scope="row">{E(p)}</th><td>{nums}</td></tr>'
+    return (f'<h2 id="places">Places you can reach by bus from {E(b)}</h2>'
+            f'<table class="places"><thead><tr><th scope="col">Place</th><th scope="col">Buses</th></tr></thead>'
+            f'<tbody>{body}</tbody></table>'
+            f'<p class="small">The places named on the map of buses from {E(b)} to nearby places. '
+            f'The order each bus calls in is <a href="services.json">published as data</a>.</p>')
+
+
+def chip(col):
+    """A bus number's style: its sheet colour, with white or ink by contrast (C18)."""
+    return f' style="background:{col};color:{ink_on(col)}"' if HEX.match(col or "") else ""
+
+
 def services_doc(t, svcs):
     """<slug>/services.json: the Services panel as data, with what it is and its licence."""
     pub = t["state"].get("published") or {}
+    places = pub.get("places")
     return {"town": t["name"], "page": absolute(t["slug"] + "/"), "drawnOn": pub.get("drawnOn"),
             "about": "The bus services listed in the Services panel of this town's map, drawn automatically "
-                     "from the Bus Open Data Service. No person has checked them: check times with the "
-                     "operator before you travel.",
+                     "from the Bus Open Data Service"
+                     + (", each with `places`, the places its line on the map of buses to nearby places "
+                        "names, in order outward from the town, the last being where it ends"
+                        if places is not None else "")
+                     + ". No person has checked them: check times with the operator before you travel.",
             "licence": LICENCE, "attribution": ATTRIBUTION, "sourceLicence": OGL,
-            "services": [{k: s.get(k) for k in ("route", "operator", "where", "days", "notes", "colour")}
+            "services": [dict({k: s.get(k) for k in ("route", "operator", "where", "days", "notes", "colour")},
+                              **({"places": service_places(s["route"], places)} if places is not None else {}))
                          for s in svcs]}
 
 
@@ -812,7 +873,7 @@ def llms_txt(towns):
 
 > Free A4 bus maps for towns in England, two per town (the buses within the town, and the buses from it to nearby places), drawn automatically from the Bus Open Data Service and OpenStreetMap. No person checks them before they are published. The maps are licensed CC BY 4.0.
 
-{drawn} of the {len(towns)} towns checked have maps. A town's page is {SITE}<town>/, where <town> is the address its map's footer prints. A town with maps also has <town>/services.json, the bus services its map lists (number, operator, where it goes, days), and links its two maps as A4 PDFs. A town without maps says why, and links its council's own bus map.
+{drawn} of the {len(towns)} towns checked have maps. A town's page is {SITE}<town>/, where <town> is the address its map's footer prints. A town with maps also has <town>/services.json, the bus services its map lists (number, operator, where it goes, days, and the places each reaches, in order), and links its two maps as A4 PDFs. Its page lists the places you can reach by bus from it, with the buses that go there. A town without maps says why, and links its council's own bus map.
 
 ## Pages
 

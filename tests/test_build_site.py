@@ -189,6 +189,45 @@ class BuildSite(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(build(d, BUSMAPS, "--report-url", "http://report.example.invalid"), 2)
 
+
+    def test_places_you_can_reach_one_row_a_place_with_its_buses(self):
+        """Plan C19: every place the fixture's external spokes name, A to Z, once, with the buses whose
+        spokes name it in the Services panel's order; the town itself is not a place it reaches."""
+        text = pages(self.uk)["chatteris/index.html"]
+        sec = re.search(r'<section class="reach">(.*?)</section>', text, re.S)
+        self.assertIsNotNone(sec, "no places section")
+        self.assertIn("Places you can reach by bus from Chatteris", plain(sec.group(1)))
+        rows = [(plain(p).strip(), re.findall(r'<span class="num"[^>]*>([^<]*)</span>', b))
+                for p, b in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td></tr>', sec.group(1), re.S)]
+        self.assertEqual(rows, [("Bluntisham", ["302"]), ("Doddington", ["T7", "302"]), ("Manea", ["T7"]),
+                                ("March", ["T7", "302"]), ("Somersham", ["302"]), ("St Ives", ["302"]),
+                                ("Wisbech", ["T7"])])
+        # each number wears its sheet colour, as in the services table
+        self.assertIn('<span class="num" style="background:#CCBB44;color:#1e2925">302</span>', sec.group(1))
+        # the external sheet's picture points a screen reader at the list (review A-03)
+        self.assertRegex(text, r'alt="Buses from Chatteris to nearby places: an A4 bus map\. The places it '
+                               r'reaches are listed below\."')
+
+    def test_services_json_gives_each_service_its_places_in_order(self):
+        doc = json.loads(files(self.uk)["chatteris/services.json"].decode("utf-8"))
+        got = {s["route"]: s["places"] for s in doc["services"]}
+        self.assertEqual(got, {"T7": ["Manea", "March", "Wisbech", "Doddington", "Chatteris"],
+                               "302": ["Somersham", "Bluntisham", "St Ives", "Doddington", "Chatteris", "March"]})
+        self.assertIn("places", doc["about"])
+
+    def test_a_town_published_before_c19_claims_no_places(self):
+        """No `published.places` in the state: no section, no claim in the alt text, and no `places`
+        key in services.json, rather than an empty list that would say the buses reach nowhere."""
+        t = {"name": "Oldtown", "slug": "oldtown", "ltas": [], "at": None,
+             "state": {"published": {"drawnOn": "2026-11-20", "services": [{"route": "1", "where": "A"}]}}}
+        doc = build_site.services_doc(t, t["state"]["published"]["services"])
+        self.assertNotIn("places", doc["services"][0])
+        self.assertNotIn("places", doc["about"])
+        self.assertEqual(build_site.place_rows("Oldtown", None, None), [])
+        text = pages(self.uk)["leyburn/index.html"]
+        self.assertNotIn('class="reach"', text)
+        self.assertNotIn("places it reaches", text)
+
     def test_second_build_gives_identical_bytes(self):
         a, b = files(self.gh), files(self.gh2)
         self.assertEqual(sorted(a), sorted(b))
