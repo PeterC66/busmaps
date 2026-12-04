@@ -1,29 +1,35 @@
 {
- "at": "2026-12-04T08:55:07+00:00",
+ "at": "2026-12-04T15:06:54+00:00",
  "dryRun": false,
  "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+ "feedCheck": {
+  "accepted": false,
+  "baseline": null,
+  "falls": {},
+  "maxFall": 0.2,
+  "verdict": "no baseline"
+ },
+ "feedCounts": {
+  "operators": 622,
+  "routes": 14654,
+  "trips": 2391769
+ },
  "feedVersion": "20261127_042338",
  "force": false,
- "gate": {
-  "hold": 1,
-  "none": 6,
-  "publish": 5
- },
- "issues": {
-  "open": 1
- },
+ "gate": {},
+ "issues": {},
+ "massHold": false,
  "osm": {
   "extract": "england-261203",
   "key": "osm-index-england-261203-fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-  "refresh": true,
-  "why": "no cached index for this engine"
+  "refresh": false,
+  "why": "england-261203 is 1 days old"
  },
- "run": "https://github.com/PeterC66/busmaps/actions/runs/47292942995",
+ "released": {},
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/47358925915",
  "scope": "12 towns",
- "selected": {
-  "engine": 12,
-  "services": 2
- },
+ "selected": {},
+ "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
  "today": "2026-12-04",
@@ -31,14 +37,8 @@
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
-  "status": "done",
-  "uploaded": [
-   "Chatteris",
-   "March",
-   "Soham",
-   "Whittlesey",
-   "Wisbech"
-  ],
-  "why": null
+  "status": "skipped",
+  "uploaded": [],
+  "why": "no town has new sheets to publish"
  }
 }
