@@ -353,11 +353,14 @@ jobs:
           set -e
           [ "$rc" -le 1 ] || exit "$rc"
 
+      # Plan C10: each drawn town's record carries the stops within reach of its centre, read from
+      # the tile's slice, and its own locality's stop count, which the near-copy rule compares.
       - name: The tile's record
         run: |
-          W="$HOME/w"
+          W="$HOME/w"; A="$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets"
           python -I "$GITHUB_WORKSPACE/busmaps/pipeline/tile_record.py" pack --select "$W/sel/select.json" \
-            --root "$W/build" --tile "$TILE" --out "$W/out" --sheets "$W/sheets"
+            --root "$W/build" --tile "$TILE" --out "$W/out" --sheets "$W/sheets" --db "$W/slice/bus.sqlite" \
+            --engine "$A" --naptan "$W/in/naptan/naptan.sqlite" --ipn "$W/in/ons/IPN_GB_2024.csv"
           cp "$W/sel/select.json" "$W/out/"
           for f in runs.json outcomes.json gate.json print.json; do [ -f "$W/build/$f" ] && cp "$W/build/$f" "$W/out/"; done
           [ -d "$W/build/logs" ] && tar -czf "$W/out/logs.tgz" -C "$W/build" logs
@@ -421,6 +424,14 @@ jobs:
           path: ~/w/sheets
           merge-multiple: true
 
+      # Plan C10: neighbouring places whose sheets would be the same print one, the keeper's. A merged
+      # town's new sheets are taken out of the folder here, so they are never uploaded; publish.py
+      # reaches the same groups from the same inputs and records them.
+      - name: Leave out the sheets of near-copies
+        run: |
+          python -I busmaps/pipeline/near_copies.py --state busmaps/state --records "$HOME/w/records" \
+            --towns "busmaps/$TOWNS_CSV" --sheets "$HOME/w/sheets"
+
       # Plan C12. Only this step names the store's secrets. Each published town's PDFs, previews and
       # landmarks.json go to <bucket>/<slug>/ under fixed names and are read back; uploaded.json lists
       # the towns that are live, and only those move in state/. With no secrets or variables yet, or
@@ -452,7 +463,7 @@ jobs:
           D=(); [ "$DRY_RUN" = true ] && D=(--dry-run)
           python -I busmaps/pipeline/publish.py --state busmaps/state --records "$HOME/w/records" \
             --plan "$HOME/w/plan/plan.json" --held "$HOME/w/held.json" --run-url "$RUN_URL" \
-            --uploaded busmaps/uploaded.json "${D[@]}"
+            --uploaded busmaps/uploaded.json --towns "busmaps/$TOWNS_CSV" "${D[@]}"
 
       - name: Commit state/ to main
         if: always() && env.DRY_RUN != 'true' && hashFiles('busmaps/commit-message.txt') != ''

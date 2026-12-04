@@ -19,6 +19,9 @@ WHERE EACH THING COMES FROM.
     review O-05). A suppressed town's page shows no sheets and says they are withdrawn while a
     reported mistake is checked, from the first build after the file names it, whatever
     published-outcomes.json still says; a site-only dispatch makes that build at once.
+  * Near-copies (plan C10, pipeline/near_copies.py): a town whose state carries `nearCopy` shows
+    its keeper's sheets, dated line and services, with one sentence saying why, as long as the
+    keeper has sheets; the keeper's page names the places its maps also serve.
   * The dated line: fingerprints.json's `published.drawnOn`, the date the published sheets were
     drawn, which is the date their own footer prints; `checkedAt` is the last run that looked.
   * The address: `public_page()` from the engine's draft_town.py, IMPORTED and never copied, so
@@ -372,13 +375,22 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
     sizes = sizes or {}
     st, pub = t["state"], t["state"].get("published") or {}
     crumb = crumb_html(t, up)
+    keeper = t.get("keeper")
+    sb = bare(keeper["name"]) if keeper else b         # the sheets carry their keeper's name (C10)
+    copy = (f'<p class="note">The buses of {E(b)} are the same as {E(sb)}&rsquo;s, and {E(sb)}&rsquo;s map covers '
+            f'much of the same ground, so these are <a href="{up}{keeper["slug"]}/">{E(sb)}&rsquo;s maps</a>.</p>'
+            if keeper else "")
+    if t.get("serves"):
+        also = [f'<a href="{up}{x["slug"]}/">{E(bare(x["name"]))}</a>' for x in sorted(t["serves"], key=lambda x: x["name"])]
+        copy = (f'<p>These maps also serve {", ".join(also[:-1]) + " and " + also[-1] if len(also) > 1 else also[0]}, '
+                f'whose buses are the same.</p>')
     drawn_iso = pub.get("drawnOn") or st.get("builtAt")
     drawn = long_date(drawn_iso)
     checked = st.get("checkedAt")
     seen = (f'<p>The bus data was last checked on {long_date(checked)}. '
             f'When it changes, the maps are redrawn.</p>') if checked and checked != (pub.get("drawnOn") or "") else ""
     held = ""
-    if st.get("decision") == "hold":
+    if st.get("decision") == "hold" and not keeper:
         because = ("its printed copy did not match the map drawn" if (st.get("why") or "").startswith("the PDF check")
                    else f'it differs a lot from these ({E(st.get("why") or "")})')
         held = (f'<p class="note">A newer rebuild of these maps, from {long_date(st.get("builtAt"))}, is waiting to be '
@@ -389,7 +401,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
     figs = ""
     v = "?" + urllib.parse.urlencode({"v": drawn_iso or ""})
     for side, cap in SHEETS:
-        cap = cap.format(name=b)
+        cap = cap.format(name=sb)
         jpg = files.get(f"{side}.jpg") + v
         phone = files.get(f"{side}-1200.jpg")
         pdf = files.get(f"{side}.pdf")
@@ -418,6 +430,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
 <h1>Bus maps for {E(b)}</h1>
 <p class="warn">Drawn by a computer on {drawn}, not checked by a person. Check times with the operator before you travel.</p>
 {held}
+{copy}
 <div class="maps"><div class="sheets">{figs}</div>
 {f'<section class="svc">{services_html(b, svcs)}</section>' if svcs else ""}</div>
 <p class="missing">Not shown: school, community and pre-booked buses missing from the open data. <a href="{E(bustimes(name))}">bustimes.org</a> may list them.</p>
@@ -437,7 +450,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
             + (f" {len(svcs)} bus service{'s' if len(svcs) != 1 else ''}: "
                + ", ".join(s["route"] for s in svcs[:12]) + ("…" if len(svcs) > 12 else "") + "." if svcs else ""))
     img = urllib.parse.urljoin(here, files["internal.jpg"] + v)
-    dist = [{"@type": "DataDownload", "name": f"{cap.format(name=b)}, A4 PDF", "encodingFormat": "application/pdf",
+    dist = [{"@type": "DataDownload", "name": f"{cap.format(name=sb)}, A4 PDF", "encodingFormat": "application/pdf",
              "contentUrl": urllib.parse.urljoin(here, files[f"{side}.pdf"] + v)}
             for side, cap in SHEETS if files.get(f"{side}.pdf")]
     if svcs:
@@ -456,7 +469,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
               "isBasedOn": ["https://www.bus-data.dft.gov.uk/", "https://www.openstreetmap.org/"],
               "image": img, "distribution": dist}]
     return page(f"{name} bus maps | BusMaps.uk", body, 1, description=desc, path=t["slug"] + "/",
-                image=(img, 2400, 1697, f"Buses within {b}: an A4 bus map"), graph=graph)
+                image=(img, 2400, 1697, f"Buses within {sb}: an A4 bus map"), graph=graph)
 
 
 def town_crumbs(t):
@@ -892,6 +905,13 @@ def main(argv=None):
         towns.append({"name": name, "slug": slug, "state": st, "ltas": auth.ltas(district.get(name, "")),
                       "drawn": o.get("kind") == "S5" and name not in suppressed,
                       "at": town_point(fps[name], listed.get(name))})
+    # Near-copies (C10): a merged town takes its keeper's sheets, dated line and services.
+    by_name = {t["name"]: t for t in towns}
+    for t in towns:
+        k = by_name.get((t["state"].get("nearCopy") or {}).get("keeper"))
+        if k and k["drawn"] and t["name"] not in suppressed:
+            t.update(keeper=k, drawn=True, state=dict(t["state"], published=k["state"].get("published") or {}))
+            k.setdefault("serves", []).append(t)
     slugs = {}
     for t in towns:
         if t["slug"] in slugs:
@@ -909,14 +929,15 @@ def main(argv=None):
         lm = None
         if t["drawn"]:
             files, sizes = {}, {}
+            own = t.get("keeper") or t          # whose sheets they are: a near-copy's are its keeper's
             if a.sheets_url:
-                base = a.sheets_url.rstrip("/") + "/" + t["slug"] + "/"
+                base = a.sheets_url.rstrip("/") + "/" + own["slug"] + "/"
                 # What the upload read back (C18), else the C12 set every published town has.
                 sizes = (t["state"].get("published") or {}).get("files") or {}
                 files = {f: base + f for f in (sizes or ("internal.jpg", "external.jpg", "internal.pdf",
                                                          "external.pdf", "landmarks.json"))}
             else:
-                src = os.path.join(a.sheets or "", t["name"])
+                src = os.path.join(a.sheets or "", own["name"])
                 if not (a.sheets and os.path.exists(os.path.join(src, "internal.jpg"))
                         and os.path.exists(os.path.join(src, "external.jpg"))):
                     missing.append(t["name"])

@@ -8,6 +8,7 @@ The levers, in one place:
 |---|---|---|
 | The variable `PUBLISH_PAUSED` | Any text stops every upload and every site deploy of a build run, and says why. Runs still check towns and commit `state/`. | *Settings → Secrets and variables → Actions → Variables* |
 | `state/suppressed.json` | Takes one town's sheets down and keeps them down until its entry is deleted | This repository, edited and committed |
+| `state/keepers.json` | Chooses which of a group of near-copies keeps its sheet, the others' pages showing it | The same |
 | The dispatch input `site_only` | Rebuilds and deploys the pages from `state/` on `main`, building nothing; about two minutes | *Actions → Build the catalogue → Run workflow* |
 | The dispatch input `release` | Publishes a town the change gate held, by name, with a linked reason; only the logins in `RELEASERS` may | The same |
 | The dispatch input `accept_feed` | Builds on a bus feed that fell by more than a fifth, when the fall is real | The same |
@@ -34,6 +35,20 @@ The usual cause of a wrong map is wrong data. Bus routes and times are corrected
 ## Lift a suppression
 
 Delete the town's entry from `state/suppressed.json` and commit. The next build run rebuilds it (the reason `lifted`), and, with nothing published to compare with, publishes it as new if it draws. Its old files stay under `_withdrawn/<slug>/` in the store until someone deletes them in the Cloudflare dashboard.
+
+## Choose which near-copy keeps its sheet
+
+Two neighbouring places whose sheets draw exactly the same routes, over ground where at least half the stops of the place with fewer are the other's too, print one sheet, not two (plan C10, [`pipeline/near_copies.py`](pipeline/near_copies.py)). The one that keeps it is the **keeper**; the other's page shows the keeper's sheets and says why, and the keeper's page names it. The rule picks the keeper by a town built by hand first, then the most NaPTAN stops in the place's own locality, then the most stops within reach, then the name. It sometimes picks the less familiar name: Aiskew over Bedale, Bladon over Woodstock, Clayhanger over Brownhills, Knowsley over Huyton with Roby.
+
+To choose the keeper yourself, add the town to keep to [`state/keepers.json`](state/keepers.json), spelt exactly as in the town list, with why and since when, and commit it to `main`:
+
+```json
+{"Bedale": {"why": "the town people know; Aiskew is across the river", "since": "2026-12-08"}}
+```
+
+The named town keeps the sheet of any group it is in, but only once its own sheets are in the store. If it has been showing the other's sheets until now, it has none up, so the next build run leaves both pages as they are and rebuilds it (the reason `unmerged`); the run after that uploads its sheets, makes it the keeper, and the other page shows them. To have that happen in one run instead of two, run the workflow with **scope** set to the named town: `gh workflow run build.yml --repo PeterC66/busmaps -f scope="<keeper>"`, where `<keeper>` is the name as in the town list. Delete the entry to hand the choice back to the rule.
+
+**A Keeper held email.** When the rule would change the keeper of a group that already has one, for example because a place's stops changed, the run keeps the old keeper and opens an issue titled *Keeper held: &lt;town&gt; - the near-copy rule would now keep &lt;other&gt;*, labelled `held`, because the change would swap the sheet two pages show. Nothing is wrong meanwhile. Decide which you want and name it in `state/keepers.json` as above; the run after that closes the issue.
 
 ## A Rebuild held email
 

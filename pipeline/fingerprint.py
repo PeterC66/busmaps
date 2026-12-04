@@ -49,6 +49,8 @@ THE TRIGGERS, read for every town in the tile that is in the run's scope:
   force      the run was started with force
   released   a person released the town the gate held (the plan's `releases`, review O-01)
   lifted     the town was suppressed and no longer is (review O-05), so it is drawn again
+  unmerged   the town showed a near-copy's sheet and has left its group without a rebuild (plan C10,
+             publish.py marks it), so it is drawn again for sheets of its own
 
 A town the plan lists as `suppressed` (state/suppressed.json) has no reasons at all, whatever else
 holds: it is never rebuilt while a person has it suppressed.
@@ -152,6 +154,23 @@ def service_days(con, dates):
             if day in days:
                 out[sid].add(day)
     return out, last
+
+
+def reasons_of(prev, now, engine, today, age_days, feed_version):
+    """The triggers a town's own recorded state sets off (the town has been built before)."""
+    why = []
+    if prev.get("fingerprint") != now:
+        why.append("services")
+    if prev.get("builtEngine") != engine:
+        why.append("engine")
+    built = prev.get("builtAt")
+    if not built or (today - dt.date.fromisoformat(built)).days >= age_days:
+        why.append("age")
+    if prev.get("datedEnd") and prev.get("builtFeed") != feed_version:
+        why.append("datedEnd")
+    if prev.get("unmerged"):
+        why.append("unmerged")
+    return why
 
 
 def main(argv=None):
@@ -303,15 +322,7 @@ def main(argv=None):
         if prev is None:
             why.append("new")
         else:
-            if prev.get("fingerprint") != now:
-                why.append("services")
-            if prev.get("builtEngine") != a.engine:
-                why.append("engine")
-            built = prev.get("builtAt")
-            if not built or (today - dt.date.fromisoformat(built)).days >= a.age_days:
-                why.append("age")
-            if prev.get("datedEnd") and prev.get("builtFeed") != feed_version:
-                why.append("datedEnd")
+            why += reasons_of(prev, now, a.engine, today, a.age_days, feed_version)
         if name in asked:
             why.append("asked")
         if name in released:

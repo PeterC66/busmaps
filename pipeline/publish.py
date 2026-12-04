@@ -52,7 +52,7 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
 
     python -I publish.py --state <state folder> --records <records folder> --plan <plan.json>
            --held <held issues.json> --run-url <url> [--uploaded <uploaded.json>] [--dry-run]
-           [--repo <owner/name>]
+           [--repo <owner/name>] [--towns <town list>]
 
   <state folder>      state/ in a checkout of this repository; created if missing
   <records folder>    holds each tile job's artifact, a record.json at any depth
@@ -62,6 +62,8 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
   <uploaded.json>     upload_sheets.py's output; a missing file counts as a failed upload
   --dry-run          write the state and actions.json, touch no issue
   --repo              passed to gh; defaults to GITHUB_REPOSITORY
+  <town list>         towns/town-count_2026-11-27.csv, whose `built` column ranks the towns built by
+                      hand first as keepers (near_copies.py); without it none is
 
 It also writes actions.json (the issue actions, done or not) and commit-message.txt beside
 <state folder>, and, when
@@ -86,6 +88,21 @@ its sheets are moved out of the store by upload_sheets.py and its page says they
 town whose `suppressed` mark is no longer in the file was LIFTED: fingerprint.py rebuilds it, and
 the mark is dropped here once that rebuild is folded.
 
+NEAR-COPIES (plan C10, near_copies.py, which says the rule). Before the fold, the groups are
+worked out from the state as committed and every tile's record -- the same inputs, and so the same
+answer, as near_copies.py reached before the upload, which left each merged town's sheets out of
+it. A merged town is folded as built (its fingerprint and build recorded, so it is not rebuilt
+for nothing) but publishes nothing: it loses its own published outcome and `published` line and
+carries `nearCopy: {keeper, sharedStops, since}`, and the site shows the keeper's sheets on its
+page. A drawn town's state keeps what the rule compares, `drawnRoutes`, `reachStops` and
+`ownStops`, moved only with the sheets they describe. A town that leaves its group without being
+rebuilt in this run is marked `unmerged`, which fingerprint.py turns into a rebuild, so it gets
+its own sheets at the next run; the mark goes when that rebuild is folded. So is a merged town the
+rule would now make keeper but whose own sheets are not up (`ownSheetsNeeded`): it stays merged
+until its rebuild has put them up. A keeper change the
+rule would make is held (near_copies.py): the old keeper stands, and one issue titled "Keeper held:
+<town> - ..." with the label `held` says so, closed once no change is held for that town.
+
 THE FEED COUNTS (review O-03). The plan's `feedCounts`, which feed_check.py measured and accepted,
 become the baseline in last-run.json that the next run's feed is compared with; a plan without
 them keeps the previous baseline.
@@ -103,6 +120,8 @@ import subprocess
 import sys
 import math
 from collections import Counter
+
+import near_copies
 
 SOURCES = ("bus routes and times are corrected by the operator in the Bus Open Data Service, and places "
            "by anyone in OpenStreetMap (https://www.openstreetmap.org)")
@@ -154,6 +173,7 @@ def main(argv=None):
     ap.add_argument("--uploaded")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"))
+    ap.add_argument("--towns")
     a = ap.parse_args(argv)
     uploaded = None
     if a.uploaded:
@@ -187,6 +207,9 @@ def main(argv=None):
         inputs = inputs or meta.get("inputs")
         records.update(doc)
     missing = sorted(set(plan["tiles"]) - set(reported))
+    # Near-copies (C10): from the state as committed and the records, as near_copies.py before the upload.
+    into, keepers_held = near_copies.plan(fps, records, suppressed, near_copies.hand_built(a.towns),
+                                          near_copies.entries(os.path.join(a.state, "keepers.json")))
     extract = plan["osm"].get("extract") or ((inputs or {}).get("osm") or {}).get("osmBase") or "unknown"
 
     reasons, tally, results, not_live = Counter(), Counter(), {}, []
@@ -197,7 +220,7 @@ def main(argv=None):
             # never rebuilt while suppressed (fingerprint.py); a record from before is not folded
             rec = dict(rec, built=False)
         if (uploaded is not None and rec.get("built") and rec["gate"]["decision"] == "publish"
-                and name not in uploaded):
+                and name not in uploaded and name not in into):
             # New sheets drawn but not live: folded as unfinished, so the next run tries again.
             not_live.append(name)
             rec = dict(rec, built=False)
@@ -213,6 +236,14 @@ def main(argv=None):
                                        "builtAt", "builtFeed", "builtEngine", "datedEnd")})
         st.update(kind=o.get("kind"), decision=g["decision"], why=g.get("why"), reasons=rec["reasons"])
         st.pop("suppressed", None)   # a lifted town's rebuild is folded, so the lift is done
+        st.pop("unmerged", None)     # so is the rebuild of a town that left its near-copy group
+        if g["decision"] in ("publish", "unchanged") and o.get("kind") == "S5" and rec.get("reachStops"):
+            # what the near-copy rule compares, moved only with the sheets it describes (C10)
+            st.update(drawnRoutes=near_copies.drawn_routes(rec.get("services")), reachStops=rec["reachStops"],
+                      ownStops=rec.get("ownStops") or 0)
+        elif g["decision"] != "hold" and o.get("kind") != "S5":
+            for k in ("drawnRoutes", "reachStops", "ownStops"):
+                st.pop(k, None)
         if g.get("released") and g["decision"] != "hold":
             st["released"] = {"on": plan["today"], "why": g["released"], "run": a.run_url}
         tally[g["decision"]] += 1
@@ -241,6 +272,23 @@ def main(argv=None):
         elif g["decision"] != "hold" and o.get("kind") != "S5":
             st.pop("published", None)
         results[name] = rec
+
+    # Near-copies (C10): a merged town shows its keeper's sheets and publishes none of its own.
+    for name, st in sorted(fps.items()):
+        was = st.get("nearCopy")
+        if name in into:
+            v = into[name]
+            since = was["since"] if was and was.get("keeper") == v["keeper"] else plan["today"]
+            st["nearCopy"] = {"keeper": v["keeper"], "sharedStops": v["sharedStops"], "since": since}
+            st.pop("published", None)
+            st.pop("unmerged", None)
+            published.pop(name, None)
+            if v.get("ownSheetsNeeded"):
+                st["unmerged"] = plan["today"]      # it should keep the sheet: rebuilt for its own first
+        elif was:
+            del st["nearCopy"]
+            if name not in suppressed and (results.get(name) or {}).get("gate", {}).get("decision") != "publish":
+                st["unmerged"] = plan["today"]      # fingerprint.py rebuilds it for its own sheets
 
     # Suppressed by a person (O-05): no sheets, whatever any rebuild said.
     for name, entry in sorted(suppressed.items()):
@@ -282,6 +330,24 @@ def main(argv=None):
                                    "feed or a change to the build machine, not real changes; every held town keeps "
                                    "its published sheets. RUNBOOK.md, \"A mass hold\", says what to do.\n\n"
                                    + "\n".join(f"- {n}: {w}" for n, w in held_now)})
+    # A keeper change held for a person (C10): one issue per town that keeps its sheet meanwhile.
+    for h in keepers_held:
+        k = h["keeper"]
+        if not any((i.get("title") or "").startswith(f"Keeper held: {k} - ") for i in held_open):
+            actions.append({"do": "open", "label": "held",
+                            "title": f"Keeper held: {k} - the near-copy rule would now keep {h['wouldKeep']}",
+                            "body": f"{k} and {h['wouldKeep']} draw the same buses over much the same stops, so they "
+                                    f"share one sheet (plan C10). {k} has kept it so far, and the rule would now keep "
+                                    f"{h['wouldKeep']}'s instead, which would swap the sheet both pages show. So {k} "
+                                    "keeps it until a person decides: name the town to keep in state/keepers.json "
+                                    "(RUNBOOK.md, \"Choose which near-copy keeps its sheet\").\n\n"
+                                    f"Run: {a.run_url}"})
+    for i in held_open:
+        t = i.get("title") or ""
+        if t.startswith("Keeper held: ") and t.split(" - ", 1)[0][len("Keeper held: "):] not in {
+                h["keeper"] for h in keepers_held}:
+            actions.append({"do": "close", "number": i["number"],
+                            "body": f"No keeper change is held for this town any more.\n\nRun: {a.run_url}"})
     for r in plan.get("requests", []):
         if r["town"] is None:
             actions.append({"do": "close", "number": r["number"],
@@ -334,6 +400,8 @@ def main(argv=None):
             "released": {n: r["gate"]["released"] for n, r in sorted(results.items())
                          if r["gate"].get("released") and r["gate"]["decision"] != "hold"},
             "suppressed": sorted(suppressed),
+            "nearCopies": {n: v["keeper"] for n, v in sorted(into.items())},
+            "keepersHeld": keepers_held,
             "feedCounts": plan.get("feedCounts") or old_last.get("feedCounts"),
             "feedCheck": plan.get("feedCheck")}
     dump_json(last, os.path.join(a.state, "last-run.json"))
@@ -361,6 +429,9 @@ def main(argv=None):
                      + (f"; {len(deferred)} deferred to the next run by the upload's deadline" if deferred else ""))
     if mass:
         lines.append(f"- MASS HOLD: {tally['hold']} towns held, one issue opened for them all")
+    if into:
+        lines.append(f"- near-copies: {len(into)} towns shown on a neighbour's sheet"
+                     + (f"; keeper changes held: {', '.join(h['keeper'] for h in keepers_held)}" if keepers_held else ""))
     if suppressed:
         lines.append(f"- suppressed by a person, so not published: {', '.join(sorted(suppressed))}")
     print("\n".join(lines))
