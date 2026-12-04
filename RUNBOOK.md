@@ -35,6 +35,26 @@ The usual cause of a wrong map is wrong data. Bus routes and times are corrected
 
 Delete the town's entry from `state/suppressed.json` and commit. The next build run rebuilds it (the reason `lifted`), and, with nothing published to compare with, publishes it as new if it draws. Its old files stay under `_withdrawn/<slug>/` in the store until someone deletes them in the Cloudflare dashboard.
 
+## A Rebuild held email
+
+GitHub emails you when a build run opens an issue titled *Rebuild held: &lt;town&gt; - &lt;reason&gt;*, labelled `held`. Whatever the reason, the town's published sheets stay up, so nothing is urgent, and the only part that is a person's alone is a release. Read the reason after the town's name:
+
+| The reason says | What it usually is | What to do |
+|---|---|---|
+| `not drawn, refused by the colour register: <n> lines to draw and 12 colours in the palette` | More lines than the palette's twelve colours. A sheet never repeats a colour (decided 3 December 2026), so the town is held by design | Nothing. It stays held until the engine can draw it, and the issue is its record. A release does not help, because nothing was drawn |
+| `routes fell from <n> to <m> (lost ...)` | A partial bus feed, or services really withdrawn | Check the lost routes with the operator or Traveline. If the loss is real, release the town (next section) with that link. If not, do nothing: the next rebuild that passes the gate replaces it and closes the issue |
+| `newly stops RED`, `not drawn, refused by` any other check, `not drawn, the build failed`, or `no longer drawn (...)` | A fault in the data or the engine, not a change in the buses | Ask a Claude session to diagnose it, with the prompt below |
+| `colours changed without an edit to the colour register` | An engine fault, unless you meant to recolour | If you meant it, edit `state/colours.json` and commit; otherwise ask a session |
+| `the PDF check failed` | The build machine changed (Chrome or its fonts) | Ask a session |
+
+A *Mass hold* issue is one issue for many towns: see [A mass hold](#a-mass-hold). Issues opened before 5 December 2026 give a refusal as `no longer drawn (<check>)` and print the check beside the routes, as though it were one; Huntingdon's `no longer drawn (colours)`, issue 1, is the first row of the table.
+
+The prompt for a session, where `<issue URL>` is the issue's address, from the email's *view it on GitHub* link:
+
+```
+A busmaps "Rebuild held" issue arrived: <issue URL>. Read the run it links, download the tile artifact holding the town's log, find why the build stopped, and say whether it is a feed problem, an engine fault or a real change, and what I need to do. Change nothing until I say.
+```
+
 ## Release a held town
 
 The change gate holds a rebuild that loses more than half its routes, stops drawing, or recolours a route; its issue, labelled `held`, says which. A broken or partial feed looks exactly like a real withdrawal, so a person decides. **Only the logins in `RELEASERS` in `build.yml` may release** (Peter alone, decided on 4 December 2026), and **the reason must link the evidence** that the change is real: an operator's notice, Traveline, a council page.
