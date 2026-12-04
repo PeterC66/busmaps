@@ -24,12 +24,20 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
           in <build root>/print/<town>/, and landmarks.json (plan C12). Never a 300 dpi JPG.
           A drawn town's record also carries `services`, its sheet's Services panel as data,
           read from the routes.json its S4 folder drew from (plan C18; services_of says how).
+          It also carries what the near-copy rule compares (plan C10, near_copies.py):
+          `reachStops`, the ids of the feed's stops within 1.2 km of the centre the build drew
+          round, read from the tile's slice of the feed (--db), and `ownStops`, the active NaPTAN
+          stops in the place's own locality, which the centre check already counted
+          (runs.json's centre, `nameCentre.stops`); for a name "X and Y" or "X with Y" that no
+          locality carries whole, its parts' localities are counted with the engine's
+          centre_check.py and added together, when --engine, --naptan and --ipn are given.
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
     python -I tile_record.py rehash --root <build root> --outcomes <outcomes.json>
     python -I tile_record.py pack --select <select.json> --root <build root> --tile <tile name>
-           --out <folder> --sheets <folder>
+           --out <folder> --sheets <folder> [--db <slice bus.sqlite>]
+           [--engine <engine assets> --naptan <naptan.sqlite> --ipn <IPN csv>]
 
   <build root>    sample_build.py run's --root (Areas/, logs/, runs.json); for pack it may not
                   exist, when the tile had nothing to rebuild
@@ -37,6 +45,10 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
   <select.json>   fingerprint.py's output for the tile
   <tile name>     e.g. tile-06
   --out           receives record.json; --sheets receives one folder per published town
+  <slice bus.sqlite>  the tile's slice of the feed (region_feed_build.py); without it no town
+                  records reachStops, so none takes part in the near-copy rule
+  <engine assets>, <naptan.sqlite>, <IPN csv>  the engine folder and the register and index the
+                  build used, for the parts of an "X and Y" name only
 
 Exit 0 written, 1 failed, 2 bad arguments.
 """
@@ -46,7 +58,9 @@ import hashlib
 import json
 import os
 import re
+import math
 import shutil
+import sqlite3
 import sys
 
 # The engine's own masks (sample_build.py DATE_STAMPS at engine f1721c6), and engine 1.0.1's line.
@@ -60,6 +74,7 @@ DATE_STAMPS = [
 # print_sheets.py made and checked. landmarks.json comes from the S4 folder beside them.
 PUBLISHED = ("internal.pdf", "external.pdf", "internal.jpg", "external.jpg")
 PHONE = ("internal-1200.jpg", "external-1200.jpg")   # the 1200-pixel previews a phone loads (C18)
+REACH_KM = 1.2      # the engine's serve reach, 3/4 of the 1.6 km drafting radius (near_copies.py)
 LOST_DATED = re.compile(r"^\s*LOST (\S+) \(([^)]*)\): .*?; ends (\d{8}), inside 28 days", re.M)
 
 
@@ -139,6 +154,53 @@ def services_of(s4):
     return out
 
 
+def read_stops(db):
+    """[(stop id, lat, lon)] from a slice's stops table; None without a database."""
+    if not db or not os.path.exists(db):
+        return None
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        out = []
+        for sid, la, lo in con.execute("SELECT stop_id, stop_lat, stop_lon FROM stops"):
+            try:
+                out.append((sid, float(la), float(lo)))
+            except (TypeError, ValueError):
+                pass                    # a stop with no position is within reach of nothing
+        return out
+    finally:
+        con.close()
+
+
+def reach_stops(stops, centre):
+    """The ids of the stops within REACH_KM of the centre, sorted."""
+    la, lo = centre
+    dla, dlo = REACH_KM / 111.0 * 1.01, REACH_KM / (111.32 * math.cos(math.radians(la))) * 1.01
+    out = []
+    for sid, sla, slo in stops:
+        if abs(sla - la) <= dla and abs(slo - lo) <= dlo:
+            p1, p2 = math.radians(la), math.radians(sla)
+            h = (math.sin((p2 - p1) / 2) ** 2
+                 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(slo - lo) / 2) ** 2)
+            if 2 * 6371.0 * math.asin(math.sqrt(h)) <= REACH_KM:
+                out.append(sid)
+    return sorted(set(out))
+
+
+def own_stops(name, centre_rec, centre, a):
+    """Active NaPTAN stops in the place's own locality, as the near-copy rule ranks keepers."""
+    n = ((centre_rec or {}).get("nameCentre") or {}).get("stops") or 0
+    parts = re.split(r" and | with ", name)
+    if n or len(parts) < 2 or not (getattr(a, "engine", None) and getattr(a, "naptan", None)):
+        return n
+    sys.path.insert(0, os.path.abspath(a.engine))
+    try:
+        import centre_check
+    finally:
+        sys.path.pop(0)
+    return sum((centre_check.resolve(a.naptan, part, centre[0], centre[1], ipn_path=getattr(a, "ipn", None))
+                .get("nameCentre") or {}).get("stops", 0) for part in parts)
+
+
 def sheet_hashes(root, town):
     d = newest_s4(root, town)
     out = {}
@@ -179,6 +241,7 @@ def cmd_pack(a):
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(a.sheets, exist_ok=True)
     towns, published = {}, 0
+    stops = read_stops(getattr(a, "db", None))
     for name, s in sel.items():
         if name.startswith("_"):
             continue
@@ -209,6 +272,10 @@ def cmd_pack(a):
                 svc = services_of(s4) if o.get("kind") == "S5" else None
                 if svc is not None:
                     rec["services"] = svc
+                # What the near-copy rule compares (C10), for a drawn town on a known centre.
+                if o.get("kind") == "S5" and stops is not None and rec["centre"]:
+                    rec["reachStops"] = reach_stops(stops, rec["centre"])
+                    rec["ownStops"] = own_stops(town_name(name), (r or {}).get("centre"), rec["centre"], a)
                 if g.get("decision") == "publish":
                     # What is published (C12): print_sheets.py's checked PDFs and 2400-pixel
                     # previews, never the 300 dpi JPGs, which stay in the build.
@@ -248,6 +315,10 @@ def main(argv=None):
     p.add_argument("--tile", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--sheets", required=True)
+    p.add_argument("--db")
+    p.add_argument("--engine")
+    p.add_argument("--naptan")
+    p.add_argument("--ipn")
     a = ap.parse_args(argv)
     return {"rehash": cmd_rehash, "pack": cmd_pack}[a.cmd](a)
 
