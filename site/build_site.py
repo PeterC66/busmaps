@@ -100,6 +100,14 @@ ATTRIBUTION = ("BusMaps.uk. Bus data from the Bus Open Data Service and NaPTAN, 
 HEX = re.compile(r"^#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?$")
 SHEETS = (("internal", "Buses within {name}"), ("external", "Buses from {name} to nearby places"))
 OSM_GUIDE = "https://wiki.openstreetmap.org/wiki/Beginners%27_guide"
+# Cloudflare Web Analytics, cookieless (agreed by Peter 4 December 2026, review L-04). --analytics-token
+# sets it: the workflow passes the repository variable CF_ANALYTICS_TOKEN, and while that is empty no
+# page carries the beacon and the privacy page says nothing is counted. The token is public by design
+# (it is in every page's source), and Cloudflare issues one per hostname, so it changes with SITE_URL.
+ANALYTICS = ""
+TOKEN = re.compile(r"^[0-9A-Za-z]{16,64}$")
+# The privacy page's date: change it whenever privacy_page() says something new.
+PRIVACY_CHANGED = "2026-12-04"
 
 # Why a town has no map, in words for the public, by classify's kind (sample_build.py).
 NOT_DRAWN = {
@@ -250,11 +258,19 @@ def page(title, body, depth, description="", path=None, image=None, graph=None, 
 <main>
 {body}
 </main>
-<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and NaPTAN, and place names from the ONS, under the <a href="{OGL}">Open Government Licence v3.0</a>. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ODbL. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a></footer>
-</div>
+<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and NaPTAN, and place names from the ONS, under the <a href="{OGL}">Open Government Licence v3.0</a>. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ODbL. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a></footer>
+</div>{beacon()}
 </body>
 </html>
 """
+
+
+def beacon():
+    """Cloudflare Web Analytics' snippet, word for word as its dashboard gives it, when a token is set."""
+    if not ANALYTICS:
+        return ""
+    return ("\n<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+            f"data-cf-beacon='{{\"token\": \"{ANALYTICS}\"}}'></script><!-- End Cloudflare Web Analytics -->")
 
 
 def issue_url(repo, template, title, **fields):
@@ -647,6 +663,40 @@ def about_page(last):
                 graph=[breadcrumbs([("England", SITE), ("About", absolute("about/"))])])
 
 
+def privacy_page(repo):
+    """/privacy/ (review L-04). Each paragraph says only what this build does: the counting paragraph
+    follows --analytics-token, and the search paragraph appears once the site is at its own address,
+    because on github.io every page is noindex and Search Console has nothing to report. The feedback
+    form adds its own section when it opens (plan item 6)."""
+    if ANALYTICS:
+        counting = """<h2 id="counting">Counting visits</h2>
+<p>To know which towns' maps are used, and so what to improve, these pages use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>. It sets no cookies, stores nothing on your device and does not follow you from site to site. When a page loads, a small script from Cloudflare sends it the page's address, the page you came from, the kind of browser and device you are using and how long the page took to load. Cloudflare works out your country from your internet address.</p>
+<p>I see only totals: visits to each page, and the countries, browsers and sites they came from. Nothing in them identifies you to me. The law calls the basis for this "legitimate interests". If you would rather not be counted, block <code>static.cloudflareinsights.com</code> with a content blocker, and the site works just the same.</p>"""
+    else:
+        counting = """<h2 id="counting">Counting visits</h2>
+<p>Nothing on these pages counts visitors or follows what you do.</p>"""
+    search = "" if temporary_host() else """
+<h2 id="search">Google Search</h2>
+<p>I use <a href="https://search.google.com/search-console/about">Google Search Console</a> to see how often busmaps.uk's pages appear in Google's results, for which searches, and how often people click them, all as totals. It is set up through the domain's own records, so nothing on these pages sends Google anything. What Google keeps about your searching is covered by <a href="https://policies.google.com/privacy">Google's privacy policy</a>."""
+    body = f"""<h1>Privacy</h1>
+<p class="lead">This site sets no cookies, keeps nothing on your device and asks you for nothing. This page says what does reach someone when you use it, and why.</p>
+<h2 id="who">Who is responsible</h2>
+<p>BusMaps.uk is run by me, Peter Cooper, as a volunteer. Under UK data protection law I am responsible for the personal information the site uses. You can reach me at <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
+<h2 id="hosts">The services that send you the pages</h2>
+<p>The pages come from <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>, and the maps' PDFs and pictures from <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>. Like any web server, each receives your internet address and what your browser says about itself whenever you load a page or a map, and keeps it in its own records to run and protect its service. I do not see those records.</p>
+{counting}{search}
+<h2 id="near">Towns near me</h2>
+<p>The home page's <em>Towns near me</em> button asks your browser where you are, and only if you press it. Your location is used inside the page to find the nearest towns, and is not sent anywhere or kept.</p>
+<h2 id="reports">Reporting a mistake</h2>
+<p>The <em>Report a mistake</em> and <em>Rebuild this map</em> buttons open an issue on <a href="https://github.com/{E(repo)}">GitHub</a>, which needs a GitHub account and can be read by anyone. Please put nothing personal in it. To tell me something privately, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>: I use what you send only to answer you and to put the map right.</p>
+<h2 id="rights">Your rights</h2>
+<p>You can ask me what I hold about you, and ask me to correct it or delete it, and you can object to being counted. Email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>. If you are not happy with my answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
+<p class="nomap">Last changed {E(long_date(PRIVACY_CHANGED))}.</p>"""
+    return page("Privacy | BusMaps.uk", body, 1, path="privacy/",
+                description="What reaches anyone when you use BusMaps.uk: no cookies, the hosts' records, counting visits, and your rights.",
+                graph=[breadcrumbs([("England", SITE), ("Privacy", absolute("privacy/"))])])
+
+
 def not_found_page():
     """404.html, which GitHub Pages serves for any missing address at any depth, so every link in it
     is absolute (up=SITE) and it asks not to be indexed."""
@@ -660,7 +710,7 @@ def sitemap(towns, last):
     """sitemap.xml: every page, dated by what it shows (a town by its drawn date, a town without
     maps by its last check), never by the clock."""
     today = last.get("today")
-    rows = [("", today), ("towns/", today), ("directory/", None), ("about/", None)]
+    rows = [("", today), ("towns/", today), ("directory/", None), ("about/", None), ("privacy/", PRIVACY_CHANGED)]
     for t in towns:
         st = t["state"]
         rows.append((t["slug"] + "/", ((st.get("published") or {}).get("drawnOn") if t["drawn"]
@@ -733,7 +783,7 @@ def write(path, text):
 
 
 def main(argv=None):
-    global SITE
+    global SITE, ANALYTICS
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--state", required=True)
     ap.add_argument("--towns", required=True)
@@ -745,11 +795,16 @@ def main(argv=None):
     ap.add_argument("--repo", default="PeterC66/busmaps")
     ap.add_argument("--data", default=os.path.join(HERE, "data"))
     ap.add_argument("--site-url", default=SITE)
+    ap.add_argument("--analytics-token", default="")
     a = ap.parse_args(argv)
     if not re.match(r"^https?://[^/]+(/.*)?$", a.site_url):
         print(f"--site-url {a.site_url!r} is not an http(s) address", file=sys.stderr)
         return 2
     SITE = a.site_url.rstrip("/") + "/"
+    if a.analytics_token and not TOKEN.match(a.analytics_token):
+        print(f"--analytics-token {a.analytics_token!r} is not a Cloudflare Web Analytics token", file=sys.stderr)
+        return 2
+    ANALYTICS = a.analytics_token
     fps = (load_json(os.path.join(a.state, "fingerprints.json")) or {}).get("towns")
     if fps is None:
         print(f"--state {a.state!r} has no fingerprints.json", file=sys.stderr)
@@ -829,6 +884,7 @@ def main(argv=None):
     write(os.path.join(a.out, "towns", "index.html"), az_page(towns))
     write(os.path.join(a.out, "directory", "index.html"), directory_page(auth, towns))
     write(os.path.join(a.out, "about", "index.html"), about_page(last))
+    write(os.path.join(a.out, "privacy", "index.html"), privacy_page(a.repo))
     # For search engines and agents (plan C18). robots.txt is read only at a host's root, so it
     # works once the site is at busmaps.uk; under github.io/busmaps/ it is ignored, harmlessly, and
     # every page carries noindex instead (temporary_host(), review M-01).

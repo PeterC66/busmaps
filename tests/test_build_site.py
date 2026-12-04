@@ -37,10 +37,16 @@ OSM_STATEMENT = "© OpenStreetMap contributors, under the Open Database Licence.
 TOWN_PAGES = ("beaconsfield/index.html", "chatteris/index.html", "leyburn/index.html", "wootton-bedford/index.html")
 
 
-def build(out, site_url):
+TOKEN = "0123456789abcdef0123456789abcdef"
+BEACON = "static.cloudflareinsights.com/beacon.min.js"
+
+
+def build(out, site_url, token=None):
     argv = ["--state", os.path.join(FIX, "state"), "--towns", os.path.join(FIX, "towns.csv"),
             "--engine", os.path.join(FIX, "engine"), "--out", out,
             "--sheets-url", "https://sheets.example.invalid/", "--site-url", site_url]
+    if token is not None:
+        argv += ["--analytics-token", token]
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         return build_site.main(argv)
 
@@ -76,17 +82,19 @@ class BuildSite(unittest.TestCase):
         cls.gh = os.path.join(cls.tmp.name, "github-io")
         cls.gh2 = os.path.join(cls.tmp.name, "github-io-again")
         cls.uk = os.path.join(cls.tmp.name, "busmaps-uk")
-        cls.rc = [build(cls.gh, GITHUB_IO), build(cls.gh2, GITHUB_IO), build(cls.uk, BUSMAPS)]
+        cls.cf = os.path.join(cls.tmp.name, "busmaps-uk-counted")
+        cls.rc = [build(cls.gh, GITHUB_IO), build(cls.gh2, GITHUB_IO), build(cls.uk, BUSMAPS),
+                  build(cls.cf, BUSMAPS, TOKEN)]
 
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
     def test_builds_exit_zero_with_every_town_page(self):
-        self.assertEqual(self.rc, [0, 0, 0])
-        for out in (self.gh, self.uk):
+        self.assertEqual(self.rc, [0, 0, 0, 0])
+        for out in (self.gh, self.uk, self.cf):
             got = pages(out)
-            for p in TOWN_PAGES + ("index.html", "404.html", "about/index.html"):
+            for p in TOWN_PAGES + ("index.html", "404.html", "about/index.html", "privacy/index.html"):
                 self.assertIn(p, got)
 
     def test_github_io_every_page_is_noindex(self):
@@ -154,6 +162,42 @@ class BuildSite(unittest.TestCase):
         a, b = files(self.gh), files(self.gh2)
         self.assertEqual(sorted(a), sorted(b))
         self.assertEqual([p for p in a if a[p] != b[p]], [])
+
+
+    # Review L-04 and Peter's decision of 4 December 2026: cookieless Cloudflare Web Analytics, off
+    # until the token is set, and a privacy page that says only what the build switched on.
+    def test_no_token_no_beacon_and_privacy_says_nothing_is_counted(self):
+        got = pages(self.uk)
+        self.assertEqual(sorted(p for p, t in got.items() if BEACON in t), [])
+        self.assertIn("Nothing on these pages counts visitors", plain(got["privacy/index.html"]))
+
+    def test_token_puts_the_beacon_on_every_page_once(self):
+        got = pages(self.cf)
+        self.assertEqual(sorted(p for p, t in got.items() if t.count(BEACON) != 1), [])
+        self.assertEqual(sorted(p for p, t in got.items() if TOKEN not in t), [])
+        text = plain(got["privacy/index.html"])
+        self.assertIn("Cloudflare Web Analytics", text)
+        self.assertIn("sets no cookies", text)
+        self.assertNotIn("Nothing on these pages counts visitors", text)
+
+    def test_every_page_links_the_privacy_page(self):
+        for out in (self.gh, self.cf):
+            got = pages(out)
+            self.assertEqual(sorted(p for p, t in got.items() if "privacy/index.html" not in t), [])
+
+    def test_search_console_only_once_the_site_is_at_its_own_address(self):
+        self.assertNotIn("Search Console", pages(self.gh)["privacy/index.html"])
+        self.assertIn("Search Console", pages(self.uk)["privacy/index.html"])
+        self.assertIn("privacy/", files(self.uk)["sitemap.xml"].decode("utf-8"))
+
+    def test_privacy_names_the_controller_rights_and_the_ico(self):
+        text = plain(pages(self.uk)["privacy/index.html"])
+        for want in ("Peter Cooper", "info@busmaps.uk", "Information Commissioner", "Towns near me", "can be read by anyone"):
+            self.assertIn(want, text)
+
+    def test_a_malformed_token_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(build(os.path.join(d, "out"), BUSMAPS, "x\"><script>"), 2)
 
 
 if __name__ == "__main__":

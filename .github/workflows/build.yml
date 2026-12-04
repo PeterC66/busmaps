@@ -527,16 +527,19 @@ jobs:
 
       # SITE_URL (plan C18) is the address the pages are served at, for canonical links, the sitemap and
       # the 404 page. Unset, it is this repository's Pages address; set it to https://busmaps.uk/ when
-      # the domain moves (stage E).
+      # the domain moves (stage E). CF_ANALYTICS_TOKEN is Cloudflare Web Analytics' token for that
+      # address (cookieless, agreed by Peter 4 December 2026, review L-04); empty, no page is counted.
+      # Cloudflare issues one per hostname, so it changes when SITE_URL does.
       - name: Build the pages
         env:
           SHEETS_URL: ${{ vars.SHEETS_URL }}
           SITE_URL: ${{ vars.SITE_URL }}
+          CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
         run: |
           [ -f busmaps/state/fingerprints.json ] || { echo "no state/ on main yet, so no pages to build"; exit 1; }
           SITE_URL="${SITE_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
           python -I busmaps/site/build_site.py --state busmaps/state --towns "busmaps/$TOWNS_CSV" \
-            --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL" --site-url "$SITE_URL"
+            --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL" --site-url "$SITE_URL"             --analytics-token "$CF_ANALYTICS_TOKEN"
           du -sh site-out; find site-out -type f | wc -l
 
       - uses: actions/upload-pages-artifact@v5
