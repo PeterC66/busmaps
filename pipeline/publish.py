@@ -15,7 +15,9 @@ THE STATE, in <state folder>:
                            inside 28 days, and the latest changeComing and checkedAt; and
                            `published`, the date the published sheets were drawn and their feed
                            and engine, which only a `publish` decision moves (the town page's
-                           dated line, site/build_site.py)
+                           dated line, site/build_site.py), and since C18 `services`, the sheet's
+                           Services panel as data (tile_record.py services_of), which an
+                           `unchanged` rebuild also fills in where it is missing
   published-outcomes.json  per town, the outcome now published (sample_build.py classify's shape,
                            sheet hashes as tile_record.py rehash makes them): what the next run's
                            gate compares with. A held town keeps its old outcome, because its old
@@ -183,6 +185,18 @@ def main(argv=None):
         if g["decision"] == "publish":
             st["published"] = {"drawnOn": rec.get("drawnOn") or rec["builtAt"], "feed": rec["builtFeed"],
                                "engine": rec["builtEngine"]}
+            # The sheets' Services panel as data (C18), moved only with the sheets it describes.
+            if rec.get("services") is not None:
+                st["published"]["services"] = rec["services"]
+            # Which files are in the store, with their bytes (C18), so the page offers the phone's
+            # 1200-pixel image only where it was uploaded and states each PDF's size; without
+            # --uploaded nothing is known, and none is offered.
+            if uploaded is not None and name in uploaded:
+                st["published"]["files"] = dict(sorted((uploaded[name].get("files") or {}).items()))
+        elif (g["decision"] == "unchanged" and st.get("published") and rec.get("services") is not None
+              and "services" not in st["published"]):
+            # sheets published before C18 carry no services; an unchanged rebuild drew the same panel
+            st["published"]["services"] = rec["services"]
         elif g["decision"] != "hold" and o.get("kind") != "S5":
             st.pop("published", None)
         results[name] = rec

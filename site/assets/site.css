@@ -1,67 +1,97 @@
-/* BusMaps.uk public site (plan C11). Layout from the town-page mock Peter agreed on 1-2 December
-   2026; colours from buses-data's BusMapsUK/brand/logo/colours.json (green #24594A, ink #1E2925,
-   muted #5C6B64), on white. Atkinson Hyperlegible is served from here (SIL OFL, fonts/OFL.txt). */
-@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-:root { --bg: #ffffff; --fg: #1e2925; --muted: #5c6b64; --line: #d9e1dd; --brand: #24594a; --on-brand: #ffffff;
-  --tint: #edf3f0; --note: #fff4dc; --note-fg: #6b4700; color-scheme: light;
+/* BusMaps.uk public site (plan C11; design pass C18, 3 December 2026). Colours from buses-data's
+   BusMapsUK/brand/logo/colours.json: green #24594A, ink #1E2925, muted #5C6B64, marigold #E8A33D (an
+   accent only: never text on a light ground, 2.0:1), paper #FAF6EE. The page is paper and each sheet
+   sits on it in white, as a printed leaflet would. Atkinson Hyperlegible is served from here as WOFF
+   cut by make_fonts.py (SIL OFL, fonts/OFL.txt); its slashed zero is kept on purpose (make_fonts.py). */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+:root { --bg: #faf6ee; --sheet: #ffffff; --fg: #1e2925; --muted: #5c6b64; --line: #dfd8c9; --brand: #24594a; --on-brand: #ffffff;
+  --accent: #e8a33d; --tint: #eef0e8; --note: #fbecc9; --note-fg: #6b4700; color-scheme: light;
   --font: "Atkinson Hyperlegible", system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #121815; --fg: #e4ece8; --muted: #a3b3ab; --line: #2b3732; --brand: #7cc4a4; --on-brand: #0d1411;
+  :root { --bg: #121815; --sheet: #ffffff; --fg: #e4ece8; --muted: #a3b3ab; --line: #2b3732; --brand: #7cc4a4; --on-brand: #0d1411;
     --tint: #1a2420; --note: #2c2414; --note-fg: #f2c46b; color-scheme: dark; }
   .logo .light { display: none; } .logo .dark { display: inline; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.5; }
+::selection { background: var(--accent); color: #1e2925; }
+a { color: var(--brand); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
-header.site { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 16px; border-bottom: 1px solid var(--line); }
+header.site { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 16px 14px; border-bottom: 3px solid var(--accent); }
 .logo img { height: 40px; width: auto; display: block; }
 .logo .dark { display: none; }
 nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 16px; }
 nav a { color: var(--fg); text-decoration: none; }
 nav a:hover { text-decoration: underline; }
-a { color: var(--brand); }
-.crumb { color: var(--muted); font-size: 15px; margin: 20px 0 4px; }
+.crumb { color: var(--muted); font-size: 15px; margin: 18px 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crumb a { color: var(--muted); }
-h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.2; margin: 0 0 10px; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
 main > h1:first-child { margin-top: 24px; }
-h2 { font-size: 19px; margin: 26px 0 6px; }
+h2 { font-size: 19px; margin: 32px 0 8px; }
+h3 { font-size: 17px; margin: 22px 0 4px; }
+p { max-width: 72ch; }
 .lead { font-size: 19px; max-width: 62ch; }
 .dated { background: var(--tint); padding: 10px 14px; border-radius: 4px; max-width: 72ch; margin: 0 0 8px; }
 .note { background: var(--note); color: var(--note-fg); padding: 10px 14px; border-radius: 4px; max-width: 72ch; }
 .note a { color: inherit; }
 .small { font-size: 15px; color: var(--muted); max-width: 72ch; }
-.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; margin-top: 16px; }
+
+/* The town page (C18): the warning in one line, the two sheets, the buses, then the rest folded. The
+   warning's dot is the brand symbol's marigold terminus. */
+.warn { margin: 0 0 18px; padding-left: 22px; position: relative; color: var(--fg); }
+.warn::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--fg); }
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 8px 28px; }
 figure { margin: 0; min-width: 0; }
-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: #fff; }
-figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 15px; padding-top: 6px; }
-.dl a { font-weight: 700; }
+h2.sheet { font-size: 17px; margin: 0 0 6px; }
+a.sheet { display: block; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--sheet); box-shadow: 0 1px 2px rgb(30 41 37 / 8%), 0 4px 14px rgb(30 41 37 / 7%); }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 0 4px; font-size: 16px; }
+a.dl { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border: 2px solid var(--brand); border-radius: 4px; font-weight: 700; text-decoration: none; background: var(--sheet); color: var(--brand); }
+a.dl span { font-weight: 400; color: var(--muted); }
+a.dl:hover { background: var(--brand); color: var(--on-brand); }
+a.dl:hover span { color: inherit; }
+a.full { font-size: 15px; color: var(--muted); }
+.missing { font-size: 16px; color: var(--muted); margin-top: 14px; }
+.mistake { margin: 26px 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.mistake .btn { margin: 0; }
+details.how { margin-top: 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); max-width: 80ch; }
+details.how > summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 44px; list-style-position: outside; margin-left: 18px; }
+details.how > summary::marker { color: var(--brand); }
+details.how[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+details.how > :not(summary) { margin-left: 18px; }
+details.how > p:last-child { margin-bottom: 18px; }
+
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 8px 40px; }
 .cols > div { min-width: 0; }
-.btn { display: inline-block; background: var(--brand); color: var(--on-brand); padding: 8px 14px; border-radius: 4px; font-weight: 700; text-decoration: none; margin: 0 6px 4px 0; }
-.btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); padding: 6px 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; background: var(--brand); color: var(--on-brand); padding: 8px 16px; border-radius: 4px; font-weight: 700; text-decoration: none; margin: 0 6px 4px 0; }
+.btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); padding: 6px 14px; }
 .btn:hover { text-decoration: underline; }
 ul.links { padding-left: 20px; }
 ul.links li { margin-bottom: 4px; }
 .find { margin-top: 20px; }
 .find label { display: block; font-weight: 700; margin-bottom: 4px; }
-.find input { font: inherit; font-size: 19px; width: min(100%, 420px); padding: 8px 10px; border: 2px solid var(--muted); border-radius: 4px; background: var(--bg); color: var(--fg); }
+.find input { font: inherit; font-size: 19px; width: min(100%, 420px); min-height: 48px; padding: 8px 10px; border: 2px solid var(--muted); border-radius: 4px; background: var(--sheet); color: #1e2925; caret-color: var(--brand); }
 .find input:focus { outline: 3px solid var(--brand); outline-offset: 1px; }
 .hits { list-style: none; padding: 0; margin: 8px 0 16px; max-width: 420px; }
-.hits li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.hits li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .nomap { color: var(--muted); font-size: 14px; }
-.letters { display: flex; flex-wrap: wrap; gap: 6px 12px; font-weight: 700; }
+.letters { display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 700; }
+.letters a { display: inline-block; min-width: 28px; padding: 6px 0; }
 ul.az { columns: 3 220px; column-gap: 24px; padding-left: 0; list-style: none; }
-ul.az li { break-inside: avoid; margin-bottom: 4px; }
+ul.az li { break-inside: avoid; margin-bottom: 6px; }
 .dir { columns: 2 380px; column-gap: 40px; }
 .lta { break-inside: avoid; padding-bottom: 4px; }
 .lta h2 { margin-top: 18px; }
-footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 footer a { color: var(--muted); }
+
 /* The home page: the words on the left and the map of towns on the right; stacked on a phone. */
 .home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 8px 48px; align-items: start; }
 @media (max-width: 860px) { .home { grid-template-columns: minmax(0, 1fr); } }
-.find .btn { display: block; margin: 10px 0 0; font: inherit; font-weight: 700; cursor: pointer; }
+.find .btn { display: flex; margin: 10px 0 0; font: inherit; font-weight: 700; cursor: pointer; }
 .find .btn[hidden] { display: none; }
 .find .btn[disabled] { opacity: .7; cursor: progress; }
 .townmap { position: relative; margin: 24px 0 0; }
@@ -72,15 +102,46 @@ footer a { color: var(--muted); }
 .townmap .dot.no { fill: var(--muted); opacity: .5; }
 .townmap .dot.yes { fill: var(--brand); }
 .townmap .ring { fill: none; stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.townmap .me { fill: var(--note-fg); stroke: var(--bg); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.townmap .me { fill: var(--accent); stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .townmap .tip { position: absolute; left: 0; top: 0; max-width: 80%; background: var(--fg); color: var(--bg); padding: 4px 10px; border-radius: 4px; font-size: 15px; text-decoration: none; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .townmap .tip.pinned { pointer-events: auto; text-decoration: underline; }
 .tm-zoom { position: absolute; top: 0; right: 0; display: flex; gap: 4px; }
-.tm-zoom button { font: inherit; font-size: 15px; font-weight: 700; min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.tm-zoom button { font: inherit; font-size: 15px; font-weight: 700; min-width: 40px; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: #1e2925; cursor: pointer; }
 .tm-zoom button:disabled { color: var(--muted); cursor: default; }
-.tm-zoom button:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
 .townmap figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: flex-start; font-size: 15px; }
 .townmap figcaption .small { flex-basis: 100%; margin: 0; }
 .key { display: inline-block; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .key.yes { width: 10px; height: 10px; background: var(--brand); }
 .key.no { width: 7px; height: 7px; background: var(--muted); opacity: .55; }
+
+/* The services list (C18): the sheet's Services panel as a table, each number in its sheet colour with
+   white or ink chosen by contrast (build_site.py ink_on). On a phone each row stacks. */
+table.services { border-collapse: collapse; width: 100%; max-width: 900px; margin: 4px 0 4px; font-variant-numeric: tabular-nums; }
+table.services th, table.services td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); }
+table.services thead th { font-size: 15px; color: var(--muted); padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+.num { display: inline-block; min-width: 3.2em; text-align: center; padding: 2px 6px; border-radius: 3px; background: var(--brand); color: var(--on-brand); font-weight: 700; }
+.via { display: block; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .wrap { padding-inline: 14px; }
+  h1 { margin-top: 2px; }
+  /* the first map, then its buses, then the second map: on a phone the list must not wait 800 px */
+  .maps { display: flex; flex-direction: column; }
+  .sheets { display: contents; }
+  figure.internal { order: 1; }
+  .svc { order: 2; }
+  figure.external { order: 3; margin-top: 26px; }
+  a.dl { flex: 1 1 100%; justify-content: center; }
+  a.full { flex: 1 1 100%; text-align: center; }
+  table.services, table.services tbody { display: block; }
+  table.services thead { display: none; }
+  table.services tbody { border-top: 2px solid var(--accent); }
+  table.services tr { display: grid; grid-template-columns: 3.8em minmax(0, 1fr); column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  table.services th, table.services td { border: 0; padding: 0; }
+  table.services th { grid-row: span 3; }
+  table.services td:nth-child(3), table.services td:nth-child(4) { font-size: 15px; color: var(--muted); }
+}
+@media print {
+  header.site nav, .mistake, details.how, figcaption, footer { display: none; }
+  body { background: #fff; }
+}

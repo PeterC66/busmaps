@@ -58,6 +58,7 @@ not a held town.
 """
 import argparse
 import glob
+import html
 import json
 import os
 import re
@@ -75,6 +76,7 @@ from tile_record import dump_json, load_json, newest_s4, town_name  # noqa: E402
 
 SIDES = ("internal", "external")
 PREVIEW_W, PREVIEW_Q = 2400, 82
+PHONE_W = 1200                 # the second preview, <side>-1200.jpg, which a phone's page loads (C18)
 DPI = 150                      # 1754 x 1240 pixels: the 300 dpi JPG halved exactly
 BLOCK = 59                     # pixels at 150 dpi: 1 cm
 MEAN_LIMIT = 6.0               # levels in 255 over the whole sheet
@@ -83,7 +85,10 @@ A4_PT = (841.89, 595.28)
 FONT_OK = re.compile(r"^(?:[A-Z]{6}\+)?(?:Arial|LiberationSans)", re.I)
 GARBLED = ("â€", "Â")
 
-PAGE = ('<!doctype html>\n<html lang="en-GB"><head>{charset}<style>@page{{size:297mm 210mm;margin:0}}'
+# The page Chrome prints. Its <title> becomes the PDF's Title (plan C18), which a PDF reader shows in
+# place of the file name and a search engine shows as the result's heading: the sheet's own heading.
+TITLES = {"internal": "Buses within {town}", "external": "Buses from {town} to nearby places"}
+PAGE = ('<!doctype html>\n<html lang="en-GB"><head>{charset}<title>{title}</title><style>@page{{size:297mm 210mm;margin:0}}'
         'html,body{{margin:0;padding:0}}svg{{display:block;width:297mm;height:210mm}}</style></head>'
         '<body>\n{svg}\n</body></html>\n')
 
@@ -105,11 +110,12 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
 
 
-def page_html(svg_text, fault):
+def page_html(svg_text, fault, title=""):
     svg = re.sub(r"^\s*(<\?xml[^>]*\?>\s*)?(<!DOCTYPE[^>]*>\s*)?", "", svg_text)
     if fault == "font":
         svg = svg.replace('font-family="Arial"', 'font-family="Times New Roman"')
-    return PAGE.format(charset="" if fault == "charset" else '<meta charset="utf-8">', svg=svg)
+    return PAGE.format(charset="" if fault == "charset" else '<meta charset="utf-8">', svg=svg,
+                       title=html.escape(title))
 
 
 def print_pdf(chrome, html_path, pdf_path, profile):
@@ -128,8 +134,10 @@ def pdf_page(pdf):
     out = run(["pdfinfo", pdf]).stdout
     pages = re.search(r"^Pages:\s+(\d+)", out, re.M)
     size = re.search(r"^Page size:\s+([\d.]+) x ([\d.]+) pts", out, re.M)
+    title = re.search(r"^Title:\s+(.*)$", out, re.M)
     return (int(pages.group(1)) if pages else 0,
-            (float(size.group(1)), float(size.group(2))) if size else None)
+            (float(size.group(1)), float(size.group(2))) if size else None,
+            title.group(1).strip() if title else None)
 
 
 def pdf_fonts(pdf):
@@ -173,18 +181,19 @@ def pixel_diff(pdf, jpg, tmp):
     return {"mean": round(mean, 2), "worstCm": round(worst, 1), "worstAtCm": at}
 
 
-def preview(jpg, out):
+def preview(jpg, out, width=PREVIEW_W):
     with Image.open(jpg) as im:
         w, h = im.size
-        im.convert("RGB").resize((PREVIEW_W, round(PREVIEW_W * h / w)), Image.LANCZOS).save(
+        im.convert("RGB").resize((width, round(width * h / w)), Image.LANCZOS).save(
             out, "JPEG", quality=PREVIEW_Q, optimize=True)
 
 
 def check(pdf, jpg, tmp):
     """The measurements of one sheet's PDF, and the faults found (empty when it passes)."""
     m, faults = {"pdfBytes": os.path.getsize(pdf)}, []
-    pages, size = pdf_page(pdf)
+    pages, size, title = pdf_page(pdf)
     m["page"] = {"pages": pages, "pt": size}
+    m["title"] = title              # recorded, not judged: a missing title does not make a map wrong
     if pages != 1 or not size or abs(size[0] - A4_PT[0]) > 1 or abs(size[1] - A4_PT[1]) > 1:
         faults.append(f"not one A4 landscape page ({pages} pages, {size} pt)")
     fonts = pdf_fonts(pdf)
@@ -270,7 +279,8 @@ def main(argv=None):
                     text = fh.read()
                 html_path = os.path.join(tmp, f"{side}.html")
                 with open(html_path, "w", encoding="utf-8", newline="\n") as fh:
-                    fh.write(page_html(text, a.fault))
+                    fh.write(page_html(text, a.fault,
+                                       TITLES[side].format(town=town_name(name)) + " | BusMaps.uk"))
                 pdf = os.path.join(dst, f"{side}.pdf")
                 t0 = time.time()
                 ok, err = print_pdf(chrome, html_path, pdf, profile)
@@ -282,6 +292,9 @@ def main(argv=None):
                 m["seconds"] = round(time.time() - t0, 1)
                 preview(jpg, os.path.join(dst, f"{side}.jpg"))
                 m["previewBytes"] = os.path.getsize(os.path.join(dst, f"{side}.jpg"))
+                # The phone's image (plan C18): a third of the 2400-pixel preview's weight.
+                preview(jpg, os.path.join(dst, f"{side}-{PHONE_W}.jpg"), PHONE_W)
+                m["phoneBytes"] = os.path.getsize(os.path.join(dst, f"{side}-{PHONE_W}.jpg"))
                 town[side] = m
                 faults += [f"{side} sheet: {x}" for x in f]
             town["faults"] = faults

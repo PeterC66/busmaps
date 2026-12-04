@@ -12,7 +12,9 @@ every object answered a HEAD with the size that was sent, and publish.py moves o
 
   <slug>/internal.pdf, external.pdf   application/pdf, the print files
   <slug>/internal.jpg, external.jpg   image/jpeg, the 2400-pixel previews
-  <slug>/landmarks.json               application/json, the places considered (when the build made it)
+  <slug>/internal-1200.jpg, ...       image/jpeg, the 1200-pixel previews a phone loads (plan C18;
+                                      optional, so a town printed before C18 still uploads)
+  <slug>/landmarks.json              application/json, the places considered (when the build made it)
 
 each with Cache-Control "public, max-age=86400"; the page adds ?v=<drawnOn> to its links, so a
 redraw is never hidden behind a cached copy. <slug> is the address the sheet's own footer prints,
@@ -51,6 +53,7 @@ import sys
 
 KEYS = (("internal.pdf", "application/pdf"), ("external.pdf", "application/pdf"),
         ("internal.jpg", "image/jpeg"), ("external.jpg", "image/jpeg"),
+        ("internal-1200.jpg", "image/jpeg"), ("external-1200.jpg", "image/jpeg"),
         ("landmarks.json", "application/json"))
 REQUIRED = {"internal.pdf", "external.pdf", "internal.jpg", "external.jpg"}
 CACHE = "public, max-age=86400"

@@ -22,6 +22,8 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
           published town's sheets into <sheets>/<town>/: the two vector PDFs and the two
           2400-pixel previews (internal.jpg, external.jpg) that print_sheets.py wrote and checked
           in <build root>/print/<town>/, and landmarks.json (plan C12). Never a 300 dpi JPG.
+          A drawn town's record also carries `services`, its sheet's Services panel as data,
+          read from the routes.json its S4 folder drew from (plan C18; services_of says how).
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
@@ -57,6 +59,7 @@ DATE_STAMPS = [
 # The files a published town hands on (plan C12): the vector PDFs and the 2400-pixel previews that
 # print_sheets.py made and checked. landmarks.json comes from the S4 folder beside them.
 PUBLISHED = ("internal.pdf", "external.pdf", "internal.jpg", "external.jpg")
+PHONE = ("internal-1200.jpg", "external-1200.jpg")   # the 1200-pixel previews a phone loads (C18)
 LOST_DATED = re.compile(r"^\s*LOST (\S+) \(([^)]*)\): .*?; ends (\d{8}), inside 28 days", re.M)
 
 
@@ -88,6 +91,42 @@ def mask(text):
 def newest_s4(root, town):
     runs = sorted(glob.glob(os.path.join(root, "Areas", town, "S4-generate", "*", "")))
     return runs[-1] if runs else None
+
+
+# A Services-panel subtitle's first part when it says which days ("Mon–Sat", "Daily", "Sat & Sun").
+DAYS = re.compile(r"^(?:daily|every day|weekdays|schooldays|school days|(?:mon|tue|wed|thu|fri|sat|sun)\w*)"
+                  r"(?:\s*[-–&,/ ]\s*(?:mon|tue|wed|thu|fri|sat|sun)\w*)*\b", re.I)
+
+
+def services_of(s4):
+    """The town's services as its sheet's Services panel prints them (plan C18), from the routes.json
+    the S4 folder drew from, so the town page's list can never differ from the sheet: per route in
+    panel order, its number, colour, operator, where it goes (internalDesc's first line) and the
+    second line split into the days and the rest ("via Bedale", "daytime only"). None when the S4
+    folder has no routes.json."""
+    r = load_json(os.path.join(s4, "routes.json")) if s4 else None
+    if not isinstance(r, dict):
+        return None
+    desc = r.get("internalDesc") or {}
+    op = {}
+    for o in r.get("operators") or []:
+        for x in o.get("routes") or []:
+            op.setdefault(str(x), o.get("name"))
+    order = [str(x) for x in (r.get("panelOrder") or r.get("routeOrder") or list(desc))]
+    out = []
+    for x in order:
+        d = desc.get(x) or []
+        parts = [p.strip() for p in str(d[1] if len(d) > 1 else "").split("·") if p.strip()]
+        days = parts.pop(0) if parts and DAYS.match(parts[0]) else ""
+        # A hand map's panel repeats the number ("31  Beaconsfield – High Wycombe") and names the
+        # operator short ("Carousel"); the page has columns for both.
+        where = re.sub(r"^" + re.escape(x) + r"\s+", "", str(d[0]) if d else "")
+        oper = op.get(x) or ""
+        parts = [p for p in parts if not (oper and oper.lower().startswith(p.lower()))]
+        out.append({"route": x, "operator": oper, "where": where,
+                    "days": days, "notes": parts,
+                    "colour": (r.get("palette") or {}).get(x), "textOn": (r.get("textOn") or {}).get(x)})
+    return out
 
 
 def sheet_hashes(root, town):
@@ -154,6 +193,12 @@ def cmd_pack(a):
                            builtFeed=run.get("feedVersion"),
                            builtEngine=run.get("engineCommit"),
                            datedEnd=dated if o.get("kind") == "census" and dated else None)
+                # The Services panel as data (C18), for any drawn town: publish.py keeps it with the
+                # dated line on a publish, and fills it in on "unchanged" (the same sheets, so the
+                # same panel), so the site job, which reads only state/, can list the buses.
+                svc = services_of(s4) if o.get("kind") == "S5" else None
+                if svc is not None:
+                    rec["services"] = svc
                 if g.get("decision") == "publish":
                     # What is published (C12): print_sheets.py's checked PDFs and 2400-pixel
                     # previews, never the 300 dpi JPGs, which stay in the build.
@@ -163,6 +208,9 @@ def cmd_pack(a):
                         os.makedirs(dst, exist_ok=True)
                         for f in PUBLISHED:
                             shutil.copy2(os.path.join(src, f), dst)
+                        for f in PHONE:         # optional: a print made before C18 has none
+                            if os.path.isfile(os.path.join(src, f)):
+                                shutil.copy2(os.path.join(src, f), dst)
                         f = s4 and os.path.join(s4, "landmarks.json")
                         if f and os.path.exists(f):
                             shutil.copy2(f, dst)

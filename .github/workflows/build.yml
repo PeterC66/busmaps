@@ -473,13 +473,18 @@ jobs:
         with:
           python-version: "3.13"
 
+      # SITE_URL (plan C18) is the address the pages are served at, for canonical links, the sitemap and
+      # the 404 page. Unset, it is this repository's Pages address; set it to https://busmaps.uk/ when
+      # the domain moves (stage E).
       - name: Build the pages
         env:
           SHEETS_URL: ${{ vars.SHEETS_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           [ -f busmaps/state/fingerprints.json ] || { echo "no state/ on main yet, so no pages to build"; exit 1; }
+          SITE_URL="${SITE_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
           python -I busmaps/site/build_site.py --state busmaps/state --towns "busmaps/$TOWNS_CSV" \
-            --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL"
+            --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL" --site-url "$SITE_URL"
           du -sh site-out; find site-out -type f | wc -l
 
       - uses: actions/upload-pages-artifact@v5
