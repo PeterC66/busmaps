@@ -4,7 +4,8 @@ must pass. A test never seen red proves nothing (README.md, "Tests").
 
 The tests for the site readiness fixes (busmaps 1c7e7e6) were also run against 10913c8, the commit
 before them, and failed there; this script covers the tests whose code that commit did not change,
-and every guard of the operator fixes (E-01, O-01, O-03, O-04, O-05), one break each.
+and every guard of the operator fixes (E-01, O-01, O-03, O-04, O-05) and of the places each bus
+reaches (plan C19), one break each.
 A break whose text no longer matches the code is reported, never skipped: update it with the code.
 
 Run from any folder; there are no placeholders:
@@ -105,6 +106,31 @@ BREAKS = [
    'test_operator.SuppressedPage.test_a_suppressed_town_shows_no_sheets'),
   ('.github/workflows/build.yml', '(inputs.site_only || ((needs.publish.result', '(((needs.publish.result',
    'test_operator.Workflow.test_the_pause_and_the_site_only_dispatch'),
+  # The places each bus reaches (plan C19; tests/test_tile_record.py, test_publish.py, test_build_site.py)
+  ('pipeline/tile_record.py', 'if f"stop:{s}@{key}#{i}" not in unplaced]', ']',
+   'test_tile_record.PlacesOf.test_spokes_in_order_with_their_badges_and_only_the_printed_names'),
+  ('pipeline/tile_record.py', 'key = f"{route}#{seen[route]}" if count[route] > 1 else route', 'key = route',
+   'test_tile_record.PlacesOf.test_spokes_in_order_with_their_badges_and_only_the_printed_names'),
+  ('pipeline/tile_record.py', 'ext = [b for b in r["external"] if str(b.get("route")) not in hidden]', 'ext = r["external"]',
+   'test_tile_record.PlacesOf.test_spokes_in_order_with_their_badges_and_only_the_printed_names'),
+  ('pipeline/tile_record.py', 'for p in ticks + [str(b.get("label") or (stops[-1] if stops else ""))]:', 'for p in ticks + stops[-1:]:',
+   'test_tile_record.PlacesOf.test_spokes_in_order_with_their_badges_and_only_the_printed_names'),
+  ('pipeline/tile_record.py', 'rec["places"] = plc', 'pass',
+   'test_tile_record.PlacesOf.test_pack_carries_the_places_in_the_record'),
+  ('pipeline/publish.py', 'st["published"]["places"] = rec["places"]', 'pass',
+   'test_publish.Publish.test_publish_moves_the_outcome_and_the_dated_line'),
+  ('pipeline/publish.py', '            for k in ("services", "places"):\n', '            for k in ("services",):\n',
+   'test_publish.Publish.test_unchanged_fills_in_missing_places_and_moves_nothing_else'),
+  ('site/build_site.py', 'if p.strip().lower() == b.lower():\n                continue', 'if False:\n                continue',
+   'test_build_site.BuildSite.test_places_you_can_reach_one_row_a_place_with_its_buses'),
+  ('site/build_site.py', 'return order.index(r) if r in order else len(order)', 'return 0',
+   'test_build_site.BuildSite.test_places_you_can_reach_one_row_a_place_with_its_buses'),
+  ('site/build_site.py', '" The places it reaches are listed below." if reach and side == "external" else ""', '""',
+   'test_build_site.BuildSite.test_places_you_can_reach_one_row_a_place_with_its_buses'),
+  ('site/build_site.py', 'if str(route) in sp.get("routes", []):', 'if True:',
+   'test_build_site.BuildSite.test_services_json_gives_each_service_its_places_in_order'),
+  ('site/build_site.py', 'if places is not None else {}))', 'if True else {}))',
+   'test_build_site.BuildSite.test_a_town_published_before_c19_claims_no_places'),
 ]
 bad = 0
 for f, old, new, test in BREAKS:

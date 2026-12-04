@@ -14,6 +14,11 @@
     "services": [
      {"route": "T7", "operator": "Stagecoach East Midlands", "where": "Chatteris – Wisbech", "days": "Mon-Sat", "notes": ["via Manea"], "colour": "#4477AA", "textOn": "#fff"},
      {"route": "302", "operator": "Dews Coaches", "where": "Chatteris – St Ives", "days": "Mon-Sat", "notes": [], "colour": "#CCBB44", "textOn": "#111"}
+    ],
+    "places": [
+     {"routes": ["T7"], "places": ["Manea", "March", "Wisbech"]},
+     {"routes": ["302"], "places": ["Somersham", "Bluntisham", "St Ives"]},
+     {"routes": ["302", "T7"], "places": ["Doddington", "Chatteris", "March"]}
     ]
    }
   },

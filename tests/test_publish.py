@@ -20,6 +20,7 @@ OLD_ENGINE, NEW_ENGINE = "o" * 40, "n" * 40
 OLD = {"drawnOn": "2026-11-20", "engine": OLD_ENGINE, "feed": "20261113_040000"}
 SERVICES = [{"route": "1", "operator": "Test Buses", "where": "A – B", "days": "Mon-Sat", "notes": [],
              "colour": "#4477AA", "textOn": "#fff"}]
+PLACES = [{"routes": ["1"], "places": ["Midway", "B"]}]
 
 
 def town_state(kind):
@@ -34,7 +35,7 @@ def record(decision, kind, why):
                         "register": {"1": "#4477AA"} if kind == "S5" else None},
             "gate": {"decision": decision, "why": why}, "centre": [52.0, 0.0], "builtAt": TODAY,
             "drawnOn": TODAY, "builtFeed": "20261127_042338", "builtEngine": NEW_ENGINE, "datedEnd": None,
-            "services": SERVICES if kind == "S5" else None}
+            "services": SERVICES if kind == "S5" else None, "places": PLACES if kind == "S5" else None}
 
 
 class Publish(unittest.TestCase):
@@ -89,6 +90,7 @@ class Publish(unittest.TestCase):
         self.assertEqual(fps["Pubton"]["published"]["drawnOn"], TODAY)
         self.assertEqual(fps["Pubton"]["published"]["engine"], NEW_ENGINE)
         self.assertEqual(fps["Pubton"]["published"]["services"], SERVICES)
+        self.assertEqual(fps["Pubton"]["published"].get("places"), PLACES)
         self.assertEqual(self.read("colours.json")["Pubton"], {"1": "#4477AA"})
 
     def test_hold_keeps_the_published_sheets_and_opens_an_issue(self):
@@ -103,6 +105,20 @@ class Publish(unittest.TestCase):
             actions = json.load(fh)
         self.assertEqual([(a["do"], a.get("label"), a.get("title")) for a in actions],
                          [("open", "held", "Rebuild held: Holdby - lost more than half its routes")])
+
+    def test_unchanged_fills_in_missing_places_and_moves_nothing_else(self):
+        """Sheets published before C19 carry no places; an unchanged rebuild drew the same sheets, so
+        its places are filled in, and the dated line, services and engine stay as they were."""
+        with open(os.path.join(self.records, "record-tile-01", "record.json"), encoding="utf-8") as fh:
+            recs = json.load(fh)
+        recs["Pubton"] = record("unchanged", "S5", "the same sheets")
+        recs["Holdby"] = record("unchanged", "S5", "the same sheets")
+        recs["Holdby"]["places"] = None          # a record from before C19 fills in nothing
+        self.write(os.path.join(self.records, "record-tile-01", "record.json"), recs)
+        self.assertEqual(self.run_publish(), 0)
+        fps = self.read("fingerprints.json")["towns"]
+        self.assertEqual(fps["Pubton"]["published"], dict(OLD, services=SERVICES, places=PLACES))
+        self.assertEqual(fps["Holdby"]["published"], dict(OLD, services=SERVICES))
 
     def test_none_takes_the_sheets_down(self):
         self.assertEqual(self.run_publish(), 0)

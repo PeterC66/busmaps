@@ -1,6 +1,8 @@
 """pipeline/tile_record.py: landmarks_licensed() and the published copy of landmarks.json that
 `pack` writes with it (site readiness review L-01, busmaps 1c7e7e6). landmarks.json is
-OpenStreetMap data, so it carries the ODbL and its attribution, never the site's CC BY.
+OpenStreetMap data, so it carries the ODbL and its attribution, never the site's CC BY. And
+places_of() (plan C19): the places the external sheet names, spoke by spoke, and nothing it does
+not, read the way gen_external_radial.js at engine 1.2.1 draws them.
 """
 import contextlib
 import io
@@ -69,6 +71,81 @@ class PackPublishesTheLicensedCopy(unittest.TestCase):
             self.assertIn(ODBL, got.get("licence", ""))
             self.assertIn("OpenStreetMap contributors", got.get("attribution", ""))
             self.assertEqual(got["places"], LANDMARKS["places"])
+
+
+# An external sheet's routes.json, cut down to what places_of reads, with one of each case the
+# generator has: a plain spoke; a route drawn as two arms (spoke keys "242#1" and "242#2"); a shared
+# spoke carrying three badges; a lozenge label that differs from the last stop; a tick the labeller
+# could not place; and a spoke of an operator the town's overrides hide.
+ROUTES = {
+    "operators": [{"name": "East Yorkshire", "routes": ["56", "242", "277"]},
+                  {"name": "Hidden Coaches", "routes": ["X9"]}],
+    "external": [
+        {"route": "56", "label": "Cottingham", "stops": ["Fleet Estate", "Hull", "Cottingham"]},
+        {"route": "242", "label": "Beverley", "stops": ["Ganstead", "Skirlaugh", "Long Riston", "Beverley"]},
+        {"route": "242", "routes": ["242", "277"], "label": "Hedon", "stops": ["Wyton", "Preston", "Hedon"]},
+        {"route": "277", "routes": ["277", "933", "956"], "label": "Hull (Paragon Interchange)",
+         "stops": ["Hull"]},
+        {"route": "X9", "label": "York", "stops": ["Market Weighton", "York"]},
+    ],
+}
+UNPLACED = [{"id": "stop:Skirlaugh@242#1#1", "text": "Skirlaugh", "reason": "no candidate clear"}]
+
+
+class PlacesOf(unittest.TestCase):
+    def s4(self, d, routes=ROUTES, unplaced=UNPLACED, overrides={"hiddenOperators": ["Hidden Coaches"]}):
+        f = os.path.join(d, "S4-generate", "v1.0_2026-12-04_1735")
+        write(os.path.join(f, "routes.json"), routes)
+        if unplaced is not None:
+            write(os.path.join(f, "unplaced-external.json"), unplaced)
+        if overrides is not None:
+            write(os.path.join(f, "overrides.json"), overrides)
+        return f
+
+    def test_spokes_in_order_with_their_badges_and_only_the_printed_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            got = tile_record.places_of(self.s4(d))
+        self.assertEqual(got, [
+            {"routes": ["56"], "places": ["Fleet Estate", "Hull", "Cottingham"]},
+            # Skirlaugh's label was not placed on 242's first arm, so the sheet does not name it there
+            {"routes": ["242"], "places": ["Ganstead", "Long Riston", "Beverley"]},
+            {"routes": ["242", "277"], "places": ["Wyton", "Preston", "Hedon"]},
+            # the lozenge prints the label, never the last stop's own name
+            {"routes": ["277", "933", "956"], "places": ["Hull (Paragon Interchange)"]},
+            # X9 belongs to a hidden operator, so its spoke is not drawn
+        ])
+
+    def test_without_the_sidecars_every_name_is_printed(self):
+        with tempfile.TemporaryDirectory() as d:
+            got = tile_record.places_of(self.s4(d, unplaced=None, overrides=None))
+        self.assertEqual(len(got), 5)
+        self.assertEqual(got[1]["places"], ["Ganstead", "Skirlaugh", "Long Riston", "Beverley"])
+        self.assertEqual(got[4], {"routes": ["X9"], "places": ["Market Weighton", "York"]})
+
+    def test_no_external_spokes_is_none(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(tile_record.places_of(self.s4(d, routes={"operators": []})))
+            self.assertIsNone(tile_record.places_of(os.path.join(d, "nowhere")))
+            self.assertIsNone(tile_record.places_of(None))
+
+    def test_pack_carries_the_places_in_the_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, town = os.path.join(d, "build"), "Bilton"
+            write(os.path.join(root, "outcomes.json"), {town: {"kind": "S5", "sheets": {}}})
+            write(os.path.join(root, "gate.json"), {town: {"decision": "unchanged", "why": "same"}})
+            write(os.path.join(root, "runs.json"), {"_run": {"feedVersion": "f1", "engineCommit": "e" * 40}})
+            self.s4(os.path.join(root, "Areas", town))
+            sel = os.path.join(d, "select.json")
+            write(sel, {"_select": {"today": "2026-12-04", "feedVersion": "f1"},
+                        town: {"fingerprint": "f", "changeComing": None, "routes": [], "reasons": ["age"],
+                               "centre": [53.78, -0.26]}})
+            a = SimpleNamespace(select=sel, root=root, tile="tile-01", out=os.path.join(d, "out"),
+                                sheets=os.path.join(d, "sheets"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(tile_record.cmd_pack(a), 0)
+            with open(os.path.join(d, "out", "record.json"), encoding="utf-8") as fh:
+                rec = json.load(fh)[town]
+            self.assertEqual([sp["routes"] for sp in rec.get("places") or []], [["56"], ["242"], ["242", "277"], ["277", "933", "956"]])
 
 
 if __name__ == "__main__":
