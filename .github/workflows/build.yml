@@ -15,6 +15,13 @@
 #            so EVERY run commits: the sixty-day rule (pipeline/README.md).
 #   site     build the pages from state/ and deploy them to GitHub Pages (C12); on main only, never
 #            on a dry run, and only once the repository variable SHEETS_URL says where the sheets are.
+#   record   last, whatever happened: if the publish job did not commit this run's state, commit the
+#            failure into state/last-run.json, so every run on main leaves a commit (review O-04).
+#
+# The operator's levers (site readiness review, buses-data `Development Docs/site-readiness-review_
+# 2026-12-04.md`, O-01, O-03 and O-05), each in RUNBOOK.md: the dispatch inputs `release`,
+# `accept_feed` and `site_only`; the file state/suppressed.json; the repository variable
+# PUBLISH_PAUSED.
 #
 # Plan C12 (agreed 2 December 2026): the pages on GitHub Pages, the sheets in one R2 bucket. Until
 # the store's secrets and variables exist, the upload is skipped and says so, and no town's
@@ -34,6 +41,18 @@ on:
         type: boolean
       dry_run:
         description: Build and gate, but commit nothing and touch no issue (always so from a branch other than main)
+        default: false
+        type: boolean
+      release:
+        description: 'Publish held towns: "<town>=<why the change is real, with a link to the evidence>", several separated by ";". Only RELEASERS may (RUNBOOK.md)'
+        default: ""
+        type: string
+      accept_feed:
+        description: The bus feed fell by more than a fifth since the last one, and the fall is real; build on it
+        default: false
+        type: boolean
+      site_only:
+        description: Build nothing; rebuild and deploy the pages from state/ on main as it stands (a suppression, a rollback)
         default: false
         type: boolean
   # Tuesday and Friday at 06:17 UTC, agreed by Peter on 2 December 2026; why these times, and
@@ -61,9 +80,17 @@ env:
   SCOPE: ${{ inputs.scope || vars.SCHEDULE_SCOPE || 'built' }}
   FORCE: ${{ inputs.force && 'true' || 'false' }}
   DRY_RUN: ${{ (inputs.dry_run || github.ref != 'refs/heads/main') && 'true' || 'false' }}
+  # Who may release a held town (review O-01): Peter alone, decided by him on 4 December 2026.
+  # Logins separated by spaces; a custodian is added here at stage F.
+  RELEASERS: PeterC66
+  # The kill switch (review O-05): any text set in the repository variable PUBLISH_PAUSED stops
+  # every upload and every site deploy of a build run, and says why; runs still check towns and
+  # commit state/, so the sixty-day clock keeps running. Withdrawals of suppressed towns still happen.
+  PAUSED: ${{ vars.PUBLISH_PAUSED }}
 
 jobs:
   prepare:
+    if: ${{ !inputs.site_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
@@ -98,6 +125,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE: ${{ inputs.release }}     # a person's text: an environment value, never spliced into the script
+          ACTOR: ${{ github.triggering_actor }}
         run: |
           W="$HOME/w/in"; mkdir -p "$W"
           python -I busmaps/pipeline/tiles.py --towns "busmaps/$TOWNS_CSV" --k "$K" --out "$W/tiles"
@@ -107,7 +136,9 @@ jobs:
           F=(); [ "$FORCE" = true ] && F=(--force)
           python -I busmaps/pipeline/plan_run.py --towns "busmaps/$TOWNS_CSV" --tiles "$W/tiles" --scope "$SCOPE" \
             --issues "$W/requests.json" --osm-caches "$W/osm-caches.json" --engine "$ENGINE_SHA" \
-            --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}"             --cache-refs "$GITHUB_REF refs/heads/$DEFAULT_BRANCH"
+            --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}" \
+            --cache-refs "$GITHUB_REF refs/heads/$DEFAULT_BRANCH" --suppressed busmaps/state/suppressed.json \
+            --release "$RELEASE" --actor "$ACTOR" --releasers "$RELEASERS"
 
       - name: The OpenStreetMap index, is the cached one there?
         id: osmlook
@@ -159,12 +190,20 @@ jobs:
           jq --arg e "$EXTRACT" --arg k "$KEY" '.osm.extract = $e | .osm.key = $k' "$P" > "$P.tmp" && mv "$P.tmp" "$P"
           rm -f "$HOME/w/osm/"*.osm.sqlite   # the tiles restore it from the cache; it is not carried twice
 
-      - name: The bus feed
+      # Review O-03: the feed is opened and counted before anything is built, and a fall of more than
+      # a fifth in its operators, routes or trips since the last feed built on stops the run.
+      - name: The bus feed, and its check against the last one
+        env:
+          ACCEPT: ${{ inputs.accept_feed && 'true' || 'false' }}
         run: |
+          set -o pipefail
           cd "$HOME/w/in"
           curl -sSL --fail -o all_gtfs.zip "$BODS_URL"
-          unzip -p all_gtfs.zip feed_info.txt | tee bods_feed_info.txt
           ls -l all_gtfs.zip
+          A=(); [ "$ACCEPT" = true ] && A=(--accept)
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/feed_check.py" --zip all_gtfs.zip \
+            --last "$GITHUB_WORKSPACE/busmaps/state/last-run.json" --plan plan.json "${A[@]}"
+          unzip -p all_gtfs.zip feed_info.txt | tee bods_feed_info.txt
 
       - name: The NaPTAN register and the ONS index
         run: |
@@ -291,7 +330,11 @@ jobs:
           # another colour is held unless a person's edit to state/colours.json gave it that colour.
           REG="$GITHUB_WORKSPACE/busmaps/state/colours.json"
           [ -f "$REG" ] || { echo '{}' > "$W/colours.json"; REG="$W/colours.json"; }
-          python -I "$A/sample_build.py" gate --published "$PUB" --outcomes "$W/build/outcomes.json" --register "$REG"
+          # Review O-01: the towns of this tile a person released, one argument a line, never a shell.
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/release_args.py" --plan "$W/in/plan.json" \
+            --rebuild "$W/sel/rebuild.csv" > "$W/release.args" || exit 3
+          mapfile -t R < "$W/release.args"
+          python -I "$A/sample_build.py" gate --published "$PUB" --outcomes "$W/build/outcomes.json" --register "$REG" "${R[@]}"
           rc=$?
           set -e
           [ "$rc" -le 1 ] || exit "$rc"     # 1 is a hold, which publish turns into an issue
@@ -338,7 +381,9 @@ jobs:
     needs: [prepare, tile]
     if: always() && needs.prepare.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Review E-01: the upload runs sixteen towns at once and starts none after 75 minutes; the step
+    # stops at 90 and the job at 120, so the state is always folded and committed after it.
+    timeout-minutes: 120
     permissions:
       contents: write
       issues: write
@@ -381,6 +426,7 @@ jobs:
       # on a dry run, nothing is uploaded and it says so. The step never stops the job: publish.py
       # reads a missing uploaded.json as a failed upload, and the state is still committed.
       - name: Upload the new sheets to the store, and read them back
+        timeout-minutes: 90
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -388,11 +434,14 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           S=(); [ "$DRY_RUN" = true ] && S=(--skip "a dry run publishes nothing")
+          [ -n "$PAUSED" ] && S+=(--paused "$PAUSED")
           python -I busmaps/pipeline/upload_sheets.py --sheets "$HOME/w/sheets" \
             --engine "$GITHUB_WORKSPACE/skills/make-bus-leaflet/assets" --out busmaps/uploaded.json \
-            --account "$R2_ACCOUNT_ID" --bucket "$R2_BUCKET" "${S[@]}" || echo "upload_sheets.py exited $?"
+            --account "$R2_ACCOUNT_ID" --bucket "$R2_BUCKET" --suppressed busmaps/state/suppressed.json \
+            --workers 16 --deadline-minutes 75 "${S[@]}" || echo "upload_sheets.py exited $?"
 
       - name: Fold the records into state/, and the issues
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -445,9 +494,12 @@ jobs:
   # last of the store's settings to be made, so the pages never link sheets that are not there.
   # It needs Pages turned on with "GitHub Actions" as the source. It runs however the publish job
   # ended, because a red run still commits its state.
+  # Review O-05: a site-only dispatch builds nothing and deploys the pages from main as it stands,
+  # even while PUBLISH_PAUSED is set, because a person asked for it; a build run deploys only when
+  # publishing is not paused.
   site:
     needs: publish
-    if: always() && (needs.publish.result == 'success' || needs.publish.result == 'failure') && !inputs.dry_run && github.ref == 'refs/heads/main' && vars.SHEETS_URL != ''
+    if: always() && !inputs.dry_run && github.ref == 'refs/heads/main' && vars.SHEETS_URL != '' && (inputs.site_only || ((needs.publish.result == 'success' || needs.publish.result == 'failure') && vars.PUBLISH_PAUSED == ''))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -493,3 +545,38 @@ jobs:
 
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # Review O-04: every run on main leaves a commit, however it ended, because GitHub disables a
+  # public repository's schedules after sixty days without activity. If the publish job committed
+  # this run's state, record_failure.py says so and nothing is written.
+  record:
+    needs: [prepare, tile, publish]
+    if: always() && !inputs.site_only && !inputs.dry_run && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: busmaps
+          ref: main
+          fetch-depth: 0
+
+      - name: Record the failure, if the state was not committed
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOBS: prepare=${{ needs.prepare.result }} tile=${{ needs.tile.result }} publish=${{ needs.publish.result }}
+        run: |
+          python3 -I busmaps/pipeline/record_failure.py --state busmaps/state --run-url "$RUN_URL" --jobs "$JOBS"
+          cd busmaps
+          [ -f commit-message.txt ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/last-run.json
+          git commit -q -F commit-message.txt
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

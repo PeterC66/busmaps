@@ -24,12 +24,25 @@ extract is named england-YYMMDD from its own replication timestamp. Only an inde
 this run can restore from counts (--cache-refs): GitHub scopes a cache to the branch that saved
 it, and the first run on main listed the C3 proof's index, saved on its branch, then missed it.
 
-Run from any folder; every <...> is a path you choose, and there are no other placeholders:
+RELEASES (site readiness review O-01, decided by Peter on 4 December 2026). --release
+"<town>=<why the change is real>", several separated by ";", publishes a town the change gate
+holds, by name and with a reason. Only a person named in --releasers may release (--actor is who
+started the run), the reason must hold an http:// or https:// link to the evidence that the change
+is real (an operator's notice, Traveline, a council page), and the town must be in the list, in
+this run's scope and not suppressed. Anything else stops the run before it builds (exit 2). The
+releases go into the plan; fingerprint.py rebuilds each released town and release_args.py hands
+each tile's releases to the gate.
+
+SUPPRESSED (review O-05). The towns named in --suppressed (state/suppressed.json, edited by a
+person) are listed in the plan, so fingerprint.py never rebuilds them while they are named there.
+
+Run from any folder; every <...> is a path or value you choose, and there are no other placeholders:
 
     python -I plan_run.py --towns <town list.csv> --tiles <tiles folder> --scope <scope>
            --issues <issues.json> --osm-caches <caches.json> --engine <engine commit>
            --today <YYYY-MM-DD> --out <plan.json> [--force] [--osm-max-age 28] [--min-routes 2]
-           [--cache-refs "<ref> <ref>"]
+           [--cache-refs "<ref> <ref>"] [--suppressed <suppressed.json>]
+           [--release "<town>=<why>; ..." --actor <login> --releasers "<login> <login>"]
 
   <town list.csv>   towns/town-count_<date>.csv in this repository
   <tiles folder>    tiles.py's output for the same list
@@ -40,6 +53,8 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
                     and the default branch's (refs/heads/main); without it every ref counts
   <engine commit>   the full SHA of the engine commit this run builds with
   <plan.json>       receives the plan the tile and publish jobs read
+  <suppressed.json> state/suppressed.json; a missing file suppresses nothing
+  <login>           a GitHub login: --actor who started the run, --releasers who may release
 
 When GITHUB_OUTPUT is set it also writes the job outputs `tiles` (a JSON list for the matrix),
 `osm_refresh` (true or false) and, when not refreshing, `osm_extract` and `osm_key`.
@@ -56,6 +71,37 @@ import sys
 
 TITLE = re.compile(r"^\s*rebuild\s*:\s*(.+?)\s*$", re.I)
 OSM_KEY = re.compile(r"^osm-index-(england-(\d{6}))-([0-9a-f]{40})$")
+LINK = re.compile(r"https?://\S+")
+
+
+def parse_releases(text, lower, scope, suppressed, actor, releasers):
+    """({town: why}, []) or ({}, [what is wrong, ...]) for the dispatch input `release`."""
+    items = [x.strip() for x in (text or "").split(";") if x.strip()]
+    if not items:
+        return {}, []
+    errors, out = [], {}
+    allowed = set((releasers or "").split())
+    if actor not in allowed:
+        errors.append(f"{actor or 'nobody'} may not release a held town; only {', '.join(sorted(allowed)) or 'nobody'} "
+                      "may (RELEASERS in build.yml)")
+    for it in items:
+        name, sep, why = it.partition("=")
+        name, why = name.strip(), why.strip()
+        town = lower.get(name.lower())
+        if not sep or not name or not why:
+            errors.append(f"{it!r}: a release is \"<town>=<why the change is real>\"")
+        elif town is None:
+            errors.append(f"{name!r} is not in the qualifying town list")
+        elif town not in scope:
+            errors.append(f"{town} is not in this run's scope, so it would not be rebuilt; add it to the scope")
+        elif town in suppressed:
+            errors.append(f"{town} is suppressed (state/suppressed.json); lift that first")
+        elif not LINK.search(why):
+            errors.append(f"{town}: the reason must link the evidence that the change is real (an http:// or "
+                          "https:// address)")
+        else:
+            out[town] = why
+    return ({}, errors) if errors else (out, [])
 
 
 def main(argv=None):
@@ -72,6 +118,10 @@ def main(argv=None):
     ap.add_argument("--osm-max-age", type=int, default=28)
     ap.add_argument("--min-routes", type=int, default=2)
     ap.add_argument("--cache-refs", default="")
+    ap.add_argument("--suppressed")
+    ap.add_argument("--release", default="")
+    ap.add_argument("--actor", default="")
+    ap.add_argument("--releasers", default="")
     a = ap.parse_args(argv)
     refs = set(a.cache_refs.split())
     today = dt.date.fromisoformat(a.today)
@@ -93,6 +143,23 @@ def main(argv=None):
         scope = {lower[x.lower()] for x in asked}
     if not scope:
         print("--scope selects no town", file=sys.stderr)
+        return 2
+
+    suppressed = {}
+    if a.suppressed and os.path.exists(a.suppressed):
+        with open(a.suppressed, encoding="utf-8") as fh:
+            suppressed = {k: v for k, v in (json.load(fh) or {}).items() if not k.startswith("_")}
+    stray = sorted(set(suppressed) - names)
+    if stray:
+        print(f"--suppressed names places not in the qualifying list: {'; '.join(stray)}", file=sys.stderr)
+        return 2
+    bad_entry = sorted(n for n, v in suppressed.items() if not (isinstance(v, dict) and (v.get("why") or "").strip()))
+    if bad_entry:
+        print(f"--suppressed: each entry needs a \"why\": {'; '.join(bad_entry)}", file=sys.stderr)
+        return 2
+    releases, errors = parse_releases(a.release, lower, scope, suppressed, a.actor, a.releasers)
+    if errors:
+        print("--release refused, nothing is built:\n  " + "\n  ".join(errors), file=sys.stderr)
         return 2
 
     tiles = {}
@@ -131,14 +198,16 @@ def main(argv=None):
         else:
             refresh, why = False, f"{extract} is {(today - made).days} days old"
     plan = {"today": str(today), "scope": "all" if scope == names else sorted(scope), "force": a.force,
-            "engine": a.engine, "tiles": tiles, "requests": requests,
+            "engine": a.engine, "tiles": tiles, "requests": requests, "releases": releases,
+            "suppressed": sorted(suppressed),
             "osm": {"refresh": refresh, "why": why, "extract": None if refresh else extract,
                     "key": None if refresh else key}}
     with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(plan, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     print(f"scope {len(scope)} towns in {len(tiles)} tiles; {len(requests)} open rebuild requests "
-          f"({sum(r['inScope'] for r in requests)} in scope); OpenStreetMap: "
+          f"({sum(r['inScope'] for r in requests)} in scope); {len(releases)} released, {len(suppressed)} "
+          f"suppressed; OpenStreetMap: "
           f"{'refresh' if refresh else 'reuse'} ({why})")
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:

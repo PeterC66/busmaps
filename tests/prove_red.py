@@ -3,7 +3,8 @@ named test to FAIL on its assertion; first, a control run of the whole suite on 
 must pass. A test never seen red proves nothing (README.md, "Tests").
 
 The tests for the site readiness fixes (busmaps 1c7e7e6) were also run against 10913c8, the commit
-before them, and failed there; this script covers the tests whose code that commit did not change.
+before them, and failed there; this script covers the tests whose code that commit did not change,
+and every guard of the operator fixes (E-01, O-01, O-03, O-04, O-05), one break each.
 A break whose text no longer matches the code is reported, never skipped: update it with the code.
 
 Run from any folder; there are no placeholders:
@@ -39,12 +40,77 @@ BREAKS = [
    "test_publish.Publish.test_none_takes_the_sheets_down"),
   ("pipeline/publish.py", "and name not in uploaded):", "and False):",
    "test_publish.Publish.test_publish_not_uploaded_is_not_live"),
+  # The operator's guards (site readiness review E-01, O-01, O-03, O-04, O-05; tests/test_operator.py)
+  ('pipeline/upload_sheets.py', 'max_workers=a.workers', 'max_workers=1',
+   'test_operator.Upload.test_towns_go_up_side_by_side'),
+  ('pipeline/upload_sheets.py', 'if deadline is not None and time.monotonic() >= deadline:', 'if False:',
+   'test_operator.Upload.test_the_deadline_defers_the_towns_not_started'),
+  ('pipeline/upload_sheets.py', 'read back)")\n            record()', 'read back)")',
+   'test_operator.Upload.test_the_record_is_written_town_by_town'),
+  ('pipeline/publish.py', 'cut_short = upload.get("status") == "partial"', 'cut_short = False',
+   'test_operator.OperatorPublish.test_partial_upload_is_red_and_keeps_what_went_up'),
+  ('pipeline/publish.py', 'any(n not in deferred for n in not_live)', 'bool(not_live)',
+   'test_operator.OperatorPublish.test_deferred_town_is_not_live_and_not_red'),
+  ('.github/workflows/build.yml', '    timeout-minutes: 120', '    timeout-minutes: 30',
+   'test_operator.Workflow.test_publish_has_room_and_always_folds'),
+  ('.github/workflows/build.yml', '      - name: Fold the records into state/, and the issues\n        if: always()\n', '      - name: Fold the records into state/, and the issues\n',
+   'test_operator.Workflow.test_publish_has_room_and_always_folds'),
+  ('pipeline/plan_run.py', 'if actor not in allowed:', 'if False:',
+   'test_operator.Release.test_only_a_releaser_may_release'),
+  ('pipeline/plan_run.py', 'elif not LINK.search(why):', 'elif False:',
+   'test_operator.Release.test_a_reason_without_a_link_is_refused'),
+  ('pipeline/plan_run.py', 'elif town not in scope:', 'elif False:',
+   'test_operator.Release.test_a_town_outside_the_scope_is_refused'),
+  ('pipeline/plan_run.py', 'elif town in suppressed:', 'elif False:',
+   'test_operator.Release.test_a_suppressed_town_cannot_be_released'),
+  ('pipeline/release_args.py', 'set(releases) & here', 'set(releases)',
+   'test_operator.Release.test_each_tile_gets_only_its_own_releases'),
+  ('pipeline/fingerprint.py', 'why.append("released")', 'pass',
+   'test_operator.ReleaseFingerprint.test_released_lifted_and_suppressed'),
+  ('pipeline/publish.py', 'if g.get("released") and g["decision"] != "hold":\n            st["released"]', 'if False:\n            st["released"]',
+   'test_operator.OperatorPublish.test_released_town_is_recorded_and_its_held_issue_closed'),
+  ('.github/workflows/build.yml', '--register "$REG" "${R[@]}"', '--register "$REG"',
+   'test_operator.Workflow.test_releases_reach_the_gate_from_peter_only'),
+  ('pipeline/feed_check.py', 'over = {k: f for k, f in falls.items() if f > a.max_fall}', 'over = {}',
+   'test_operator.FeedCheck.test_a_large_fall_stops_the_run'),
+  ('pipeline/feed_check.py', '    if err:\n        print(f"::error::the bus feed is unusable', '    if False:\n        print(f"::error::the bus feed is unusable',
+   'test_operator.FeedCheck.test_not_a_zip_stops_the_run'),
+  ('pipeline/publish.py', 'mass = len(opens) > mass_hold_limit(len(records))', 'mass = False',
+   'test_operator.OperatorPublish.test_mass_hold_opens_one_issue_and_is_red'),
+  ('pipeline/publish.py', '"feedCounts": plan.get("feedCounts") or old_last.get("feedCounts"),', '"feedCounts": plan.get("feedCounts"),',
+   'test_operator.OperatorPublish.test_feed_counts_become_the_baseline_or_are_kept'),
+  ('.github/workflows/build.yml', 'python -I "$GITHUB_WORKSPACE/busmaps/pipeline/feed_check.py"', 'true "$GITHUB_WORKSPACE/busmaps/pipeline/feed_chek.py"',
+   'test_operator.Workflow.test_the_feed_is_checked_before_building'),
+  ('pipeline/record_failure.py', 'if last.get("run") == a.run_url:', 'if False:',
+   'test_operator.RecordFailure.test_a_run_the_publish_job_committed_writes_nothing'),
+  ('pipeline/record_failure.py', 'last["failed"] = {', 'last["_failed"] = {',
+   'test_operator.RecordFailure.test_a_failed_prepare_leaves_a_commit_and_keeps_the_baseline'),
+  ('.github/workflows/build.yml', 'if: always() && !inputs.site_only && !inputs.dry_run', 'if: !inputs.site_only && !inputs.dry_run',
+   'test_operator.Workflow.test_every_run_on_main_leaves_a_commit'),
+  ('pipeline/publish.py', '        published.pop(name, None)\n        if name in fps:', '        pass\n        if name in fps:',
+   'test_operator.OperatorPublish.test_suppressed_town_loses_its_sheets'),
+  ('pipeline/publish.py', 'st.pop("suppressed", None)   # a lifted', 'pass   # a lifted',
+   'test_operator.OperatorPublish.test_lifted_town_drops_its_mark_once_rebuilt'),
+  ('pipeline/fingerprint.py', '        if name in suppressed:\n            why = []', '        if False:\n            why = []',
+   'test_operator.ReleaseFingerprint.test_released_lifted_and_suppressed'),
+  ('pipeline/fingerprint.py', 'why.append("lifted")', 'pass',
+   'test_operator.ReleaseFingerprint.test_released_lifted_and_suppressed'),
+  ('pipeline/upload_sheets.py', 'err = withdraw(awscli, endpoint, a.bucket, slugs[name])', 'err = ""',
+   'test_operator.Upload.test_a_suppressed_town_is_withdrawn_and_never_uploaded'),
+  ('pipeline/upload_sheets.py', '    for n in held_back:\n        towns.pop(n)', '    for n in held_back:\n        pass',
+   'test_operator.Upload.test_a_suppressed_town_is_withdrawn_and_never_uploaded'),
+  ('pipeline/upload_sheets.py', '    if a.paused:\n', '    if False:\n',
+   'test_operator.Upload.test_paused_uploads_nothing_but_still_withdraws'),
+  ('site/build_site.py', '"drawn": o.get("kind") == "S5" and name not in suppressed,', '"drawn": o.get("kind") == "S5",',
+   'test_operator.SuppressedPage.test_a_suppressed_town_shows_no_sheets'),
+  ('.github/workflows/build.yml', '(inputs.site_only || ((needs.publish.result', '(((needs.publish.result',
+   'test_operator.Workflow.test_the_pause_and_the_site_only_dispatch'),
 ]
 bad = 0
 for f, old, new, test in BREAKS:
     if os.path.exists(WORK):
         shutil.rmtree(WORK)
-    for d in ("site", "pipeline", "tests"):
+    for d in ("site", "pipeline", "tests", ".github"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(WORK, d), ignore=shutil.ignore_patterns("__pycache__"))
     p = os.path.join(WORK, f)
     text = open(p, encoding="utf-8").read()
@@ -55,7 +121,7 @@ for f, old, new, test in BREAKS:
     r = subprocess.run([sys.executable, "-I", "-m", "unittest", "discover", "-s", "tests", *([] if test == "CONTROL" else ["-k", test.split(".")[-1]])], cwd=WORK,
                        capture_output=True, text=True)
     if test == "CONTROL":
-        ok = r.returncode == 0 and "Ran 20 tests" in r.stderr
+        ok = r.returncode == 0 and r.stderr.rstrip().endswith("OK")
         print(("CONTROL GREEN (good)" if ok else "CONTROL NOT GREEN (bad)") + " " + r.stderr.strip().splitlines()[-1]); bad += 0 if ok else 1; continue
     ran = "Ran 1 test" in r.stderr
     verdict = "RED (good)" if r.returncode and ran and "FAILED (failures=1)" in r.stderr else "NOT A CLEAN RED (bad)"

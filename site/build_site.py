@@ -15,6 +15,10 @@ WHERE EACH THING COMES FROM.
     built. A town in towns/ that no run has built yet has no page.
   * Whether a town has sheets: state/published-outcomes.json, kind S5. A held town keeps the
     sheets published before the hold, so its page does too, with a note.
+  * Whether a person has withdrawn a town's sheets: state/suppressed.json (site readiness
+    review O-05). A suppressed town's page shows no sheets and says they are withdrawn while a
+    reported mistake is checked, from the first build after the file names it, whatever
+    published-outcomes.json still says; a site-only dispatch makes that build at once.
   * The dated line: fingerprints.json's `published.drawnOn`, the date the published sheets were
     drawn, which is the date their own footer prints; `checkedAt` is the last run that looked.
   * The address: `public_page()` from the engine's draft_town.py, IMPORTED and never copied, so
@@ -109,6 +113,8 @@ NOT_DRAWN = {
     "other": "the automatic build did not finish.",
     # drawn, but held before it was ever published (the change gate, or C12's check of the PDF)
     "S5": "its first map is waiting to be checked by a person before it is published.",
+    # a person named it in state/suppressed.json (review O-05)
+    "withdrawn": "its maps have been withdrawn while a reported mistake is checked.",
 }
 
 
@@ -471,10 +477,13 @@ def refused_page(t, auth, repo, up="../"):
     if kind == "census" and ends:
         why = "; ".join(ends) + ", so a map drawn now would soon be wrong. It is tried again when the bus data changes."
     report = issue_url(repo, "mistake.yml", f"Mistake: {name}", town=name, sheet="The web page")
+    after = (f'<p class="small">They will be back here once the mistake is put right.</p>' if kind == "withdrawn" else
+             f'<p class="small">Last checked on {long_date(st.get("checkedAt") or st.get("builtAt"))}. {E(b)} is checked '
+             'again at every scheduled run, and its maps will appear here once they draw cleanly.</p>')
     body = f"""<p class="crumb">{crumb}</p>
 <h1>Buses in {E(b)}</h1>
 <p class="dated">There is no map of {E(b)} here, because {why}</p>
-<p class="small">Last checked on {long_date(st.get("checkedAt") or st.get("builtAt"))}. {E(b)} is checked again at every scheduled run, and its maps will appear here once they draw cleanly.</p>
+{after}
 <div class="cols">
 <div><h2>Other bus maps for {E(b)}</h2>
 {authority_maps(auth, t["ltas"], up)}
@@ -747,6 +756,7 @@ def main(argv=None):
         return 2
     published = load_json(os.path.join(a.state, "published-outcomes.json"), {}) or {}
     last = load_json(os.path.join(a.state, "last-run.json"), {}) or {}
+    suppressed = {k for k in (load_json(os.path.join(a.state, "suppressed.json"), {}) or {}) if not k.startswith("_")}
     with open(a.towns, encoding="utf-8") as fh:
         listed = {r["name"]: r for r in csv.DictReader(fh)}
     district = {n: r["district"] for n, r in listed.items()}
@@ -762,8 +772,14 @@ def main(argv=None):
     for name in sorted(fps, key=lambda n: (bare(n).lower(), n.lower())):
         slug = public_page(name).split("/", 1)[1]
         o = published.get(name) or {}
-        towns.append({"name": name, "slug": slug, "state": fps[name], "ltas": auth.ltas(district.get(name, "")),
-                      "drawn": o.get("kind") == "S5", "at": town_point(fps[name], listed.get(name))})
+        st = fps[name]
+        if name in suppressed:
+            # withdrawn by a person: no sheets, no services, no dated line, whatever the outcome says
+            st = {k: v for k, v in st.items() if k != "published"}
+            st["kind"] = "withdrawn"
+        towns.append({"name": name, "slug": slug, "state": st, "ltas": auth.ltas(district.get(name, "")),
+                      "drawn": o.get("kind") == "S5" and name not in suppressed,
+                      "at": town_point(fps[name], listed.get(name))})
     slugs = {}
     for t in towns:
         if t["slug"] in slugs:

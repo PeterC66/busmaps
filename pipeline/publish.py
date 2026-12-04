@@ -66,8 +66,33 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
 It also writes actions.json (the issue actions, done or not) and commit-message.txt beside
 <state folder>, and, when
 GITHUB_STEP_SUMMARY is set, a summary for the run's page.
-Exit 0 written, 1 written but a planned tile left no record, an upload failed or an issue action
-failed (the run shows red, and the state is still committed), 2 bad arguments.
+DEFERRED AND PARTIAL UPLOADS (site readiness review E-01). A town upload_sheets.py did not start
+before its deadline is listed as `deferred`: not live, folded as unfinished, and NOT red, since a
+first catalogue publication takes several runs. A record whose status is still "partial" means the
+upload step was cut short: the towns it lists are live, the rest are not, and the run is red.
+
+RELEASES (review O-01). A town the gate held and a person released (the dispatch input `release`,
+plan_run.py) arrives with `released` in its gate decision. Its state records
+`released: {on, why, run}`, last-run.json lists it, and its held issue is closed quoting the reason.
+
+THE MASS HOLD (review O-03). When more towns are held than max(10, 5% of the towns checked), ONE
+issue titled "Mass hold: <n> towns held on <date>" lists them all instead of one issue a town, so a
+runner or feed fault cannot hit GitHub's limits on created issues, and the run is red. Each town is
+held exactly as before.
+
+SUPPRESSED TOWNS (review O-05). Every town named in <state folder>/suppressed.json, which a person
+edits, loses its published outcome and its `published` line and carries `suppressed` in its state;
+its sheets are moved out of the store by upload_sheets.py and its page says they are withdrawn. A
+town whose `suppressed` mark is no longer in the file was LIFTED: fingerprint.py rebuilds it, and
+the mark is dropped here once that rebuild is folded.
+
+THE FEED COUNTS (review O-03). The plan's `feedCounts`, which feed_check.py measured and accepted,
+become the baseline in last-run.json that the next run's feed is compared with; a plan without
+them keeps the previous baseline.
+
+Exit 0 written, 1 written but a planned tile left no record, an upload failed or was cut short, a
+mass hold was opened, or an issue action failed (the run shows red, and the state is still
+committed), 2 bad arguments.
 """
 import argparse
 import datetime as dt
@@ -76,6 +101,7 @@ import json
 import os
 import subprocess
 import sys
+import math
 from collections import Counter
 
 SOURCES = ("bus routes and times are corrected by the operator in the Bus Open Data Service, and places "
@@ -113,6 +139,11 @@ def answer(name, rec, feed, extract):
             f"({rec['outcome'].get('kind')}), as before, so it has no sheets.")
 
 
+def mass_hold_limit(checked):
+    """More holds than this in one run open one mass-hold issue instead of one issue a town."""
+    return max(10, math.ceil(0.05 * checked))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--state", required=True)
@@ -139,6 +170,10 @@ def main(argv=None):
     col_path = os.path.join(a.state, "colours.json")
     colours = load_json(col_path, {}) or {}
     held_open = load_json(a.held, []) or []
+    suppressed = {k: v for k, v in (load_json(os.path.join(a.state, "suppressed.json"), {}) or {}).items()
+                  if not k.startswith("_")}
+    old_last = load_json(os.path.join(a.state, "last-run.json"), {}) or {}
+    deferred = set(upload.get("deferred") or [])
 
     records, reported = {}, []
     inputs, feed = None, None
@@ -158,6 +193,9 @@ def main(argv=None):
     for name, rec in records.items():
         reasons.update(rec["reasons"])
         st = fps.get(name)
+        if name in suppressed:
+            # never rebuilt while suppressed (fingerprint.py); a record from before is not folded
+            rec = dict(rec, built=False)
         if (uploaded is not None and rec.get("built") and rec["gate"]["decision"] == "publish"
                 and name not in uploaded):
             # New sheets drawn but not live: folded as unfinished, so the next run tries again.
@@ -167,13 +205,16 @@ def main(argv=None):
             if st is not None:
                 st.update(changeComing=rec["changeComing"], checkedAt=rec["checkedAt"])
             if rec["reasons"]:
-                tally["notLive" if name in not_live else "notFinished"] += 1
+                tally[("deferred" if name in deferred else "notLive") if name in not_live else "notFinished"] += 1
             continue
         g, o = rec["gate"], rec["outcome"]
         st = fps.setdefault(name, {})
         st.update({k: rec[k] for k in ("fingerprint", "routes", "changeComing", "checkedAt", "centre",
                                        "builtAt", "builtFeed", "builtEngine", "datedEnd")})
         st.update(kind=o.get("kind"), decision=g["decision"], why=g.get("why"), reasons=rec["reasons"])
+        st.pop("suppressed", None)   # a lifted town's rebuild is folded, so the lift is done
+        if g.get("released") and g["decision"] != "hold":
+            st["released"] = {"on": plan["today"], "why": g["released"], "run": a.run_url}
         tally[g["decision"]] += 1
         if g["decision"] != "hold":
             # the register lives in colours.json, not twice; the gate compares only `colours`
@@ -201,6 +242,13 @@ def main(argv=None):
             st.pop("published", None)
         results[name] = rec
 
+    # Suppressed by a person (O-05): no sheets, whatever any rebuild said.
+    for name, entry in sorted(suppressed.items()):
+        published.pop(name, None)
+        if name in fps:
+            fps[name].pop("published", None)
+            fps[name]["suppressed"] = entry
+
     actions = []
     for name, rec in sorted(results.items()):
         g = rec["gate"]
@@ -209,11 +257,31 @@ def main(argv=None):
             iss = g.get("issue") or {"title": f"Rebuild held: {name} - {g['why']}", "body": g["why"]}
             actions.append({"do": "open", "label": "held", "title": iss["title"],
                             "body": iss["body"] + f"\n\nRun: {a.run_url}"})
+        elif g.get("released") and g["decision"] != "hold":
+            for i in mine:
+                actions.append({"do": "close", "number": i["number"],
+                                "body": f"Released by a person, so the new sheets of {name} are published "
+                                        f"although the change gate held them ({g['why']}). The reason given: "
+                                        f"{g['released']}\n\nRun: {a.run_url}"})
         elif g["decision"] in ("publish", "unchanged"):
             for i in mine:
                 actions.append({"do": "close", "number": i["number"],
                                 "body": f"A later rebuild of {name} passed the change gate ({g['why']}), so its "
                                         f"sheets are current again.\n\nRun: {a.run_url}"})
+    opens = [x for x in actions if x["do"] == "open"]
+    mass = len(opens) > mass_hold_limit(len(records))
+    if mass:
+        # One issue, not hundreds (O-03): a runner or feed fault holds every town it touches.
+        held_now = sorted((n, r["gate"]["why"]) for n, r in results.items() if r["gate"]["decision"] == "hold")
+        actions = [x for x in actions if x["do"] != "open"]
+        actions.insert(0, {"do": "open", "label": "held",
+                           "title": f"Mass hold: {len(held_now)} towns held on {plan['today']}",
+                           "body": f"The change gate or the PDF check held {len(held_now)} of the {len(records)} "
+                                   f"towns checked in this run, more than the {mass_hold_limit(len(records))} that "
+                                   "get an issue each. So many holds at once usually means a broken or partial bus "
+                                   "feed or a change to the build machine, not real changes; every held town keeps "
+                                   "its published sheets. RUNBOOK.md, \"A mass hold\", says what to do.\n\n"
+                                   + "\n".join(f"- {n}: {w}" for n, w in held_now)})
     for r in plan.get("requests", []):
         if r["town"] is None:
             actions.append({"do": "close", "number": r["number"],
@@ -261,7 +329,13 @@ def main(argv=None):
             "upload": None if uploaded is None else {
                 "status": upload.get("status"), "why": upload.get("why"), "bucket": upload.get("bucket"),
                 "uploaded": sorted(n for n in uploaded if not n.startswith("_")), "notLive": sorted(not_live)},
-            "issues": Counter(f"{x['do']}{'' if x.get('done', a.dry_run) else ' FAILED'}" for x in actions)}
+            "issues": Counter(f"{x['do']}{'' if x.get('done', a.dry_run) else ' FAILED'}" for x in actions),
+            "massHold": mass,
+            "released": {n: r["gate"]["released"] for n, r in sorted(results.items())
+                         if r["gate"].get("released") and r["gate"]["decision"] != "hold"},
+            "suppressed": sorted(suppressed),
+            "feedCounts": plan.get("feedCounts") or old_last.get("feedCounts"),
+            "feedCheck": plan.get("feedCheck")}
     dump_json(last, os.path.join(a.state, "last-run.json"))
     side = os.path.dirname(os.path.abspath(a.state))
     dump_json(actions, os.path.join(side, "actions.json"))
@@ -278,11 +352,17 @@ def main(argv=None):
              f"- issues: {len(actions)} actions" + (" (dry run, none taken)" if a.dry_run else
                                                     f", {failed} failed")]
     # A failed upload is red; a skipped one (no store yet, or a dry run) is said, not red.
-    upload_failed = bool(not_live) and upload.get("status") != "skipped"
+    cut_short = upload.get("status") == "partial"
+    upload_failed = cut_short or (any(n not in deferred for n in not_live) and upload.get("status") != "skipped")
     if uploaded is not None:
         lines.append(f"- sheets: {len(uploaded) - 1} towns uploaded and read back"
                      + (f"; NOT LIVE, so folded as unfinished: {', '.join(sorted(not_live))}" if not_live else "")
-                     + (f" (upload skipped: {upload.get('why')})" if upload.get("status") == "skipped" else ""))
+                     + (f" (upload skipped: {upload.get('why')})" if upload.get("status") == "skipped" else "")
+                     + (f"; {len(deferred)} deferred to the next run by the upload's deadline" if deferred else ""))
+    if mass:
+        lines.append(f"- MASS HOLD: {tally['hold']} towns held, one issue opened for them all")
+    if suppressed:
+        lines.append(f"- suppressed by a person, so not published: {', '.join(sorted(suppressed))}")
     print("\n".join(lines))
     summ = os.environ.get("GITHUB_STEP_SUMMARY")
     if summ:
@@ -290,11 +370,17 @@ def main(argv=None):
             fh.write("\n".join(lines) + "\n")
     if missing:
         print(f"::error::no record from {', '.join(missing)}: those towns were not folded in", file=sys.stderr)
-    if upload_failed:
-        print(f"::error::new sheets of {', '.join(sorted(not_live))} are not live ({upload.get('why') or 'upload failed'}"
+    if mass:
+        print(f"::error::a mass hold: {tally['hold']} towns held, more than {mass_hold_limit(len(records))}; "
+              "one issue lists them (RUNBOOK.md, \"A mass hold\")", file=sys.stderr)
+    if cut_short:
+        print("::error::the upload was cut short (uploaded.json is still \"partial\"): the towns it lists are live, "
+              "the rest are folded as unfinished and tried again next run", file=sys.stderr)
+    elif upload_failed:
+        print(f"::error::new sheets of {', '.join(sorted(n for n in not_live if n not in deferred))} are not live ({upload.get('why') or 'upload failed'}"
               f"{': ' + '; '.join(f'{k}: {v}' for k, v in (upload.get('failed') or {}).items()) if upload.get('failed') else ''}"
               "): their old sheets and outcomes stay, and the next run tries again", file=sys.stderr)
-    return 1 if failed or missing or upload_failed else 0
+    return 1 if failed or missing or upload_failed or mass else 0
 
 
 if __name__ == "__main__":

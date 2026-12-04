@@ -1,0 +1,551 @@
+"""The operator's guards from the site readiness review of 4 December 2026 (buses-data
+`Development Docs/site-readiness-review_2026-12-04.md`; the design is buses-data
+`Development Docs/site-readiness-operator-fixes_2026-12-04.md`):
+
+  E-01  the upload runs in parallel, keeps its own deadline and writes its record town by town;
+        publish.py reads a deferred town as not live but not red, and a partial record as red
+  O-01  a held town is released only by a releaser, with a linked reason, in scope; the release
+        reaches its own tile's gate and is recorded
+  O-03  the feed check stops a large fall, and a mass hold opens one issue, not one a town
+  O-04  record_failure.py leaves a commit when the publish job did not, and nothing when it did
+  O-05  a suppressed town is not rebuilt, uploaded or shown, its objects are withdrawn, and a lift
+        rebuilds it; the workflow carries the pause, the site-only dispatch and the record job
+
+Standard library only, no network, no `gh`, no AWS: the AWS CLI is replaced by a fake in-process.
+"""
+import contextlib
+import csv
+import io
+import itertools
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+import zipfile
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+sys.path.insert(0, os.path.join(ROOT, "site"))
+import build_site  # noqa: E402
+import feed_check  # noqa: E402
+import plan_run  # noqa: E402
+import publish  # noqa: E402
+import record_failure  # noqa: E402
+import release_args  # noqa: E402
+import upload_sheets  # noqa: E402
+import test_fingerprint as tf  # noqa: E402
+import test_publish as tp  # noqa: E402
+
+ENGINE_FIX = os.path.join(ROOT, "tests", "fixtures", "site", "engine")
+RUN = "https://example.invalid/run/1"
+
+
+def quiet(fn, *a, **k):
+    env = {x: v for x, v in os.environ.items() if x not in ("GITHUB_STEP_SUMMARY", "GITHUB_OUTPUT")}
+    with mock.patch.dict(os.environ, env, clear=True), \
+            contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        return fn(*a, **k)
+
+
+def write(p, obj):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False)
+
+
+def read(p):
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+# ---------------------------------------------------------------- publish.py (E-01, O-01, O-03, O-05)
+
+class OperatorPublish(unittest.TestCase):
+    """publish.py on test_publish.py's three towns: Pubton publishes, Holdby is held, Noneham is none."""
+    setUp, tearDown = tp.Publish.setUp, tp.Publish.tearDown
+    write, read, run_publish = staticmethod(tp.Publish.write), tp.Publish.read, tp.Publish.run_publish
+
+    def actions(self):
+        return read(os.path.join(self.tmp.name, "actions.json"))
+
+    def uploaded(self, doc):
+        p = os.path.join(self.tmp.name, "uploaded.json")
+        write(p, doc)
+        return p
+
+    def test_deferred_town_is_not_live_and_not_red(self):
+        up = self.uploaded({"_upload": {"status": "done", "deferred": ["Pubton"], "failed": {}}})
+        self.assertEqual(self.run_publish("--uploaded", up), 0)
+        self.assertEqual(self.read("published-outcomes.json")["Pubton"], self.old_outcomes["Pubton"])
+        self.assertEqual(self.read("fingerprints.json")["towns"]["Pubton"]["fingerprint"], "old")
+        self.assertEqual(self.read("last-run.json")["gate"].get("deferred"), 1)
+
+    def test_partial_upload_is_red_and_keeps_what_went_up(self):
+        up = self.uploaded({"_upload": {"status": "partial", "deferred": [], "failed": {}},
+                            "Pubton": {"slug": "pubton", "files": {"internal.pdf": 9}}})
+        self.assertEqual(self.run_publish("--uploaded", up), 1)
+        self.assertEqual(self.read("published-outcomes.json")["Pubton"], {"kind": "S5", "sheets": {"internal.svg": "x-S5"}})
+
+    def test_released_town_is_recorded_and_its_held_issue_closed(self):
+        recs = read(os.path.join(self.records, "record-tile-01", "record.json"))
+        why = "the 4 was withdrawn on 30 November, https://example.invalid/notice"
+        recs["Holdby"]["gate"] = {"decision": "publish", "why": "lost more than half its routes", "released": why}
+        write(os.path.join(self.records, "record-tile-01", "record.json"), recs)
+        write(self.held, [{"number": 7, "title": "Rebuild held: Holdby - lost more than half its routes"}])
+        self.assertEqual(self.run_publish(), 0)
+        st = self.read("fingerprints.json")["towns"]["Holdby"]
+        self.assertIn("released", st)
+        self.assertEqual(st["released"], {"on": tp.TODAY, "why": why, "run": "https://example.invalid/run/1"})
+        self.assertEqual(self.read("last-run.json")["released"], {"Holdby": why})
+        closes = [a for a in self.actions() if a["do"] == "close" and a["number"] == 7]
+        self.assertEqual(len(closes), 1)
+        self.assertIn("Released by a person", closes[0]["body"])
+        self.assertIn(why, closes[0]["body"])
+
+    def test_mass_hold_opens_one_issue_and_is_red(self):
+        recs = read(os.path.join(self.records, "record-tile-01", "record.json"))
+        for i in range(11):
+            recs[f"Held{i:02}"] = tp.record("hold", "S5", "lost more than half its routes")
+        write(os.path.join(self.records, "record-tile-01", "record.json"), recs)
+        self.assertEqual(self.run_publish(), 1)
+        opens = [a for a in self.actions() if a["do"] == "open"]
+        self.assertEqual(len(opens), 1)
+        self.assertTrue(opens[0]["title"].startswith("Mass hold: 12 towns held on "), opens[0]["title"])
+        self.assertIn("- Holdby:", opens[0]["body"])
+        self.assertTrue(self.read("last-run.json")["massHold"])
+        # each town is still held exactly as before
+        self.assertEqual(self.read("published-outcomes.json")["Holdby"], self.old_outcomes["Holdby"])
+
+    def test_ten_holds_still_get_an_issue_each(self):
+        recs = read(os.path.join(self.records, "record-tile-01", "record.json"))
+        for i in range(9):
+            recs[f"Held{i:02}"] = tp.record("hold", "S5", "lost more than half its routes")
+        write(os.path.join(self.records, "record-tile-01", "record.json"), recs)
+        self.assertEqual(self.run_publish(), 0)
+        self.assertEqual(len([a for a in self.actions() if a["do"] == "open"]), 10)
+
+    def test_suppressed_town_loses_its_sheets(self):
+        write(os.path.join(self.state, "suppressed.json"), {"Pubton": {"why": "wrong terminus", "since": tp.TODAY}})
+        self.assertEqual(self.run_publish(), 0)
+        st = self.read("fingerprints.json")["towns"]["Pubton"]
+        self.assertNotIn("Pubton", self.read("published-outcomes.json"))
+        self.assertNotIn("published", st)
+        self.assertEqual(st["suppressed"]["why"], "wrong terminus")
+        self.assertEqual(st["fingerprint"], "old")      # its record was not folded
+
+    def test_lifted_town_drops_its_mark_once_rebuilt(self):
+        fps = self.read("fingerprints.json")
+        fps["towns"]["Pubton"]["suppressed"] = {"why": "wrong terminus", "since": "2026-12-01"}
+        write(os.path.join(self.state, "fingerprints.json"), fps)
+        self.assertEqual(self.run_publish(), 0)
+        st = self.read("fingerprints.json")["towns"]["Pubton"]
+        self.assertNotIn("suppressed", st)
+        self.assertEqual(st["published"]["drawnOn"], tp.TODAY)
+
+    def test_feed_counts_become_the_baseline_or_are_kept(self):
+        write(os.path.join(self.state, "last-run.json"), {"feedCounts": {"operators": 1, "routes": 2, "trips": 3}})
+        self.assertEqual(self.run_publish(), 0)
+        self.assertEqual(self.read("last-run.json")["feedCounts"], {"operators": 1, "routes": 2, "trips": 3})
+        plan = read(self.plan)
+        plan["feedCounts"] = {"operators": 5, "routes": 6, "trips": 7}
+        write(self.plan, plan)
+        self.assertEqual(self.run_publish(), 0)
+        self.assertEqual(self.read("last-run.json")["feedCounts"], {"operators": 5, "routes": 6, "trips": 7})
+
+
+# ---------------------------------------------------------------- upload_sheets.py (E-01, O-05)
+
+class FakeAws:
+    """The AWS CLI as upload_sheets.aws() calls it, against a dict for a bucket."""
+
+    def __init__(self, fail_key=None):
+        self.bucket, self.fail_key = {}, fail_key
+
+    def __call__(self, cmd, endpoint):
+        ok = lambda out="": mock.Mock(returncode=0, stdout=out, stderr="")  # noqa: E731
+        if cmd[1:3] == ["s3", "cp"]:
+            key = cmd[4].split("/", 3)[3]
+            if key == self.fail_key:
+                return mock.Mock(returncode=1, stdout="", stderr="refused")
+            self.bucket[key] = (os.path.getsize(cmd[3]), cmd[cmd.index("--content-type") + 1])
+            return ok()
+        if cmd[1:3] == ["s3api", "head-object"]:
+            size, ctype = self.bucket[cmd[cmd.index("--key") + 1]]
+            return ok(json.dumps({"ContentLength": size, "ContentType": ctype}))
+        if cmd[1:3] == ["s3", "mv"]:
+            src = cmd[3].split("/", 3)[3]
+            dst = cmd[4].split("/", 3)[3]
+            for k in [k for k in self.bucket if k.startswith(src)]:
+                self.bucket[dst + k[len(src):]] = self.bucket.pop(k)
+            return ok()
+        if cmd[1:3] == ["s3api", "list-objects-v2"]:
+            pre = cmd[cmd.index("--prefix") + 1]
+            return ok(json.dumps({"Contents": [{"Key": k} for k in self.bucket if k.startswith(pre)]}))
+        raise AssertionError(f"unexpected aws call {cmd}")
+
+
+class Upload(unittest.TestCase):
+    TOWNS = ("Alpha", "Beta", "Gamma")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.sheets = os.path.join(self.tmp.name, "sheets")
+        for t in self.TOWNS:
+            d = os.path.join(self.sheets, "sheets-tile-01", t)
+            os.makedirs(d)
+            for f in ("internal.pdf", "external.pdf", "internal.jpg", "external.jpg"):
+                with open(os.path.join(d, f), "wb") as fh:
+                    fh.write(f"{t}/{f}".encode())
+        self.out = os.path.join(self.tmp.name, "uploaded.json")
+        self.env = {"AWS_ACCESS_KEY_ID": "test", "AWS_SECRET_ACCESS_KEY": "test"}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_upload(self, fake, *extra):
+        argv = ["--sheets", self.sheets, "--engine", ENGINE_FIX, "--out", self.out, "--account", "acct",
+                "--bucket", "b", "--aws", sys.executable, *extra]
+        with mock.patch.object(upload_sheets, "aws", fake), mock.patch.dict(os.environ, self.env):
+            return quiet(upload_sheets.main, argv)
+
+    def test_every_town_goes_up_in_parallel_and_is_recorded(self):
+        fake = FakeAws()
+        self.assertEqual(self.run_upload(fake, "--workers", "3"), 0)
+        doc = read(self.out)
+        self.assertEqual(doc["_upload"]["status"], "done")
+        self.assertEqual(sorted(k for k in doc if not k.startswith("_")), list(self.TOWNS))
+        self.assertEqual(len(fake.bucket), 12)
+
+    def test_towns_go_up_side_by_side(self):
+        import threading
+        import time
+        fake, lock, now, seen = FakeAws(), threading.Lock(), [0], [0]
+
+        def slow(cmd, endpoint):
+            if cmd[1:3] == ["s3", "cp"]:
+                with lock:
+                    now[0] += 1
+                    seen[0] = max(seen[0], now[0])
+                time.sleep(0.05)
+                with lock:
+                    now[0] -= 1
+            return fake(cmd, endpoint)
+
+        self.assertEqual(self.run_upload(slow, "--workers", "3"), 0)
+        self.assertGreaterEqual(seen[0], 2, "no two towns were uploading at once")
+
+    def test_the_deadline_defers_the_towns_not_started(self):
+        clock = itertools.chain([0, 0], itertools.repeat(10_000))      # start, Alpha's check, then late
+        with mock.patch.object(upload_sheets.time, "monotonic", side_effect=lambda: next(clock)):
+            self.assertEqual(self.run_upload(FakeAws(), "--workers", "1", "--deadline-minutes", "1"), 0)
+        doc = read(self.out)
+        self.assertEqual(doc["_upload"]["status"], "done")
+        self.assertIn("Alpha", doc)
+        self.assertEqual(doc["_upload"]["deferred"], ["Beta", "Gamma"])
+
+    def test_the_record_is_written_town_by_town(self):
+        """Killed part way: what finished is on disk, marked partial."""
+        real = upload_sheets.upload_town
+
+        def dies_at_beta(awscli, endpoint, bucket, d, slug):
+            if os.path.basename(d) == "Beta":
+                raise KeyboardInterrupt("the step's timeout")
+            return real(awscli, endpoint, bucket, d, slug)
+
+        with mock.patch.object(upload_sheets, "upload_town", dies_at_beta), self.assertRaises(KeyboardInterrupt):
+            self.run_upload(FakeAws(), "--workers", "1")
+        doc = read(self.out)
+        self.assertEqual(doc["_upload"]["status"], "partial")
+        self.assertIn("Alpha", doc)
+        self.assertNotIn("Beta", doc)
+
+    def test_a_failed_object_is_red(self):
+        self.assertEqual(self.run_upload(FakeAws(fail_key="beta/internal.pdf")), 1)
+        doc = read(self.out)
+        self.assertIn("Beta", doc["_upload"]["failed"])
+        self.assertNotIn("Beta", doc)
+
+    def test_a_suppressed_town_is_withdrawn_and_never_uploaded(self):
+        fake = FakeAws()
+        fake.bucket["beta/internal.pdf"] = (5, "application/pdf")
+        sup = os.path.join(self.tmp.name, "suppressed.json")
+        write(sup, {"Beta": {"why": "wrong terminus", "since": "2026-12-04"}})
+        self.assertEqual(self.run_upload(fake, "--suppressed", sup), 0)
+        doc = read(self.out)
+        self.assertNotIn("Beta", doc)
+        self.assertEqual(doc["_upload"]["withdrawn"], {"Beta": "_withdrawn/beta/"})
+        self.assertIn("_withdrawn/beta/internal.pdf", fake.bucket)
+        self.assertFalse([k for k in fake.bucket if k.startswith("beta/")])
+
+    def test_paused_uploads_nothing_but_still_withdraws(self):
+        fake = FakeAws()
+        fake.bucket["beta/internal.pdf"] = (5, "application/pdf")
+        sup = os.path.join(self.tmp.name, "suppressed.json")
+        write(sup, {"Beta": {"why": "wrong terminus", "since": "2026-12-04"}})
+        self.assertEqual(self.run_upload(fake, "--suppressed", sup, "--paused", "a bad engine pin"), 0)
+        doc = read(self.out)
+        self.assertEqual(doc["_upload"]["status"], "skipped")
+        self.assertEqual(sorted(k for k in doc if not k.startswith("_")), [])
+        self.assertEqual(list(fake.bucket), ["_withdrawn/beta/internal.pdf"])
+
+
+# ---------------------------------------------------------------- plan_run.py and release_args.py (O-01)
+
+class Release(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = self.tmp.name
+        self.towns = os.path.join(d, "towns.csv")
+        with open(self.towns, "w", encoding="utf-8", newline="") as fh:
+            fh.write("name,district,routes_1.0km,built\nAlpha,X,3,1\nBeta,X,3,1\nGamma,X,3,\n")
+        os.makedirs(os.path.join(d, "tiles"))
+        with open(os.path.join(d, "tiles", "tile-01.csv"), "w", encoding="utf-8", newline="") as fh:
+            fh.write("name\nAlpha\nBeta\nGamma\n")
+        write(os.path.join(d, "issues.json"), [])
+        write(os.path.join(d, "caches.json"), [])
+        self.out = os.path.join(d, "plan.json")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def plan(self, release, actor="PeterC66", scope="built", suppressed=None):
+        d = self.tmp.name
+        sup = os.path.join(d, "suppressed.json")
+        write(sup, suppressed or {})
+        argv = ["--towns", self.towns, "--tiles", os.path.join(d, "tiles"), "--scope", scope,
+                "--issues", os.path.join(d, "issues.json"), "--osm-caches", os.path.join(d, "caches.json"),
+                "--engine", "e" * 40, "--today", "2026-12-04", "--out", self.out, "--suppressed", sup,
+                "--release", release, "--actor", actor, "--releasers", "PeterC66"]
+        return quiet(plan_run.main, argv)
+
+    GOOD = "Alpha=the 4 was withdrawn, https://example.invalid/notice"
+
+    def test_a_linked_release_by_peter_goes_into_the_plan(self):
+        self.assertEqual(self.plan(self.GOOD), 0)
+        self.assertEqual(read(self.out)["releases"], {"Alpha": "the 4 was withdrawn, https://example.invalid/notice"})
+
+    def test_only_a_releaser_may_release(self):
+        self.assertEqual(self.plan(self.GOOD, actor="someone-else"), 2)
+
+    def test_a_reason_without_a_link_is_refused(self):
+        self.assertEqual(self.plan("Alpha=the 4 was withdrawn"), 2)
+
+    def test_a_town_outside_the_scope_is_refused(self):
+        self.assertEqual(self.plan("Gamma=gone, https://example.invalid/n"), 2)
+
+    def test_a_suppressed_town_cannot_be_released(self):
+        self.assertEqual(self.plan(self.GOOD, suppressed={"Alpha": {"why": "x", "since": "2026-12-01"}}), 2)
+
+    def test_no_release_is_no_check(self):
+        self.assertEqual(self.plan("", actor=""), 0)
+        self.assertEqual(read(self.out)["releases"], {})
+
+    def test_each_tile_gets_only_its_own_releases(self):
+        plan = os.path.join(self.tmp.name, "p.json")
+        write(plan, {"releases": {"Alpha": "why a https://x.invalid", "Gamma": "why g https://y.invalid"}})
+        reb = os.path.join(self.tmp.name, "rebuild.csv")
+        with open(reb, "w", encoding="utf-8", newline="") as fh:
+            fh.write("name,lat,lon\nAlpha,52,0\nBeta,53,0\n")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(release_args.main(["--plan", plan, "--rebuild", reb]), 0)
+        self.assertEqual(buf.getvalue().splitlines(), ["--release", "Alpha=why a https://x.invalid"])
+
+
+class ReleaseFingerprint(unittest.TestCase):
+    """fingerprint.py: `released` and `lifted` rebuild a town; a suppressed one is never rebuilt."""
+    setUp, tearDown, run_fp, built_state = (tf.Fingerprint.setUp, tf.Fingerprint.tearDown, tf.Fingerprint.run_fp,
+                                            tf.Fingerprint.built_state)
+
+    def plan_with(self, **extra):
+        plan = read(self.plan)
+        plan.update(extra)
+        write(self.plan, plan)
+
+    def test_released_lifted_and_suppressed(self):
+        db = tf.make_slice(os.path.join(self.dir, "slice"), tf.ROUTES)
+        first, _ = self.run_fp(db, os.path.join(self.dir, "none.json"), os.path.join(self.dir, "o1"))
+        state = self.built_state(first)
+        fps = read(state)
+        fps["towns"]["Beta"]["suppressed"] = {"why": "x", "since": "2026-12-01"}
+        write(state, fps)
+        self.plan_with(releases={"Alpha": "why https://x.invalid"}, suppressed=[])
+        sel, rebuild = self.run_fp(db, state, os.path.join(self.dir, "o2"))
+        self.assertEqual(sel["Alpha"]["reasons"], ["released"])
+        self.assertEqual(sel["Beta"]["reasons"], ["lifted"])
+        self.plan_with(releases={}, suppressed=["Beta"], force=True)
+        sel, rebuild = self.run_fp(db, state, os.path.join(self.dir, "o3"))
+        self.assertEqual(sel["Beta"]["reasons"], [])
+        self.assertEqual(rebuild, ["Alpha"])
+
+
+# ---------------------------------------------------------------- feed_check.py (O-03)
+
+class FeedCheck(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.plan = os.path.join(self.tmp.name, "plan.json")
+        write(self.plan, {"today": "2026-12-04"})
+        self.last = os.path.join(self.tmp.name, "last-run.json")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def feed(self, operators, routes, trips):
+        p = os.path.join(self.tmp.name, "all_gtfs.zip")
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("agency.txt", "agency_id,agency_name\n" + "".join(f"A{i},Op {i}\n" for i in range(operators)))
+            z.writestr("routes.txt", "route_id\n" + "".join(f"R{i}\n" for i in range(routes)))
+            z.writestr("trips.txt", "trip_id\n" + "".join(f"T{i}\n" for i in range(trips)))
+        return p
+
+    def check(self, zipf, *extra):
+        return quiet(feed_check.main, ["--zip", zipf, "--last", self.last, "--plan", self.plan, *extra])
+
+    def test_no_baseline_passes_and_is_measured(self):
+        self.assertEqual(self.check(self.feed(2, 10, 100)), 0)
+        self.assertEqual(read(self.plan)["feedCounts"], {"operators": 2, "routes": 10, "trips": 100})
+
+    def test_a_small_fall_passes(self):
+        write(self.last, {"feedCounts": {"operators": 2, "routes": 10, "trips": 100}})
+        self.assertEqual(self.check(self.feed(2, 9, 85)), 0)
+
+    def test_a_large_fall_stops_the_run(self):
+        write(self.last, {"feedCounts": {"operators": 2, "routes": 10, "trips": 100}})
+        self.assertEqual(self.check(self.feed(2, 10, 70)), 1)
+
+    def test_a_large_fall_accepted_by_a_person_passes(self):
+        write(self.last, {"feedCounts": {"operators": 2, "routes": 10, "trips": 100}})
+        self.assertEqual(self.check(self.feed(2, 10, 70), "--accept"), 0)
+        self.assertTrue(read(self.plan)["feedCheck"]["accepted"])
+
+    def test_not_a_zip_stops_the_run(self):
+        p = os.path.join(self.tmp.name, "error.html")
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write("<html>503</html>")
+        self.assertEqual(self.check(p), 1)
+
+
+# ---------------------------------------------------------------- record_failure.py (O-04)
+
+class RecordFailure(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.state = os.path.join(self.tmp.name, "state")
+        self.msg = os.path.join(self.tmp.name, "commit-message.txt")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def record(self):
+        return quiet(record_failure.main, ["--state", self.state, "--run-url", RUN,
+                                           "--jobs", "prepare=failure tile=skipped publish=skipped"])
+
+    def test_a_failed_prepare_leaves_a_commit_and_keeps_the_baseline(self):
+        write(os.path.join(self.state, "last-run.json"), {"run": "https://example.invalid/run/0",
+                                                          "feedCounts": {"trips": 3}})
+        self.assertEqual(self.record(), 0)
+        last = read(os.path.join(self.state, "last-run.json"))
+        self.assertIn("failed", last)
+        self.assertEqual(last["failed"]["run"], RUN)
+        self.assertEqual(last["failed"]["jobs"]["prepare"], "failure")
+        self.assertEqual(last["feedCounts"], {"trips": 3})
+        self.assertTrue(os.path.isfile(self.msg))
+
+    def test_a_run_the_publish_job_committed_writes_nothing(self):
+        write(os.path.join(self.state, "last-run.json"), {"run": RUN})
+        self.assertEqual(self.record(), 0)
+        self.assertEqual(read(os.path.join(self.state, "last-run.json")), {"run": RUN})
+        self.assertFalse(os.path.exists(self.msg))
+
+
+# ---------------------------------------------------------------- build_site.py (O-05)
+
+class SuppressedPage(unittest.TestCase):
+    def test_a_suppressed_town_shows_no_sheets(self):
+        fix = os.path.join(ROOT, "tests", "fixtures", "site")
+        with tempfile.TemporaryDirectory() as d:
+            state = os.path.join(d, "state")
+            for f in os.listdir(os.path.join(fix, "state")):
+                with open(os.path.join(fix, "state", f), "rb") as a, open(os.path.join(state, f) if os.path.isdir(state)
+                                                                          else (os.makedirs(state) or os.path.join(state, f)), "wb") as b:
+                    b.write(a.read())
+            write(os.path.join(state, "suppressed.json"), {"Chatteris": {"why": "wrong terminus", "since": "2026-12-04"}})
+            out = os.path.join(d, "site")
+            argv = ["--state", state, "--towns", os.path.join(fix, "towns.csv"), "--engine", ENGINE_FIX, "--out", out,
+                    "--sheets-url", "https://sheets.example.invalid/", "--site-url", "https://busmaps.uk/"]
+            self.assertEqual(quiet(build_site.main, argv), 0)
+            with open(os.path.join(out, "chatteris", "index.html"), encoding="utf-8") as fh:
+                page = fh.read()
+            with open(os.path.join(out, "leyburn", "index.html"), encoding="utf-8") as fh:
+                other = fh.read()
+        self.assertNotIn("sheets.example.invalid/chatteris", page)
+        self.assertIn("withdrawn while a reported mistake is checked", page)
+        self.assertIn("sheets.example.invalid/leyburn", other)
+
+
+# ---------------------------------------------------------------- build.yml (E-01, O-01, O-03, O-04, O-05)
+
+class Workflow(unittest.TestCase):
+    """The workflow cannot run here, so what it must say is read from its text: no YAML parser in the
+    standard library, so each job is the text from its `  <job>:` line to the next job's."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ROOT, ".github", "workflows", "build.yml"), encoding="utf-8") as fh:
+            cls.text = fh.read()
+        jobs = cls.text[cls.text.index("\njobs:\n"):]
+        heads = list(re.finditer(r"^  ([a-z_]+):\n", jobs, re.M))
+        cls.jobs = {m.group(1): jobs[m.start():(heads[i + 1].start() if i + 1 < len(heads) else len(jobs))]
+                    for i, m in enumerate(heads)}
+
+    def step(self, job, name):
+        body = self.jobs[job]
+        i = body.index(f"- name: {name}")
+        j = body.find("\n      - ", i + 1)
+        return body[i:j if j > 0 else len(body)]
+
+    def test_publish_has_room_and_always_folds(self):
+        self.assertRegex(self.jobs["publish"], r"\n    timeout-minutes: 120\n")
+        up = self.step("publish", "Upload the new sheets")
+        self.assertIn("timeout-minutes: 90", up)
+        self.assertIn("--deadline-minutes 75", up)
+        self.assertIn("--suppressed busmaps/state/suppressed.json", up)
+        self.assertIn('--paused "$PAUSED"', up)
+        self.assertIn("if: always()", self.step("publish", "Fold the records"))
+
+    def test_releases_reach_the_gate_from_peter_only(self):
+        self.assertIn("\n  RELEASERS: PeterC66\n", self.text)
+        self.assertIn('--release "$RELEASE" --actor "$ACTOR" --releasers "$RELEASERS"', self.jobs["prepare"])
+        self.assertIn("RELEASE: ${{ inputs.release }}", self.jobs["prepare"])
+        gate = self.step("tile", "Classify and gate")
+        self.assertIn("release_args.py", gate)
+        self.assertIn('"${R[@]}"', gate)
+
+    def test_the_feed_is_checked_before_building(self):
+        feed = self.step("prepare", "The bus feed")
+        self.assertIn("set -o pipefail", feed)
+        self.assertIn("feed_check.py", feed)
+        self.assertIn("ACCEPT: ${{ inputs.accept_feed", feed)
+
+    def test_every_run_on_main_leaves_a_commit(self):
+        rec = self.jobs["record"]
+        self.assertIn("needs: [prepare, tile, publish]", rec)
+        self.assertRegex(rec, r"if: always\(\) && !inputs.site_only && !inputs.dry_run && github.ref == 'refs/heads/main'")
+        self.assertIn("record_failure.py", rec)
+        self.assertIn("contents: write", rec)
+
+    def test_the_pause_and_the_site_only_dispatch(self):
+        self.assertIn("PAUSED: ${{ vars.PUBLISH_PAUSED }}", self.text)
+        self.assertIn("if: ${{ !inputs.site_only }}", self.jobs["prepare"])
+        site_if = re.search(r"\n    if: (.*)\n", self.jobs["site"]).group(1)
+        self.assertIn("inputs.site_only ||", site_if)
+        self.assertIn("vars.PUBLISH_PAUSED == ''", site_if)
+        self.assertIn("!inputs.dry_run", site_if)
+
+
+if __name__ == "__main__":
+    unittest.main()

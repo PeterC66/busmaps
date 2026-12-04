@@ -47,6 +47,11 @@ THE TRIGGERS, read for every town in the tile that is in the run's scope:
   engine     the engine commit differs from the one that drew the town: a new engine owes
              every map a rebuild, or the old one would stand until it is ninety days old
   force      the run was started with force
+  released   a person released the town the gate held (the plan's `releases`, review O-01)
+  lifted     the town was suppressed and no longer is (review O-05), so it is drawn again
+
+A town the plan lists as `suppressed` (state/suppressed.json) has no reasons at all, whatever else
+holds: it is never rebuilt while a person has it suppressed.
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
@@ -171,6 +176,8 @@ def main(argv=None):
         return 2
     in_scope = set(plan["tiles"][a.tile])
     asked = {r["town"] for r in plan.get("requests", []) if r.get("town")}
+    released = set(plan.get("releases") or {})       # review O-01: a person released it
+    suppressed = set(plan.get("suppressed") or [])   # review O-05: never rebuilt while suppressed
     today = dt.date.fromisoformat(plan["today"])
     state = (load_json(a.state, {}) or {}).get("towns", {})
     feed = (load_json(os.path.join(os.path.dirname(os.path.abspath(a.db)), "feed_info.json"), {}) or {})
@@ -306,6 +313,12 @@ def main(argv=None):
                 why.append("datedEnd")
         if name in asked:
             why.append("asked")
+        if name in released:
+            why.append("released")
+        if prev is not None and prev.get("suppressed") and name not in suppressed:
+            why.append("lifted")
+        if name in suppressed:
+            why = []
         out[name] = {"fingerprint": now, "ahead": ahead, "changeComing": coming, "routes": routes,
                      "centre": centres[name], "reasons": why}
         if why:

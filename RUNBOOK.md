@@ -1,0 +1,84 @@
+# Runbook: when something goes wrong
+
+What to do when a map, a run or the store goes wrong, one section each. The workflow is *Build the catalogue* ([`.github/workflows/build.yml`](.github/workflows/build.yml)); how it works in normal running is in [`pipeline/README.md`](pipeline/README.md). Everything here is done from the repository's pages on GitHub, or from a terminal with the GitHub CLI (`gh`) signed in to an account with write access; every `gh` command below runs from any folder, and its only placeholders are the ones written `<like this>`, explained beside it.
+
+The levers, in one place:
+
+| Lever | What it does | Where |
+|---|---|---|
+| The variable `PUBLISH_PAUSED` | Any text stops every upload and every site deploy of a build run, and says why. Runs still check towns and commit `state/`. | *Settings → Secrets and variables → Actions → Variables* |
+| `state/suppressed.json` | Takes one town's sheets down and keeps them down until its entry is deleted | This repository, edited and committed |
+| The dispatch input `site_only` | Rebuilds and deploys the pages from `state/` on `main`, building nothing; about two minutes | *Actions → Build the catalogue → Run workflow* |
+| The dispatch input `release` | Publishes a town the change gate held, by name, with a linked reason; only the logins in `RELEASERS` may | The same |
+| The dispatch input `accept_feed` | Builds on a bus feed that fell by more than a fifth, when the fall is real | The same |
+
+## Pause everything
+
+Set the repository variable `PUBLISH_PAUSED` to the reason, for example `a bad engine pin, 8 December`. From the next run nothing new is uploaded and the pages are not redeployed; the runs go on checking towns and committing `state/`, so the sixty-day clock keeps running, and towns that would have published are tried again once the pause is lifted. Suppressed towns are still taken down while paused. Delete the variable to resume.
+
+To take the **whole site** off the web at once, which a pause does not do: *Settings → Pages → Unpublish site*. To stop the runs themselves: *Actions → Build the catalogue → ⋯ → Disable workflow*; that also stops the commits the sixty-day rule needs, so re-enable it within sixty days.
+
+## A bad map is live
+
+1. Add the town to [`state/suppressed.json`](state/suppressed.json), spelt exactly as in the town list, with why and since when, and commit it to `main` (the GitHub web editor is enough):
+
+   ```json
+   {"Huntingdon": {"why": "shows the 66 on a road it left in November", "since": "2026-12-08"}}
+   ```
+
+2. Run the workflow with **site_only** ticked. In about two minutes the town's page shows no sheets and says they are withdrawn while a reported mistake is checked. From a terminal: `gh workflow run build.yml --repo PeterC66/busmaps -f site_only=true`.
+3. The next build run moves the town's files in the store from `<slug>/` to `_withdrawn/<slug>/` (moved, never deleted, because the store keeps no earlier versions), clears its published outcome, and never rebuilds it while it is listed. To do that now rather than at the next scheduled run, run the workflow with **scope** set to the town's name: `gh workflow run build.yml --repo PeterC66/busmaps -f scope="<town>"`, where `<town>` is the name as in the town list.
+
+The usual cause of a wrong map is wrong data. Bus routes and times are corrected by the operator in the Bus Open Data Service; places by anyone in OpenStreetMap.
+
+## Lift a suppression
+
+Delete the town's entry from `state/suppressed.json` and commit. The next build run rebuilds it (the reason `lifted`), and, with nothing published to compare with, publishes it as new if it draws. Its old files stay under `_withdrawn/<slug>/` in the store until someone deletes them in the Cloudflare dashboard.
+
+## Release a held town
+
+The change gate holds a rebuild that loses more than half its routes, stops drawing, or recolours a route; its issue, labelled `held`, says which. A broken or partial feed looks exactly like a real withdrawal, so a person decides. **Only the logins in `RELEASERS` in `build.yml` may release** (Peter alone, decided on 4 December 2026), and **the reason must link the evidence** that the change is real: an operator's notice, Traveline, a council page.
+
+Run the workflow with **scope** containing the town and **release** set to `<town>=<why, with a link>`; several are separated by `;`. From a terminal:
+
+```
+gh workflow run build.yml --repo PeterC66/busmaps -f scope="<town>" -f release="<town>=<why the change is real, with its https:// link>"
+```
+
+`<town>` is the name as in the town list, twice; the reason must not contain `;`. The run refuses, before it builds anything, a release from anyone else, without a link, for a town outside the scope or for a suppressed town. The release publishes the change-gate hold only: a town held because its printed PDF failed its check stays held. The town's state records who released it and why, and its held issue is closed quoting the reason.
+
+## A mass hold
+
+When more towns are held in one run than ten or one in twenty of those checked, whichever is more, the run opens one issue, *Mass hold: &lt;n&gt; towns held on &lt;date&gt;*, instead of one a town, and goes red. Every town keeps its published sheets. The cause is almost never real: look at the issue's list of reasons.
+
+- **Most say "the PDF check failed"**: the build machine changed (Chrome or its fonts). Read the `print.json` in a `tile-*` artifact of the run; the fix is in `pipeline/print_sheets.py` or the workflow, not in any town.
+- **Most say they lost routes or stopped drawing**: the bus feed was partial. The feed check in prepare should have stopped the run; if it did not, the fall was under a fifth nationally but concentrated in one area.
+
+Once the cause is fixed, the next run that passes the gate publishes the towns. Close the mass-hold issue by hand.
+
+## The job is red
+
+Open the run and read its summary. By what failed:
+
+- **The bus feed is unusable, or fell too far** (prepare, the feed step). BODS answered with something that is not a zip, or the feed lost more than a fifth of its operators, routes or trips since the last feed built on. Nothing was built and the old sheets stay. Wait for the next run, which fetches a new feed. If the fall is real (a large operator left the open data), run again with **accept_feed** ticked; that feed becomes the next baseline.
+- **Any other prepare failure** (Geofabrik, the ONS item, NaPTAN, an action): nothing was built. The `record` job still committed the failure into `state/last-run.json` as `failed`, so the schedule's sixty-day clock is not at risk.
+- **A tile failed**: the other tiles' towns were folded in; that tile's are tried again next run. *Re-run failed jobs* re-runs it with the same inputs, kept in the cache until every tile has reported.
+- **The upload failed**: those towns are folded as unfinished, keep their old sheets, and are tried again next run. Every town failing at once means the store's token (below) or Cloudflare.
+- **The upload was cut short** (`uploaded.json` still "partial"): the step hit its 90 minutes. What went up is recorded; the rest goes up next run. Towns *deferred* by the upload's own 75-minute deadline are not a failure: a first publication of the whole catalogue takes several runs.
+- **The pages failed to deploy**: the previous deployment stays up. Run **site_only** once the cause is fixed.
+
+## The schedule stopped
+
+GitHub disables a public repository's schedules after sixty days without activity, and may drop a scheduled run when it is busy. Every run on `main` commits to `state/`, success or failure, so the first should not happen; if *Actions* shows the workflow disabled, re-enable it there. If a Tuesday or Friday run is missing, start one by hand: `gh workflow run build.yml --repo PeterC66/busmaps`.
+
+## Roll back the pages
+
+The store keeps no earlier sheets, and the 90-day `sheets-*` artifacts of each run are the only copies. To put the pages back as they were, revert the `state/` commit of the bad run on `main` (`git revert <commit>` in a checkout, where `<commit>` is that run's *Build run …* commit, then push), and run **site_only**. That restores the pages' dates and links; the sheets in the store are whatever the last upload put there, so for a bad sheet, suppress the town instead.
+
+## Rotate the R2 token
+
+In Cloudflare: *R2 → Manage R2 API tokens*, create a token with *Object Read & Write* on the bucket only, and note its expiry. Here: replace the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` under *Settings → Secrets and variables → Actions*. Then delete the old token in Cloudflare. The next run's upload reads every object back, which proves the new token. An expired token shows as every town failing to upload; the old sheets stay up meanwhile.
+
+## Move the nameservers and the mail
+
+Not built yet: it is the plan's stage E, when busmaps.uk moves to Cloudflare and points at these pages. When it is written, it goes here. Until then, the mail for the domain and its records stay where they are, and nothing in this repository touches them.

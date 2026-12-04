@@ -1,5 +1,7 @@
 # The unit tests in tests/: site/build_site.py over a four-town fixture, pipeline/fingerprint.py,
-# publish.py's decisions and tile_record.landmarks_licensed(). Standard library only (unittest),
+# publish.py's decisions, tile_record.landmarks_licensed(), and the operator guards of the site
+# readiness review (tests/test_operator.py: upload, release, feed check, mass hold, failure record,
+# suppression, and build.yml's own text). Standard library only (unittest),
 # no network beyond the checkout, and no engine checkout: tests/fixtures/site/engine holds a copy
 # of the one engine function the site imports. How to run them on the laptop: README.md, "Tests".
 name: Tests

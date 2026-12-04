@@ -26,23 +26,46 @@ R2_SECRET_ACCESS_KEY onto them). When either is unset, or --account or --bucket 
 gives a reason, nothing is uploaded and uploaded.json says why: that is not a failure, and
 publish.py then moves no town's published outcome, because none is live.
 
+IN PARALLEL, WITH A DEADLINE, RECORDED AS IT GOES (site readiness review E-01, 4 December 2026).
+Towns go up side by side (--workers), each town's files in order, previews and data first and PDFs
+last. Once --deadline-minutes have passed no new town is started: the towns not started are listed
+as `deferred`, which publish.py folds as not live but NOT red, so a first catalogue publication may
+take several runs. uploaded.json is rewritten after every town with status "partial" until the
+end, so a step killed part way still says which towns are live; publish.py reads a partial record
+as red.
+
+WITHDRAWN TOWNS (review O-05). Every town named in --suppressed (state/suppressed.json, which a
+person edits) is never uploaded, and whatever is under <slug>/ in the bucket is MOVED to
+_withdrawn/<slug>/ -- moved, not deleted, because R2 keeps no earlier versions -- and the prefix is
+read back empty. That is done even when --paused stops the uploads, because taking a bad map down
+is what a pause is for; --skip (a dry run, no store) does nothing at all.
+
 Run from any folder; every <...> is a path or value you choose, and there are no other
 placeholders:
 
     python -I upload_sheets.py --sheets <sheets folder> --engine <engine assets> --out <uploaded.json>
-           --account <R2 account id> --bucket <bucket> [--skip <why>] [--aws <aws program>]
+           --account <R2 account id> --bucket <bucket> [--skip <why>] [--paused <why>]
+           [--suppressed <suppressed.json>] [--workers 16] [--deadline-minutes <minutes>]
+           [--aws <aws program>]
 
   <sheets folder>  every tile's sheets-<tile> artifact, downloaded: one folder per published town,
                    named as in the town list, at any depth (tile_record.py pack's layout)
   <engine assets>  the engine's make-bus-leaflet/assets, for public_page()
-  <uploaded.json>  written: {"_upload": {status, why, bucket, ...}, "<town>": {slug, files}, ...}
+  <uploaded.json>  written: {"_upload": {status, why, bucket, failed, deferred, withdrawn, ...},
+                   "<town>": {slug, files}, ...}
   <R2 account id>  makes the endpoint https://<R2 account id>.r2.cloudflarestorage.com
   <bucket>         the bucket's name
-  --skip           upload nothing and record this reason (the workflow passes it on a dry run)
+  --skip           upload and withdraw nothing, and record this reason (a dry run)
+  --paused         upload nothing, record this reason, but still withdraw suppressed towns (the
+                   repository variable PUBLISH_PAUSED, RUNBOOK.md)
+  <suppressed.json> state/suppressed.json: {"<town>": {"why": ..., "since": ...}}; missing is none
+  --workers        towns uploaded at once
+  <minutes>        start no town after this many minutes; unset, no deadline
   --aws            the AWS CLI; defaults to `aws` on the PATH (it is on GitHub's Ubuntu image)
 
-Exit 0 written (every town uploaded, or the upload skipped), 1 written with towns that failed,
-2 bad arguments. A town that fails keeps its old sheets and its old published outcome.
+Exit 0 written (every town uploaded or deferred, or the upload skipped or paused), 1 written with
+towns that failed or a withdrawal that failed, 2 bad arguments. A town that fails keeps its old
+sheets and its old published outcome.
 """
 import argparse
 import json
@@ -50,6 +73,9 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 KEYS = (("internal.pdf", "application/pdf"), ("external.pdf", "application/pdf"),
         ("internal.jpg", "image/jpeg"), ("external.jpg", "image/jpeg"),
@@ -124,6 +150,41 @@ def put_and_read_back(awscli, endpoint, bucket, path, key, ctype):
     return why
 
 
+def upload_town(awscli, endpoint, bucket, d, slug):
+    """({file: bytes}, '') when every file of the town is live, else (None, why not)."""
+    present = set(os.listdir(d))
+    if not REQUIRED <= present:
+        return None, f"the sheets folder lacks {', '.join(sorted(REQUIRED - present))}"
+    files = {}
+    # The previews and the data first and the PDFs last, so that a town cut short part way
+    # leaves its old PDFs, the print files, whole.
+    for f, ctype in sorted(KEYS, key=lambda k: k[0].endswith(".pdf")):
+        if f not in present:
+            continue
+        err = put_and_read_back(awscli, endpoint, bucket, os.path.join(d, f), f"{slug}/{f}", ctype)
+        if err:
+            return None, f"{f}: {err}"
+        files[f] = os.path.getsize(os.path.join(d, f))
+    return files, ""
+
+
+def withdraw(awscli, endpoint, bucket, slug):
+    """Move <slug>/ to _withdrawn/<slug>/ and read the prefix back empty: '' done, else why not."""
+    p = aws([awscli, "s3", "mv", f"s3://{bucket}/{slug}/", f"s3://{bucket}/_withdrawn/{slug}/", "--recursive",
+             "--only-show-errors"], endpoint)
+    if p.returncode:
+        return f"move failed: {(p.stderr or p.stdout).strip()[-300:]}"
+    h = aws([awscli, "s3api", "list-objects-v2", "--bucket", bucket, "--prefix", f"{slug}/", "--max-items", "1",
+             "--output", "json"], endpoint)
+    if h.returncode:
+        return f"read back failed: {(h.stderr or h.stdout).strip()[-300:]}"
+    try:
+        left = (json.loads(h.stdout or "{}") or {}).get("Contents") or []
+    except ValueError:
+        return "read back answered something that is not JSON"
+    return f"{len(left)}+ objects still under {slug}/" if left else ""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sheets", required=True)
@@ -132,8 +193,19 @@ def main(argv=None):
     ap.add_argument("--account", default="")
     ap.add_argument("--bucket", default="")
     ap.add_argument("--skip", default="")
+    ap.add_argument("--paused", default="")
+    ap.add_argument("--suppressed")
+    ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--deadline-minutes", type=float)
     ap.add_argument("--aws", default="aws")
     a = ap.parse_args(argv)
+    if a.workers < 1:
+        print("--workers must be 1 or more", file=sys.stderr)
+        return 2
+    suppressed = {}
+    if a.suppressed and os.path.exists(a.suppressed):
+        with open(a.suppressed, encoding="utf-8") as fh:
+            suppressed = {k: v for k, v in (json.load(fh) or {}).items() if not k.startswith("_")}
     towns = towns_in(a.sheets) if os.path.isdir(a.sheets) else {}
     try:
         public_page = import_public_page(a.engine)
@@ -141,22 +213,24 @@ def main(argv=None):
         print(f"--engine {a.engine!r}: cannot import public_page from draft_town.py ({e})", file=sys.stderr)
         return 2
     # Every slug is worked out before anything is skipped, so a dry run lists what would go up.
-    slugs = {n: public_page(n).split("/", 1)[1] for n in towns}
-    meta = {"status": "skipped", "bucket": a.bucket or None,
+    slugs = {n: public_page(n).split("/", 1)[1] for n in set(towns) | set(suppressed)}
+    held_back = sorted(n for n in towns if n in suppressed)
+    for n in held_back:
+        towns.pop(n)
+    meta = {"status": "skipped", "bucket": a.bucket or None, "suppressed": sorted(suppressed),
             "wouldUpload": {n: f"{slugs[n]}/" for n in sorted(towns)}}
 
     missing = [n for n, ok in (("the AWS_ACCESS_KEY_ID secret", os.environ.get("AWS_ACCESS_KEY_ID")),
                                ("the AWS_SECRET_ACCESS_KEY secret", os.environ.get("AWS_SECRET_ACCESS_KEY")),
                                ("the account id", a.account), ("the bucket name", a.bucket)) if not ok]
     why = a.skip or (f"no store configured ({', '.join(missing)} not set)" if missing else "")
-    if not why and not towns:
-        why = "no town has new sheets to publish"
-    if why:
+    summ = os.environ.get("GITHUB_STEP_SUMMARY")
+    if why or (not towns and not suppressed):
+        why = why or "no town has new sheets to publish"
         meta["why"] = why
         dump_json({"_upload": meta}, a.out)
         print(f"nothing uploaded: {why}. No town's published outcome moves this run."
               + "".join(f"\n  would upload {n} -> {s}" for n, s in meta["wouldUpload"].items()))
-        summ = os.environ.get("GITHUB_STEP_SUMMARY")
         if summ:
             with open(summ, "a", encoding="utf-8") as fh:
                 fh.write(f"**Sheets not uploaded**: {why}.\n\n")
@@ -167,41 +241,73 @@ def main(argv=None):
         return 2
 
     endpoint = f"https://{a.account}.r2.cloudflarestorage.com"
-    out, failed = {}, {}
-    for name in sorted(towns):
-        d, slug = towns[name], slugs[name]
-        present = set(os.listdir(d))
-        if not REQUIRED <= present:
-            failed[name] = f"the sheets folder lacks {', '.join(sorted(REQUIRED - present))}"
-            continue
-        files, err = {}, ""
-        # The previews and the data first and the PDFs last, so that a town cut short part way
-        # leaves its old PDFs, the print files, whole.
-        for f, ctype in sorted(KEYS, key=lambda k: k[0].endswith(".pdf")):
-            if f not in present:
-                continue
-            err = put_and_read_back(awscli, endpoint, a.bucket, os.path.join(d, f), f"{slug}/{f}", ctype)
-            if err:
-                err = f"{f}: {err}"
-                break
-            files[f] = os.path.getsize(os.path.join(d, f))
+    withdrawn, withdraw_failed = {}, {}
+    for name in sorted(suppressed):
+        err = withdraw(awscli, endpoint, a.bucket, slugs[name])
         if err:
-            failed[name] = err
-            print(f"FAILED {name} ({slug}): {err}", file=sys.stderr)
+            withdraw_failed[name] = err
+            print(f"WITHDRAW FAILED {name} ({slugs[name]}): {err}", file=sys.stderr)
         else:
-            out[name] = {"slug": slug, "files": files}
-            print(f"uploaded {name} -> {slug}/ ({sum(files.values()):,} bytes, {len(files)} files, read back)")
+            withdrawn[name] = f"_withdrawn/{slugs[name]}/"
+            print(f"withdrawn {name}: {slugs[name]}/ moved to _withdrawn/{slugs[name]}/ and read back empty")
+    if a.paused:
+        meta.update(why=f"publishing paused: {a.paused}", withdrawn=withdrawn, withdrawFailed=withdraw_failed)
+        meta.pop("wouldUpload")
+        meta["notUploaded"] = sorted(towns)
+        dump_json({"_upload": meta}, a.out)
+        print(f"nothing uploaded: publishing paused ({a.paused}); {len(towns)} towns wait for the next run")
+        if summ:
+            with open(summ, "a", encoding="utf-8") as fh:
+                fh.write(f"**Sheets not uploaded**: publishing paused ({a.paused}).\n\n")
+        return 1 if withdraw_failed else 0
+
+    out, failed, deferred = {}, {}, []
+    lock = threading.Lock()
     meta.pop("wouldUpload")
-    meta.update(status="done", why=None, endpoint=endpoint, uploaded=len(out), failed=failed)
-    dump_json({"_upload": meta, **out}, a.out)
-    print(f"{len(out)} towns uploaded to {a.bucket} and read back, {len(failed)} failed")
-    summ = os.environ.get("GITHUB_STEP_SUMMARY")
+    meta.update(status="partial", why=None, endpoint=endpoint, withdrawn=withdrawn, withdrawFailed=withdraw_failed)
+
+    def record():
+        dump_json({"_upload": dict(meta, uploaded=len(out), failed=dict(sorted(failed.items())),
+                                   deferred=sorted(deferred)), **out}, a.out)
+
+    record()   # before the first object, so a step killed at once still leaves a record
+    start = time.monotonic()
+    deadline = None if a.deadline_minutes is None else start + a.deadline_minutes * 60
+
+    def one(name):
+        if deadline is not None and time.monotonic() >= deadline:
+            with lock:
+                deferred.append(name)
+                record()
+            return
+        files, err = upload_town(awscli, endpoint, a.bucket, towns[name], slugs[name])
+        with lock:
+            if err:
+                failed[name] = err
+                print(f"FAILED {name} ({slugs[name]}): {err}", file=sys.stderr)
+            else:
+                out[name] = {"slug": slugs[name], "files": files}
+                print(f"uploaded {name} -> {slugs[name]}/ ({sum(files.values()):,} bytes, {len(files)} files, read back)")
+            record()
+
+    with ThreadPoolExecutor(max_workers=a.workers) as ex:
+        for _ in ex.map(one, sorted(towns)):
+            pass
+    meta["status"] = "done"
+    record()
+    print(f"{len(out)} towns uploaded to {a.bucket} and read back, {len(failed)} failed, "
+          f"{len(deferred)} deferred to the next run (deadline {a.deadline_minutes} minutes), "
+          f"{len(withdrawn)} withdrawn, {int(time.monotonic() - start)} s")
     if summ:
         with open(summ, "a", encoding="utf-8") as fh:
             fh.write(f"**Sheets uploaded**: {len(out)} towns to `{a.bucket}`, read back"
                      + (f"; **{len(failed)} failed**: " + "; ".join(f"{k}: {v}" for k, v in failed.items())
-                        if failed else "") + "\n\n")
-    return 1 if failed else 0
+                        if failed else "")
+                     + (f"; {len(deferred)} deferred to the next run by the deadline" if deferred else "")
+                     + (f"; withdrawn: {', '.join(withdrawn)}" if withdrawn else "")
+                     + (f"; **withdrawal failed**: {', '.join(withdraw_failed)}" if withdraw_failed else "")
+                     + "\n\n")
+    return 1 if failed or withdraw_failed else 0
 
 
 if __name__ == "__main__":
