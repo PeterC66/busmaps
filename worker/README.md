@@ -1,0 +1,63 @@
+# The report Worker
+
+A reader must not need a GitHub account to tell us a map is wrong or to ask for a town to be redrawn. This folder is a Cloudflare Worker that takes both from a plain web form and opens the GitHub issue on the reader's behalf, so the build job, which reads and answers those issues, is unchanged. Peter asked for it on 4 December 2026; the options considered and why this one was chosen are in buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`, next steps item 11.
+
+| File | What it is |
+|---|---|
+| [`report.mjs`](report.mjs) | The Worker: one file, no imports, no packages |
+| [`report.test.mjs`](report.test.mjs) | Its tests, against a fake GitHub, Turnstile and `towns.json`; Node's own test runner |
+| [`wrangler.toml`](wrangler.toml) | Its plain settings, for anyone who deploys with Cloudflare's `wrangler` tool rather than the dashboard |
+
+## What a reader sees
+
+On a town page, *Report a mistake* opens a short form on the Worker: where the mistake is, what is wrong, and Send. *Rebuild this map* opens a page saying when the next run is, with an optional "what did you fix?" box and one button. Each page carries Cloudflare Turnstile, which checks that a person sent it, usually without asking them anything. The answer page says what happens next and links the public issue, which anyone can read without an account.
+
+The town pages send the buttons here only when the repository variable `REPORT_URL` is set. Unset, they open GitHub's issue forms as before, so the site works the same whether or not the Worker exists.
+
+## What it opens
+
+Exactly what the issue forms in [`.github/ISSUE_TEMPLATE`](../.github/ISSUE_TEMPLATE) open: a `rebuild` issue titled `Rebuild: <town>`, which [`pipeline/plan_run.py`](../pipeline/plan_run.py) reads and [`pipeline/publish.py`](../pipeline/publish.py) answers and closes, and a `mistake` issue titled `Mistake: <town>`, which the build does not read and a person answers. The issues are opened by the GitHub App, so they show as written by the App's bot rather than by a person. The reader's words go inside a code fence, so nothing in them can mention anyone, show an image or render as a link.
+
+## What stops abuse
+
+- A GET only shows a page. Only a POST opens an issue, and only after Turnstile passes, so a crawler, a link preview or a prefetch cannot open one.
+- The town must be in the site's `towns.json`, read from `SITE_URL` and kept ten minutes.
+- One open rebuild request per town: a second click is told somebody has already asked.
+- At most `MAX_OPEN_REBUILDS` (50) rebuild requests open at once, and at most `MAX_MISTAKES_PER_DAY` (20) mistake reports opened in 24 hours. Past either, the page says so and gives the email address.
+- A report is 10 to 2,000 characters; the rebuild note is cut at 500.
+- Whatever gets through, a run rebuilds at most 25 asked-for towns, the oldest first, and leaves the rest open for the next run (`plan_run.py --max-requests`). An unchanged town rebuilds to identical bytes, so a request costs only free Actions time.
+
+## Privacy
+
+The Worker stores nothing and logs nothing about a reader: it does not pass on their IP address, their browser's details or an email address, and the form asks them to leave out anything personal because what they write is published. Turnstile runs on the two form pages and is Cloudflare's; what it collects is in Cloudflare's Turnstile privacy addendum. The `/privacy/` page (branch `work/privacy`, not yet merged) must say both of those things before `REPORT_URL` is set, in words read against Cloudflare's addendum on the day, not copied from here.
+
+## Setting it up
+
+Steps 1 to 4 are Peter's, because each creates an account-level thing or handles a key; steps 5 and 6 are a session's. Nothing needs installing: the Worker is pasted into Cloudflare's dashboard.
+
+1. **The GitHub App.** At github.com, Settings, Developer settings, GitHub Apps, *New GitHub App*: name it something like *BusMaps reports*, homepage `https://busmaps.uk`, untick *Webhook: Active*, and under *Repository permissions* set *Issues* to *Read and write* (Metadata read-only comes with it); nothing else. *Only on this account.* Create it, note its **App ID**, then *Generate a private key*, which downloads a `.pem` file. Then *Install App*, choose *Only select repositories*, and pick `busmaps`. The App, not a personal token, because it does not expire, is not tied to a person, and moves with the repository when it goes to an organisation at handover.
+2. **The Worker.** In the Cloudflare dashboard, *Workers & Pages*, *Create*, *Create Worker*, named `busmaps-report`; *Deploy* the starter, then *Edit code*, replace everything with the contents of [`report.mjs`](report.mjs), and *Deploy* again. Its address is `https://busmaps-report.<your subdomain>.workers.dev`, where `<your subdomain>` is the one Cloudflare shows on the Worker's page.
+3. **Turnstile.** In the dashboard, *Turnstile*, *Add widget*: name it *BusMaps reports*, add the hostname `busmaps-report.<your subdomain>.workers.dev` from step 2, mode *Managed*. Note the **site key** and the **secret key**.
+4. **The settings.** On the Worker's *Settings*, *Variables and secrets*, add, as plain text: `GITHUB_REPO` = `PeterC66/busmaps`, `SITE_URL` = `https://peterc66.github.io/busmaps/` (later `https://busmaps.uk/`, the same as the repository variable `SITE_URL`), `GITHUB_APP_ID` = the App ID from step 1, `TURNSTILE_SITEKEY` = the site key from step 3. Add, as **Secret**: `GITHUB_APP_KEY` = the whole text of the `.pem` file from step 1, `TURNSTILE_SECRET` = the secret key from step 3. Deploy. Then delete the downloaded `.pem` file, or keep it only in a password manager.
+5. **Read it back** (a session): `GET <worker>/rebuild?town=Chatteris` shows the confirm page with the Turnstile widget, and `GET <worker>/mistake?town=Chatteris` the form; `GET <worker>/rebuild?town=Nowhere` answers 404. Then a person, in a private browser window and signed in to nothing, asks for a rebuild of one of the built towns; the issue must appear on `busmaps` labelled `rebuild`, written by the App, and the next run must answer it. That replaces plan item 11's "someone who is not a collaborator".
+6. **Point the pages at it** (a session, after this branch is on `main` and the privacy page says what is above): set the repository variable, then dispatch a site-only build so the pages change at once. From any folder; `<worker address>` is step 2's address, with no path:
+
+```
+gh variable set REPORT_URL --repo PeterC66/busmaps --body "<worker address>"
+```
+
+When `busmaps.uk` is on Cloudflare the Worker can be given `report.busmaps.uk` as a custom domain instead; change `REPORT_URL` and the Turnstile hostname to match.
+
+## Turning it off
+
+Delete the repository variable `REPORT_URL` and dispatch a site-only build, and the buttons go back to GitHub's issue forms. To stop the forms at once without a build, remove the Worker's `TURNSTILE_SECRET`: every page then says the form is not working and gives the email address. [`RUNBOOK.md`](../RUNBOOK.md) has both under *Spam through the report form*.
+
+## Tests
+
+From the root of a checkout of this repository (there are no placeholders):
+
+```
+node --test worker/report.test.mjs
+```
+
+`.github/workflows/tests.yml` runs them on every push. [`tests/prove_red.py`](../tests/prove_red.py) breaks each guard above one at a time and requires its test to fail.

@@ -34,11 +34,13 @@ OGL_STATEMENTS = (
     "Contains Ordnance Survey data © Crown copyright and database right 2024.",
 )
 OSM_STATEMENT = "© OpenStreetMap contributors, under the Open Database Licence."
+REPORT_URL = "https://report.example.invalid"
+ISSUE_FORM = "https://github.com/PeterC66/busmaps/issues/new?"
 TOWN_PAGES = ("beaconsfield/index.html", "chatteris/index.html", "leyburn/index.html", "wootton-bedford/index.html")
 
 
-def build(out, site_url):
-    argv = ["--state", os.path.join(FIX, "state"), "--towns", os.path.join(FIX, "towns.csv"),
+def build(out, site_url, *extra):
+    argv = [*extra, "--state", os.path.join(FIX, "state"), "--towns", os.path.join(FIX, "towns.csv"),
             "--engine", os.path.join(FIX, "engine"), "--out", out,
             "--sheets-url", "https://sheets.example.invalid/", "--site-url", site_url]
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -76,14 +78,16 @@ class BuildSite(unittest.TestCase):
         cls.gh = os.path.join(cls.tmp.name, "github-io")
         cls.gh2 = os.path.join(cls.tmp.name, "github-io-again")
         cls.uk = os.path.join(cls.tmp.name, "busmaps-uk")
-        cls.rc = [build(cls.gh, GITHUB_IO), build(cls.gh2, GITHUB_IO), build(cls.uk, BUSMAPS)]
+        cls.rep = os.path.join(cls.tmp.name, "report-worker")
+        cls.rc = [build(cls.gh, GITHUB_IO), build(cls.gh2, GITHUB_IO), build(cls.uk, BUSMAPS),
+                  build(cls.rep, BUSMAPS, "--report-url", REPORT_URL)]
 
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
     def test_builds_exit_zero_with_every_town_page(self):
-        self.assertEqual(self.rc, [0, 0, 0])
+        self.assertEqual(self.rc, [0, 0, 0, 0])
         for out in (self.gh, self.uk):
             got = pages(out)
             for p in TOWN_PAGES + ("index.html", "404.html", "about/index.html"):
@@ -149,6 +153,34 @@ class BuildSite(unittest.TestCase):
                 self.assertNotIn(word, low, f"{p}: {c}")
         for p in ("about/index.html", "llms.txt"):
             self.assertIn("Business Source License 1.1", plain(files(self.uk)[p].decode("utf-8")), p)
+
+    def test_unset_the_buttons_open_githubs_issue_forms(self):
+        got = pages(self.uk)
+        drawn = html.unescape(got["chatteris/index.html"])
+        self.assertIn(ISSUE_FORM + "template=mistake.yml&title=Mistake%3A%20Chatteris&town=Chatteris", drawn)
+        self.assertIn(ISSUE_FORM + "template=rebuild.yml&title=Rebuild%3A%20Chatteris", drawn)
+        self.assertNotIn(REPORT_URL, "".join(got.values()))
+
+    def test_report_url_sends_every_button_to_the_worker(self):
+        """A reader without a GitHub account must never meet GitHub's sign-in: with --report-url set,
+        no page links an issue form, every town page's report button goes to the Worker, and no page
+        says the button opens a GitHub issue."""
+        got = pages(self.rep)
+        self.assertEqual(sorted(p for p, t in got.items() if ISSUE_FORM in html.unescape(t)), [])
+        for p in TOWN_PAGES:
+            text = html.unescape(got[p])
+            town = re.search(r"<h1>Bus(?:es| maps) (?:in|for) ([^<]+)</h1>", text)
+            self.assertIn(REPORT_URL + "/mistake?town=", text, p)
+            self.assertNotIn("opens a public issue on GitHub", plain(got[p]), p)
+            self.assertIn("you do not need an account", plain(got[p]), p)
+            self.assertTrue(town, p)
+        drawn = html.unescape(got["chatteris/index.html"])
+        self.assertIn(REPORT_URL + "/rebuild?town=Chatteris", drawn)
+        self.assertIn(REPORT_URL + "/mistake?town=Chatteris\"", drawn)
+
+    def test_report_url_must_be_https(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(build(d, BUSMAPS, "--report-url", "http://report.example.invalid"), 2)
 
     def test_second_build_gives_identical_bytes(self):
         a, b = files(self.gh), files(self.gh2)

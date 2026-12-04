@@ -355,6 +355,39 @@ class Release(unittest.TestCase):
         self.assertEqual(buf.getvalue().splitlines(), ["--release", "Alpha=why a https://x.invalid"])
 
 
+class RequestCap(unittest.TestCase):
+    """plan_run.py --max-requests: anyone can ask without a GitHub account (worker/), so a run
+    rebuilds at most that many asked-for towns, oldest first, and leaves the rest open for the next."""
+    setUp, tearDown = Release.setUp, Release.tearDown
+
+    def asked(self, issues, cap):
+        write(os.path.join(self.tmp.name, "issues.json"), issues)
+        d = self.tmp.name
+        sup = os.path.join(d, "suppressed.json")
+        write(sup, {})
+        argv = ["--towns", self.towns, "--tiles", os.path.join(d, "tiles"), "--scope", "all",
+                "--issues", os.path.join(d, "issues.json"), "--osm-caches", os.path.join(d, "caches.json"),
+                "--engine", "e" * 40, "--today", "2026-12-04", "--out", self.out, "--suppressed", sup,
+                "--max-requests", str(cap)]
+        self.assertEqual(quiet(plan_run.main, argv), 0)
+        return {r["number"]: r for r in read(self.out)["requests"]}
+
+    ISSUES = [{"number": 4, "title": "Rebuild: Gamma", "createdAt": "2026-12-03T10:00:00Z"},
+              {"number": 1, "title": "Rebuild: Alpha", "createdAt": "2026-12-01T10:00:00Z"},
+              {"number": 3, "title": "rebuild:alpha", "createdAt": "2026-12-02T12:00:00Z"},
+              {"number": 2, "title": "Rebuild: Beta", "createdAt": "2026-12-02T10:00:00Z"}]
+
+    def test_the_oldest_towns_are_taken_and_the_rest_deferred(self):
+        got = self.asked(self.ISSUES, 2)
+        self.assertEqual({n for n, r in got.items() if r["inScope"]}, {1, 2, 3})   # Alpha twice, then Beta
+        self.assertEqual({n for n, r in got.items() if r.get("deferred")}, {4})
+        self.assertFalse(got[4]["inScope"], "publish.py answers only requests in scope, so a deferred one stays open")
+
+    def test_under_the_cap_nothing_is_deferred(self):
+        got = self.asked(self.ISSUES, 25)
+        self.assertTrue(all(r["inScope"] and not r.get("deferred") for r in got.values()))
+
+
 class ReleaseFingerprint(unittest.TestCase):
     """fingerprint.py: `released` and `lifted` rebuild a town; a suppressed one is never rebuilt."""
     setUp, tearDown, run_fp, built_state = (tf.Fingerprint.setUp, tf.Fingerprint.tearDown, tf.Fingerprint.run_fp,
@@ -381,6 +414,17 @@ class ReleaseFingerprint(unittest.TestCase):
         self.assertEqual(sel["Beta"]["reasons"], [])
         self.assertEqual(rebuild, ["Alpha"])
 
+
+    def test_a_deferred_request_is_not_rebuilt(self):
+        db = tf.make_slice(os.path.join(self.dir, "slice"), tf.ROUTES)
+        first, _ = self.run_fp(db, os.path.join(self.dir, "none.json"), os.path.join(self.dir, "o1"))
+        state = self.built_state(first)
+        self.plan_with(requests=[{"number": 1, "town": "Alpha", "inScope": False, "deferred": True},
+                                 {"number": 2, "town": "Beta", "inScope": True}])
+        sel, rebuild = self.run_fp(db, state, os.path.join(self.dir, "o2"))
+        self.assertNotIn("asked", sel["Alpha"]["reasons"])
+        self.assertIn("asked", sel["Beta"]["reasons"])
+        self.assertNotIn("Alpha", rebuild)
 
 # ---------------------------------------------------------------- feed_check.py (O-03)
 
@@ -507,6 +551,18 @@ class Workflow(unittest.TestCase):
         i = body.index(f"- name: {name}")
         j = body.find("\n      - ", i + 1)
         return body[i:j if j > 0 else len(body)]
+
+    def test_the_report_worker_knows_when_the_build_runs(self):
+        """worker/report.mjs tells a reader the date of the next run, from its own copy of the cron."""
+        cron = re.search(r'\n    - cron: "([^"]+)"', self.text).group(1)
+        with open(os.path.join(ROOT, "worker", "report.mjs"), encoding="utf-8") as fh:
+            mine = re.search(r'export const RUN_CRON = "([^"]+)"', fh.read()).group(1)
+        self.assertEqual(mine, cron)
+
+    def test_the_pages_are_told_the_report_worker(self):
+        body = self.step("site", "Build the pages")
+        self.assertIn("REPORT_URL: ${{ vars.REPORT_URL }}", body)
+        self.assertIn('--report-url "$REPORT_URL"', body)
 
     def test_publish_has_room_and_always_folds(self):
         self.assertRegex(self.jobs["publish"], r"\n    timeout-minutes: 120\n")

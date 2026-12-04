@@ -1,0 +1,227 @@
+// report.test.mjs -- the Worker in report.mjs against a fake GitHub, a fake Turnstile and a fake
+// towns.json: no network and no packages, Node's own test runner only. From the root of a checkout
+// of this repository (there are no placeholders):
+//
+//     node --test worker/report.test.mjs
+//
+// tests/prove_red.py breaks report.mjs one way at a time and requires the matching test here to fail.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { generateKeyPairSync, createVerify } from "node:crypto";
+import worker, { handle, fence, clean, nextRun, appJwt, _forgetTowns, SHEETS, RUN_CRON } from "./report.mjs";
+
+const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+const PKCS1 = privateKey.export({ type: "pkcs1", format: "pem" });
+const PKCS8 = privateKey.export({ type: "pkcs8", format: "pem" });
+const NOW = Date.UTC(2026, 11, 4, 12, 0);   // Friday 4 December 2026, after that morning's run
+
+const ENV = {
+  GITHUB_REPO: "PeterC66/busmaps", SITE_URL: "https://site.example.invalid/busmaps/",
+  GITHUB_APP_ID: "123456", GITHUB_APP_KEY: PKCS1, TURNSTILE_SITEKEY: "sitekey", TURNSTILE_SECRET: "secret",
+};
+const TOWNS = { towns: [
+  { name: "Chatteris", page: "https://site.example.invalid/busmaps/chatteris/" },
+  { name: "Wootton (Bedford)", page: "https://site.example.invalid/busmaps/wootton-bedford/" },
+] };
+
+// A fake of everything the Worker fetches. `issues` is GitHub's list; `created` what it was sent.
+function fakes({ issues = [], human = true, towns = TOWNS } = {}) {
+  const seen = { created: [], calls: [], auth: [] };
+  const fetch = async (url, init = {}) => {
+    const u = new URL(url);
+    seen.calls.push(`${init.method || "GET"} ${u.pathname}`);
+    const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+    if (u.pathname.endsWith("/towns.json")) return json(towns);
+    if (u.host === "challenges.cloudflare.com") {
+      seen.turnstile = Object.fromEntries(init.body.entries());
+      return json({ success: human });
+    }
+    seen.auth.push(init.headers.authorization);
+    if (u.pathname === "/repos/PeterC66/busmaps/installation") return json({ id: 99 });
+    if (u.pathname === "/app/installations/99/access_tokens") return json({ token: "ghs_test", expires_at: new Date(NOW + 3600000).toISOString() }, 201);
+    if (u.pathname === "/repos/PeterC66/busmaps/issues" && init.method === "POST") {
+      const b = JSON.parse(init.body);
+      seen.created.push(b);
+      return json({ number: 500 + seen.created.length, html_url: `https://github.com/PeterC66/busmaps/issues/${500 + seen.created.length}` }, 201);
+    }
+    if (u.pathname === "/repos/PeterC66/busmaps/issues") {
+      const label = u.searchParams.get("labels"), state = u.searchParams.get("state");
+      const page = +u.searchParams.get("page");
+      const all = issues.filter((i) => i.labels.includes(label) && (state === "all" || i.state === state));
+      return json(all.slice((page - 1) * 100, page * 100));
+    }
+    return json({ message: "Not Found" }, 404);
+  };
+  return { deps: { fetch, now: () => NOW }, seen };
+}
+
+function post(path, fields) {
+  return new Request(`https://report.example.invalid${path}`, {
+    method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ "cf-turnstile-response": "tok", ...fields }).toString(),
+  });
+}
+const get = (path) => new Request(`https://report.example.invalid${path}`);
+const run = async (req, f, env = ENV) => { _forgetTowns(); const r = await handle(req, env, f.deps); return { status: r.status, text: await r.text(), r }; };
+
+test("a GET never opens an issue, and shows the bot check", async () => {
+  const f = fakes();
+  for (const p of ["/rebuild?town=Chatteris", "/mistake?town=Chatteris&sheet=Both"]) {
+    const { status, text } = await run(get(p), f);
+    assert.equal(status, 200);
+    assert.match(text, /class="cf-turnstile" data-sitekey="sitekey"/);
+    assert.match(text, /<meta name="robots" content="noindex">/);
+  }
+  assert.equal(f.seen.created.length, 0);
+  assert.ok(!f.seen.calls.some((c) => c.includes("/issues")), "a GET must not even list issues");
+});
+
+test("a rebuild request opens the issue the build reads", async () => {
+  const f = fakes();
+  const { status, text } = await run(post("/rebuild", { town: "chatteris", what: "Added the new Tesco @someone" }), f);
+  assert.equal(status, 200);
+  assert.equal(f.seen.created.length, 1);
+  const issue = f.seen.created[0];
+  assert.equal(issue.title, "Rebuild: Chatteris");                 // plan_run.py's TITLE, the town as listed
+  assert.deepEqual(issue.labels, ["rebuild"]);
+  assert.match(issue.body, /```text\nAdded the new Tesco @someone\n```/);
+  assert.match(text, /Tuesday 8 December/);
+  assert.match(text, /issues\/501/);
+  assert.equal(f.seen.turnstile.secret, "secret");
+  assert.ok(!("remoteip" in f.seen.turnstile), "the reader's address is not sent on");
+});
+
+test("a second request for the same town opens nothing", async () => {
+  const f = fakes({ issues: [{ number: 7, title: "Rebuild:Chatteris", state: "open", labels: ["rebuild"], html_url: "https://github.com/x/7" }] });
+  const { status, text } = await run(post("/rebuild", { town: "Chatteris" }), f);
+  assert.equal(status, 200);
+  assert.equal(f.seen.created.length, 0);
+  assert.match(text, /already asked/);
+});
+
+test("no more than MAX_OPEN_REBUILDS requests wait at once", async () => {
+  const issues = Array.from({ length: 3 }, (_, i) => ({ number: i, title: `Rebuild: Town ${i}`, state: "open", labels: ["rebuild"] }));
+  const f = fakes({ issues });
+  const { status } = await run(post("/rebuild", { town: "Chatteris" }), f, { ...ENV, MAX_OPEN_REBUILDS: "3" });
+  assert.equal(status, 429);
+  assert.equal(f.seen.created.length, 0);
+});
+
+test("the open requests are counted across pages", async () => {
+  const issues = Array.from({ length: 120 }, (_, i) => ({ number: i, title: `Rebuild: Town ${i}`, state: "open", labels: ["rebuild"] }));
+  const f = fakes({ issues });
+  const { status } = await run(post("/rebuild", { town: "Chatteris" }), f, { ...ENV, MAX_OPEN_REBUILDS: "110" });
+  assert.equal(status, 429);
+});
+
+test("a failed bot check opens nothing", async () => {
+  for (const route of ["/rebuild", "/mistake"]) {
+    const f = fakes({ human: false });
+    const { status } = await run(post(route, { town: "Chatteris", sheet: SHEETS[0], what: "The 46 runs on Sundays now" }), f);
+    assert.equal(status, 403);
+    assert.equal(f.seen.created.length, 0);
+  }
+});
+
+test("a POST without a bot-check token opens nothing and asks nobody", async () => {
+  const f = fakes();
+  const req = new Request("https://report.example.invalid/rebuild", { method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" }, body: "town=Chatteris" });
+  const { status } = await run(req, f);
+  assert.equal(status, 403);
+  assert.equal(f.seen.turnstile, undefined);
+  assert.equal(f.seen.created.length, 0);
+});
+
+test("a town not in towns.json is refused", async () => {
+  const f = fakes();
+  const { status, text } = await run(post("/rebuild", { town: "Atlantis<script>" }), f);
+  assert.equal(status, 404);
+  assert.equal(f.seen.created.length, 0);
+  assert.ok(!text.includes("<script>"), "the asked-for name is escaped");
+});
+
+test("a mistake report opens a labelled issue with the words fenced", async () => {
+  const f = fakes();
+  const what = "Route 33 is shown on Park Road ``` ![x](https://evil.invalid/a.png) @PeterC66";
+  const { status } = await run(post("/mistake", { town: "Wootton (Bedford)", sheet: SHEETS[1], what }), f);
+  assert.equal(status, 200);
+  const issue = f.seen.created[0];
+  assert.equal(issue.title, "Mistake: Wootton (Bedford)");
+  assert.deepEqual(issue.labels, ["mistake"]);
+  assert.ok(issue.body.includes("````text\n" + what + "\n````"), "a fence longer than any run in the text");
+  assert.ok(issue.body.includes(`### Where is the mistake?\n\n${SHEETS[1]}`));
+});
+
+test("a mistake report needs a place and some words, and not too many", async () => {
+  for (const [sheet, what] of [["", "The 46 runs on Sundays now"], [SHEETS[0], "wrong"], [SHEETS[0], "x".repeat(2001)], ["Made up", "The 46 runs on Sundays"]]) {
+    const f = fakes();
+    const { status, text } = await run(post("/mistake", { town: "Chatteris", sheet, what }), f);
+    assert.equal(status, 400, `${sheet} / ${what.length}`);
+    assert.equal(f.seen.created.length, 0);
+    assert.match(text, /<form/);
+  }
+});
+
+test("no more than MAX_MISTAKES_PER_DAY reports in 24 hours", async () => {
+  const at = (h) => new Date(NOW - h * 3600000).toISOString();
+  const issues = [1, 2, 30].map((h, i) => ({ number: i, title: "Mistake: X", state: i ? "closed" : "open", labels: ["mistake"], created_at: at(h) }));
+  let f = fakes({ issues });
+  assert.equal((await run(post("/mistake", { town: "Chatteris", sheet: SHEETS[2], what: "The 46 runs on Sundays now" }), f, { ...ENV, MAX_MISTAKES_PER_DAY: "2" })).status, 429);
+  assert.equal(f.seen.created.length, 0);
+  f = fakes({ issues });
+  assert.equal((await run(post("/mistake", { town: "Chatteris", sheet: SHEETS[2], what: "The 46 runs on Sundays now" }), f, { ...ENV, MAX_MISTAKES_PER_DAY: "3" })).status, 200);
+});
+
+test("unset, it says so and sends nothing anywhere", async () => {
+  const f = fakes();
+  const { status, text } = await run(post("/rebuild", { town: "Chatteris" }), f, { ...ENV, TURNSTILE_SECRET: "" });
+  assert.equal(status, 503);
+  assert.match(text, /info@busmaps\.uk/);
+  assert.equal(f.seen.calls.length, 0);
+});
+
+test("other paths and methods", async () => {
+  const f = fakes();
+  assert.equal((await run(get("/"), f)).status, 404);
+  assert.equal((await run(new Request("https://report.example.invalid/rebuild", { method: "PUT" }), f)).status, 405);
+});
+
+test("GitHub is asked as the App, then with the installation's token", async () => {
+  const f = fakes();
+  await run(post("/rebuild", { town: "Chatteris" }), f);
+  assert.match(f.seen.auth[0], /^Bearer [\w-]+\.[\w-]+\.[\w-]+$/);
+  assert.ok(f.seen.auth.slice(2).every((a) => a === "token ghs_test"));
+});
+
+for (const [kind, pem] of [["PKCS#1, as GitHub downloads it", PKCS1], ["PKCS#8", PKCS8]]) {
+  test(`the App's token is a valid RS256 JWT from a ${kind} key`, async () => {
+    const jwt = await appJwt("123456", pem, NOW);
+    const [h, p, s] = jwt.split(".");
+    const v = createVerify("RSA-SHA256");
+    v.update(`${h}.${p}`);
+    assert.ok(v.verify(publicKey, Buffer.from(s, "base64url")));
+    const claims = JSON.parse(Buffer.from(p, "base64url"));
+    assert.equal(claims.iss, "123456");
+    assert.equal(claims.iat, NOW / 1000 - 60);
+    assert.ok(claims.exp - claims.iat <= 600);
+  });
+}
+
+test("the next run is the next Tuesday or Friday at 06:17 UTC", () => {
+  assert.equal(nextRun(NOW), "Tuesday 8 December");
+  assert.equal(nextRun(Date.UTC(2026, 11, 8, 6, 0)), "Tuesday 8 December");
+  assert.equal(nextRun(Date.UTC(2026, 11, 8, 6, 17)), "Friday 11 December");
+  assert.equal(RUN_CRON, "17 6 * * 2,5");
+});
+
+test("fence and clean", () => {
+  assert.equal(fence("a"), "```text\na\n```");
+  assert.equal(fence("a ```` b"), "`````text\na ```` b\n`````");
+  assert.equal(clean(" a\r\nb\u0000‮ "), "a\nb");
+});
+
+test("the default export answers through fetch", async () => {
+  const r = await worker.fetch(get("/"), ENV);
+  assert.equal(r.status, 404);
+});

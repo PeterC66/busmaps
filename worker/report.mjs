@@ -1,0 +1,369 @@
+// report.mjs -- the Cloudflare Worker that lets anyone ask for a rebuild or report a mistake on a
+// town's map without a GitHub account. It opens the same GitHub issues the issue forms in
+// .github/ISSUE_TEMPLATE open (labels `rebuild` and `mistake`, titles "Rebuild: <town>" and
+// "Mistake: <town>"), so the build job (pipeline/plan_run.py, pipeline/publish.py) is unchanged:
+// GitHub stays the place requests are kept, and stops being the door a reader has to go through.
+//
+// Routes. A GET only ever shows a page, so a crawler or a link preview can never open an issue:
+//   GET  /rebuild?town=<name>                 a confirm page with the bot check
+//   POST /rebuild                             opens the request, or says why not
+//   GET  /mistake?town=<name>&sheet=<part>    the report form with the bot check
+//   POST /mistake                             opens the report, or says why not
+//
+// What stops abuse: Cloudflare Turnstile on every POST; the town must be in the site's towns.json;
+// one open rebuild request per town; at most MAX_OPEN_REBUILDS open rebuild requests in all; at most
+// MAX_MISTAKES_PER_DAY reports opened in 24 hours; a report's text is length-limited and published
+// inside a code fence, so it cannot mention anyone, embed an image or render as markdown. The build
+// honours at most --max-requests towns' requests per run (plan_run.py), whatever this lets through.
+// Nothing about the reader is stored or sent on: no IP address, no browser details, no email.
+//
+// Settings (worker/wrangler.toml for the plain ones; `wrangler secret put` for the two secrets):
+//   GITHUB_REPO            owner/name of the repository the issues go to
+//   SITE_URL               where the town pages are served, ending in /; towns.json is read there
+//   GITHUB_APP_ID          the GitHub App's numeric ID
+//   GITHUB_APP_KEY         secret: the App's private key, PEM, as GitHub downloads it (PKCS#1) or PKCS#8
+//   TURNSTILE_SITEKEY      the Turnstile widget's site key
+//   TURNSTILE_SECRET       secret: the Turnstile widget's secret key
+//   MAX_OPEN_REBUILDS      optional, default 50
+//   MAX_MISTAKES_PER_DAY   optional, default 20
+// With any of the first six missing, every page says the form is not set up yet and gives the email.
+// How to set it up from nothing: worker/README.md.
+
+// The build's own schedule, as in .github/workflows/build.yml; tests/test_operator.py checks the two agree.
+export const RUN_CRON = "17 6 * * 2,5";
+const RUN_HOUR = 6, RUN_MINUTE = 17, RUN_DAYS = [2, 5];
+
+export const SHEETS = [
+  "The town map (Buses within ...)",
+  "The places map (Buses from ... to nearby places)",
+  "Both",
+  "The web page",
+];
+const TEXT_MIN = 10, TEXT_MAX = 2000, NOTE_MAX = 500;
+const EMAIL = "info@busmaps.uk";
+const GH = "https://api.github.com";
+const UA = "busmaps-report-worker";
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const REQUIRED = ["GITHUB_REPO", "SITE_URL", "GITHUB_APP_ID", "GITHUB_APP_KEY", "TURNSTILE_SITEKEY", "TURNSTILE_SECRET"];
+
+export default {
+  async fetch(request, env) {
+    return handle(request, env, { fetch: (...a) => fetch(...a), now: () => Date.now() });
+  },
+};
+
+// ---- the request ---------------------------------------------------------------------------------
+
+export async function handle(request, env, deps) {
+  const url = new URL(request.url);
+  const route = url.pathname.replace(/\/+$/, "");
+  if (route !== "/rebuild" && route !== "/mistake") {
+    return html(404, "Not found", `<p>There is nothing here. The bus maps are at <a href="${E(env.SITE_URL || "https://busmaps.uk/")}">${E(env.SITE_URL || "https://busmaps.uk/")}</a>.</p>`);
+  }
+  if (request.method !== "GET" && request.method !== "POST") {
+    return html(405, "Not allowed", "<p>This page only answers GET and POST.</p>", { Allow: "GET, POST" });
+  }
+  const missing = REQUIRED.filter((k) => !env[k]);
+  if (missing.length) {
+    return html(503, "Not set up yet", `<p>This form is not working yet. Please email <a href="mailto:${EMAIL}">${EMAIL}</a> instead.</p>`);
+  }
+  const form = request.method === "POST" ? await readForm(request) : null;
+  const asked = (form ? form.get("town") : url.searchParams.get("town")) || "";
+  let towns;
+  try {
+    towns = await townIndex(env, deps);
+  } catch (e) {
+    return html(502, "Try again later", `<p>The list of towns could not be read just now. Please try again later, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`);
+  }
+  const town = towns.get(asked.trim().toLowerCase());
+  if (!town) {
+    return html(404, "Town not found", `<p>There is no town called “${E(asked)}” on BusMaps.uk. <a href="${E(env.SITE_URL)}">Find your town</a>.</p>`);
+  }
+  if (route === "/rebuild") {
+    return form ? postRebuild(env, deps, town, form) : html(200, `Rebuild the maps for ${town.name}?`, rebuildForm(env, town, deps.now()), {}, env.TURNSTILE_SITEKEY);
+  }
+  const sheet = SHEETS.includes(url.searchParams.get("sheet")) ? url.searchParams.get("sheet") : "";
+  return form ? postMistake(env, deps, town, form) : html(200, `Report a mistake: ${town.name}`, mistakeForm(env, town, sheet), {}, env.TURNSTILE_SITEKEY);
+}
+
+async function readForm(request) {
+  const type = request.headers.get("content-type") || "";
+  if (!type.startsWith("application/x-www-form-urlencoded") && !type.startsWith("multipart/form-data")) return new FormData();
+  try {
+    return await request.formData();
+  } catch {
+    return new FormData();
+  }
+}
+
+async function postRebuild(env, deps, town, form) {
+  if (!(await humanCheck(env, deps, form))) return notHuman(env, town, "rebuild");
+  const note = clean(form.get("what") || "").slice(0, NOTE_MAX);
+  const gh = await github(env, deps);
+  const open = await listIssues(gh, env, deps, { labels: "rebuild", state: "open" }, 5);
+  const title = `Rebuild: ${town.name}`.toLowerCase();
+  const already = open.find((i) => (i.title || "").trim().replace(/\s*:\s*/, ": ").toLowerCase() === title);
+  const next = nextRun(deps.now());
+  if (already) {
+    return html(200, "Already asked", `<p>Somebody has already asked for ${E(town.name)} to be rebuilt, so there is nothing more to do. The next run is on <b>${E(next)}</b>.</p>${follow(already)}${back(town)}`);
+  }
+  const cap = int(env.MAX_OPEN_REBUILDS, 50);
+  if (open.length >= cap) {
+    return html(429, "Too many requests waiting", `<p>${open.length} rebuild requests are already waiting for the next run, which is as many as it takes. Please ask again after <b>${E(next)}</b>, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>${back(town)}`);
+  }
+  const body = [
+    `Asked for through the *Rebuild this map* button on ${town.page}, without a GitHub account.`,
+    "",
+    "### What did you fix? (optional)",
+    "",
+    note ? fence(note) : "_No response_",
+    "",
+    "The next scheduled run redraws the map from the latest data and closes this issue saying whether anything changed.",
+  ].join("\n");
+  const issue = await createIssue(gh, env, deps, { title: `Rebuild: ${town.name}`, labels: ["rebuild"], body });
+  return html(200, "Thank you: rebuild requested", `<p>${E(town.name)} will be redrawn from the latest bus data and OpenStreetMap at the next scheduled run, on <b>${E(next)}</b>. If nothing in either has changed, the maps come out the same.</p><p>Changes to OpenStreetMap can take a few days to reach the copy the build uses. When the run is done, the date line on the town's page says when the maps were drawn.</p>${follow(issue)}${back(town)}`);
+}
+
+async function postMistake(env, deps, town, form) {
+  if (!(await humanCheck(env, deps, form))) return notHuman(env, town, "mistake");
+  const sheet = form.get("sheet") || "";
+  const text = clean(form.get("what") || "");
+  if (!SHEETS.includes(sheet) || text.length < TEXT_MIN || text.length > TEXT_MAX) {
+    const why = !SHEETS.includes(sheet) ? "Please say where the mistake is." :
+      text.length < TEXT_MIN ? "Please say a little more about what is wrong." :
+      `Please keep it under ${TEXT_MAX} characters; this was ${text.length}.`;
+    return html(400, `Report a mistake: ${town.name}`, `<p class="err">${E(why)}</p>` + mistakeForm(env, town, SHEETS.includes(sheet) ? sheet : "", text), {}, env.TURNSTILE_SITEKEY);
+  }
+  const gh = await github(env, deps);
+  const day = deps.now() - 24 * 3600 * 1000;
+  const recent = (await listIssues(gh, env, deps, { labels: "mistake", state: "all", sort: "created", direction: "desc" }, 1))
+    .filter((i) => Date.parse(i.created_at) > day);
+  if (recent.length >= int(env.MAX_MISTAKES_PER_DAY, 20)) {
+    return html(429, "Too many reports today", `<p>So many reports have come in today that the form has paused until tomorrow. Please try again then, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>${back(town)}`);
+  }
+  const body = [
+    `Reported through the *Report a mistake* form on ${town.page}, without a GitHub account.`,
+    "",
+    "### Town", "", town.name, "",
+    "### Where is the mistake?", "", sheet, "",
+    "### What is wrong, and what should it be?", "", fence(text),
+  ].join("\n");
+  const issue = await createIssue(gh, env, deps, { title: `Mistake: ${town.name}`, labels: ["mistake"], body });
+  return html(200, "Thank you: mistake reported", `<p>Your report about ${E(town.name)} has been published for whoever looks after the maps. Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the data changes.</p>${follow(issue)}${back(town)}`);
+}
+
+// ---- the pages -----------------------------------------------------------------------------------
+
+function rebuildForm(env, town, now) {
+  return `<p>Fixed a place in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, or know the bus data has changed? Ask for the maps of <b>${E(town.name)}</b> to be redrawn from the latest data. The next scheduled run is on <b>${E(nextRun(now))}</b>.</p>
+<form method="post" action="rebuild">
+<input type="hidden" name="town" value="${E(town.name)}">
+<label for="what">What did you fix? <span class="small">(optional)</span></label>
+<textarea id="what" name="what" rows="3" maxlength="${NOTE_MAX}"></textarea>
+${published()}
+<div class="cf-turnstile" data-sitekey="${E(env.TURNSTILE_SITEKEY)}"></div>
+<p><button type="submit">Ask for a rebuild</button></p>
+</form>${back(town)}`;
+}
+
+function mistakeForm(env, town, sheet, text = "") {
+  const opts = [`<option value=""${sheet ? "" : " selected"} disabled>Choose one</option>`]
+    .concat(SHEETS.map((s) => `<option${s === sheet ? " selected" : ""}>${E(s)}</option>`)).join("");
+  return `<p>Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. Tell us what is wrong on the maps of <b>${E(town.name)}</b> and we will say where it comes from.</p>
+<form method="post" action="mistake">
+<input type="hidden" name="town" value="${E(town.name)}">
+<label for="sheet">Where is the mistake?</label>
+<select id="sheet" name="sheet" required>${opts}</select>
+<label for="what">What is wrong, and what should it be?</label>
+<textarea id="what" name="what" rows="6" minlength="${TEXT_MIN}" maxlength="${TEXT_MAX}" required>${E(text)}</textarea>
+${published()}
+<div class="cf-turnstile" data-sitekey="${E(env.TURNSTILE_SITEKEY)}"></div>
+<p><button type="submit">Send</button></p>
+</form>${back(town)}`;
+}
+
+function published() {
+  return `<p class="small">What you write is published on GitHub, the public website where these maps are built, so anyone can read it. You do not need an account. Please leave out your name, email address and anything else personal. Prefer to write privately? Email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
+}
+
+function notHuman(env, town, kind) {
+  const again = `${kind}?town=${encodeURIComponent(town.name)}`;
+  return html(403, "Please try again", `<p>The check that this came from a person did not pass, so nothing was sent. <a href="${E(again)}">Try again</a>, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>${back(town)}`);
+}
+
+const follow = (issue) => `<p class="small">The request is public at <a href="${E(issue.html_url)}">${E(issue.html_url)}</a>, where the answer will appear. You do not need an account to read it.</p>`;
+const back = (town) => `<p><a href="${E(town.page)}">Back to the maps of ${E(town.name)}</a></p>`;
+
+const STYLE = `body{font:17px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+h1{font-size:1.5rem;line-height:1.25}label{display:block;font-weight:600;margin:1rem 0 .3rem}
+textarea,select{width:100%;font:inherit;padding:.4rem;border:1px solid #767676;border-radius:4px;box-sizing:border-box}
+button{font:inherit;font-weight:600;padding:.55rem 1.1rem;border:0;border-radius:4px;background:#1b5e20;color:#fff;cursor:pointer}
+.small{font-size:.9rem;color:#444}.err{color:#b00020;font-weight:600}.cf-turnstile{margin-top:1rem}a{color:#1b5e20}`;
+
+function html(status, title, body, headers = {}, turnstile = "") {
+  const script = turnstile ? `<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n` : "";
+  const page = `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${E(title)} | BusMaps.uk</title>
+<style>${STYLE}</style>
+${script}</head>
+<body>
+<p><a href="https://busmaps.uk/">BusMaps.uk</a></p>
+<h1>${E(title)}</h1>
+${body}
+</body>
+</html>
+`;
+  return new Response(page, {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer",
+               "x-content-type-options": "nosniff", ...headers },
+  });
+}
+
+// ---- small helpers -------------------------------------------------------------------------------
+
+export function E(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Control characters other than tab and newline go; Windows line ends become \n; the ends are trimmed.
+export function clean(s) {
+  return String(s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f‪-‮⁦-⁩]/g, "").trim();
+}
+
+// A fence longer than any run of backticks in the text, so the text cannot close it: inside a fence
+// GitHub renders nothing, so no @mention, image, link or heading in a reader's words takes effect.
+export function fence(text) {
+  const run = Math.max(0, ...(text.match(/`+/g) || []).map((r) => r.length));
+  const f = "`".repeat(Math.max(3, run + 1));
+  return `${f}text\n${text}\n${f}`;
+}
+
+function int(v, d) {
+  const n = parseInt(v, 10);
+  return Number.isFinite(n) && n > 0 ? n : d;
+}
+
+// The date of the next scheduled run after `now` (ms), in words, e.g. "Tuesday 8 December".
+export function nextRun(now) {
+  const d = new Date(now);
+  for (let i = 0; i < 8; i++) {
+    const c = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + i, RUN_HOUR, RUN_MINUTE));
+    if (RUN_DAYS.includes(c.getUTCDay()) && c.getTime() > now) {
+      return c.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).replace(",", "");
+    }
+  }
+  return "the next scheduled run";
+}
+
+// ---- towns.json ----------------------------------------------------------------------------------
+
+let townsMemo = null;   // { at, site, map } -- one isolate's copy, kept ten minutes
+export function _forgetTowns() { townsMemo = null; tokenMemo = null; }
+
+async function townIndex(env, deps) {
+  const site = env.SITE_URL.replace(/\/?$/, "/");
+  if (townsMemo && townsMemo.site === site && deps.now() - townsMemo.at < 600000) return townsMemo.map;
+  const r = await deps.fetch(site + "towns.json", { headers: { "user-agent": UA } });
+  if (!r.ok) throw new Error(`towns.json answered ${r.status}`);
+  const doc = await r.json();
+  const map = new Map();
+  for (const t of doc.towns || []) {
+    if (t && typeof t.name === "string" && typeof t.page === "string") map.set(t.name.toLowerCase(), { name: t.name, page: t.page });
+  }
+  if (!map.size) throw new Error("towns.json lists no towns");
+  townsMemo = { at: deps.now(), site, map };
+  return map;
+}
+
+// ---- Turnstile -----------------------------------------------------------------------------------
+
+async function humanCheck(env, deps, form) {
+  const token = form.get("cf-turnstile-response");
+  if (!token) return false;
+  const body = new FormData();
+  body.set("secret", env.TURNSTILE_SECRET);
+  body.set("response", token);
+  try {
+    const r = await deps.fetch(SITEVERIFY, { method: "POST", body });
+    const j = await r.json();
+    return j.success === true;
+  } catch {
+    return false;
+  }
+}
+
+// ---- GitHub, as the App ------------------------------------------------------------------------
+
+let tokenMemo = null;   // { token, until }
+
+async function github(env, deps) {
+  if (tokenMemo && deps.now() < tokenMemo.until) return tokenMemo.token;
+  const jwt = await appJwt(env.GITHUB_APP_ID, env.GITHUB_APP_KEY, deps.now());
+  const inst = await call(deps, "GET", `/repos/${env.GITHUB_REPO}/installation`, jwt, null, "Bearer");
+  const tok = await call(deps, "POST", `/app/installations/${inst.id}/access_tokens`, jwt, {}, "Bearer");
+  tokenMemo = { token: tok.token, until: Math.min(Date.parse(tok.expires_at), deps.now() + 3600000) - 300000 };
+  return tok.token;
+}
+
+async function listIssues(gh, env, deps, query, pages) {
+  const out = [];
+  for (let p = 1; p <= pages; p++) {
+    const q = new URLSearchParams({ ...query, per_page: "100", page: String(p) });
+    const got = await call(deps, "GET", `/repos/${env.GITHUB_REPO}/issues?${q}`, gh);
+    out.push(...got.filter((i) => !i.pull_request));
+    if (got.length < 100) break;
+  }
+  return out;
+}
+
+async function createIssue(gh, env, deps, issue) {
+  return call(deps, "POST", `/repos/${env.GITHUB_REPO}/issues`, gh, issue);
+}
+
+async function call(deps, method, path, token, body = null, scheme = "token") {
+  const r = await deps.fetch(GH + path, {
+    method,
+    headers: { authorization: `${scheme} ${token}`, accept: "application/vnd.github+json",
+               "x-github-api-version": "2022-11-28", "user-agent": UA,
+               ...(body ? { "content-type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) throw new Error(`GitHub ${method} ${path.split("?")[0]} answered ${r.status}`);
+  return r.json();
+}
+
+// A GitHub App's JSON Web Token, RS256, valid nine minutes from a minute ago (GitHub allows ten).
+export async function appJwt(appId, pem, now) {
+  const key = await crypto.subtle.importKey("pkcs8", pkcs8(pem), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const iat = Math.floor(now / 1000) - 60;
+  const part = (o) => b64url(new TextEncoder().encode(JSON.stringify(o)));
+  const input = `${part({ alg: "RS256", typ: "JWT" })}.${part({ iat, exp: iat + 540, iss: String(appId) })}`;
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(input));
+  return `${input}.${b64url(new Uint8Array(sig))}`;
+}
+
+// GitHub downloads an App's key as PKCS#1 ("BEGIN RSA PRIVATE KEY"); WebCrypto imports only PKCS#8,
+// so a PKCS#1 key is wrapped: SEQUENCE { INTEGER 0, SEQUENCE { rsaEncryption, NULL }, OCTET STRING key }.
+export function pkcs8(pem) {
+  const pkcs1 = /BEGIN RSA PRIVATE KEY/.test(pem);
+  const der = Uint8Array.from(atob(pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "")), (c) => c.charCodeAt(0));
+  if (!pkcs1) return der;
+  const len = (n) => n < 128 ? [n] : n < 256 ? [0x81, n] : n < 65536 ? [0x82, n >> 8, n & 255] : [0x83, n >> 16, (n >> 8) & 255, n & 255];
+  const head = [0x02, 0x01, 0x00, 0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00];
+  const octet = [0x04, ...len(der.length)];
+  const inner = head.length + octet.length + der.length;
+  const out = new Uint8Array([0x30, ...len(inner), ...head, ...octet, ...der]);
+  return out;
+}
+
+function b64url(bytes) {
+  let s = "";
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}

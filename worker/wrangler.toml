@@ -1,0 +1,17 @@
+# The report Worker (report.mjs; how to set it up: README.md in this folder).
+# The two secrets, GITHUB_APP_KEY and TURNSTILE_SECRET, are never here: `wrangler secret put` stores them.
+name = "busmaps-report"
+main = "report.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+GITHUB_REPO = "PeterC66/busmaps"
+# Where towns.json is read and the town pages are linked from: the Pages address until the domain
+# moves (stage E), then https://busmaps.uk/ -- the same value as the repository variable SITE_URL.
+SITE_URL = "https://peterc66.github.io/busmaps/"
+# Filled in at setup, README.md steps 2 and 3; until both are, every page says the form is not set up.
+GITHUB_APP_ID = ""
+TURNSTILE_SITEKEY = ""
+MAX_OPEN_REBUILDS = "50"
+MAX_MISTAKES_PER_DAY = "20"

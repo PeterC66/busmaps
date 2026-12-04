@@ -4,7 +4,9 @@ must pass. A test never seen red proves nothing (README.md, "Tests").
 
 The tests for the site readiness fixes (busmaps 1c7e7e6) were also run against 10913c8, the commit
 before them, and failed there; this script covers the tests whose code that commit did not change,
-and every guard of the operator fixes (E-01, O-01, O-03, O-04, O-05), one break each.
+and every guard of the operator fixes (E-01, O-01, O-03, O-04, O-05), one break each. The report
+Worker's guards (worker/) are broken the same way; a test named "node:<title>" is the Worker test of
+that title, run with Node's own runner (`node` must be on the PATH), and "node:CONTROL" is its control.
 A break whose text no longer matches the code is reported, never skipped: update it with the code.
 
 Run from any folder; there are no placeholders:
@@ -13,7 +15,7 @@ Run from any folder; there are no placeholders:
 
 Exit 0 every break went red and the control passed, 1 otherwise.
 """
-import os, shutil, subprocess, sys, tempfile
+import os, re, shutil, subprocess, sys, tempfile
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(tempfile.mkdtemp(prefix="busmaps-prove-red-"), "copy")
 BREAKS = [
@@ -105,19 +107,69 @@ BREAKS = [
    'test_operator.SuppressedPage.test_a_suppressed_town_shows_no_sheets'),
   ('.github/workflows/build.yml', '(inputs.site_only || ((needs.publish.result', '(((needs.publish.result',
    'test_operator.Workflow.test_the_pause_and_the_site_only_dispatch'),
+  # The report Worker's door (worker/README.md): the site's buttons, the run's cap, and the Worker's own guards.
+  ('site/build_site.py', '    if REPORT:\n        q = {"town": name, **extra}', '    if False:\n        q = {"town": name, **extra}',
+   'test_build_site.BuildSite.test_report_url_sends_every_button_to_the_worker'),
+  ('site/build_site.py', '    if REPORT:\n        return ("The report button opens a short form.', '    if False:\n        return ("The report button opens a short form.',
+   'test_build_site.BuildSite.test_report_url_sends_every_button_to_the_worker'),
+  ('.github/workflows/build.yml', '--site-url "$SITE_URL" \\\n            --report-url "$REPORT_URL"', '--site-url "$SITE_URL"',
+   'test_operator.Workflow.test_the_pages_are_told_the_report_worker'),
+  ('pipeline/plan_run.py', 'if r["town"] not in taken and len(taken) < a.max_requests:', 'if r["town"] not in taken:',
+   'test_operator.RequestCap.test_the_oldest_towns_are_taken_and_the_rest_deferred'),
+  ('pipeline/fingerprint.py', 'if r.get("town") and not r.get("deferred")}', 'if r.get("town")}',
+   'test_operator.ReleaseFingerprint.test_a_deferred_request_is_not_rebuilt'),
+  ('worker/report.mjs', 'export const RUN_CRON = "17 6 * * 2,5";', 'export const RUN_CRON = "17 6 * * 1,4";',
+   'test_operator.Workflow.test_the_report_worker_knows_when_the_build_runs'),
+  ('worker/report.mjs', 'import', 'import', 'node:CONTROL'),
+  ('worker/report.mjs', '  if (!token) return false;\n', '',
+   'node:a POST without a bot-check token opens nothing and asks nobody'),
+  ('worker/report.mjs', 'return j.success === true;', 'return true;',
+   'node:a failed bot check opens nothing'),
+  ('worker/report.mjs', 'const missing = REQUIRED.filter((k) => !env[k]);', 'const missing = [];',
+   'node:unset, it says so and sends nothing anywhere'),
+  ('worker/report.mjs', 'const town = towns.get(asked.trim().toLowerCase());', 'const town = towns.get(asked.trim().toLowerCase()) || { name: asked, page: "x" };',
+   'node:a town not in towns.json is refused'),
+  ('worker/report.mjs', '  if (already) {', '  if (false) {',
+   'node:a second request for the same town opens nothing'),
+  ('worker/report.mjs', '  if (open.length >= cap) {', '  if (false) {',
+   'node:no more than MAX_OPEN_REBUILDS requests wait at once'),
+  ('worker/report.mjs', '    if (got.length < 100) break;', '    break;',
+   'node:the open requests are counted across pages'),
+  ('worker/report.mjs', '  if (recent.length >= int(env.MAX_MISTAKES_PER_DAY, 20)) {', '  if (false) {',
+   'node:no more than MAX_MISTAKES_PER_DAY reports in 24 hours'),
+  ('worker/report.mjs', 'text.length < TEXT_MIN || ', '',
+   'node:a mistake report needs a place and some words, and not too many'),
+  ('worker/report.mjs', '"`".repeat(Math.max(3, run + 1))', '"```"',
+   'node:a mistake report opens a labelled issue with the words fenced'),
+  ('worker/report.mjs', '  if (!pkcs1) return der;\n', '  return der;\n',
+   "node:the App's token is a valid RS256 JWT from a PKCS#1, as GitHub downloads it key"),
 ]
 bad = 0
 for f, old, new, test in BREAKS:
     if os.path.exists(WORK):
         shutil.rmtree(WORK)
-    for d in ("site", "pipeline", "tests", ".github"):
+    for d in ("site", "pipeline", "tests", ".github", "worker"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(WORK, d), ignore=shutil.ignore_patterns("__pycache__"))
     p = os.path.join(WORK, f)
     text = open(p, encoding="utf-8").read()
     n = text.count(old)
-    if n != 1:
+    if n != 1 and test != "node:CONTROL":
         print(f"BREAK NOT APPLIED ({n} matches): {f}: {old!r}"); bad += 1; continue
     open(p, "w", encoding="utf-8", newline="\n").write(text.replace(old, new))
+    if test.startswith("node:"):
+        # The Worker's tests run under Node's own runner; TAP's closing counts say what ran.
+        name = test[5:]
+        pattern = [] if name == "CONTROL" else ["--test-name-pattern=^" + re.sub(r"[.*+?^${}()|[\]\\/]", lambda m: "\\" + m.group(0), name) + "$"]
+        r = subprocess.run(["node", "--test", "--test-reporter=tap", *pattern, "worker/report.test.mjs"], cwd=WORK,
+                           capture_output=True, text=True, encoding="utf-8")
+        count = lambda k: int((re.search(rf"^# {k} (\d+)$", r.stdout, re.M) or [0, "0"])[1])
+        if name == "CONTROL":
+            ok = r.returncode == 0 and count("fail") == 0 and count("pass") > 0
+            print(("NODE CONTROL GREEN (good)" if ok else "NODE CONTROL NOT GREEN (bad)") + f" pass {count('pass')}"); bad += 0 if ok else 1; continue
+        verdict = "RED (good)" if r.returncode and count("fail") == 1 and count("pass") == 0 else "NOT A CLEAN RED (bad)"
+        bad += 0 if verdict.startswith("RED") else 1
+        print(f"{verdict:18} {name[:60]}  <- {f}: {old.strip()[:50]!r}")
+        continue
     r = subprocess.run([sys.executable, "-I", "-m", "unittest", "discover", "-s", "tests", *([] if test == "CONTROL" else ["-k", test.split(".")[-1]])], cwd=WORK,
                        capture_output=True, text=True)
     if test == "CONTROL":
