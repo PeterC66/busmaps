@@ -70,6 +70,16 @@ def load_json(p, default=None):
     return default
 
 
+def landmarks_licensed(lm):
+    """landmarks.json as published: OpenStreetMap names, categories and object links, a derivative
+    database, so it carries the ODbL and its attribution itself (site readiness review L-01,
+    4 December 2026), never the site's CC BY."""
+    if not isinstance(lm, dict):
+        return lm
+    return dict(lm, licence="Open Database Licence 1.0 (ODbL), https://opendatacommons.org/licenses/odbl/1-0/",
+                attribution="© OpenStreetMap contributors, https://www.openstreetmap.org/copyright")
+
+
 def dump_json(obj, p):
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
@@ -213,7 +223,7 @@ def cmd_pack(a):
                                 shutil.copy2(os.path.join(src, f), dst)
                         f = s4 and os.path.join(s4, "landmarks.json")
                         if f and os.path.exists(f):
-                            shutil.copy2(f, dst)
+                            dump_json(landmarks_licensed(load_json(f)), os.path.join(dst, "landmarks.json"))
                         published += 1
                     else:
                         rec["gate"] = dict(g, decision="none",

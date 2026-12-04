@@ -76,6 +76,23 @@ E = html.escape
 # domain moves (stage E); busmaps.uk is the address every sheet's footer prints.
 SITE = "https://busmaps.uk/"
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
+# landmarks.json is the OpenStreetMap places each map considered, a derivative database, so it is
+# offered under the ODbL alone, never CC BY (site readiness review L-01, 4 December 2026).
+ODBL = "https://opendatacommons.org/licenses/odbl/1-0/"
+OGL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+ENGINE = "https://github.com/PeterC66/claude-skills"
+# The statement each source asks for, word for word (review L-02). The Ordnance Survey line is the
+# ONS Index of Place Names 2024 user guide's, with the edition's year: the guide itself prints
+# "20167", a typo. They are shown on About, and carried by services.json and towns.json.
+STATEMENTS = (
+    ("Bus Open Data Service and NaPTAN (Department for Transport)",
+     "Contains public sector information licensed under the Open Government Licence v3.0."),
+    ("ONS Index of Place Names", "Source: Office for National Statistics licensed under the Open Government Licence v3.0."),
+    ("ONS Index of Place Names", "Contains Ordnance Survey data © Crown copyright and database right 2024."),
+    ("OpenStreetMap", "© OpenStreetMap contributors, under the Open Database Licence."),
+)
+ATTRIBUTION = ("BusMaps.uk. Bus data from the Bus Open Data Service and NaPTAN, and place names from the ONS Index "
+               "of Place Names. " + " ".join(st for _, st in STATEMENTS[:3]))
 HEX = re.compile(r"^#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?$")
 SHEETS = (("internal", "Buses within {name}"), ("external", "Buses from {name} to nearby places"))
 OSM_GUIDE = "https://wiki.openstreetmap.org/wiki/Beginners%27_guide"
@@ -173,6 +190,14 @@ def breadcrumbs(items):
         {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
 
 
+def temporary_host():
+    """True while SITE is a github.io address (review M-01): every page then asks not to be indexed,
+    so the temporary address is never ranked as the site's home and nothing is stranded when the
+    domain moves (stage E). Setting SITE_URL to busmaps.uk lifts it with no other change."""
+    host = urllib.parse.urlsplit(SITE).hostname or ""
+    return host == "github.io" or host.endswith(".github.io")
+
+
 def page(title, body, depth, description="", path=None, image=None, graph=None, up=None, noindex=False):
     """One page. `path` is its address relative to the site root ("leyburn/", "" for home), which
     gives the canonical and og:url; `image` is (absolute url, width, height, alt) for Open Graph and
@@ -180,6 +205,7 @@ def page(title, body, depth, description="", path=None, image=None, graph=None, 
     prefix to the site root, "../" * depth unless given (the 404 page, served at any depth, gives
     the absolute root)."""
     up = "../" * depth if up is None else up
+    noindex = noindex or temporary_host()
     img = image or (absolute("assets/busmaps-avatar-1024.png"), 1024, 1024, "BusMaps.uk: a bus route on a green tile")
     head = [f'<meta name="description" content="{E(description)}">' if description else "",
             '<meta name="robots" content="noindex">' if noindex else ""]
@@ -218,7 +244,7 @@ def page(title, body, depth, description="", path=None, image=None, graph=None, 
 <main>
 {body}
 </main>
-<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service, Open Government Licence v3.0. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ODbL. <a href="{up}about/index.html#england">England only.</a> <a href="https://github.com/PeterC66/busmaps">Code and data</a>, MIT.</footer>
+<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and NaPTAN, and place names from the ONS, under the <a href="{OGL}">Open Government Licence v3.0</a>. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ODbL. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a></footer>
 </div>
 </body>
 </html>
@@ -336,7 +362,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
                  f'<figcaption>{dl}<a class="full" href="{E(jpg)}">Open full size</a></figcaption></figure>')
     report = issue_url(repo, "mistake.yml", f"Mistake: {name}", town=name)
     rebuild = issue_url(repo, "rebuild.yml", f"Rebuild: {name}")
-    data = (f' The places considered for this map are <a href="{E(files["landmarks.json"] + v)}">published as data</a>.'
+    data = (f' The places considered for this map are <a href="{E(files["landmarks.json"] + v)}">published as data</a>, © OpenStreetMap contributors, under the <a href="{ODBL}">Open Database Licence</a>.'
             if files.get("landmarks.json") else "")
     body = f"""<p class="crumb">{crumb}</p>
 <h1>Bus maps for {E(b)}</h1>
@@ -369,7 +395,8 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
                      "contentUrl": here + "services.json"})
     if files.get("landmarks.json"):
         dist.append({"@type": "DataDownload", "name": f"Places considered for the {b} map",
-                     "encodingFormat": "application/json",
+                     "encodingFormat": "application/json", "license": ODBL,
+                     "creditText": "© OpenStreetMap contributors",
                      "contentUrl": urllib.parse.urljoin(here, files["landmarks.json"] + v)})
     graph = [breadcrumbs(town_crumbs(t)), place_node(t),
              {"@type": "Dataset", "@id": here + "#maps", "name": f"Bus maps for {b}", "description": desc,
@@ -425,8 +452,7 @@ def services_doc(t, svcs):
             "about": "The bus services listed in the Services panel of this town's map, drawn automatically "
                      "from the Bus Open Data Service. No person has checked them: check times with the "
                      "operator before you travel.",
-            "licence": LICENCE,
-            "attribution": "BusMaps.uk. Bus data from the Bus Open Data Service, Open Government Licence v3.0.",
+            "licence": LICENCE, "attribution": ATTRIBUTION, "sourceLicence": OGL,
             "services": [{k: s.get(k) for k in ("route", "operator", "where", "days", "notes", "colour")}
                          for s in svcs]}
 
@@ -589,14 +615,21 @@ def directory_page(auth, towns):
 
 
 def about_page(last):
-    body = """<h1>About these maps</h1>
+    statements = "\n".join(f"<li>{E(src)}: “{E(st)}”</li>" for src, st in STATEMENTS)
+    body = f"""<h1>About these maps</h1>
 <p>Every map here is drawn by a program, from open data, with no person checking it. Each town gets two A4 sheets: the buses within the town, on its streets, and the buses from the town to the places they go. A town is redrawn when its buses change, when someone asks after fixing a place in OpenStreetMap, and at least every ninety days.</p>
 <h2>Where the data comes from</h2>
 <p>The buses, routes and times come from the <a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service</a>, which every operator of a local bus service in England must publish to, under the Open Government Licence v3.0. The streets and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, under the Open Database Licence. Bus stops come from NaPTAN, and town names and centres from the Office for National Statistics' index of place names.</p>
 <h2 id="england">England only</h2>
 <p>The Bus Open Data Service covers England, so these maps do too. Scotland and Wales are not in it, and no maps are drawn there.</p>
 <h2>Reusing the maps</h2>
-<p>The maps are © BusMaps.uk and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from. The program that draws them and the pipeline that builds this site are open source, under the MIT licence, at <a href="https://github.com/PeterC66/busmaps">github.com/PeterC66/busmaps</a>, which also keeps the record of every town's last build.</p>
+<p>The maps, the town pages and the services and towns data are © BusMaps.uk and licensed under <a href="{LICENCE}">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from and keeping the statements below. Each town's list of the places considered for its map, <code>landmarks.json</code>, is OpenStreetMap data, so it is licensed under the <a href="{ODBL}">Open Database Licence 1.0</a> instead, © OpenStreetMap contributors.</p>
+<p>The pipeline that builds the maps and this site is open source, under the MIT licence, at <a href="https://github.com/PeterC66/busmaps">github.com/PeterC66/busmaps</a>, which also keeps the record of every town's last build. The program that draws the maps is published at <a href="{ENGINE}">github.com/PeterC66/claude-skills</a> under the Business Source License 1.1, which allows non-commercial use and becomes the Apache License 2.0 on 9 August 2030.</p>
+<h2 id="sources">Sources and licences</h2>
+<p>The bus data, bus stops and place names are used under the <a href="{OGL}">Open Government Licence v3.0</a>, and the streets and places under the <a href="https://www.openstreetmap.org/copyright">Open Database Licence</a>. Each source asks for this statement:</p>
+<ul>
+{statements}
+</ul>
 <h2 id="who">Who is behind this</h2>
 <p>BusMaps.uk is run by me, Peter Cooper, as a volunteer, with no funding and no company behind it. I started it because good bus maps make buses easier to use, and many towns in England don't have a current one. I also enjoy using AI to do useful things. The maps on this site are a starting point. A program draws them with no person checking them, so they will sometimes be wrong or awkward, and I hope to make them better over time.</p>
 <p>One person can only take this so far, so I'd love to hear from anyone who might want to take the whole project on and carry it forward. I'd also like to hear from anyone who cares about the map for their own town, whether that's a council, a bus operator, a community group or a keen local. My original idea was maps checked and shaped by the people who know the town, and I can't promise anything, but it may still be worth doing. If either sounds like you, or if you've found a mistake, please email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""
@@ -646,7 +679,7 @@ def towns_index(towns):
                     "drawnOn": pub.get("drawnOn") if t["drawn"] else None,
                     "services": absolute(t["slug"] + "/services.json") if has else None})
     return {"about": "Every town in England the BusMaps.uk build has checked, and where its page is.",
-            "licence": LICENCE, "towns": out}
+            "licence": LICENCE, "attribution": ATTRIBUTION, "sourceLicence": OGL, "towns": out}
 
 
 def llms_txt(towns):
@@ -668,13 +701,15 @@ def llms_txt(towns):
 
 - [Town index]({absolute('towns.json')}): every town checked, with its page, whether it has maps, its position, its council and its services file
 - [Sitemap]({absolute('sitemap.xml')}): every page, with the date each was drawn or checked
-- [Code and build records](https://github.com/PeterC66/busmaps): the program and pipeline (MIT), and the record of every town's last build
+- [Code and build records](https://github.com/PeterC66/busmaps): the build pipeline (MIT) and the record of every town's last build; the drawing engine it runs is [claude-skills]({ENGINE}), under the Business Source License 1.1
 
 ## Licences
 
-- Maps and the data on this site: CC BY 4.0, credit "BusMaps.uk"
-- Bus data: Bus Open Data Service, Open Government Licence v3.0
-- Places: © OpenStreetMap contributors, ODbL
+- Maps, town pages, services.json and towns.json: CC BY 4.0, credit "BusMaps.uk"
+- <town>/landmarks.json, the places considered for a map: OpenStreetMap data, ODbL 1.0 ({ODBL}), © OpenStreetMap contributors
+- Bus data: Bus Open Data Service and NaPTAN, Open Government Licence v3.0 ({OGL}): "Contains public sector information licensed under the Open Government Licence v3.0."
+- Place names: ONS Index of Place Names, Open Government Licence v3.0: "Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains Ordnance Survey data © Crown copyright and database right 2024."
+- Places and streets: © OpenStreetMap contributors, ODbL
 """
 
 
@@ -779,7 +814,8 @@ def main(argv=None):
     write(os.path.join(a.out, "directory", "index.html"), directory_page(auth, towns))
     write(os.path.join(a.out, "about", "index.html"), about_page(last))
     # For search engines and agents (plan C18). robots.txt is read only at a host's root, so it
-    # works once the site is at busmaps.uk; under github.io/busmaps/ it is ignored, harmlessly.
+    # works once the site is at busmaps.uk; under github.io/busmaps/ it is ignored, harmlessly, and
+    # every page carries noindex instead (temporary_host(), review M-01).
     write(os.path.join(a.out, "404.html"), not_found_page())
     write(os.path.join(a.out, "sitemap.xml"), sitemap(towns, last))
     write(os.path.join(a.out, "robots.txt"), robots())

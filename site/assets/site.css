@@ -11,7 +11,6 @@
 @media (prefers-color-scheme: dark) {
   :root { --bg: #121815; --sheet: #ffffff; --fg: #e4ece8; --muted: #a3b3ab; --line: #2b3732; --brand: #7cc4a4; --on-brand: #0d1411;
     --tint: #1a2420; --note: #2c2414; --note-fg: #f2c46b; color-scheme: dark; }
-  .logo .light { display: none; } .logo .dark { display: inline; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.5; }
@@ -23,6 +22,9 @@ a:hover { text-decoration-thickness: 2px; }
 header.site { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 16px 14px; border-bottom: 3px solid var(--accent); }
 .logo img { height: 40px; width: auto; display: block; }
 .logo .dark { display: none; }
+/* The logo swap must come AFTER the rule above, which has the same specificity: placed in the dark block
+   at the top, both logos were hidden in dark mode (site readiness review A-02, 4 December 2026). */
+@media (prefers-color-scheme: dark) { .logo .light { display: none; } .logo .dark { display: inline; } }
 nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 16px; }
 nav a { color: var(--fg); text-decoration: none; }
 nav a:hover { text-decoration: underline; }
@@ -49,7 +51,7 @@ h2.sheet { font-size: 17px; margin: 0 0 6px; }
 a.sheet { display: block; }
 figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--sheet); box-shadow: 0 1px 2px rgb(30 41 37 / 8%), 0 4px 14px rgb(30 41 37 / 7%); }
 figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 0 4px; font-size: 16px; }
-a.dl { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border: 2px solid var(--brand); border-radius: 4px; font-weight: 700; text-decoration: none; background: var(--sheet); color: var(--brand); }
+a.dl { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border: 2px solid var(--brand); border-radius: 4px; font-weight: 700; text-decoration: none; background: var(--bg); color: var(--brand); }
 a.dl span { font-weight: 400; color: var(--muted); }
 a.dl:hover { background: var(--brand); color: var(--on-brand); }
 a.dl:hover span { color: inherit; }
