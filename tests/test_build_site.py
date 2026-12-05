@@ -195,6 +195,33 @@ class BuildSite(unittest.TestCase):
         for want in ("Peter Cooper", "info@busmaps.uk", "Information Commissioner", "Towns near me", "can be read by anyone"):
             self.assertIn(want, text)
 
+    # Plan item 11: before REPORT_URL is set, the page names the Worker and Turnstile, and only then.
+    def test_privacy_names_the_worker_and_turnstile_when_the_buttons_use_them(self):
+        page = self.privacy_html("https://busmaps-report.example.workers.dev/")
+        text = plain(page)
+        for want in ("Cloudflare Worker", "keeps nothing about you", "anyone can read it", "Cloudflare Turnstile",
+                     "and no others", "legitimate interests", "may leave a cookie", "the one exception"):
+            self.assertIn(want, text)
+        self.assertIn("https://www.cloudflare.com/turnstile-privacy-policy/", page)
+        self.assertNotIn("needs a GitHub account", text)
+
+    def privacy_html(self, url):
+        """The privacy page as built with the report Worker at url (REPORT, set by --report-url once
+        work/report-form is merged), restoring REPORT afterwards so no other test sees it."""
+        was = build_site.REPORT
+        build_site.REPORT = url
+        try:
+            return build_site.privacy_page("PeterC66/busmaps")
+        finally:
+            build_site.REPORT = was
+
+    def test_privacy_says_github_and_no_turnstile_while_the_buttons_open_github(self):
+        text = plain(pages(self.uk)["privacy/index.html"])
+        self.assertIn("needs a GitHub account", text)
+        self.assertIn("This site sets no cookies", text)
+        self.assertNotIn("Turnstile", text)
+        self.assertNotIn("Cloudflare Worker", text)
+
     def test_a_malformed_token_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(build(os.path.join(d, "out"), BUSMAPS, "x\"><script>"), 2)

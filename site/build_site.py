@@ -107,7 +107,11 @@ OSM_GUIDE = "https://wiki.openstreetmap.org/wiki/Beginners%27_guide"
 ANALYTICS = ""
 TOKEN = re.compile(r"^[0-9A-Za-z]{16,64}$")
 # The privacy page's date: change it whenever privacy_page() says something new.
-PRIVACY_CHANGED = "2026-12-04"
+PRIVACY_CHANGED = "2026-12-05"
+# The report Worker's address (worker/README.md, on work/report-form, whose --report-url sets it). The
+# privacy page names the Worker and Cloudflare Turnstile exactly when the buttons use them (plan item
+# 11); empty, it describes GitHub's issue forms. Whichever branch merges second keeps one copy of this.
+REPORT = ""
 
 # Why a town has no map, in words for the public, by classify's kind (sample_build.py).
 NOT_DRAWN = {
@@ -679,7 +683,7 @@ def privacy_page(repo):
 <h2 id="search">Google Search</h2>
 <p>I use <a href="https://search.google.com/search-console/about">Google Search Console</a> to see how often busmaps.uk's pages appear in Google's results, for which searches, and how often people click them, all as totals. It is set up through the domain's own records, so nothing on these pages sends Google anything. What Google keeps about your searching is covered by <a href="https://policies.google.com/privacy">Google's privacy policy</a>."""
     body = f"""<h1>Privacy</h1>
-<p class="lead">This site sets no cookies, keeps nothing on your device and asks you for nothing. This page says what does reach someone when you use it, and why.</p>
+<p class="lead">{E(lead_claim())} This page says what does reach someone when you use it, and why.</p>
 <h2 id="who">Who is responsible</h2>
 <p>BusMaps.uk is run by me, Peter Cooper, as a volunteer. Under UK data protection law I am responsible for the personal information the site uses. You can reach me at <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
 <h2 id="hosts">The services that send you the pages</h2>
@@ -687,14 +691,38 @@ def privacy_page(repo):
 {counting}{search}
 <h2 id="near">Towns near me</h2>
 <p>The home page's <em>Towns near me</em> button asks your browser where you are, and only if you press it. Your location is used inside the page to find the nearest towns, and is not sent anywhere or kept.</p>
-<h2 id="reports">Reporting a mistake</h2>
-<p>The <em>Report a mistake</em> and <em>Rebuild this map</em> buttons open an issue on <a href="https://github.com/{E(repo)}">GitHub</a>, which needs a GitHub account and can be read by anyone. Please put nothing personal in it. To tell me something privately, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>: I use what you send only to answer you and to put the map right.</p>
+{reports_section(repo)}
 <h2 id="rights">Your rights</h2>
 <p>You can ask me what I hold about you, and ask me to correct it or delete it, and you can object to being counted. Email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>. If you are not happy with my answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
 <p class="nomap">Last changed {E(long_date(PRIVACY_CHANGED))}.</p>"""
     return page("Privacy | BusMaps.uk", body, 1, path="privacy/",
                 description="What reaches anyone when you use BusMaps.uk: no cookies, the hosts' records, counting visits, and your rights.",
                 graph=[breadcrumbs([("England", SITE), ("Privacy", absolute("privacy/"))])])
+
+
+def lead_claim():
+    """The privacy page's first sentence. With the report Worker, its two form pages carry Turnstile,
+    whose challenge can set cookies Cloudflare calls strictly necessary (its cookies reference, read
+    5 December 2026), so the claim is narrowed to the map pages and the forms are named."""
+    if not REPORT:
+        return "This site sets no cookies, keeps nothing on your device and asks you for nothing."
+    return ("The maps and their pages set no cookies, keep nothing on your device and ask you for nothing. "
+            "The two forms for reporting a mistake are the one exception, below.")
+
+
+def reports_section(repo):
+    """The privacy page's part on the two buttons, true of whichever door they open (REPORT). With the
+    Worker it says what plan item 11 and worker/README.md require before REPORT_URL is set: the Worker
+    keeps nothing about the reader, what is written is published on GitHub, and Turnstile runs on those
+    two pages, in words read against Cloudflare's Turnstile Privacy Addendum (last updated 18 June 2025)
+    on 5 December 2026."""
+    private = """To tell me something privately, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>: I use what you send only to answer you and to put the map right."""
+    if not REPORT:
+        return f"""<h2 id="reports">Reporting a mistake</h2>
+<p>The <em>Report a mistake</em> and <em>Rebuild this map</em> buttons open an issue on <a href="https://github.com/{E(repo)}">GitHub</a>, which needs a GitHub account and can be read by anyone. Please put nothing personal in it. {private}</p>"""
+    return f"""<h2 id="reports">Reporting a mistake</h2>
+<p>The <em>Report a mistake</em> and <em>Rebuild this map</em> buttons open a short form, which needs no account. The form is a small program of mine that runs on Cloudflare (a Cloudflare Worker). When you send it, the program publishes what you wrote as an issue on <a href="https://github.com/{E(repo)}">GitHub</a>, where anyone can read it, and keeps nothing about you: it does not record or pass on your internet address, what your browser says about itself, or an email address. The issue shows as opened by the program, not by you. Please put nothing personal in what you write. {private}</p>
+<p>Like the services above, Cloudflare receives your internet address and what your browser says about itself when the form loads, in its own records. The two form pages, and no others, also use <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare Turnstile</a> to check that a person rather than a program is sending them, usually without asking you anything. To do that, Turnstile reads signals from your browser, such as your internet address, what your browser says about itself and the details of its secure connection, and it may leave a cookie in your browser recording that the check was passed, which Cloudflare describes as strictly necessary for the check. Cloudflare uses the signals for me, to stop automated spam reaching the forms, and also on its own account to improve how it tells people from programs. Its <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile privacy addendum</a> says what it collects and why, and that it does not use these signals to identify, profile or target you. The law calls the basis for this "legitimate interests": keeping the forms open to anyone without an account while keeping spam out.</p>"""
 
 
 def not_found_page():
