@@ -37,6 +37,13 @@ BREAKS = [
    "test_build_site.BuildSite.test_search_console_only_once_the_site_is_at_its_own_address"),
   ("site/build_site.py", "if a.analytics_token and not TOKEN.match(a.analytics_token):", "if False:",
    "test_build_site.BuildSite.test_a_malformed_token_is_refused"),
+  # Plan item 11: the privacy page names the report Worker and Turnstile exactly when the buttons use them.
+  ("site/build_site.py", "    if not REPORT:\n        return f", "    if True:\n        return f",
+   "test_build_site.BuildSite.test_privacy_names_the_worker_and_turnstile_when_the_buttons_use_them"),
+  ("site/build_site.py", '    if not REPORT:\n        return "This site', '    if True:\n        return "The maps',
+   "test_build_site.BuildSite.test_privacy_says_github_and_no_turnstile_while_the_buttons_open_github"),
+  ("site/build_site.py", "{reports_section(repo)}", "{reports_section(repo) if False else ''}",
+   "test_build_site.BuildSite.test_privacy_says_github_and_no_turnstile_while_the_buttons_open_github"),
   ("pipeline/fingerprint.py", 'why.append("new")', "pass",
    "test_fingerprint.Fingerprint.test_first_run_builds_every_town"),
   ("pipeline/fingerprint.py", 'if prev.get("fingerprint") != now:', "if True:",
