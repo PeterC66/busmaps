@@ -30,8 +30,8 @@
 // How to set it up from nothing: worker/README.md.
 
 // The build's own schedule, as in .github/workflows/build.yml; tests/test_operator.py checks the two agree.
-export const RUN_CRON = "17 6 * * 2,5";
-const RUN_HOUR = 6, RUN_MINUTE = 17, RUN_DAYS = [2, 5];
+export const RUN_CRON = "41 7 * * 2,5";
+const RUN_HOUR = 7, RUN_MINUTE = 41, RUN_DAYS = [2, 5];
 
 export const SHEETS = [
   "The town map (Buses within ...)",

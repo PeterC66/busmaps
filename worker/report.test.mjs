@@ -208,11 +208,11 @@ for (const [kind, pem] of [["PKCS#1, as GitHub downloads it", PKCS1], ["PKCS#8",
   });
 }
 
-test("the next run is the next Tuesday or Friday at 06:17 UTC", () => {
+test("the next run is the next Tuesday or Friday at 07:41 UTC", () => {
   assert.equal(nextRun(NOW), "Tuesday 8 December");
-  assert.equal(nextRun(Date.UTC(2026, 11, 8, 6, 0)), "Tuesday 8 December");
-  assert.equal(nextRun(Date.UTC(2026, 11, 8, 6, 17)), "Friday 11 December");
-  assert.equal(RUN_CRON, "17 6 * * 2,5");
+  assert.equal(nextRun(Date.UTC(2026, 11, 8, 7, 0)), "Tuesday 8 December");
+  assert.equal(nextRun(Date.UTC(2026, 11, 8, 7, 41)), "Friday 11 December");
+  assert.equal(RUN_CRON, "41 7 * * 2,5");
 });
 
 test("fence and clean", () => {
