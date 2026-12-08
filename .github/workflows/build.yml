@@ -543,7 +543,8 @@ jobs:
           [ -f busmaps/state/fingerprints.json ] || { echo "no state/ on main yet, so no pages to build"; exit 1; }
           SITE_URL="${SITE_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
           python -I busmaps/site/build_site.py --state busmaps/state --towns "busmaps/$TOWNS_CSV" \
-            --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL" --site-url "$SITE_URL" \n            --report-url "$REPORT_URL" --analytics-token "$CF_ANALYTICS_TOKEN"
+            --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL" --site-url "$SITE_URL" \
+            --report-url "$REPORT_URL" --analytics-token "$CF_ANALYTICS_TOKEN"
           du -sh site-out; find site-out -type f | wc -l
 
       - uses: actions/upload-pages-artifact@v5

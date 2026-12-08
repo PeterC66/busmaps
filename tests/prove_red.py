@@ -130,7 +130,7 @@ BREAKS = [
    'test_build_site.BuildSite.test_report_url_sends_every_button_to_the_worker'),
   ('site/build_site.py', '    if REPORT:\n        return ("The report button opens a short form.', '    if False:\n        return ("The report button opens a short form.',
    'test_build_site.BuildSite.test_report_url_sends_every_button_to_the_worker'),
-  ('.github/workflows/build.yml', '--site-url "$SITE_URL" \\\n            --report-url "$REPORT_URL"', '--site-url "$SITE_URL"',
+  ('.github/workflows/build.yml', '--site-url "$SITE_URL" \\\n            --report-url "$REPORT_URL" --analytics-token', '--site-url "$SITE_URL" --analytics-token',
    'test_operator.Workflow.test_the_pages_are_told_the_report_worker'),
   ('pipeline/plan_run.py', 'if r["town"] not in taken and len(taken) < a.max_requests:', 'if r["town"] not in taken:',
    'test_operator.RequestCap.test_the_oldest_towns_are_taken_and_the_rest_deferred'),
