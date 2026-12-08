@@ -509,7 +509,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -544,7 +544,24 @@ jobs:
         with:
           path: site-out
 
+      # One retry, after a pause, for the one failure seen so far: on 8 December 2026 (run
+      # 48082401736) deploy-pages asked for the run's artifacts a second after the upload and was
+      # handed a list without github-pages ("No artifacts named github-pages were found"), the cause
+      # never proven. The first attempt may fail without failing the job; the retry may not. The
+      # retry cannot help the other failure, a second github-pages artifact left by re-running this
+      # job in the same run: RUNBOOK.md, "The pages failed to deploy", says how to clear that.
       - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait before the deploy retry
+        if: steps.deploy.outcome == 'failure'
+        run: |
+          echo "::warning::The first deploy-pages attempt failed; retrying once in 30 seconds."
+          sleep 30
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
   # Review O-04: every run on main leaves a commit, however it ended, because GitHub disables a
