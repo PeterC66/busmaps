@@ -55,10 +55,11 @@ on:
         description: Build nothing; rebuild and deploy the pages from state/ on main as it stands (a suppression, a rollback)
         default: false
         type: boolean
-  # Tuesday and Friday at 06:17 UTC, agreed by Peter on 2 December 2026; why these times, and
+  # Tuesday and Friday at 07:41 UTC, moved from 06:17 on 8 December 2026 because the 06:00 hour is
+  # when GitHub's scheduler is busiest (the 4 December run started 8h37m late); why these times, and
   # the sixty-day clock a schedule starts, are in pipeline/README.md.
   schedule:
-    - cron: "17 6 * * 2,5"
+    - cron: "41 7 * * 2,5"
 
 permissions:
   contents: read

@@ -78,16 +78,16 @@ The same from a terminal, from any folder, with no placeholders: `gh workflow ru
 
 ## The schedule: enabled 2 December 2026
 
-**Twice a week, Tuesday and Friday at 06:17 UTC, building the twelve `built` towns until stage D, then every town.** Peter agreed it on 2 December 2026, and it is these lines under `on:` in the workflow, with the repository variable `SCHEDULE_SCOPE` left unset:
+**Twice a week, Tuesday and Friday at 07:41 UTC, building the twelve `built` towns until stage D, then every town.** Peter agreed it on 2 December 2026 and moved it from 06:17 to 07:41 on 8 December, and it is these lines under `on:` in the workflow, with the repository variable `SCHEDULE_SCOPE` left unset:
 
 ```yaml
   schedule:
-    - cron: "17 6 * * 2,5"
+    - cron: "41 7 * * 2,5"
 ```
 
 - **Twice a week, not once.** The Actions cache evicts an entry unused for seven days, so a weekly run would usually find the 3.9 GB OpenStreetMap index gone and spend an hour rebuilding it from Geofabrik every week. Runs three and four days apart keep it, and an unchanged run costs only free minutes: 2 to 23 minutes to download the feed (both measured in C3), then about ten minutes a tile to cut its slice and fingerprint its towns (41 seconds for tile 6's 164 towns on the laptop).
 - **Not daily.** BODS republishes daily, but a rebuild request promises no time, the census horizon is 28 days, and a change coming is seen four weeks ahead, so a three-to-four-day delay loses nothing a reader would notice. Daily runs would be seven twenty-job runs a week on a free account whose terms allow excessive use to be restricted.
-- **06:17 UTC.** After BODS writes the day's feed (the feed of 27 November is stamped 04:23), and off the hour, when GitHub says scheduled runs are delayed most and may be dropped.
+- **07:41 UTC.** After BODS writes the day's feed (the feed of 27 November is stamped 04:23), off the hour, and clear of the 06:00 UTC surge of nightly jobs. It was 06:17 until 8 December, and a minute past the quarter was not enough: the 4 December run was queued 8h37m (06:17 to 14:54), and on 8 December nothing had started by 14:27. GitHub holds a scheduled event in an internal queue before it creates the run, so the delay is not the runner's, and moving the hour is the remedy. If 07:41 is also late, try an hour well away from the top of any hour and from 06:00 to 09:00, rather than another minute.
 - **The twelve towns first.** A scheduled run has no inputs; it builds the repository variable `SCHEDULE_SCOPE`, or `built` while that is unset. The first build of every town is stage D, on a feed published after Christmas, so seasonal 28-day refusals do not fill it. Set `SCHEDULE_SCOPE` to `all` then, under *Settings → Secrets and variables → Actions → Variables*.
 - **The sixty-day rule.** GitHub disables a public repository's schedules after sixty days without "repository activity". Every run on `main` commits to `state/`, however it ends: the publish job commits the folded state, and when it did not (prepare failed, or the publish job failed before its commit) the last job, `record`, commits the failure into `state/last-run.json` (`record_failure.py`, site readiness review O-04). GitHub does not define activity, nor say whether a commit made by the workflow's own token counts, and documents no warning before it disables a schedule; [RUNBOOK.md](../RUNBOOK.md#the-schedule-stopped) says what to do if it does.
 
