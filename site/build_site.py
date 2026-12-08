@@ -59,7 +59,7 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
 
     python -I build_site.py --state <state folder> --towns <towns csv> --engine <engine assets>
            --out <site folder> [--sheets <sheets folder> | --sheets-url <url>]
-           [--repo PeterC66/busmaps]
+           [--repo PeterC66/busmaps] [--links <link check>]
 
   <state folder>   state/ in a checkout of this repository
   <towns csv>      towns/town-count_2026-11-27.csv, the town list the build runs on
@@ -67,6 +67,8 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
   <site folder>    receives the site; emptied first only of what this script writes
   <sheets folder>  the published sheets, one folder per town (the build job's sheets-<tile>)
   <url>            the base address the sheets are served from, once C12 has chosen it
+  <link check>     check_links.py's result: a council page it found gone is shown as its site's
+                   home page (plan item 14, change 2); without it, every link is shown as listed
 
 Exit 0 written, 1 written with towns that have no sheets to show (listed), 2 bad arguments.
 """
@@ -125,14 +127,27 @@ PRIVACY_CHANGED = "2026-12-05"
 # 11); empty, it describes GitHub's issue forms. Whichever branch merges second keeps one copy of this.
 REPORT = ""
 
-# Why a town has no map, in words for the public, by classify's kind (sample_build.py).
+# Town names as a reader should see them, set by main() from the town list. SHARED holds the bare
+# names more than one listed place carries, so those are shown with their district (review M-05: 321
+# bare names are shared, and York's Murton has no bracket while Murton (County Durham) does). APOS
+# maps a name as the bus feed spells it to the town list's spelling, "Kings Lynn" to "King's Lynn"
+# (review U-01, design review R23), unless the plain spelling is itself a listed place.
+SHARED, DISTRICT, APOS, APOS_RE = set(), {}, {}, None
+# The council link check (plan item 14, change 2): check_links.py's result, read with --links.
+LINKS = {}
+DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+# Why a town has no map, in words for the public, by classify's kind (sample_build.py). Each is
+# plain and promises nothing (plan item 14, change 1): the design review of 6 December found "its
+# maps will appear here once they draw cleanly" a promise, and "found a fault in the map it drew"
+# meaningless to a passenger.
 NOT_DRAWN = {
     "RED": "so many bus routes share its streets that a map drawn without a person to lay it out "
            "would not be clear.",
     "census": "a bus route that serves it could not be traced in the open data, and a map missing "
               "a route would mislead.",
-    "T6": "the automatic checks found a fault in the map it drew.",
-    "sanity": "the automatic checks found a fault in the map it drew.",
+    "T6": "the map the program drew had names or lines in the wrong places, which only a person could put right.",
+    "sanity": "the map the program drew did not match the bus data it was drawn from.",
     "centre": "the town centre could not be placed with confidence from the open data.",
     "other": "the automatic build did not finish.",
     # drawn, but held before it was ever published (the change gate, or C12's check of the PDF)
@@ -158,6 +173,86 @@ def long_date(iso):
 
 def bare(name):
     return re.sub(r"\s*\(.*\)", "", name).strip()
+
+
+def shown(name):
+    """A town's name in headings, descriptions and alt text (review M-05): the bare name, with its
+    district after a comma when another listed place has the same bare name ("St Ives,
+    Huntingdonshire"); the bracket gives the district, else the town list's district column."""
+    b = bare(name)
+    if b not in SHARED:
+        return b
+    m = re.search(r"\(([^)]*)\)", name)
+    d = m.group(1) if m else (DISTRICT.get(name) or "").split(" / ")[0].strip()
+    return f"{b}, {d}" if d else b
+
+
+def spelt(text):
+    """Text from the bus feed with each town's name spelt as the town list spells it: the feed
+    writes "Kings Lynn", the town is King's Lynn (review U-01, design review R23)."""
+    if not APOS_RE or not text:
+        return text
+    return APOS_RE.sub(lambda m: APOS[m.group(0)], text)
+
+
+def set_names(listed):
+    """SHARED, DISTRICT and APOS from the town list (name -> row)."""
+    global SHARED, DISTRICT, APOS, APOS_RE
+    counts = {}
+    for n in listed:
+        counts[bare(n)] = counts.get(bare(n), 0) + 1
+    SHARED = {b for b, c in counts.items() if c > 1}
+    DISTRICT = {n: r.get("district") or "" for n, r in listed.items()}
+    APOS = {}
+    for b in counts:
+        plain_ = b.replace("'", "").replace("\u2019", "")
+        if plain_ != b and plain_ not in counts:
+            APOS[plain_] = b
+    APOS_RE = (re.compile(r"\b(" + "|".join(re.escape(k) for k in sorted(APOS, key=len, reverse=True)) + r")\b")
+               if APOS else None)
+
+
+def days_text(days):
+    """A service's days in words (plan item 14, change 7): "Mon-Sat" -> "Mon to Sat (no Sunday)",
+    "Mon-Fri" -> "Mon to Fri (not at weekends)", "Thu" -> "Thu only", "Daily" -> "Every day". A
+    string it cannot read is shown as it came."""
+    s = (days or "").strip()
+    if s.lower() == "daily":
+        return "Every day"
+    got = set()
+    for p in re.split(r"\s*(?:,|&|\band\b)\s*", s):
+        m = re.fullmatch(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:\s*-\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun))?", p)
+        if not m:
+            return s
+        i, j = DAYS.index(m.group(1)), DAYS.index(m.group(2) or m.group(1))
+        if j < i:
+            return s
+        got.update(DAYS[i:j + 1])
+    words = re.sub(r"\s*-\s*", " to ", s).replace("&", "and")
+    if len(got) == 7:
+        return "Every day"
+    if got == set(DAYS[:6]):
+        return words + " (no Sunday)"
+    if got == set(DAYS[:5]):
+        return words + " (not at weekends)"
+    return words + " only"
+
+
+def route_key(s):
+    """The services table's order (plan item 14, change 7): numbers first, by number (12, 43A, 112),
+    then the rest by letter and number (B2, T5, X46)."""
+    r = str(s.get("route") or "")
+    m = re.match(r"(\d+)(.*)", r)
+    if m:
+        return (0, int(m.group(1)), "", 0, m.group(2).lower(), r)
+    m = re.match(r"(\D+?)(\d*)(.*)", r)
+    return (1, 0, m.group(1).lower(), int(m.group(2) or 0), m.group(3).lower(), r)
+
+
+def home_of(url):
+    """A website's home page, put in place of a dead link to one of its pages (plan item 14, change 2)."""
+    u = urllib.parse.urlsplit(url)
+    return f"{u.scheme}://{u.netloc}/"
 
 
 def import_public_page(engine):
@@ -269,12 +364,12 @@ def page(title, body, depth, description="", path=None, image=None, graph=None, 
 </head>
 <body>
 <div class="wrap">
-<header class="site"><a class="logo" href="{up}index.html"><img class="light" src="{up}assets/busmaps-logo-colour.svg" alt="BusMaps.uk" width="187" height="40"><img class="dark" src="{up}assets/busmaps-logo-white.svg" alt="BusMaps.uk" width="187" height="40"></a>
+<header class="site"><a class="logo" href="{up}index.html"><picture><source srcset="{up}assets/busmaps-logo-white.svg" media="(prefers-color-scheme: dark)"><img src="{up}assets/busmaps-logo-colour.svg" alt="BusMaps.uk" width="187" height="40"></picture></a>
 <nav><a href="{up}towns/index.html">All towns</a><a href="{up}directory/index.html">Council bus maps</a><a href="{up}about/index.html">About</a></nav></header>
 <main>
 {body}
 </main>
-<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and NaPTAN, and place names from the ONS, under the <a href="{OGL}">Open Government Licence v3.0</a>. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ODbL. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a></footer>
+<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and the national register of bus stops, and place names from the Office for National Statistics, under the <a href="{OGL}">Open Government Licence v3.0</a>. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Open Database Licence. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a></footer>
 </div>{beacon()}
 </body>
 </html>
@@ -318,23 +413,44 @@ def bustimes(name):
     return "https://bustimes.org/search?" + urllib.parse.urlencode({"q": bare(name)})
 
 
-def authority_maps(auth, ltas, up):
-    """The authority's own maps, from the directory: a list of <li>, or a sentence when none."""
-    items = []
+def operator_html(op):
+    """A service's operator, each linked to a search for it on bustimes.org, which has the times
+    (plan item 14, change 7; design review R5). Linked, never fetched (buses-data CORR-009)."""
+    names = [o.strip() for o in (op or "").split(" / ") if o.strip()]
+    return " / ".join(f'<a href="{E(bustimes(o))}">{E(o)}<span class="vh"> on bustimes.org, with times</span></a>'
+                      for o in names)
+
+
+def authority_items(auth, ltas):
+    """The authority's own pages, from the directory, as <li>s: one per address, its labels joined
+    where the directory gives one page twice (plan item 14, change 2; 37 of the 76 rows do), and a
+    page the link check found dead replaced by its site's home page."""
+    out = {}                           # address -> (publisher, [what it is]); insertion order kept
     for lta in ltas:
         r = auth.rows[lta]
         nm, tm = r.get("networkMap", {}), r.get("townMaps", {})
+        found = []
         if nm.get("url") and nm.get("status") in ("yes", "some"):
-            what = "bus network map" if nm["status"] == "yes" else "map of part of its bus network"
-            items.append(f'<li><a href="{E(nm["url"])}">{E(lta)}: {what}</a></li>')
+            found.append((nm["url"], lta, "bus network map" if nm["status"] == "yes" else "map of part of its bus network"))
         if tm.get("url") and tm.get("status") in ("yes", "some"):
-            items.append(f'<li><a href="{E(tm["url"])}">{E(lta)}: town bus maps</a></li>')
+            found.append((tm["url"], lta, "town bus maps"))
         for o in r.get("alsoPublished", []):
             if o.get("url"):
-                items.append(f'<li><a href="{E(o["url"])}">{E(o.get("publisher") or lta)}: '
-                             f'{E(o.get("what") or "bus map")}</a></li>')
-        if r.get("landingPage") and not any(r["landingPage"] in i for i in items):
-            items.append(f'<li><a href="{E(r["landingPage"])}">{E(lta)}: bus information</a></li>')
+                found.append((o["url"], o.get("publisher") or lta, o.get("what") or "bus map"))
+        if r.get("landingPage") and r["landingPage"] not in [f[0] for f in found]:
+            found.append((r["landingPage"], lta, "bus information"))
+        for url, who, what in found:
+            if url in (LINKS.get("dead") or {}):
+                url, what = home_of(url), "website (the bus page it had has gone)"
+            whats = out.setdefault(url, (who, []))[1]
+            if what not in whats:
+                whats.append(what)
+    return [f'<li><a href="{E(u)}">{E(who)}: {E(" and ".join(whats))}</a></li>' for u, (who, whats) in out.items()]
+
+
+def authority_maps(auth, ltas, up):
+    """The authority's own maps, from the directory: a list of <li>, or a sentence when none."""
+    items = authority_items(auth, ltas)
     names = ", ".join(f'<a href="{up}directory/index.html#{anchor(l)}">{E(l)}</a>' for l in ltas)
     if items:
         return f"<ul class=\"links\">{''.join(items)}</ul>"
@@ -352,12 +468,49 @@ def landmark_rule(lm):
 
 
 def crumb_html(t, up):
-    """England › the town's council › the town, on one line: a town in two councils' areas names the
-    first (the directory lists the rest), because three councils took three lines on a phone (C18)."""
-    parts = [f'<a href="{up}index.html">England</a>']
-    if t["ltas"]:
-        parts.append(f'<a href="{up}directory/index.html#{anchor(t["ltas"][0])}">{E(t["ltas"][0])}</a>')
-    return " › ".join(parts + [f'<span aria-current="page">{E(t["name"])}</span>'])
+    """All towns › the town (plan item 14, change 5; design review D5): the council's name clipped the
+    town off on a phone ("Combin…"), so it moved to a line of its own (council_line) and the trail
+    wraps rather than clipping."""
+    return (f'<a href="{up}towns/index.html">All towns</a> › '
+            f'<span aria-current="page">{E(shown(t["name"]))}</span>')
+
+
+def council_line(t, up):
+    """The town's transport authority, one line below the trail: the first of them, since the
+    directory lists any others."""
+    if not t["ltas"]:
+        return ""
+    l = t["ltas"][0]
+    return (f'<p class="council">Local transport authority: '
+            f'<a href="{up}directory/index.html#{anchor(l)}">{E(l)}</a></p>')
+
+
+def sheet_alt(side, who, svcs, reach):
+    """A sheet's text alternative (plan item 14, change 10): what it is in one short sentence, and
+    where its words are as text, the tables below it, never a description of the drawing."""
+    if side == "internal":
+        return (f"Map of the buses within {who}, each route in its own colour."
+                + (" Every bus on it is in the bus services table below." if svcs else ""))
+    return (f"Diagram of the buses from {who} to nearby places."
+            + (" Every place it names is in the places table below." if reach else ""))
+
+
+def checked_again(st, pub):
+    """Plan item 15: when the program has looked again since the sheets were drawn and drawn nothing
+    new, say so under the warning, or a reader who asked for a rebuild sees an old date and no sign
+    that anything happened. Two cases, from what publish.py records: a rebuild that drew the same
+    sheets moves builtAt (decision "unchanged"); a run that found the town's buses unchanged and did
+    not rebuild moves only checkedAt. A held rebuild says so in its own note, so it is left out."""
+    drawn = pub.get("drawnOn") or ""
+    if not drawn or st.get("decision") == "hold":
+        return ""
+    built, seen = st.get("builtAt") or "", st.get("checkedAt") or ""
+    latest = max(built, seen)
+    if latest <= drawn:
+        return ""
+    what = ("the buses in the latest bus data had not changed, so nothing needed redrawing." if seen > built else
+            "the latest bus data and OpenStreetMap gave the same maps, so nothing needed redrawing.")
+    return f'<p class="again">Brought up to date on {long_date(latest)}: {what}</p>'
 
 
 def luminance(hexcol):
@@ -376,12 +529,13 @@ def ink_on(hexcol):
 
 
 def town_page(t, auth, repo, files, lm, up="../", sizes=None):
-    name, b = t["name"], bare(t["name"])
+    name, b, hb = t["name"], bare(t["name"]), shown(t["name"])
     sizes = sizes or {}
     st, pub = t["state"], t["state"].get("published") or {}
     crumb = crumb_html(t, up)
     keeper = t.get("keeper")
     sb = bare(keeper["name"]) if keeper else b         # the sheets carry their keeper's name (C10)
+    hsb = shown(keeper["name"]) if keeper else hb
     copy = (f'<p class="note">The buses of {E(b)} are the same as {E(sb)}&rsquo;s, and {E(sb)}&rsquo;s map covers '
             f'much of the same ground, so these are <a href="{up}{keeper["slug"]}/">{E(sb)}&rsquo;s maps</a>.</p>'
             if keeper else "")
@@ -392,8 +546,10 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
     drawn_iso = pub.get("drawnOn") or st.get("builtAt")
     drawn = long_date(drawn_iso)
     checked = st.get("checkedAt")
-    seen = (f'<p>The bus data was last checked on {long_date(checked)}. '
+    # "checked" is kept for a person's check (plan item 14, change 9); the program "looks".
+    seen = (f'<p>The program last looked for changes in the bus data on {long_date(checked)}. '
             f'When it changes, the maps are redrawn.</p>') if checked and checked != (pub.get("drawnOn") or "") else ""
+    again = checked_again(keeper["state"] if keeper else st, pub)
     held = ""
     if st.get("decision") == "hold" and not keeper:
         because = ("its printed copy did not match the map drawn" if (st.get("why") or "").startswith("the PDF check")
@@ -406,8 +562,11 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
     reach = place_rows(b, pub.get("places"), svcs)
     figs = ""
     v = "?" + urllib.parse.urlencode({"v": drawn_iso or ""})
+    purpose = {"internal": f"For getting about in {sb}: the streets each bus uses.",
+               "external": "For trips out: where each bus goes, and the places on the way."}
     for side, cap in SHEETS:
-        cap = cap.format(name=sb)
+        cap = cap.format(name=hsb)
+        which = f"the {cap[0].lower()}{cap[1:]} map"   # "the buses within Soham map" (design review R22)
         jpg = files.get(f"{side}.jpg") + v
         phone = files.get(f"{side}-1200.jpg")
         pdf = files.get(f"{side}.pdf")
@@ -417,44 +576,58 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
                   if phone else "")
         size = sizes.get(f"{side}.pdf" if pdf else f"{side}.jpg")
         mb = f", {size / 1e6:.1f} MB" if size else ""
-        # The PDF is the print file (C12); a folder of the older kind has only the 300 dpi JPG.
+        # The PDF is the print file (C12); a folder of the older kind has only the 300 dpi JPG. Each
+        # link's accessible name carries the map's name, so a screen reader can tell the two pairs
+        # apart (design review R22); the visible words come first, so the name contains the label.
+        named = f'<span class="vh">: {E(which)},</span>'
         dl = (f'<a class="dl" href="{E(pdf + v)}" download="busmaps-{t["slug"]}-{side}.pdf">'
-              f'Download to print <span>A4 PDF{mb}</span></a>' if pdf else
+              f'Download to print{named} <span>A4 PDF{mb}</span></a>' if pdf else
               f'<a class="dl" href="{E(jpg)}" download="busmaps-{t["slug"]}-{side}.jpg">'
-              f'Download to print <span>A4 picture{mb}</span></a>')
-        listed = (" The buses on it are listed below." if svcs and side == "internal" else
-                  " The places it reaches are listed below." if reach and side == "external" else "")
+              f'Download to print{named} <span>A4 picture{mb}</span></a>')
+        alt = sheet_alt(side, hsb, svcs, reach)
         lazy = "" if side == "internal" else ' loading="lazy"'   # the first map is the page's main image
-        figs += (f'<figure class="{side}"><h2 class="sheet">{E(cap)}</h2>'
-                 f'<a class="sheet" href="{E(jpg)}"><img src="{E(jpg)}"{srcset} alt="{E(cap)}: an A4 bus map.{listed}" '
+        # The picture's own link is left out of the tab order: "Open full size" is the same link, and
+        # two stops for one target was review A-17.
+        figs += (f'<figure class="{side}"><h2 class="sheet">{E(cap)}</h2><p class="for">{E(purpose[side])}</p>'
+                 f'<a class="sheet" href="{E(jpg)}" tabindex="-1"><img src="{E(jpg)}"{srcset} alt="{E(alt)}" '
                  f'width="2400" height="1697"{lazy}></a>'
-                 f'<figcaption>{dl}<a class="full" href="{E(jpg)}">Open full size</a></figcaption></figure>')
+                 f'<figcaption>{dl}<a class="full" href="{E(jpg)}">Open full size<span class="vh">: {E(which)}</span></a>'
+                 f'</figcaption></figure>')
+    printing = (f'<p class="printing"><strong>Printing for someone else?</strong> Print both maps, each on one sheet '
+                f'of A4 turned sideways: the first for getting about in {E(sb)}, the second for trips to nearby '
+                f'places.</p>')
     report = ask_url(repo, "mistake", name)
     rebuild = ask_url(repo, "rebuild", name)
+    # Until the report Worker is set, the buttons need a GitHub account, so the email address stands
+    # beside both of them as plain text (design review U-06).
+    email_too = "" if REPORT else ' or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>'
     data = (f' The places considered for this map are <a href="{E(files["landmarks.json"] + v)}">published as data</a>, © OpenStreetMap contributors, under the <a href="{ODBL}">Open Database Licence</a>.'
             if files.get("landmarks.json") else "")
     body = f"""<p class="crumb">{crumb}</p>
-<h1>Bus maps for {E(b)}</h1>
+<h1>Bus maps for {E(hb)}</h1>
+{council_line(t, up)}
 <p class="warn">Drawn by a computer on {drawn}, not checked by a person. Check times with the operator before you travel.</p>
+{again}
 {held}
 {copy}
 <div class="maps"><div class="sheets">{figs}</div>
+{printing}
 {f'<section class="svc">{services_html(b, svcs)}</section>' if svcs else ""}
 {f'<section class="reach">{places_html(b, reach, svcs)}</section>' if reach else ""}</div>
 <p class="missing">Not shown: school, community and pre-booked buses missing from the open data. <a href="{E(bustimes(name))}">bustimes.org</a> may list them.</p>
-<p class="mistake"><a class="btn" href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a></p>
+<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
 <details class="how"><summary>How these maps are made</summary>
 <p>A program drew both maps on {drawn} from the Bus Open Data Service and OpenStreetMap, and nobody checks them before they go up. You can print, share and change them under <a href="{LICENCE}">CC BY 4.0</a>, saying they came from BusMaps.uk.</p>
 {seen}
 <h3>Fixing a mistake</h3>
 <p>{E(where_it_goes())} Most mistakes have to be fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the bus data changes.</p>
-<p><a class="btn ghost" href="{E(rebuild)}">Fixed a place in OpenStreetMap? Rebuild this map</a></p>
+<p><a class="btn ghost" href="{E(rebuild)}">Fixed a place in OpenStreetMap? Rebuild this map</a>{email_too}</p>
 <p>The next scheduled run redraws both maps from the latest data and closes the request with a note saying whether anything changed.</p>
 <h3>Which places are drawn</h3>
 <p>{E(landmark_rule(lm))} <a href="{OSM_GUIDE}">OpenStreetMap's beginners' guide</a> says how.{data}</p>
 </details>"""
     here = absolute(t["slug"] + "/")
-    desc = (f"Free bus maps of {b}: the buses within the town and to nearby places, from open data."
+    desc = (f"Free bus maps of {hb}: the buses within the town and to nearby places, from open data."
             + (f" {len(svcs)} bus service{'s' if len(svcs) != 1 else ''}: "
                + ", ".join(s["route"] for s in svcs[:12]) + ("…" if len(svcs) > 12 else "") + "." if svcs else ""))
     img = urllib.parse.urljoin(here, files["internal.jpg"] + v)
@@ -476,15 +649,13 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
               "dateModified": pub.get("drawnOn") or st.get("builtAt"), "spatialCoverage": {"@id": here + "#place"},
               "isBasedOn": ["https://www.bus-data.dft.gov.uk/", "https://www.openstreetmap.org/"],
               "image": img, "distribution": dist}]
-    return page(f"{name} bus maps | BusMaps.uk", body, 1, description=desc, path=t["slug"] + "/",
-                image=(img, 2400, 1697, f"Buses within {sb}: an A4 bus map"), graph=graph)
+    return page(f"{hb} bus maps | BusMaps.uk", body, 1, description=desc, path=t["slug"] + "/",
+                image=(img, 2400, 1697, sheet_alt("internal", hsb, None, None)), graph=graph)
 
 
 def town_crumbs(t):
-    """The town page's trail as (name, absolute address): England, its council(s), the town."""
-    return ([("England", SITE)]
-            + [(l, absolute(f"directory/#{anchor(l)}")) for l in t["ltas"][:1]]
-            + [(t["name"], absolute(t["slug"] + "/"))])
+    """The town page's trail as (name, absolute address), as crumb_html shows it: All towns, the town."""
+    return [("All towns", absolute("towns/")), (shown(t["name"]), absolute(t["slug"] + "/"))]
 
 
 def place_node(t):
@@ -500,19 +671,23 @@ def services_html(b, svcs):
     """The sheet's Services panel as an HTML table (plan C18): what a search engine, a screen reader
     or an agent can read without the picture. The number wears the sheet's own colour."""
     rows = ""
-    for s in svcs:
+    # Sorted by number (plan item 14, change 7; design review R15): the sheet's panel order (12, B2,
+    # T5, 112, 117 at Soham) reads as no order at all. services.json keeps the panel's order.
+    for s in sorted(svcs, key=route_key):
         style = chip(s.get("colour") or "")
         # "East Grinstead – Crawley" on every row says the town fourteen times; the page is the town's.
-        where = re.sub(r"^" + re.escape(b) + r"\s*[–—-]\s*", "", s.get("where") or "")
-        notes = " · ".join(s.get("notes") or [])
+        where = spelt(re.sub(r"^" + re.escape(b) + r"\s*[–—-]\s*", "", s.get("where") or ""))
+        notes = spelt(" · ".join(s.get("notes") or []))
         via = f'<span class="via">{E(notes)}</span>' if notes else ""
         rows += (f'<tr><th scope="row"><span class="num"{style}>{E(s["route"])}</span></th>'
                  f'<td>{E(where)}{via}</td>'
-                 f'<td>{E(s.get("days") or "")}</td><td>{E(s.get("operator") or "")}</td></tr>')
+                 f'<td>{E(days_text(s.get("days")))}</td><td class="op">{operator_html(s.get("operator"))}</td></tr>')
     return (f'<h2 id="services">Bus services in {E(b)}</h2>'
-            f'<table class="services"><thead><tr><th scope="col">Bus</th><th scope="col">Where it goes</th>'
+            f'<table class="services"><caption>Bus services and operating days, not departure times</caption>'
+            f'<thead><tr><th scope="col">Bus</th><th scope="col">Where it goes</th>'
             f'<th scope="col">Days</th><th scope="col">Operator</th></tr></thead><tbody>{rows}</tbody></table>'
-            f'<p class="small">The list printed on the map, also <a href="services.json">published as data</a>.</p>')
+            f'<p class="small">For times, each operator&rsquo;s name links to its buses on bustimes.org. '
+            f'These are the services printed on the map, also <a href="services.json">published as data</a>.</p>')
 
 
 def service_places(route, places):
@@ -551,7 +726,7 @@ def places_html(b, rows, svcs):
     body = ""
     for p, rs in rows:
         nums = " ".join(f'<span class="num"{chip(colour.get(r, ""))}>{E(r)}</span>' for r in rs)
-        body += f'<tr><th scope="row">{E(p)}</th><td>{nums}</td></tr>'
+        body += f'<tr><th scope="row">{E(spelt(p))}</th><td>{nums}</td></tr>'
     return (f'<h2 id="places">Places you can reach by bus from {E(b)}</h2>'
             f'<table class="places"><thead><tr><th scope="col">Place</th><th scope="col">Buses</th></tr></thead>'
             f'<tbody>{body}</tbody></table>'
@@ -582,7 +757,7 @@ def services_doc(t, svcs):
 
 
 def refused_page(t, auth, repo, up="../"):
-    name, b, st = t["name"], bare(t["name"]), t["state"]
+    name, b, hb, st = t["name"], bare(t["name"]), shown(t["name"]), t["state"]
     crumb = crumb_html(t, up)
     kind = st.get("kind") or "other"
     why = NOT_DRAWN.get(kind, NOT_DRAWN["other"])
@@ -595,23 +770,27 @@ def refused_page(t, auth, repo, up="../"):
     if kind == "census" and ends:
         why = "; ".join(ends) + ", so a map drawn now would soon be wrong. It is tried again when the bus data changes."
     report = ask_url(repo, "mistake", name, sheet="The web page")
-    after = (f'<p class="small">They will be back here once the mistake is put right.</p>' if kind == "withdrawn" else
-             f'<p class="small">Last checked on {long_date(st.get("checkedAt") or st.get("builtAt"))}. {E(b)} is checked '
-             'again at every scheduled run, and its maps will appear here once they draw cleanly.</p>')
+    # Plan item 14, change 1: the places that DO show this town's buses come first, then why there
+    # is no map here, in a sentence that promises nothing ("its maps will appear here once they draw
+    # cleanly" went: the design review of 6 December read it as a promise of a map that may not come).
+    items = authority_items(auth, t["ltas"])
+    items.append(f'<li><a href="{E(bustimes(name))}">bustimes.org: every bus in the open data for {E(b)}, with times</a></li>')
+    none = ("" if len(items) > 1 else
+            f'<p>We know of no bus map published by its council. <a href="{up}directory/index.html">The council bus maps</a> lists every council&rsquo;s.</p>')
+    after = ("They will be back here once the mistake is put right." if kind == "withdrawn" else
+             f"Last updated on {long_date(st.get('checkedAt') or st.get('builtAt'))}.")
     body = f"""<p class="crumb">{crumb}</p>
-<h1>Buses in {E(b)}</h1>
-<p class="dated">There is no map of {E(b)} here, because {why}</p>
-{after}
-<div class="cols">
-<div><h2>Other bus maps for {E(b)}</h2>
-{authority_maps(auth, t["ltas"], up)}
-<p>Every bus in the open data, with times, is on <a href="{E(bustimes(name))}">bustimes.org</a>.</p></div>
-<div><h2>Something wrong here?</h2>
-<p><a class="btn ghost" href="{E(report)}">Report a mistake</a></p>
-<p class="small">{E(where_it_goes())} Or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p></div>
-</div>"""
-    return page(f"{name} buses | BusMaps.uk", body, 1,
-                description=f"Why there is no BusMaps.uk map of {b} yet, and where to find its buses.",
+<h1>Where to find buses in {E(hb)}</h1>
+{council_line(t, up)}
+<p class="lead">There is no BusMaps.uk map of {E(b)}. These show its buses:</p>
+<ul class="links">{"".join(items)}</ul>
+{none}
+<h2>Why there is no map here</h2>
+<p>There is no map of {E(b)} here, because {why} {E(after)}</p>
+<h2>Something wrong here?</h2>
+<p><a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>. {E(where_it_goes())}</p>"""
+    return page(f"{hb} buses | BusMaps.uk", body, 1,
+                description=f"Where to find the buses of {hb}, which has no BusMaps.uk map.",
                 path=t["slug"] + "/", graph=[breadcrumbs(town_crumbs(t)), place_node(t)])
 
 
@@ -648,24 +827,65 @@ def outline_svg(outline):
     return fill, stroke, box
 
 
+# The search's matching, shared by the home page and the council lookup: case, accents and
+# apostrophes ignored, so "Kings Lynn" and "Bishops Stortford" find their towns, and "Saint" read as
+# "St", so "Saint Neots" finds St Neots (plan item 14, change 4; review U-01, U-02).
+NORM_JS = (r"""function norm(s){return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'\u2019]/g,"")"""
+           r""".replace(/[^a-z0-9]+/g," ").trim().replace(/\bsaint\b/g,"st")}""")
+# What a search that finds nothing says (plan item 14, change 4; design review R4, task 5, which no
+# reviewer completed): the rule, then where else to look. It states the town list's own rule (two
+# regular routes within 1 km), not "towns, not cities", because York and Leeds qualify.
+NOT_LISTED = ('BusMaps.uk covers towns and other built-up places in England with at least two regular bus routes '
+              'near their centre, and is adding them in stages, so yours may not be here yet. Look in '
+              '<a href="{up}towns/index.html">All towns, A to Z</a> or <a href="{up}directory/index.html">the council '
+              'bus maps</a>, or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.')
+
+
+def sample_town(towns):
+    """The town whose map the home page shows (plan item 14, change 3; design review D3, unanimous):
+    a town with its own sheets, not held, with the most services, then A to Z, so it follows the
+    state and no person picks it."""
+    can = [t for t in towns if t["drawn"] and not t.get("keeper") and t.get("files", {}).get("internal.jpg")
+           and t["state"].get("decision") != "hold"]
+    return min(can, key=lambda t: (-len((t["state"].get("published") or {}).get("services") or []), t["name"]),
+               default=None)
+
+
+def sample_html(t):
+    if not t:
+        return ""
+    pub = t["state"].get("published") or {}
+    v = "?" + urllib.parse.urlencode({"v": pub.get("drawnOn") or ""})
+    def at(f):
+        u = t["files"][f]
+        return (u if re.match(r"^https?://", u) else f'{t["slug"]}/{u}') + v
+    phone = t["files"].get("internal-1200.jpg")
+    src = at("internal-1200.jpg") if phone else at("internal.jpg")
+    hb = shown(t["name"])
+    return (f'<figure class="sample"><a href="{t["slug"]}/index.html" tabindex="-1">'
+            f'<img src="{E(src)}" alt="{E(sheet_alt("internal", hb, None, None))}" width="2400" height="1697"></a>'
+            f'<figcaption>One of the maps: <a href="{t["slug"]}/index.html">buses within {E(hb)}</a>, drawn by the program '
+            f'on {long_date(pub.get("drawnOn"))}. Each town also gets a map of its buses to nearby places.</figcaption></figure>')
+
+
 def home_page(towns, last, outline=None):
     drawn = sum(1 for t in towns if t["drawn"])
     index = json.dumps([[t["name"], t["slug"], 1 if t["drawn"] else 0] + list(t["at"] or (None, None))
                         for t in towns], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    run = (f'<p class="small">The bus data was last checked on {long_date(last.get("today"))}.</p>'
+    run = (f'<p class="small">The maps were last brought up to date on {long_date(last.get("today"))}.</p>'
            if last.get("today") else "")
     fill, stroke, box = outline_svg(outline)
     # The map's figure is hidden until townmap.js has drawn its dots, so without the script the page is
     # the search and the A to Z, as before. The dots are not links (townmap.js says why).
     tmap = f"""<figure id="tm" class="townmap" hidden>
-<svg id="tm-svg" viewBox="{box}" data-k="{MAP_K}" data-lon0="{MAP_LON0}" data-lat1="{MAP_LAT1}" role="img" aria-label="A map of England with a dot for each town checked. To find a town by name, use the search or the A to Z.">
+<svg id="tm-svg" viewBox="{box}" data-k="{MAP_K}" data-lon0="{MAP_LON0}" data-lat1="{MAP_LAT1}" role="img" aria-label="A map of England with a dot for each town with a page. To find a town by name, use the search or the A to Z.">
 <path class="land" d="{fill}"/><path class="coast" d="{stroke}"/>
 <g id="tm-no" class="dot no"></g><g id="tm-yes" class="dot yes"></g>
 <circle id="tm-ring" class="ring" r="0" style="display:none"/><circle id="tm-me" class="me" r="0" style="display:none"/>
 </svg>
 <div class="tm-zoom"><button type="button" id="tm-in" aria-label="Zoom in">+</button><button type="button" id="tm-out" aria-label="Zoom out">−</button><button type="button" id="tm-reset" disabled>All of England</button></div>
 <a id="tm-tip" class="tip" hidden></a>
-<figcaption><span><span class="key yes"></span>Maps</span> <span><span class="key no"></span>Checked, no map yet</span> <span class="small">Point at a town, or tap it. Zoom with the buttons, the mouse wheel or two fingers. Outline © OpenStreetMap contributors.</span></figcaption>
+<figcaption><span><span class="key yes"></span>Maps</span> <span><span class="key no"></span>A page, no map</span> <span class="small">Point at a town, or tap it. Zoom with the buttons, the mouse wheel or two fingers. Outline © OpenStreetMap contributors.</span></figcaption>
 </figure>"""
     body = f"""<div class="home"><div>
 <h1>Bus maps for towns in England</h1>
@@ -676,21 +896,23 @@ def home_page(towns, last, outline=None):
 <button type="button" id="near" class="btn ghost" hidden>Towns near me</button>
 </form>
 <ul id="hits" class="hits" aria-live="polite"></ul>
-<p>{drawn:,} of the {len(towns):,} towns checked so far {'have' if drawn != 1 else 'has'} maps. <a href="towns/index.html">All towns, A to Z</a>. For a town without a map, <a href="directory/index.html">the council bus maps</a> lists what each local transport authority publishes.</p>
+<p>Maps are ready for {drawn:,} town{'s' if drawn != 1 else ''} so far, of the {len(towns):,} with a page. <a href="towns/index.html">All towns, A to Z</a>. For a town without a map, <a href="directory/index.html">the council bus maps</a> lists what each local transport authority publishes.</p>
 {run}
 </div>
-{tmap}
+{sample_html(sample_town(towns))}
 </div>
+{tmap}
 <script>
 var T={index};
 var q=document.getElementById("q"),h=document.getElementById("hits");
-function norm(s){{return s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g," ").trim()}}
+{NORM_JS}
 q.addEventListener("input",function(){{var v=norm(q.value);h.innerHTML="";if(v.length<2)return;
 var n=0;for(var i=0;i<T.length&&n<20;i++){{if(norm(T[i][0]).indexOf(v)===0||norm(T[i][0]).indexOf(" "+v)>=0){{
 var li=document.createElement("li"),a=document.createElement("a");a.href=T[i][1]+"/index.html";a.textContent=T[i][0];
 li.appendChild(a);if(!T[i][2]){{var s=document.createElement("span");s.className="nomap";s.textContent=" no map yet";li.appendChild(s)}}
 h.appendChild(li);n++}}}}
-if(!n){{var li=document.createElement("li");li.textContent="No town of that name has been checked yet.";h.appendChild(li)}}}});
+if(!n){{var li=document.createElement("li");li.className="none";li.appendChild(document.createTextNode("No town called “"+q.value.trim()+"”. "));
+li.insertAdjacentHTML("beforeend",{json.dumps(NOT_LISTED.format(up=""))});h.appendChild(li)}}}});
 </script>
 <script src="assets/townmap.js"></script>"""
     org = {"@type": "Organization", "@id": SITE + "#org", "name": "BusMaps.uk", "url": SITE,
@@ -714,10 +936,26 @@ def az_page(towns):
                       + ("" if t["drawn"] else ' <span class="nomap">no map yet</span>') + "</li>"
                       for t in groups[l])
         secs += f'<h2 id="{l}">{l}</h2><ul class="az">{lis}</ul>'
-    body = f'<h1>All towns, A to Z</h1><p class="small">Every town checked so far. A town marked <span class="nomap">no map yet</span> has a page saying why, and where else to look.</p><p class="letters">{letters}</p>{secs}'
+    body = f'<h1>All towns, A to Z</h1><p class="small">Every town with a page so far. A town marked <span class="nomap">no map yet</span> has a page saying why, and where else to look.</p><p class="letters">{letters}</p>{secs}'
     return page("All towns | BusMaps.uk", body, 1, path="towns/",
-                description="Every town in England checked for a BusMaps.uk bus map, A to Z.",
+                description="Every town in England with a BusMaps.uk page, A to Z.",
                 graph=[breadcrumbs([("England", SITE), ("All towns", absolute("towns/"))])])
+
+
+def councils_js(auth, listed, towns):
+    """directory/councils.js, the council lookup's data (plan item 14, change 2): every place in the
+    town list, with the authorities whose area it is in and, if it has one, its page. A script rather
+    than JSON, so the lookup works from disk too; the directory page loads it on first use."""
+    order = sorted(auth.rows, key=str.lower)
+    at = {l: i for i, l in enumerate(order)}
+    pages = {t["name"]: t["slug"] for t in towns}
+    rows = []
+    for name in sorted(listed, key=lambda n: (bare(n).lower(), n.lower())):
+        ls = [at[l] for l in auth.ltas(DISTRICT.get(name, ""))]
+        if ls:
+            rows.append([shown(name) if bare(name) in SHARED else bare(name), ls] + ([pages[name]] if name in pages else []))
+    data = {"councils": [[l, anchor(l)] for l in order], "places": rows}
+    return "var COUNCILS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"
 
 
 def directory_page(auth, towns):
@@ -725,17 +963,47 @@ def directory_page(auth, towns):
     for t in towns:
         for l in t["ltas"]:
             ours.setdefault(l, []).append(t)
-    rows = ""
+    rows, letters = "", {}
     for lta in sorted(auth.rows, key=str.lower):
         here = ours.get(lta, [])
         mine = ("<p class=\"small\">Our maps here: " + ", ".join(
             f'<a href="../{t["slug"]}/index.html">{E(t["name"])}</a>' for t in here if t["drawn"]) + "</p>"
             if any(t["drawn"] for t in here) else "")
-        rows += (f'<section class="lta" id="{anchor(lta)}"><h2>{E(lta)}</h2>{authority_maps(auth, [lta], "../")}'
-                 f'{mine}<p class="small">Links checked on {long_date(auth.rows[lta].get("checked"))}.</p></section>')
+        letters.setdefault(lta[:1].upper(), anchor(lta))
+        rows += f'<section class="lta" id="{anchor(lta)}"><h2>{E(lta)}</h2>{authority_maps(auth, [lta], "../")}{mine}</section>'
+    # One date line for the page, in place of the same date under every entry (plan item 14, change 2):
+    # the survey is a person's, so it is "checked"; the link test is the program's.
+    surveyed = sorted({r.get("checked") for r in auth.rows.values() if r.get("checked")})
+    when = (f"Each council&rsquo;s pages were checked by hand on {long_date(surveyed[0])}"
+            + (f" (the last on {long_date(surveyed[-1])})" if len(surveyed) > 1 else "") + "." if surveyed else "")
+    if LINKS.get("checked"):
+        when += (f" Every link was last tested by the program on {long_date(LINKS['checked'])}; where a page has gone, "
+                 f"the council&rsquo;s home page is linked instead.")
+    index = "".join(f'<a href="#{a}">{l}</a>' for l, a in sorted(letters.items()))
     body = f"""<h1>Council bus maps</h1>
 <p class="lead">What each of England's local transport authorities publishes: a map of its bus network, maps of its towns, or a page of bus information. Where a town has no map of ours, its council's map is the next place to look.</p>
-<div class="dir">{rows}</div>"""
+<p class="small">{when}</p>
+<form class="find" role="search" onsubmit="return false">
+<label for="cq">Type your town to find its council</label>
+<input id="cq" type="search" autocomplete="off" placeholder="Town name">
+</form>
+<ul id="chits" class="hits" aria-live="polite"></ul>
+<p class="letters" aria-label="Councils, A to Z">{index}</p>
+<div class="dir">{rows}</div>
+<script>
+{NORM_JS}
+(function(){{var q=document.getElementById("cq"),h=document.getElementById("chits"),asked=false;
+function find(){{if(!window.COUNCILS)return;var v=norm(q.value);h.innerHTML="";if(v.length<2)return;
+var P=COUNCILS.places,C=COUNCILS.councils,n=0;
+for(var i=0;i<P.length&&n<12;i++){{var w=norm(P[i][0]);if(w.indexOf(v)===0||w.indexOf(" "+v)>=0){{
+var li=document.createElement("li");li.appendChild(document.createTextNode(P[i][0]+": "));
+P[i][1].forEach(function(c,k){{if(k)li.appendChild(document.createTextNode(", "));var a=document.createElement("a");a.href="#"+C[c][1];a.textContent=C[c][0];li.appendChild(a)}});
+if(P[i][2]){{li.appendChild(document.createTextNode(" · "));var o=document.createElement("a");o.href="../"+P[i][2]+"/index.html";o.textContent="our page";li.appendChild(o)}}
+h.appendChild(li);n++}}}}
+if(!n){{var li=document.createElement("li");li.textContent="No place called “"+q.value.trim()+"” in the town list. Look for its council in the A to Z below.";h.appendChild(li)}}}}
+q.addEventListener("input",function(){{if(!asked){{asked=true;var s=document.createElement("script");s.src="councils.js";s.onload=find;document.body.appendChild(s)}}find()}});
+}})();
+</script>"""
     return page("Council bus maps | BusMaps.uk", body, 1,
                 description="The bus maps published by each local transport authority in England.",
                 path="directory/", graph=[breadcrumbs([("England", SITE), ("Council bus maps", absolute("directory/"))])])
@@ -745,8 +1013,11 @@ def about_page(last):
     statements = "\n".join(f"<li>{E(src)}: “{E(st)}”</li>" for src, st in STATEMENTS)
     body = f"""<h1>About these maps</h1>
 <p>Every map here is drawn by a program, from open data, with no person checking it. Each town gets two A4 sheets: the buses within the town, on its streets, and the buses from the town to the places they go. A town is redrawn when its buses change, when someone asks after fixing a place in OpenStreetMap, and at least every ninety days.</p>
+<h2 id="who">Who is behind this</h2>
+<p>BusMaps.uk is run by me, Peter Cooper, as a volunteer, with no funding and no company behind it. I started it because good bus maps make buses easier to use, and many towns in England don't have a current one. I also enjoy using AI to do useful things. The maps on this site are a starting point. A program draws them with no person checking them, so they will sometimes be wrong or awkward, and I hope to make them better over time.</p>
+<p>One person can only take this so far, so I'd love to hear from anyone who might want to take the whole project on and carry it forward. I'd also like to hear from anyone who cares about the map for their own town, whether that's a council, a bus operator, a community group or a keen local. My original idea was maps checked and shaped by the people who know the town, and I can't promise anything, but it may still be worth doing. If either sounds like you, or if you've found a mistake, please email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
 <h2>Where the data comes from</h2>
-<p>The buses, routes and times come from the <a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service</a>, which every operator of a local bus service in England must publish to, under the Open Government Licence v3.0. The streets and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, under the Open Database Licence. Bus stops come from NaPTAN, and town names and centres from the Office for National Statistics' index of place names.</p>
+<p>The buses, routes and times come from the <a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service</a>, which every operator of a local bus service in England must publish to, under the Open Government Licence v3.0. The streets and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, under the Open Database Licence. Bus stops come from NaPTAN, the Department for Transport's national register of bus stops, and town names and centres from the Office for National Statistics' index of place names.</p>
 <h2 id="england">England only</h2>
 <p>The Bus Open Data Service covers England, so these maps do too. Scotland and Wales are not in it, and no maps are drawn there.</p>
 <h2>Reusing the maps</h2>
@@ -756,10 +1027,7 @@ def about_page(last):
 <p>The bus data, bus stops and place names are used under the <a href="{OGL}">Open Government Licence v3.0</a>, and the streets and places under the <a href="https://www.openstreetmap.org/copyright">Open Database Licence</a>. Each source asks for this statement:</p>
 <ul>
 {statements}
-</ul>
-<h2 id="who">Who is behind this</h2>
-<p>BusMaps.uk is run by me, Peter Cooper, as a volunteer, with no funding and no company behind it. I started it because good bus maps make buses easier to use, and many towns in England don't have a current one. I also enjoy using AI to do useful things. The maps on this site are a starting point. A program draws them with no person checking them, so they will sometimes be wrong or awkward, and I hope to make them better over time.</p>
-<p>One person can only take this so far, so I'd love to hear from anyone who might want to take the whole project on and carry it forward. I'd also like to hear from anyone who cares about the map for their own town, whether that's a council, a bus operator, a community group or a keen local. My original idea was maps checked and shaped by the people who know the town, and I can't promise anything, but it may still be worth doing. If either sounds like you, or if you've found a mistake, please email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""
+</ul>"""
     return page("About | BusMaps.uk", body, 1, path="about/",
                 description="How BusMaps.uk draws its bus maps, where the data comes from, and who runs it.",
                 graph=[breadcrumbs([("England", SITE), ("About", absolute("about/"))])])
@@ -863,7 +1131,7 @@ def towns_index(towns):
                     "council": t["ltas"][0] if t["ltas"] else None,
                     "drawnOn": pub.get("drawnOn") if t["drawn"] else None,
                     "services": absolute(t["slug"] + "/services.json") if has else None})
-    return {"about": "Every town in England the BusMaps.uk build has checked, and where its page is.",
+    return {"about": "Every town in England the BusMaps.uk build has tried, and where its page is.",
             "licence": LICENCE, "attribution": ATTRIBUTION, "sourceLicence": OGL, "towns": out}
 
 
@@ -873,19 +1141,19 @@ def llms_txt(towns):
 
 > Free A4 bus maps for towns in England, two per town (the buses within the town, and the buses from it to nearby places), drawn automatically from the Bus Open Data Service and OpenStreetMap. No person checks them before they are published. The maps are licensed CC BY 4.0.
 
-{drawn} of the {len(towns)} towns checked have maps. A town's page is {SITE}<town>/, where <town> is the address its map's footer prints. A town with maps also has <town>/services.json, the bus services its map lists (number, operator, where it goes, days, and the places each reaches, in order), and links its two maps as A4 PDFs. Its page lists the places you can reach by bus from it, with the buses that go there. A town without maps says why, and links its council's own bus map.
+{drawn} of the {len(towns)} towns with a page have maps. A town's page is {SITE}<town>/, where <town> is the address its map's footer prints. A town with maps also has <town>/services.json, the bus services its map lists (number, operator, where it goes, days, and the places each reaches, in order), and links its two maps as A4 PDFs. Its page lists the places you can reach by bus from it, with the buses that go there. A town without maps says why, and links its council's own bus map.
 
 ## Pages
 
-- [Home and town search]({SITE}): what the maps are, and a search over every town checked
-- [All towns, A to Z]({absolute('towns/')}): every town checked, marking those with no map yet
+- [Home and town search]({SITE}): what the maps are, and a search over every town with a page
+- [All towns, A to Z]({absolute('towns/')}): every town with a page, marking those with no map yet
 - [Council bus maps]({absolute('directory/')}): what each English local transport authority publishes
 - [About]({absolute('about/')}): how the maps are made, the data sources, the licences, who runs it
 
 ## Data
 
-- [Town index]({absolute('towns.json')}): every town checked, with its page, whether it has maps, its position, its council and its services file
-- [Sitemap]({absolute('sitemap.xml')}): every page, with the date each was drawn or checked
+- [Town index]({absolute('towns.json')}): every town with a page, with its page, whether it has maps, its position, its council and its services file
+- [Sitemap]({absolute('sitemap.xml')}): every page, with the date each was drawn or last updated
 - [Code and build records](https://github.com/PeterC66/busmaps): the build pipeline (MIT) and the record of every town's last build; the drawing engine it runs is [claude-skills]({ENGINE}), under the Business Source License 1.1
 
 ## Licences
@@ -909,7 +1177,7 @@ def write(path, text):
 
 
 def main(argv=None):
-    global SITE, REPORT, ANALYTICS
+    global SITE, REPORT, ANALYTICS, LINKS
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--state", required=True)
     ap.add_argument("--towns", required=True)
@@ -923,6 +1191,7 @@ def main(argv=None):
     ap.add_argument("--site-url", default=SITE)
     ap.add_argument("--report-url", default="")
     ap.add_argument("--analytics-token", default="")
+    ap.add_argument("--links", default="")
     a = ap.parse_args(argv)
     if not re.match(r"^https?://[^/]+(/.*)?$", a.site_url):
         print(f"--site-url {a.site_url!r} is not an http(s) address", file=sys.stderr)
@@ -946,6 +1215,17 @@ def main(argv=None):
     with open(a.towns, encoding="utf-8") as fh:
         listed = {r["name"]: r for r in csv.DictReader(fh)}
     district = {n: r["district"] for n, r in listed.items()}
+    set_names(listed)
+    # The council link check (check_links.py): a missing or unreadable file leaves every link as the
+    # directory has it, because the check is a nicety and must never stop the pages being built.
+    LINKS = {}
+    if a.links:
+        try:
+            LINKS = load_json(a.links) or {}
+        except ValueError as e:
+            print(f"--links {a.links!r} is not readable JSON ({e}); the links are shown unchecked", file=sys.stderr)
+        if not LINKS:
+            print(f"--links {a.links!r} gave no result; the links are shown unchecked", file=sys.stderr)
     outline = load_json(os.path.join(a.data, "england-outline.json"))
     try:
         public_page = import_public_page(a.engine)
@@ -1012,6 +1292,7 @@ def main(argv=None):
                             sizes[f] = os.path.getsize(os.path.join(src, f))
                     lm = load_json(os.path.join(src, "landmarks.json"))
             if t["drawn"]:
+                t["files"] = files      # the home page's sample map (sample_town) reads them
                 write(out, town_page(t, auth, a.repo, files, lm, sizes=sizes))
                 svcs = (t["state"].get("published") or {}).get("services")
                 if svcs:
@@ -1022,6 +1303,7 @@ def main(argv=None):
     write(os.path.join(a.out, "index.html"), home_page(towns, last, outline))
     write(os.path.join(a.out, "towns", "index.html"), az_page(towns))
     write(os.path.join(a.out, "directory", "index.html"), directory_page(auth, towns))
+    write(os.path.join(a.out, "directory", "councils.js"), councils_js(auth, listed, towns))
     write(os.path.join(a.out, "about", "index.html"), about_page(last))
     write(os.path.join(a.out, "privacy", "index.html"), privacy_page(a.repo))
     # For search engines and agents (plan C18). robots.txt is read only at a host's root, so it

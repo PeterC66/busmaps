@@ -6,13 +6,13 @@
    "decision": "none", "kind": "RED", "why": "no sheets before or now (RED)"
   },
   "Chatteris": {
-   "builtAt": "2026-12-04", "checkedAt": "2026-12-04", "centre": [52.45488, 0.04729],
+   "builtAt": "2026-12-04", "checkedAt": "2026-12-08", "centre": [52.45488, 0.04729],
    "decision": "publish", "kind": "S5", "why": "redrawn, 2 routes before and 2 now",
    "published": {
     "drawnOn": "2026-12-04", "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1", "feed": "20261127_042338",
     "files": {"external.jpg": 241170, "external.pdf": 125928, "internal.jpg": 323338, "internal.pdf": 397759, "landmarks.json": 3444},
     "services": [
-     {"route": "T7", "operator": "Stagecoach East Midlands", "where": "Chatteris – Wisbech", "days": "Mon-Sat", "notes": ["via Manea"], "colour": "#4477AA", "textOn": "#fff"},
+     {"route": "T7", "operator": "Stagecoach East Midlands", "where": "Chatteris – Wisbech / Kings Lynn", "days": "Mon-Sat", "notes": ["via Manea"], "colour": "#4477AA", "textOn": "#fff"},
      {"route": "302", "operator": "Dews Coaches", "where": "Chatteris – St Ives", "days": "Mon-Sat", "notes": [], "colour": "#CCBB44", "textOn": "#111"}
     ],
     "places": [

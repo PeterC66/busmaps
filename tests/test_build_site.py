@@ -176,7 +176,7 @@ class BuildSite(unittest.TestCase):
         self.assertEqual(sorted(p for p, t in got.items() if ISSUE_FORM in html.unescape(t)), [])
         for p in TOWN_PAGES:
             text = html.unescape(got[p])
-            town = re.search(r"<h1>Bus(?:es| maps) (?:in|for) ([^<]+)</h1>", text)
+            town = re.search(r"<h1>(?:Bus maps for|Where to find buses in) ([^<]+)</h1>", text)
             self.assertIn(REPORT_URL + "/mistake?town=", text, p)
             self.assertNotIn("opens a public issue on GitHub", plain(got[p]), p)
             self.assertIn("you do not need an account", plain(got[p]), p)
@@ -205,8 +205,8 @@ class BuildSite(unittest.TestCase):
         # each number wears its sheet colour, as in the services table
         self.assertIn('<span class="num" style="background:#CCBB44;color:#1e2925">302</span>', sec.group(1))
         # the external sheet's picture points a screen reader at the list (review A-03)
-        self.assertRegex(text, r'alt="Buses from Chatteris to nearby places: an A4 bus map\. The places it '
-                               r'reaches are listed below\."')
+        self.assertIn('alt="Diagram of the buses from Chatteris to nearby places. Every place it names is in the '
+                      'places table below."', text)
 
     def test_services_json_gives_each_service_its_places_in_order(self):
         doc = json.loads(files(self.uk)["chatteris/services.json"].decode("utf-8"))
@@ -295,6 +295,290 @@ class BuildSite(unittest.TestCase):
     def test_a_malformed_token_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(build(os.path.join(d, "out"), BUSMAPS, token="x\"><script>"), 2)
+
+
+BUCKS_DEAD = "https://www.buckinghamshire.gov.uk/parking-roads-and-transport/bus-passes-and-travel/check-bus-times/"
+
+
+def section(text, cls):
+    m = re.search(r'<section class="' + cls + r'">(.*?)</section>', text, re.S)
+    return m.group(1) if m else ""
+
+
+class SiteReview(unittest.TestCase):
+    """Plan item 14's changes, item 15, and the alt text (buses-data `BusMapsUK/Every English town,
+    unattended - the plan 2026-11-30.md`, items 14 and 15; the design review of 6 December 2026,
+    `Development Docs/site-design-review/site-design-review_2026-12-06.md`; readiness review M-05)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        links = os.path.join(cls.tmp.name, "links.json")
+        with open(links, "w", encoding="utf-8") as fh:
+            json.dump({"checked": "2026-12-08", "dead": {BUCKS_DEAD: "404"}, "kept": {}, "ok": 1}, fh)
+        cls.out = os.path.join(cls.tmp.name, "site")
+        cls.plain_out = os.path.join(cls.tmp.name, "site-unchecked")
+        cls.rc = [build(cls.out, BUSMAPS, "--links", links), build(cls.plain_out, BUSMAPS)]
+        cls.p = pages(cls.out)
+        cls.u = pages(cls.plain_out)
+        with open(os.path.join(ROOT, "site", "assets", "site.css"), encoding="utf-8") as fh:
+            cls.css = fh.read()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_builds_exit_zero(self):
+        self.assertEqual(self.rc, [0, 0])
+
+    # (1) No-map pages
+    def test_a_no_map_page_promises_nothing_and_leads_with_where_to_look(self):
+        for p in ("beaconsfield/index.html", "wootton-bedford/index.html"):
+            text = self.p[p]
+            words = plain(text)
+            self.assertNotIn("will appear here", words, p)
+            self.assertNotIn("draw cleanly", words, p)
+            self.assertNotIn("found a fault in the map", words, p)
+            first_list, why = text.find('<ul class="links">'), text.find("Why there is no map here")
+            self.assertTrue(0 < first_list < why, p)
+            self.assertIn("https://bustimes.org/search?q=", text[first_list:why], p)
+
+    # (2) The council directory and its links
+    def test_a_dead_council_link_becomes_its_sites_home_page(self):
+        bea = self.p["beaconsfield/index.html"]
+        self.assertNotIn(BUCKS_DEAD, bea)
+        self.assertIn('href="https://www.buckinghamshire.gov.uk/"', bea)
+        # without a link check the link is shown as listed
+        self.assertIn(BUCKS_DEAD, self.u["beaconsfield/index.html"])
+
+    def test_one_link_where_the_directory_gives_one_page_twice(self):
+        d = self.u["directory/index.html"]
+        sec = re.search(r'<section class="lta" id="buckinghamshire-council">(.*?)</section>', d, re.S).group(1)
+        self.assertEqual(sec.count(BUCKS_DEAD), 1, sec)
+        # and where two of its kinds share a page, the one link names both
+        class Auth:
+            rows = {"X": {"networkMap": {"url": "https://x/maps", "status": "yes"},
+                          "townMaps": {"url": "https://x/maps", "status": "yes"}, "landingPage": "https://x/buses"}}
+        got = build_site.authority_items(Auth(), ["X"])
+        self.assertEqual(got, ['<li><a href="https://x/maps">X: bus network map and town bus maps</a></li>',
+                               '<li><a href="https://x/buses">X: bus information</a></li>'])
+
+    def test_the_directory_has_one_date_line_an_a_to_z_and_a_lookup(self):
+        d = self.p["directory/index.html"]
+        words = plain(d)
+        self.assertNotIn("Links checked on", words)
+        self.assertEqual(words.count("checked by hand on"), 1)
+        self.assertIn("last tested by the program on 8 December 2026", words)
+        self.assertNotIn("tested by the program", plain(self.u["directory/index.html"]))
+        letters = re.search(r'<p class="letters"[^>]*>(.*?)</p>', d).group(1)
+        self.assertIn('<a href="#bedford-borough-council">B</a>', letters)
+        self.assertIn('id="cq"', d)
+        js = files(self.out)["directory/councils.js"].decode("utf-8")
+        data = json.loads(js[js.index("=") + 1:].rstrip().rstrip(";"))
+        councils = [c[0] for c in data["councils"]]
+        rows = {r[0]: r for r in data["places"]}
+        self.assertEqual(councils[rows["Chatteris"][1][0]], "Cambridgeshire and Peterborough Combined Authority")
+        self.assertEqual(rows["Chatteris"][2], "chatteris")
+        self.assertEqual(len(rows["King's Lynn"]), 2)          # no page of its own
+
+    # (3) The home page
+    def test_the_home_page_shows_one_real_sheet_and_counts_the_maps(self):
+        home = self.p["index.html"]
+        fig = re.search(r'<figure class="sample">(.*?)</figure>', home, re.S)
+        self.assertIsNotNone(fig, "no sample sheet on the home page")
+        self.assertIn('src="https://sheets.example.invalid/chatteris/internal.jpg?v=2026-12-04"', fig.group(1))
+        self.assertIn("buses within Chatteris", plain(fig.group(1)))
+        self.assertIn("Maps are ready for 2 towns so far, of the 4 with a page.", plain(home))
+        self.assertLess(home.index('<figure class="sample">'), home.index('<figure id="tm"'))
+
+    # (4) A town not found
+    def test_the_search_ignores_apostrophes_and_reads_saint_as_st(self):
+        home = self.p["index.html"]
+        norm = re.search(r"function norm\(s\)\{.*?\}\}?", home).group(0)
+        cases = [["Kings Lynn", "King's Lynn"], ["Bishops Stortford", "Bishop’s Stortford"],
+                 ["Saint Neots", "St Neots"], ["st. ives", "St Ives"]]
+        js = norm + ";process.stdout.write(JSON.stringify(" + json.dumps(cases) + ".map(function(c){return norm(c[0])===norm(c[1])})))"
+        import subprocess
+        try:
+            r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+        except FileNotFoundError:
+            self.fail("node is not on the PATH, and this test needs it to run the page's own search code")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [True] * len(cases))
+
+    def test_a_town_not_found_states_the_rule_and_where_else_to_look(self):
+        home = html.unescape(self.p["index.html"])
+        self.assertNotIn("has been checked yet", home)
+        for want in ("at least two regular bus routes", "towns/index.html", "directory/index.html", "mailto:info@busmaps.uk"):
+            self.assertIn(want, home[home.index('li.className="none"'):])
+
+    def test_a_town_name_from_the_feed_takes_its_apostrophe(self):
+        svc = section(self.p["chatteris/index.html"], "svc")
+        self.assertIn("Wisbech / King&#x27;s Lynn", svc)
+        self.assertNotIn("Kings Lynn", svc)
+
+    # (5) The breadcrumb
+    def test_the_breadcrumb_is_all_towns_then_the_town_and_the_council_is_a_line_below(self):
+        text = self.p["chatteris/index.html"]
+        crumb = re.search(r'<p class="crumb">(.*?)</p>', text).group(1)
+        self.assertEqual(plain(crumb).split(), ["All", "towns", "›", "Chatteris"])
+        self.assertIn('<p class="council">Local transport authority: <a href="../directory/index.html#cambridgeshire-and-'
+                      'peterborough-combined-authority">', text)
+        self.assertNotIn("text-overflow", re.search(r"\.crumb \{[^}]*\}", self.css).group(0))
+
+    # (6) Phones
+    def test_on_a_phone_both_maps_come_before_the_tables_and_the_header_row_is_kept(self):
+        phone = self.css[self.css.index("@media (max-width: 640px)"):]
+        order = {k: int(re.search(re.escape(k) + r" \{ order: (\d+)", phone).group(1))
+                 for k in ("figure.internal", "figure.external", ".svc", ".reach")}
+        self.assertLess(max(order["figure.internal"], order["figure.external"]), min(order[".svc"], order[".reach"]))
+        thead = re.search(r"table\.services thead \{([^}]*)\}", phone).group(1)
+        self.assertNotIn("display: none", thead)
+        self.assertNotIn("td:nth-child(3)", phone)              # the day is body text, not the muted line
+        full = re.search(r"a\.dl, a\.full \{([^}]*)\}", self.css).group(1)
+        self.assertIn("min-height: 44px", full)
+
+    # (7) Times and the table
+    def test_the_services_table_is_sorted_says_not_times_and_links_each_operator(self):
+        svc = section(self.p["chatteris/index.html"], "svc")
+        self.assertEqual(re.findall(r'<th scope="row"><span class="num"[^>]*>([^<]*)</span>', svc), ["302", "T7"])
+        self.assertIn("<caption>Bus services and operating days, not departure times</caption>", svc)
+        self.assertEqual(svc.count("<td>Mon to Sat (no Sunday)</td>"), 2)
+        self.assertIn('<a href="https://bustimes.org/search?q=Dews+Coaches">Dews Coaches', svc)
+        self.assertEqual([build_site.days_text(d) for d in ("Mon-Fri", "Thu", "Mon & Fri", "Daily", "Sat-Sun", "Schooldays")],
+                         ["Mon to Fri (not at weekends)", "Thu only", "Mon and Fri only", "Every day", "Sat to Sun only",
+                          "Schooldays"])
+        self.assertEqual(sorted(["12", "B2", "T5", "112", "117", "43A", "X46", "A"], key=lambda r: build_site.route_key({"route": r})),
+                         ["12", "43A", "112", "117", "A", "B2", "T5", "X46"])
+
+    # (8) Printing
+    def test_download_is_the_button_report_is_a_link_and_each_link_names_its_map(self):
+        text = self.p["chatteris/index.html"]
+        names = [" ".join(plain(m).split()) for m in re.findall(r'<a class="(?:dl|full)"[^>]*>(.*?)</a>', text)]
+        self.assertEqual(len(names), 4)
+        self.assertEqual(len(set(names)), 4, names)
+        self.assertTrue(all(n.startswith(("Download to print", "Open full size")) for n in names), names)
+        self.assertIn("Download to print : the buses within Chatteris map, A4 PDF, 0.4 MB", names)
+        mistake = re.search(r'<p class="mistake">(.*?)</p>', text).group(1)
+        self.assertNotIn('class="btn', mistake)
+        self.assertIn("Printing for someone else?", plain(text))
+        self.assertEqual(len(re.findall(r'<p class="for">', text)), 2)
+        dl = re.search(r"a\.dl \{([^}]*)\}", self.css).group(1)
+        self.assertIn("background: var(--brand)", dl)
+
+    def test_the_email_stands_beside_the_rebuild_button_until_the_worker_is_set(self):
+        how = re.search(r'Rebuild this map</a>(.*?)</p>', self.p["chatteris/index.html"]).group(1)
+        self.assertIn("mailto:info@busmaps.uk", how)
+
+    # (9) Wording
+    def test_checked_means_a_person_and_about_starts_with_who(self):
+        for p, t in self.p.items():
+            words = plain(t)
+            for bad in ("checked so far", "towns checked", "Links checked on", "last checked on", "Checked, no map"):
+                self.assertNotIn(bad, words, p)
+        about = plain(self.p["about/index.html"])
+        self.assertLess(about.index("Who is behind this"), about.index("Where the data comes from"))
+        footer = re.search(r"<footer>(.*?)</footer>", self.p["about/index.html"], re.S).group(1)
+        self.assertNotIn("NaPTAN", footer)
+        self.assertNotIn("ODbL", footer)
+
+    # Plan item 15
+    def test_a_town_looked_at_again_says_so_under_the_warning(self):
+        text = self.p["chatteris/index.html"]
+        warn = text.index('<p class="warn">')
+        again = text.find('<p class="again">')
+        self.assertGreater(again, warn)
+        self.assertEqual(text[text.index("</p>", warn) + 5:again].strip(), "")    # directly under it
+        self.assertIn("Brought up to date on 8 December 2026: the buses in the latest bus data had not changed",
+                      plain(text))
+        self.assertNotIn('class="again"', self.p["leyburn/index.html"])          # a held rebuild says so itself
+
+    def test_checked_again_tells_a_rebuild_from_a_skip(self):
+        pub = {"drawnOn": "2026-12-04"}
+        rebuilt = build_site.checked_again({"decision": "unchanged", "builtAt": "2026-12-08", "checkedAt": "2026-12-08"}, pub)
+        skipped = build_site.checked_again({"decision": "publish", "builtAt": "2026-12-04", "checkedAt": "2026-12-08"}, pub)
+        self.assertIn("gave the same maps", rebuilt)
+        self.assertIn("had not changed", skipped)
+        self.assertEqual(build_site.checked_again({"decision": "publish", "builtAt": "2026-12-04",
+                                                   "checkedAt": "2026-12-04"}, pub), "")
+        self.assertEqual(build_site.checked_again({"decision": "hold", "builtAt": "2026-12-08",
+                                                   "checkedAt": "2026-12-08"}, pub), "")
+
+    # The tenth change: alt text, the district of a shared name, and one logo
+    def test_each_sheet_has_a_short_alt_that_points_to_its_table(self):
+        alts = re.findall(r'<img src="[^"]*sheets[^"]*" [^>]*alt="([^"]*)"', self.p["chatteris/index.html"])
+        self.assertEqual(alts, ["Map of the buses within Chatteris, each route in its own colour. Every bus on it is "
+                                "in the bus services table below.",
+                                "Diagram of the buses from Chatteris to nearby places. Every place it names is in the "
+                                "places table below."])
+        self.assertTrue(all(len(a) < 125 for a in alts))
+        leyburn = re.findall(r'<img src="[^"]*sheets[^"]*" [^>]*alt="([^"]*)"', self.p["leyburn/index.html"])
+        self.assertEqual(leyburn, ["Map of the buses within Leyburn, each route in its own colour.",
+                                   "Diagram of the buses from Leyburn to nearby places."])
+
+    def test_a_shared_name_carries_its_district(self):
+        w = self.p["wootton-bedford/index.html"]
+        self.assertIn("<h1>Where to find buses in Wootton, Bedford</h1>", w)
+        self.assertIn('content="Where to find the buses of Wootton, Bedford', w)
+        self.assertIn("<title>Wootton, Bedford buses | BusMaps.uk</title>", w)
+        self.assertIn("<h1>Bus maps for Chatteris</h1>", self.p["chatteris/index.html"])
+
+    def test_one_logo_image_whatever_the_colour_scheme(self):
+        for p, t in self.p.items():
+            head = re.search(r'<a class="logo"[^>]*>(.*?)</a>', t, re.S).group(1)
+            self.assertEqual(len(re.findall(r"<img\b", head)), 1, p)
+            self.assertIn('media="(prefers-color-scheme: dark)"', head, p)
+
+
+class CheckLinks(unittest.TestCase):
+    """site/check_links.py (plan item 14, change 2): dead is a 404 or 410 or a host that is gone;
+    anything else keeps the link."""
+
+    def setUp(self):
+        import check_links
+        self.cl = check_links
+
+    def test_only_404_410_and_no_such_host_are_dead(self):
+        import socket
+        import urllib.error
+        e = lambda code: urllib.error.HTTPError("https://x.invalid/", code, "", {}, None)
+        self.assertEqual([self.cl.verdict(e(c)) for c in (404, 410, 403, 429, 500, 503)],
+                         ["dead", "dead", None, None, None, None])
+        self.assertEqual(self.cl.verdict(urllib.error.URLError(socket.gaierror(11001, "getaddrinfo failed"))), "dead")
+        self.assertIsNone(self.cl.verdict(urllib.error.URLError(TimeoutError("timed out"))))
+        self.assertIsNone(self.cl.verdict(None))
+
+    def test_every_address_once(self):
+        d = {"rows": [{"networkMap": {"url": "https://a/1"}, "townMaps": {"url": "https://a/1"}, "landingPage": "https://a/2",
+                       "alsoPublished": [{"url": "https://b/3"}]}, {"networkMap": {}, "townMaps": {}, "landingPage": "https://a/2"}]}
+        self.assertEqual(self.cl.urls_of(d), ["https://a/1", "https://a/2", "https://b/3"])
+
+    def test_against_a_local_server(self):
+        import http.server
+        import threading
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def answer(self):
+                code = {"/ok": 200, "/gone": 404, "/robots-no": 403, "/no-head": 200}.get(self.path, 500)
+                if self.path == "/no-head" and self.command == "HEAD":
+                    code = 405
+                self.send_response(code)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+            do_HEAD = do_GET = answer
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            got = self.cl.check([base + p for p in ("/ok", "/gone", "/robots-no", "/no-head")], timeout=10, workers=2)
+        finally:
+            srv.shutdown()
+        self.assertEqual(got["dead"], {base + "/gone": "404"})
+        self.assertEqual(got["kept"], {base + "/robots-no": "403"})
+        self.assertEqual(got["ok"], 2)
 
 
 if __name__ == "__main__":

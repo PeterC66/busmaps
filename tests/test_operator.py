@@ -557,6 +557,17 @@ class Workflow(unittest.TestCase):
         self.assertIn("REPORT_URL: ${{ vars.REPORT_URL }}", body)
         self.assertIn('--report-url "$REPORT_URL"', body)
 
+    def test_the_council_links_are_tested_and_a_failed_test_never_stops_the_pages(self):
+        """Plan item 14, change 2: check_links.py runs before the pages, may fail without failing the
+        job, and the pages are given its result only when it wrote one."""
+        test = self.step("site", "Test the council links")
+        self.assertIn("continue-on-error: true", test)
+        self.assertIn("busmaps/site/check_links.py --data busmaps/site/data --out links.json", test)
+        body = self.step("site", "Build the pages")
+        self.assertIn("[ -f links.json ] && LINKS=(--links links.json)", body)
+        self.assertIn('"${LINKS[@]}"', body)
+        self.assertLess(self.jobs["site"].index("- name: Test the council links"), self.jobs["site"].index("- name: Build the pages"))
+
     def test_publish_has_room_and_always_folds(self):
         self.assertRegex(self.jobs["publish"], r"\n    timeout-minutes: 120\n")
         up = self.step("publish", "Upload the new sheets")

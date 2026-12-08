@@ -32,7 +32,10 @@ Run from any folder; every <...> is a value you choose, and there are no other p
 Other options, each with a default that is right on this laptop today: --root (the previews folder),
 --state and --sheets (the build inputs, default the C11 proof in C:/Buses/runs/c11-proof_2026-12-02),
 --towns (default towns/town-count_2026-11-27.csv of the version being built), --engine (default
-C:/Buses/claude-skills/make-bus-leaflet/assets), --port (8765). To serve the versions already built
+C:/Buses/claude-skills/make-bus-leaflet/assets), --port (8765). --sheets-url <url> links the sheets where
+the build job serves them (the repository variable SHEETS_URL) in place of --sheets, so a preview of
+state/ on main shows the live sheets; --links <file> passes check_links.py's result to the site
+generator. To serve the versions already built
 without building another, use `--serve --no-build`.
 
 Exit 0 built (and, with --serve, served until stopped), 1 built but the site generator reported towns
@@ -146,6 +149,8 @@ def main(argv=None):
     ap.add_argument("--root", default="C:/Buses/site-previews")
     ap.add_argument("--state", default=PROOF + "/state")
     ap.add_argument("--sheets", default=PROOF + "/sheets")
+    ap.add_argument("--sheets-url")
+    ap.add_argument("--links")
     ap.add_argument("--towns")
     ap.add_argument("--engine", default="C:/Buses/claude-skills/make-bus-leaflet/assets")
     ap.add_argument("--serve", action="store_true")
@@ -168,7 +173,7 @@ def main(argv=None):
         now = dt.datetime.now().replace(microsecond=0)
         tag = meta["sha"] + ("-uncommitted" if meta["uncommitted"] else "")
         name = f"{now:%Y-%m-%d_%H%M%S}_{tag}" + (f"_{slug(a.label)}" if a.label else "")
-        inputs = f"state {a.state}, sheets {a.sheets}"
+        inputs = f"state {a.state}, sheets {a.sheets_url or a.sheets}" + (f", links {a.links}" if a.links else "")
         if not meta["uncommitted"] and a.ref is not None:
             # The same commit from the same inputs replaces its earlier folder.
             for d in os.listdir(a.root):
@@ -181,7 +186,9 @@ def main(argv=None):
         out = os.path.join(a.root, name)
         towns = a.towns or os.path.join(src, "towns", "town-count_2026-11-27.csv")
         r = subprocess.run([sys.executable, "-I", os.path.join(src, "site", "build_site.py"), "--state", a.state,
-                            "--towns", towns, "--engine", a.engine, "--out", out, "--sheets", a.sheets],
+                            "--towns", towns, "--engine", a.engine, "--out", out,
+                            *(["--sheets-url", a.sheets_url] if a.sheets_url else ["--sheets", a.sheets]),
+                            *(["--links", a.links] if a.links else [])],
                            capture_output=True, text=True)
         sys.stderr.write(r.stderr)
         if r.returncode not in (0, 1) or not os.path.isfile(os.path.join(out, "index.html")):

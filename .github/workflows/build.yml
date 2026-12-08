@@ -537,6 +537,14 @@ jobs:
         with:
           python-version: "3.13"
 
+      # Plan item 14, change 2: the council directory's links are tested, and the pages show the council's
+      # home page in place of one that answers 404 or 410 (site/check_links.py says what counts). A test
+      # that fails or runs long leaves no file, and the pages are built with the links as listed.
+      - name: Test the council links
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -I busmaps/site/check_links.py --data busmaps/site/data --out links.json
+
       # SITE_URL (plan C18) is the address the pages are served at, for canonical links, the sitemap and
       # the 404 page. Unset, it is this repository's Pages address; set it to https://busmaps.uk/ when
       # the domain moves (stage E). REPORT_URL is the report Worker's address (worker/README.md): set, the
@@ -553,9 +561,10 @@ jobs:
         run: |
           [ -f busmaps/state/fingerprints.json ] || { echo "no state/ on main yet, so no pages to build"; exit 1; }
           SITE_URL="${SITE_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          LINKS=(); [ -f links.json ] && LINKS=(--links links.json)
           python -I busmaps/site/build_site.py --state busmaps/state --towns "busmaps/$TOWNS_CSV" \
             --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL" --site-url "$SITE_URL" \
-            --report-url "$REPORT_URL" --analytics-token "$CF_ANALYTICS_TOKEN"
+            --report-url "$REPORT_URL" --analytics-token "$CF_ANALYTICS_TOKEN" "${LINKS[@]}"
           du -sh site-out; find site-out -type f | wc -l
 
       - uses: actions/upload-pages-artifact@v5
