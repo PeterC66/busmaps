@@ -21,6 +21,60 @@
    }
   }
  },
+ "Huntingdon": {
+  "heldBack": {},
+  "palette": "busmaps-12",
+  "routes": {
+   "303": {
+    "colour": "#009988",
+    "since": "2026-12-08"
+   },
+   "305": {
+    "colour": "#332288",
+    "since": "2026-12-08"
+   },
+   "400": {
+    "colour": "#66CCEE",
+    "since": "2026-12-08"
+   },
+   "401": {
+    "colour": "#EE7733",
+    "since": "2026-12-08"
+   },
+   "66": {
+    "colour": "#228833",
+    "since": "2026-12-08"
+   },
+   "9": {
+    "colour": "#4477AA",
+    "since": "2026-12-08"
+   },
+   "904": {
+    "colour": "#CC3311",
+    "since": "2026-12-08"
+   },
+   "AW1": {
+    "colour": "#CC79A7",
+    "since": "2026-12-08"
+   },
+   "B": {
+    "colour": "#EE6677",
+    "since": "2026-12-08"
+   },
+   "T1": {
+    "colour": "#CCBB44",
+    "since": "2026-12-08"
+   },
+   "X2": {
+    "colour": "#E69F00",
+    "since": "2026-12-08"
+   },
+   "X3": {
+    "colour": "#AA3377",
+    "since": "2026-12-08"
+   }
+  }
+ },
  "March": {
   "heldBack": {},
   "palette": "busmaps-12",

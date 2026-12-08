@@ -1,44 +1,66 @@
 {
- "at": "2026-12-04T15:06:54+00:00",
+ "at": "2026-12-08T15:19:00+00:00",
  "dryRun": false,
  "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
  "feedCheck": {
   "accepted": false,
-  "baseline": null,
-  "falls": {},
+  "baseline": {
+   "operators": 622,
+   "routes": 14654,
+   "trips": 2391769
+  },
+  "falls": {
+   "operators": -0.0064,
+   "routes": -0.0072,
+   "trips": -0.114
+  },
   "maxFall": 0.2,
-  "verdict": "no baseline"
+  "verdict": "passed"
  },
  "feedCounts": {
-  "operators": 622,
-  "routes": 14654,
-  "trips": 2391769
+  "operators": 626,
+  "routes": 14759,
+  "trips": 2664444
  },
- "feedVersion": "20261127_042338",
+ "feedVersion": "20261208_045041",
  "force": false,
- "gate": {},
- "issues": {},
+ "gate": {
+  "none": 6,
+  "publish": 4,
+  "unchanged": 1
+ },
+ "issues": {
+  "close": 2
+ },
  "massHold": false,
  "osm": {
-  "extract": "england-261203",
-  "key": "osm-index-england-261203-fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-  "refresh": false,
-  "why": "england-261203 is 1 days old"
+  "extract": "england-261207",
+  "key": "osm-index-england-261207-fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+  "refresh": true,
+  "why": "rebuild requests #2 are newer than england-261203"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/47358925915",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/48082401736",
  "scope": "12 towns",
- "selected": {},
+ "selected": {
+  "asked": 1,
+  "services": 11
+ },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-04",
+ "today": "2026-12-08",
  "townsChecked": 12,
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
-  "status": "skipped",
-  "uploaded": [],
-  "why": "no town has new sheets to publish"
+  "status": "done",
+  "uploaded": [
+   "Chatteris",
+   "Huntingdon",
+   "March",
+   "Wisbech"
+  ],
+  "why": null
  }
 }
