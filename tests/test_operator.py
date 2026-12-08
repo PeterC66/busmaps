@@ -552,13 +552,6 @@ class Workflow(unittest.TestCase):
         j = body.find("\n      - ", i + 1)
         return body[i:j if j > 0 else len(body)]
 
-    def test_the_report_worker_knows_when_the_build_runs(self):
-        """worker/report.mjs tells a reader the date of the next run, from its own copy of the cron."""
-        cron = re.search(r'\n    - cron: "([^"]+)"', self.text).group(1)
-        with open(os.path.join(ROOT, "worker", "report.mjs"), encoding="utf-8") as fh:
-            mine = re.search(r'export const RUN_CRON = "([^"]+)"', fh.read()).group(1)
-        self.assertEqual(mine, cron)
-
     def test_the_pages_are_told_the_report_worker(self):
         body = self.step("site", "Build the pages")
         self.assertIn("REPORT_URL: ${{ vars.REPORT_URL }}", body)

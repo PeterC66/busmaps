@@ -8,7 +8,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, createVerify } from "node:crypto";
-import worker, { handle, fence, clean, nextRun, appJwt, _forgetTowns, SHEETS, RUN_CRON } from "./report.mjs";
+import worker, { handle, fence, clean, appJwt, _forgetTowns, SHEETS } from "./report.mjs";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const PKCS1 = privateKey.export({ type: "pkcs1", format: "pem" });
@@ -85,7 +85,7 @@ test("a rebuild request opens the issue the build reads", async () => {
   assert.equal(issue.title, "Rebuild: Chatteris");                 // plan_run.py's TITLE, the town as listed
   assert.deepEqual(issue.labels, ["rebuild"]);
   assert.match(issue.body, /```text\nAdded the new Tesco @someone\n```/);
-  assert.match(text, /Tuesday 8 December/);
+  assert.match(text, /Tuesdays and Fridays/);
   assert.match(text, /issues\/501/);
   assert.equal(f.seen.turnstile.secret, "secret");
   assert.ok(!("remoteip" in f.seen.turnstile), "the reader's address is not sent on");
@@ -207,13 +207,6 @@ for (const [kind, pem] of [["PKCS#1, as GitHub downloads it", PKCS1], ["PKCS#8",
     assert.ok(claims.exp - claims.iat <= 600);
   });
 }
-
-test("the next run is the next Tuesday or Friday at 07:41 UTC", () => {
-  assert.equal(nextRun(NOW), "Tuesday 8 December");
-  assert.equal(nextRun(Date.UTC(2026, 11, 8, 7, 0)), "Tuesday 8 December");
-  assert.equal(nextRun(Date.UTC(2026, 11, 8, 7, 41)), "Friday 11 December");
-  assert.equal(RUN_CRON, "41 7 * * 2,5");
-});
 
 test("fence and clean", () => {
   assert.equal(fence("a"), "```text\na\n```");

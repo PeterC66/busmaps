@@ -30,8 +30,6 @@
 // How to set it up from nothing: worker/README.md.
 
 // The build's own schedule, as in .github/workflows/build.yml; tests/test_operator.py checks the two agree.
-export const RUN_CRON = "41 7 * * 2,5";
-const RUN_HOUR = 7, RUN_MINUTE = 41, RUN_DAYS = [2, 5];
 
 export const SHEETS = [
   "The town map (Buses within ...)",
@@ -80,7 +78,7 @@ export async function handle(request, env, deps) {
     return html(404, "Town not found", `<p>There is no town called “${E(asked)}” on BusMaps.uk. <a href="${E(env.SITE_URL)}">Find your town</a>.</p>`);
   }
   if (route === "/rebuild") {
-    return form ? postRebuild(env, deps, town, form) : html(200, `Rebuild the maps for ${town.name}?`, rebuildForm(env, town, deps.now()), {}, env.TURNSTILE_SITEKEY);
+    return form ? postRebuild(env, deps, town, form) : html(200, `Rebuild the maps for ${town.name}?`, rebuildForm(env, town), {}, env.TURNSTILE_SITEKEY);
   }
   const sheet = SHEETS.includes(url.searchParams.get("sheet")) ? url.searchParams.get("sheet") : "";
   return form ? postMistake(env, deps, town, form) : html(200, `Report a mistake: ${town.name}`, mistakeForm(env, town, sheet), {}, env.TURNSTILE_SITEKEY);
@@ -103,13 +101,12 @@ async function postRebuild(env, deps, town, form) {
   const open = await listIssues(gh, env, deps, { labels: "rebuild", state: "open" }, 5);
   const title = `Rebuild: ${town.name}`.toLowerCase();
   const already = open.find((i) => (i.title || "").trim().replace(/\s*:\s*/, ": ").toLowerCase() === title);
-  const next = nextRun(deps.now());
   if (already) {
-    return html(200, "Already asked", `<p>Somebody has already asked for ${E(town.name)} to be rebuilt, so there is nothing more to do. The next run is on <b>${E(next)}</b>.</p>${follow(already)}${back(town)}`);
+    return html(200, "Already asked", `<p>Somebody has already asked for ${E(town.name)} to be rebuilt, so there is nothing more to do. Runs are on Tuesdays and Fridays.</p>${follow(already)}${back(town)}`);
   }
   const cap = int(env.MAX_OPEN_REBUILDS, 50);
   if (open.length >= cap) {
-    return html(429, "Too many requests waiting", `<p>${open.length} rebuild requests are already waiting for the next run, which is as many as it takes. Please ask again after <b>${E(next)}</b>, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>${back(town)}`);
+    return html(429, "Too many requests waiting", `<p>${open.length} rebuild requests are already waiting for the next run, which is as many as it takes. Runs are on Tuesdays and Fridays; please ask again after the next one, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>${back(town)}`);
   }
   const body = [
     `Asked for through the *Rebuild this map* button on ${town.page}, without a GitHub account.`,
@@ -121,7 +118,7 @@ async function postRebuild(env, deps, town, form) {
     "The next scheduled run redraws the map from the latest data and closes this issue saying whether anything changed.",
   ].join("\n");
   const issue = await createIssue(gh, env, deps, { title: `Rebuild: ${town.name}`, labels: ["rebuild"], body });
-  return html(200, "Thank you: rebuild requested", `<p>${E(town.name)} will be redrawn from the latest bus data and OpenStreetMap at the next scheduled run, on <b>${E(next)}</b>. If nothing in either has changed, the maps come out the same.</p><p>Changes to OpenStreetMap can take a few days to reach the copy the build uses. When the run is done, the date line on the town's page says when the maps were drawn.</p>${follow(issue)}${back(town)}`);
+  return html(200, "Thank you: rebuild requested", `<p>${E(town.name)} will be redrawn from the latest bus data and OpenStreetMap at the next scheduled run (Tuesdays and Fridays). If nothing in either has changed, the maps come out the same.</p><p>Changes to OpenStreetMap can take a few days to reach the copy the build uses. When the run is done, the date line on the town's page says when the maps were drawn.</p>${follow(issue)}${back(town)}`);
 }
 
 async function postMistake(env, deps, town, form) {
@@ -154,8 +151,8 @@ async function postMistake(env, deps, town, form) {
 
 // ---- the pages -----------------------------------------------------------------------------------
 
-function rebuildForm(env, town, now) {
-  return `<p>Fixed a place in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, or know the bus data has changed? Ask for the maps of <b>${E(town.name)}</b> to be redrawn from the latest data. The next scheduled run is on <b>${E(nextRun(now))}</b>.</p>
+function rebuildForm(env, town) {
+  return `<p>Fixed a place in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, or know the bus data has changed? Ask for the maps of <b>${E(town.name)}</b> to be redrawn from the latest data. Runs are on Tuesdays and Fridays.</p>
 <form method="post" action="rebuild">
 <input type="hidden" name="town" value="${E(town.name)}">
 <label for="what">What did you fix? <span class="small">(optional)</span></label>
@@ -247,18 +244,6 @@ export function fence(text) {
 function int(v, d) {
   const n = parseInt(v, 10);
   return Number.isFinite(n) && n > 0 ? n : d;
-}
-
-// The date of the next scheduled run after `now` (ms), in words, e.g. "Tuesday 8 December".
-export function nextRun(now) {
-  const d = new Date(now);
-  for (let i = 0; i < 8; i++) {
-    const c = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + i, RUN_HOUR, RUN_MINUTE));
-    if (RUN_DAYS.includes(c.getUTCDay()) && c.getTime() > now) {
-      return c.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).replace(",", "");
-    }
-  }
-  return "the next scheduled run";
 }
 
 // ---- towns.json ----------------------------------------------------------------------------------

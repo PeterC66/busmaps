@@ -118,8 +118,6 @@ BREAKS = [
    'test_operator.RequestCap.test_the_oldest_towns_are_taken_and_the_rest_deferred'),
   ('pipeline/fingerprint.py', 'if r.get("town") and not r.get("deferred")}', 'if r.get("town")}',
    'test_operator.ReleaseFingerprint.test_a_deferred_request_is_not_rebuilt'),
-  ('worker/report.mjs', 'export const RUN_CRON = "17 6 * * 2,5";', 'export const RUN_CRON = "17 6 * * 1,4";',
-   'test_operator.Workflow.test_the_report_worker_knows_when_the_build_runs'),
   ('worker/report.mjs', 'import', 'import', 'node:CONTROL'),
   ('worker/report.mjs', '  if (!token) return false;\n', '',
    'node:a POST without a bot-check token opens nothing and asks nobody'),
