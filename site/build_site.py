@@ -528,7 +528,7 @@ def ink_on(hexcol):
     return "#ffffff" if (1.05 / (lum + 0.05)) >= ((lum + 0.05) / (luminance("#1e2925") + 0.05)) else "#1e2925"
 
 
-def town_page(t, auth, repo, files, lm, up="../", sizes=None):
+def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
     name, b, hb = t["name"], bare(t["name"]), shown(t["name"])
     sizes = sizes or {}
     st, pub = t["state"], t["state"].get("published") or {}
@@ -614,7 +614,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None):
 {printing}
 {f'<section class="svc">{services_html(b, svcs)}</section>' if svcs else ""}
 {f'<section class="reach">{places_html(b, reach, svcs)}</section>' if reach else ""}</div>
-<p class="missing">Not shown: school, community and pre-booked buses missing from the open data. <a href="{E(bustimes(name))}">bustimes.org</a> may list them.</p>
+{ask}<p class="missing">Not shown: school, community and pre-booked buses missing from the open data. <a href="{E(bustimes(name))}">bustimes.org</a> may list them.</p>
 <p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
 <details class="how"><summary>How these maps are made</summary>
 <p>A program drew both maps on {drawn} from the Bus Open Data Service and OpenStreetMap, and nobody checks them before they go up. You can print, share and change them under <a href="{LICENCE}">CC BY 4.0</a>, saying they came from BusMaps.uk.</p>
@@ -868,7 +868,7 @@ def sample_html(t):
             f'on {long_date(pub.get("drawnOn"))}. Each town also gets a map of its buses to nearby places.</figcaption></figure>')
 
 
-def home_page(towns, last, outline=None):
+def home_page(towns, last, outline=None, ask=""):
     drawn = sum(1 for t in towns if t["drawn"])
     index = json.dumps([[t["name"], t["slug"], 1 if t["drawn"] else 0] + list(t["at"] or (None, None))
                         for t in towns], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -901,7 +901,7 @@ def home_page(towns, last, outline=None):
 </div>
 {sample_html(sample_town(towns))}
 </div>
-{tmap}
+{tmap}{ask}
 <script>
 var T={index};
 var q=document.getElementById("q"),h=document.getElementById("hits");
@@ -1009,13 +1009,14 @@ q.addEventListener("input",function(){{if(!asked){{asked=true;var s=document.cre
                 path="directory/", graph=[breadcrumbs([("England", SITE), ("Council bus maps", absolute("directory/"))])])
 
 
-def about_page(last):
+def about_page(last, story=True):
     statements = "\n".join(f"<li>{E(src)}: “{E(st)}”</li>" for src, st in STATEMENTS)
     body = f"""<h1>About these maps</h1>
 <p>Every map here is drawn by a program, from open data, with no person checking it. Each town gets two A4 sheets: the buses within the town, on its streets, and the buses from the town to the places they go. A town is redrawn when its buses change, when someone asks after fixing a place in OpenStreetMap, and at least every ninety days.</p>
 <h2 id="who">Who is behind this</h2>
 <p>BusMaps.uk is run by me, Peter Cooper, as a volunteer, with no funding and no company behind it. I started it because good bus maps make buses easier to use, and many towns in England don't have a current one. I also enjoy using AI to do useful things. The maps on this site are a starting point. A program draws them with no person checking them, so they will sometimes be wrong or awkward, and I hope to make them better over time.</p>
 <p>One person can only take this so far, so I'd love to hear from anyone who might want to take the whole project on and carry it forward. I'd also like to hear from anyone who cares about the map for their own town, whether that's a council, a bus operator, a community group or a keen local. My original idea was maps checked and shaped by the people who know the town, and I can't promise anything, but it may still be worth doing. If either sounds like you, or if you've found a mistake, please email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
+<p class="small">If you're curious how this is made, how AI is and isn't involved, and where it might go next, there is <a href="story/index.html">a longer note about the project</a>.</p>
 <h2>Where the data comes from</h2>
 <p>The buses, routes and times come from the <a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service</a>, which every operator of a local bus service in England must publish to, under the Open Government Licence v3.0. The streets and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, under the Open Database Licence. Bus stops come from NaPTAN, the Department for Transport's national register of bus stops, and town names and centres from the Office for National Statistics' index of place names.</p>
 <h2 id="england">England only</h2>
@@ -1104,7 +1105,7 @@ def sitemap(towns, last):
     """sitemap.xml: every page, dated by what it shows (a town by its drawn date, a town without
     maps by its last check), never by the clock."""
     today = last.get("today")
-    rows = [("", today), ("towns/", today), ("directory/", None), ("about/", None), ("privacy/", PRIVACY_CHANGED)]
+    rows = [("", today), ("towns/", today), ("directory/", None), ("about/", None), ("about/story/", None), ("privacy/", PRIVACY_CHANGED)]
     for t in towns:
         st = t["state"]
         rows.append((t["slug"] + "/", ((st.get("published") or {}).get("drawnOn") if t["drawn"]
@@ -1149,6 +1150,7 @@ def llms_txt(towns):
 - [All towns, A to Z]({absolute('towns/')}): every town with a page, marking those with no map yet
 - [Council bus maps]({absolute('directory/')}): what each English local transport authority publishes
 - [About]({absolute('about/')}): how the maps are made, the data sources, the licences, who runs it
+- [How BusMaps.uk is made]({absolute('about/story/')}): why it exists, what AI does and does not do in it, what people did, where it might go
 
 ## Data
 
@@ -1168,6 +1170,85 @@ def llms_txt(towns):
 
 def dumps(obj):
     return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+# THE STORY PAGE (about/story/), agreed with Peter on 3 December 2026 and its text supplied by him on 9 December
+# 2026: why the project exists, what AI does and does not do in it, what people did, where it might go, and
+# the feedback period. What it says about AI was read off the repositories on 3 December 2026: nothing in the
+# build calls an AI. The first and last sentences of "Why I started" and "What people did" are Peter's own
+# facts; change them only on his word.
+STORY = """<h1>How BusMaps.uk is made</h1>
+<p class="lead">A longer note about the project: why it exists, what AI does and does not do in it, and where it might go.</p>
+<h2>Why I started</h2>
+<p>I have been involved with computers since a course in Kidsgrove in the early 1960s, and used them professionally and personally for many years. Now a member of the u3a in St Ives, Cambridgeshire, I teach and encourage members to use AI. When publicising a bus leaflet prepared lovingly for our local town by a group of volunteers, I asked myself if AI could have done it, so in mid 2026 I set out to try. One town led to another. I do this for fun: it is unpaid, nobody asked me to, and I enjoy it.</p>
+<h2>What AI does, and what it doesn't</h2>
+<p>All of the program that draws these maps was written by an AI, Anthropic's Claude, working with me. My part was to say what a good bus map needs, look at the drafts, say what was wrong, and decide the rules. Claude wrote and rewrote the program until the maps came out right, and it still does when something needs changing.</p>
+<p>The maps themselves are not drawn by AI. When a town's bus data changes, an ordinary program runs on its own and draws the map again. Given the same data it draws the same map every time, and nothing in it guesses or makes anything up: if a bus or a place is on a map, it is in the data. So when a map is wrong, either the data is wrong or the program has a fault, and a fault in the program affects every town alike.</p>
+<p>No AI checks a map before it is published, and no AI answers email. From time to time an AI may be asked to check a sample of maps against other sources, to measure how often they are wrong. That is a measurement only: it never holds a map back or changes one.</p>
+<h2>What people did</h2>
+<p>Before the program ran on its own, I drew maps for twelve towns with it and checked them by hand, several of them with people who live there. What those maps taught us became the rules the program now follows for every town: which buses to show, how to colour them, which places to label, and when a town is too crowded to draw well and is better left without a map.</p>
+<h2>Where it might go</h2>
+<p>None of these is a promise. They are directions I'd like to explore if time and interest allow.</p>
+<ul>
+<li>Larger and busier towns, which are too crowded for the program to draw well today and so have no map.</li>
+<li>Maps centred on one place, such as a hospital, a school or a station, showing the buses that serve it.</li>
+<li>Someone to take the project on: a group or organisation that cares about buses and could keep it going for years.</li>
+<li>Scotland and Wales, if their bus data is ever published openly in the same way.</li>
+</ul>"""
+
+# What happened to each piece of feedback: every response gets exactly one of these.
+OUTCOMES = {
+    "already": "The maps already do this; the site now says so more clearly",
+    "source": "Fixed at the source, in the bus data or OpenStreetMap",
+    "program": "Changed in the program, for every town",
+    "unattended": "Not something a program running on its own can do",
+    "noted": "Noted",
+}
+
+
+def feedback_state(fb, today):
+    """'open', 'closed' or '' from data/feedback.json and the last run's date. No clock, so the page stays a
+    function of its inputs: the panel appears and goes at the first scheduled build inside or after the window.
+    The window runs from `opens` to `closes` inclusive, and only when there is a form to send people to."""
+    if not (fb.get("formUrl") and fb.get("opens") and fb.get("closes") and today) or today < fb["opens"]:
+        return ""
+    return "open" if today <= fb["closes"] else "closed"
+
+
+def feedback_panel(fb, town=None):
+    """The 'tell us what you think' panel on the home page and each town page, while the window is open."""
+    url = fb["formUrl"]
+    if town and fb.get("townField"):
+        url += ("&" if "?" in url else "?") + urllib.parse.urlencode({fb["townField"]: town})
+    return f"""<section class="ask">
+<h2>Tell us what you think, until {long_date(fb["closes"])}</h2>
+<p>This site is new, and we'd like to know how the maps work for you: what helps, what gets in the way, what is missing. We can only make changes that the program can apply to every town in the same way; we can't change one town's map by hand.</p>
+<p><a class="btn" href="{E(url)}">Give feedback</a></p>
+<p class="small">We read everything, but we can't reply to everyone or promise that anything will change. Wrong buses are put right in the bus company's published data, and missing or wrong places by correcting OpenStreetMap.</p>
+</section>"""
+
+
+def story_page(fb, state):
+    body = STORY
+    if state:
+        heard = "".join(f"<li>{E(h['theme'])}: <b>{E(OUTCOMES[h['outcome']])}</b></li>" for h in fb.get("heard", []))
+        heard = (f"\n<h3>What you told us</h3>\n<p>The themes that came up, and what happened to each.</p>\n<ul>{heard}</ul>"
+                 if heard else "")
+        how = ("<p>We read every response and give each one of five outcomes: the maps already do it; it is fixed at "
+               "the source, in the bus data or OpenStreetMap; it is changed in the program, for every town; it is not "
+               "something a program running on its own can do; or it is noted. We can only make changes that apply "
+               "to every town in the same way, and we can't promise any.</p>")
+        if state == "open":
+            body += (f'\n<h2 id="feedback">Feedback</h2>\n<p>Until {long_date(fb["closes"])} we are asking for comments '
+                     f'on the site and the maps. <a href="{E(fb["formUrl"])}">Give feedback</a>.</p>\n{how}{heard}')
+        else:
+            body += (f'\n<h2 id="feedback">Feedback</h2>\n<p>From {long_date(fb["opens"])} to {long_date(fb["closes"])} '
+                     f'we asked for comments on the site and the maps. That period has ended. The maps now run on their '
+                     f'own, and the best way to improve one is to fix the data it is drawn from.</p>\n{how}{heard}')
+    return page("How BusMaps.uk is made | BusMaps.uk", body, 2, path="about/story/",
+                description="Why BusMaps.uk exists, what AI does and does not do in it, and where it might go.",
+                graph=[breadcrumbs([("England", SITE), ("About", absolute("about/")),
+                                    ("How it is made", absolute("about/story/"))])])
 
 
 def write(path, text):
@@ -1233,6 +1314,8 @@ def main(argv=None):
         print(f"--engine {a.engine!r}: cannot import public_page from draft_town.py ({e})", file=sys.stderr)
         return 2
     auth = Authorities(a.data)
+    fb = load_json(os.path.join(a.data, "feedback.json"), {}) or {}
+    fstate = feedback_state(fb, (last.get("at") or last.get("today") or "")[:10])
 
     towns, missing = [], []
     for name in sorted(fps, key=lambda n: (bare(n).lower(), n.lower())):
@@ -1293,18 +1376,21 @@ def main(argv=None):
                     lm = load_json(os.path.join(src, "landmarks.json"))
             if t["drawn"]:
                 t["files"] = files      # the home page's sample map (sample_town) reads them
-                write(out, town_page(t, auth, a.repo, files, lm, sizes=sizes))
+                write(out, town_page(t, auth, a.repo, files, lm, sizes=sizes,
+                                     ask=feedback_panel(fb, t["name"]) if fstate == "open" else ""))
                 svcs = (t["state"].get("published") or {}).get("services")
                 if svcs:
                     write(os.path.join(a.out, t["slug"], "services.json"), dumps(services_doc(t, svcs)))
                 continue
         write(out, refused_page(t, auth, a.repo))
 
-    write(os.path.join(a.out, "index.html"), home_page(towns, last, outline))
+    write(os.path.join(a.out, "index.html"),
+          home_page(towns, last, outline, ask=feedback_panel(fb) if fstate == "open" else ""))
     write(os.path.join(a.out, "towns", "index.html"), az_page(towns))
     write(os.path.join(a.out, "directory", "index.html"), directory_page(auth, towns))
     write(os.path.join(a.out, "directory", "councils.js"), councils_js(auth, listed, towns))
     write(os.path.join(a.out, "about", "index.html"), about_page(last))
+    write(os.path.join(a.out, "about", "story", "index.html"), story_page(fb, fstate))
     write(os.path.join(a.out, "privacy", "index.html"), privacy_page(a.repo))
     # For search engines and agents (plan C18). robots.txt is read only at a host's root, so it
     # works once the site is at busmaps.uk; under github.io/busmaps/ it is ignored, harmlessly, and

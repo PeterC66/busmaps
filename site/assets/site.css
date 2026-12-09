@@ -77,6 +77,8 @@ details.how > p:last-child { margin-bottom: 18px; }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 8px 40px; }
 .cols > div { min-width: 0; }
+.ask { background: var(--tint); padding: 4px 18px 8px; border-radius: 4px; margin: 24px 0 8px; max-width: 80ch; }
+.ask h2 { margin-top: 14px; }
 .btn { display: inline-flex; align-items: center; min-height: 44px; background: var(--brand); color: var(--on-brand); padding: 8px 16px; border-radius: 4px; font-weight: 700; text-decoration: none; margin: 0 6px 4px 0; }
 .btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); padding: 6px 14px; }
 .btn:hover { text-decoration: underline; }

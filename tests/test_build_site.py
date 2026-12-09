@@ -13,6 +13,7 @@ import io
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -528,6 +529,83 @@ class SiteReview(unittest.TestCase):
             head = re.search(r'<a class="logo"[^>]*>(.*?)</a>', t, re.S).group(1)
             self.assertEqual(len(re.findall(r"<img\b", head)), 1, p)
             self.assertIn('media="(prefers-color-scheme: dark)"', head, p)
+
+
+class StoryPage(unittest.TestCase):
+    """Plan item 9 (C17): the story page, with the text Peter gave on 9 December 2026, and the feedback
+    period that data/feedback.json switches. The facts are written out here, not imported, so a change to
+    the builder cannot quietly change what the page says about the person who runs the site."""
+
+    FORM = "https://forms.example.invalid/f/abc"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dirs = {}
+        for name, fb in {
+            "off": None,
+            "open": {"formUrl": cls.FORM, "townField": "entry.42", "opens": "2026-12-01", "closes": "2027-03-01",
+                     "heard": [{"theme": "Bigger print on the key", "outcome": "program"}]},
+            "closed": {"formUrl": cls.FORM, "opens": "2026-11-01", "closes": "2026-12-03", "heard": []},
+            "early": {"formUrl": cls.FORM, "opens": "2027-01-01", "closes": "2027-03-01", "heard": []},
+            "noform": {"formUrl": "", "opens": "2026-12-01", "closes": "2027-03-01", "heard": []},
+        }.items():
+            data = os.path.join(cls.tmp.name, "data-" + name)
+            shutil.copytree(os.path.join(ROOT, "site", "data"), data)
+            if fb is not None:
+                with open(os.path.join(data, "feedback.json"), "w", encoding="utf-8") as fh:
+                    json.dump(fb, fh)
+            out = os.path.join(cls.tmp.name, name)
+            assert build(out, BUSMAPS, "--data", data) == 0
+            cls.dirs[name] = pages(out)
+        cls.sitemap = files(os.path.join(cls.tmp.name, "off"))["sitemap.xml"].decode("utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def story(self, name="off"):
+        return self.dirs[name]["about/story/index.html"]
+
+    def test_the_story_is_written_with_peters_four_facts_and_no_marker(self):
+        self.assertIn("about/story/index.html", self.dirs["off"])
+        text = plain(self.story())
+        for fact in ("a course in Kidsgrove in the early 1960s", "a member of the u3a in St Ives, Cambridgeshire",
+                     "mid 2026", "All of the program that draws these maps was written by an AI",
+                     "I drew maps for twelve towns with it and checked them by hand, several of them with people who live there"):
+            self.assertIn(fact, text)
+        self.assertNotIn("[[PETER", self.story())
+        self.assertNotIn("Almost all", text)
+
+    def test_about_links_the_story_and_the_sitemap_lists_it(self):
+        self.assertIn('href="story/index.html"', self.dirs["off"]["about/index.html"])
+        self.assertIn(BUSMAPS + "about/story/", self.sitemap)
+
+    def test_while_there_is_no_form_nothing_asks_for_feedback(self):
+        for name in ("off", "noform", "early"):
+            for path, text in self.dirs[name].items():
+                self.assertNotIn('class="ask"', text, (name, path))
+            self.assertNotIn("Feedback</h2>", self.story(name), name)
+
+    def test_an_open_window_puts_the_panel_on_the_home_and_town_pages_with_the_town_filled_in(self):
+        p = self.dirs["open"]
+        self.assertIn("Tell us what you think, until 1 March 2027", section(p["index.html"], "ask"))
+        town = section(p["chatteris/index.html"], "ask")
+        self.assertIn(html.escape(self.FORM + "?entry.42=Chatteris"), town)
+        self.assertIn("Until 1 March 2027", self.story("open"))
+        self.assertIn("Bigger print on the key", self.story("open"))
+
+    def test_a_closed_window_takes_the_panels_off_and_keeps_what_you_told_us(self):
+        p = self.dirs["closed"]
+        for path, text in p.items():
+            self.assertNotIn('class="ask"', text, path)
+        self.assertIn("That period has ended", self.story("closed"))
+
+    def test_the_window_is_judged_on_the_last_run_not_the_clock(self):
+        # the fixture's last run is 4 December 2026: a window opening in January is not yet open, whatever today is
+        self.assertEqual(build_site.feedback_state({"formUrl": "x", "opens": "2027-01-01", "closes": "2027-03-01"}, "2026-12-04"), "")
+        self.assertEqual(build_site.feedback_state({"formUrl": "x", "opens": "2026-12-04", "closes": "2026-12-04"}, "2026-12-04"), "open")
+        self.assertEqual(build_site.feedback_state({"formUrl": "x", "opens": "2026-12-01", "closes": "2026-12-03"}, "2026-12-04"), "closed")
 
 
 class CheckLinks(unittest.TestCase):

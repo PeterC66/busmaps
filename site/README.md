@@ -18,6 +18,7 @@
 | All towns | `towns/index.html` | Every town checked, A to Z, marking those with no map yet |
 | Council bus maps | `directory/index.html` | Each of England's 76 local transport authorities: its network map, town maps or bus information page, and our maps in its area |
 | About | `about/index.html` | How the maps are made, the sources, England only, the licences |
+| The story | `about/story/index.html` | Why the project exists, what AI does and does not do in it, what people did, where it might go, and the feedback period; linked by one sentence at the end of About. |
 
 The layout is the town-page mock Peter agreed on 1 December 2026, with his decision of 2 December that the page states the landmark rule rather than listing the places left off. `<slug>` is `public_page()` from the engine's `draft_town.py`, imported rather than copied, so a page is always at the address its sheets' footer prints ("Spotted a mistake? busmaps.uk/wootton-bedford").
 
@@ -65,6 +66,23 @@ python -E -P make_fonts.py
 ```bash
 python -E -P make_outline.py --pbf <england .osm.pbf> --out <outline json>
 ```
+
+## The story page and the feedback period
+
+Both were agreed with Peter on 3 December 2026 and are recorded in the plan *Every English town, unattended*, under *The story page and the feedback period*.
+
+**The story page** is the `STORY` text in `build_site.py`, in Peter's own words as he gave them on 9 December 2026: why he started, what AI does and does not do, what people did, where it might go. The four facts about him (his computing background, St Ives and the u3a, that an AI wrote all of the program, that several of the twelve towns were checked with local people) are his, so change them only on his word. What it says about AI was read off the repositories on 3 December 2026: nothing in the build calls an AI. The page is always written, and the About page always links to it.
+
+**The feedback period** is switched by [`data/feedback.json`](data/feedback.json), which ships empty, and so off:
+
+| Key | What it is |
+|---|---|
+| `formUrl` | The address of the feedback form (a Google Form on Peter's own account). Empty means no feedback anywhere on the site |
+| `townField` | Optional: the form's pre-fill key for its town question, such as `entry.1234567`, so a town page's button fills in the town |
+| `opens`, `closes` | The window, as `YYYY-MM-DD`, both days included |
+| `heard` | What people said and what happened to it: a list of `{"theme": "<plain words, no names>", "outcome": "<one of already, source, program, unattended, noted>"}`, shown on the story page as *What you told us* |
+
+While the window is open, the home page and every town page with maps carry a *Tell us what you think, until <closes>* panel, and the story page a *Feedback* section. After it closes, the panels go and the story page says the period has ended, keeping *What you told us*. Whether the window is open is judged on the date of the last build run in `state/last-run.json`, never the clock, so the site stays a function of its inputs: the panel appears at the first scheduled build on or after `opens` and goes at the first one after `closes`. Closing the form itself, in Google Forms, is a separate step for Peter on the closing day.
 
 ## Running it
 
