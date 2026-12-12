@@ -66,10 +66,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 9,
   "sheets": {
    "external.svg": "0fb21f199615f790c3bd261efa8a68104a8794603359391a9f272b4a4d8f93d0",
-   "internal.svg": "d2e4c0e13e3ffd6c4a61546afdb06cd671d7b7939db9e646731d4a802e7ce0b7"
+   "internal.svg": "f860e729415bf5923c3578135d5aca36e937510b026aed3b582250e7e5c3d650"
   },
   "t6": [
    "PASS"
@@ -103,10 +103,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 9,
   "sheets": {
    "external.svg": "ba7e5b2cb4dffd370d12e88106d7cf9c3d8a2b46d92a3c9af09eadc15841676c",
-   "internal.svg": "049b763ab92aaef5bce7050781e2370facdc3ca2bafb3b38231d22c14feedc70"
+   "internal.svg": "eaaf7f99f8b9fe0e4a77d4a8064e5b128d1085677605f0bad542eb319c32e9c5"
   },
   "t6": [
    "FAIL (text-clipped)"
@@ -173,7 +173,7 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 6,
+  "secs": 10,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -221,10 +221,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 17,
   "sheets": {
-   "external.svg": "c90a6f9061e556901fe1848facb16a5ee57297bcdb6512d71797a40b180dba85",
-   "internal.svg": "29446027ebd406ff2a8fff54b0df68a1863ab41702dcc6cd385aa348bb3b04ea"
+   "external.svg": "a4e6f65d3edcd308833032f0fec316294e199338787f4fd7c9f01c9ba8d382ea",
+   "internal.svg": "f22184638202c165ad91bec1466dd46fd4f51359780d907ee781af2c2f8375a4"
   },
   "t6": [
    "PASS"
@@ -263,7 +263,7 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 9,
   "sheets": {
    "external.svg": "3f947ce28f5abb3e8653186a10447e4fdc206bd50fda9c61d6f061ac8c74f8fc",
    "internal.svg": "b98b4d7e198738869a5b66de56274db0b43573cab8bb8ca5ba5a18fba23d0e0a"
@@ -380,10 +380,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 14,
   "sheets": {
    "external.svg": "fe63553cd538170d5e5062ef5ad44b0704c9d0afd18c5967b8630265bdfaa68a",
-   "internal.svg": "4e8524673c210dab570a04dbf69bdc8216e2dbb41285547055ed628559fa8691"
+   "internal.svg": "b2a04085ce28e5456a1384f5229f86e8cfd51781b072845336d0b4dd9587ce2b"
   },
   "t6": [
    "FAIL (panel-no-spoke)"
@@ -423,10 +423,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 19,
   "sheets": {
-   "external.svg": "ba4b3e7d4dda23c10671f8334d4fb21cae9d4c7ce21cd9e2031957aded46a51f",
-   "internal.svg": "348cf617e9d2571c06c0bd6f6efa4ff218ce45ac61b25b623490cf1878444709"
+   "external.svg": "f7b7bef59820fe247caf55b43467b0860a062a9d0059bfbaf9faf17d1120d573",
+   "internal.svg": "3ad754ac400bd95a5ea31e5475497ac20731f3c26447150c8464e1b602c1f144"
   },
   "t6": [
    "FAIL (panel-no-spoke)"
@@ -513,10 +513,10 @@
   "lost": [],
   "missing": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 15,
   "sheets": {
    "external.svg": "98f3ca013c5edb81a781734a93a296a4b5c016064406f6e0672da6a4eeb73050",
-   "internal.svg": "4afd50be41cb2653b8399bfa5238c676cd6cd8e4eff4c37bf16c8851f1764cbf"
+   "internal.svg": "428cdc8991b0629ec6444573f3dd45d1568488c09dce70a770e251c304bb418e"
   },
   "t6": [
    "PASS"

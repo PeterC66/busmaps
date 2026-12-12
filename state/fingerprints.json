@@ -9,8 +9,8 @@
     51.61066,
     -0.65046
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-26",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "6076ce8aa478bb30d803e12b9d7021454189f18b9994d25ade8c7f9af82da24d",
@@ -37,32 +37,99 @@
    "why": "no sheets before or now (RED)"
   },
   "Chatteris": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.45488,
     0.04729
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "publish",
+   "drawnRoutes": [
+    "302",
+    "303",
+    "T7",
+    "ZIP2"
+   ],
    "fingerprint": "c6a629802fb86a894be6e89bbd3e713394c9fbd6233e36de6a8be11a4f7afeae",
    "kind": "S5",
+   "ownStops": 28,
    "published": {
-    "drawnOn": "2026-12-08",
+    "drawnOn": "2026-12-12",
     "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-    "feed": "20261208_045041",
+    "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 94404,
-     "external.jpg": 240585,
-     "external.pdf": 125766,
-     "internal-1200.jpg": 121396,
-     "internal.jpg": 329895,
-     "internal.pdf": 395971,
-     "landmarks.json": 3333
+     "external-1200.jpg": 94457,
+     "external.jpg": 240661,
+     "external.pdf": 125771,
+     "internal-1200.jpg": 120205,
+     "internal.jpg": 325568,
+     "internal.pdf": 397834,
+     "landmarks.json": 3286
     },
+    "places": [
+     {
+      "places": [
+       "Manea",
+       "Christchurch",
+       "Three Holes",
+       "Emneth",
+       "Wisbech"
+      ],
+      "routes": [
+       "T7"
+      ]
+     },
+     {
+      "places": [
+       "Warboys",
+       "Fenton End",
+       "Pidley cum Fenton",
+       "St Ives"
+      ],
+      "routes": [
+       "302"
+      ]
+     },
+     {
+      "places": [
+       "Doddington",
+       "Wimblington",
+       "March"
+      ],
+      "routes": [
+       "302",
+       "ZIP2"
+      ]
+     },
+     {
+      "places": [
+       "Ramsey Forty Foot",
+       "Bury",
+       "Ramsey End",
+       "Old Hurst",
+       "Huntingdon"
+      ],
+      "routes": [
+       "303"
+      ]
+     },
+     {
+      "places": [
+       "Mepal",
+       "Sutton",
+       "Witcham Toll",
+       "Wentworth",
+       "Ely"
+      ],
+      "routes": [
+       "ZIP2"
+      ]
+     }
+    ],
     "services": [
      {
       "colour": "#4477AA",
@@ -112,8 +179,30 @@
      }
     ]
    },
+   "reachStops": [
+    "0500FCHAT001",
+    "0500FCHAT002",
+    "0500FCHAT005",
+    "0500FCHAT006",
+    "0500FCHAT008",
+    "0500FCHAT010",
+    "0500FCHAT011",
+    "0500FCHAT012",
+    "0500FCHAT013",
+    "0500FCHAT014",
+    "0500FCHAT015",
+    "0500FCHAT019",
+    "0500FCHAT024",
+    "0500FCHAT025",
+    "0500FCHAT028",
+    "0500FCHAT029",
+    "0500FCHAT030",
+    "0500FCHAT032",
+    "0500FCHAT033",
+    "0500FCHAT034"
+   ],
    "reasons": [
-    "services"
+    "asked"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -125,18 +214,18 @@
    "why": "redrawn, 5 routes before and 5 now"
   },
   "Great Shelford and Stapleford": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.15028,
     0.13935
    ],
-   "changeComing": "2026-12-15",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-19",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "ea0e4064ecc77174cb5999d7502ba4a52aff3060d8ce8c87b057a4c9696c4b15",
+   "fingerprint": "dfbcafc6ed6ca109de82b6439ef499606f380949a7736b96723ea177f28a6bf4",
    "kind": "T6",
    "reasons": [
     "services"
@@ -151,18 +240,18 @@
    "why": "no sheets before or now (T6)"
   },
   "High Wycombe": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     51.63108,
     -0.75622
    ],
-   "changeComing": "2026-12-15",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-19",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "14e75321ad2ce50c94b14ca7f3a472d3013b98c72b649c63e3b00c4b6416f902",
+   "fingerprint": "09550e8097146a05449bda4371fd65c779447203b07b9ab6883173fd67a772c1",
    "kind": "RED",
    "reasons": [
     "services"
@@ -218,32 +307,142 @@
    "why": "no sheets before or now (RED)"
   },
   "Huntingdon": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.33904,
     -0.18406
    ],
-   "changeComing": "2026-12-15",
-   "checkedAt": "2026-12-08",
+   "changeComing": null,
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "publish",
-   "fingerprint": "56d4ca77e634054ba7934c6dec496b420bbcf09817f600bc79d03f7f211d52f3",
+   "drawnRoutes": [
+    "303",
+    "305",
+    "400",
+    "401",
+    "66",
+    "9",
+    "904",
+    "AW1",
+    "B",
+    "T1",
+    "X2",
+    "X3"
+   ],
+   "fingerprint": "70838e8f48c22117202b2bdb276f2eda6f8e0c69fce366ad9bad5b99b66fa0d7",
    "kind": "S5",
+   "ownStops": 46,
    "published": {
-    "drawnOn": "2026-12-08",
+    "drawnOn": "2026-12-12",
     "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-    "feed": "20261208_045041",
+    "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 115629,
-     "external.jpg": 291037,
-     "external.pdf": 151697,
-     "internal-1200.jpg": 198034,
-     "internal.jpg": 547759,
-     "internal.pdf": 582605,
-     "landmarks.json": 12129
+     "external-1200.jpg": 115683,
+     "external.jpg": 291159,
+     "external.pdf": 151542,
+     "internal-1200.jpg": 198799,
+     "internal.jpg": 549435,
+     "internal.pdf": 576413,
+     "landmarks.json": 12147
     },
+    "places": [
+     {
+      "places": [
+       "Godmanchester",
+       "Hemingford Grey",
+       "Elsworth",
+       "Boxworth",
+       "St Ives"
+      ],
+      "routes": [
+       "9"
+      ]
+     },
+     {
+      "places": [
+       "Cambridge"
+      ],
+      "routes": [
+       "B",
+       "T1",
+       "X2",
+       "X3"
+      ]
+     },
+     {
+      "places": [
+       "Brampton",
+       "Buckden",
+       "Diddington",
+       "Little Paxton",
+       "St Neots"
+      ],
+      "routes": [
+       "66"
+      ]
+     },
+     {
+      "places": [
+       "Wyton Airfield",
+       "Warboys",
+       "Wistow",
+       "Ramsey",
+       "Chatteris"
+      ],
+      "routes": [
+       "303"
+      ]
+     },
+     {
+      "places": [
+       "Wyton Airfield",
+       "Old Hurst",
+       "Ramsey End",
+       "Wistow",
+       "Ramsey"
+      ],
+      "routes": [
+       "305"
+      ]
+     },
+     {
+      "places": [
+       "Brampton",
+       "Grafham",
+       "Staughton Green",
+       "Kimbolton",
+       "Spaldwick"
+      ],
+      "routes": [
+       "400"
+      ]
+     },
+     {
+      "places": [
+       "Brampton",
+       "Ellington",
+       "Leighton"
+      ],
+      "routes": [
+       "401"
+      ]
+     },
+     {
+      "places": [
+       "Great Stukeley",
+       "Alconbury Weald",
+       "Conington",
+       "Norman Cross",
+       "Peterborough"
+      ],
+      "routes": [
+       "904"
+      ]
+     }
+    ],
     "services": [
      {
       "colour": "#4477AA",
@@ -373,6 +572,53 @@
      }
     ]
    },
+   "reachStops": [
+    "0500HHUNT002",
+    "0500HHUNT003",
+    "0500HHUNT005",
+    "0500HHUNT007",
+    "0500HHUNT012",
+    "0500HHUNT013",
+    "0500HHUNT015",
+    "0500HHUNT019",
+    "0500HHUNT022",
+    "0500HHUNT023",
+    "0500HHUNT026",
+    "0500HHUNT028",
+    "0500HHUNT029",
+    "0500HHUNT031",
+    "0500HHUNT032",
+    "0500HHUNT033",
+    "0500HHUNT034",
+    "0500HHUNT035",
+    "0500HHUNT037",
+    "0500HHUNT038",
+    "0500HHUNT043",
+    "0500HHUNT046",
+    "0500HHUNT050",
+    "0500HHUNT055",
+    "0500HHUNT057",
+    "0500HHUNT058",
+    "0500HHUNT059",
+    "0500HHUNT062",
+    "0500HHUNT064",
+    "0500HHUNT065",
+    "0500HHUNT066",
+    "0500HHUNT067",
+    "0500HHUNT069",
+    "0500HHUNT070",
+    "0500HHUNT077",
+    "0500HHUNT078",
+    "0500HHUNT081",
+    "0500HHUNT082",
+    "0500HHUNT086",
+    "0500HHUNT088",
+    "0500HHUNT096",
+    "0500HHUNT100",
+    "0500HHUNT113",
+    "0500HHUNT114",
+    "0500HTHES004"
+   ],
    "reasons": [
     "services"
    ],
@@ -389,22 +635,31 @@
     "Whippet Coaches|X2",
     "Whippet Coaches|X3"
    ],
-   "why": "redrawn, 13 routes before and 12 now"
+   "why": "redrawn, 12 routes before and 12 now"
   },
   "March": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.54757,
     0.09578
    ],
-   "changeComing": "2026-12-15",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-19",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
-   "decision": "publish",
-   "fingerprint": "4153c96c3af8fd71d9c1e187b62b0d2184a28214d188a9b824d97b572060cd84",
+   "decision": "unchanged",
+   "drawnRoutes": [
+    "302",
+    "32",
+    "46",
+    "56",
+    "X32",
+    "ZIP2"
+   ],
+   "fingerprint": "0c34327bf096184fcdd72e760b60a36a814972399da0880051d5ade875c1bbe2",
    "kind": "S5",
+   "ownStops": 82,
    "published": {
     "drawnOn": "2026-12-08",
     "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
@@ -418,6 +673,71 @@
      "internal.pdf": 438296,
      "landmarks.json": 5806
     },
+    "places": [
+     {
+      "places": [
+       "Turves",
+       "Coates",
+       "Eastrea",
+       "Whittlesey",
+       "Ramsey"
+      ],
+      "routes": [
+       "32"
+      ]
+     },
+     {
+      "places": [
+       "Wisbech"
+      ],
+      "routes": [
+       "46",
+       "56"
+      ]
+     },
+     {
+      "places": [
+       "Wimblington",
+       "Doddington",
+       "Benwick"
+      ],
+      "routes": [
+       "56"
+      ]
+     },
+     {
+      "places": [
+       "Wimblington",
+       "Doddington",
+       "Warboys",
+       "Fenton End",
+       "St Ives"
+      ],
+      "routes": [
+       "302"
+      ]
+     },
+     {
+      "places": [
+       "Whittlesey"
+      ],
+      "routes": [
+       "X32"
+      ]
+     },
+     {
+      "places": [
+       "Wimblington",
+       "Chatteris",
+       "Sutton",
+       "Wentworth",
+       "Ely"
+      ],
+      "routes": [
+       "ZIP2"
+      ]
+     }
+    ],
     "services": [
      {
       "colour": "#4477AA",
@@ -488,6 +808,21 @@
      }
     ]
    },
+   "reachStops": [
+    "0500FMARC006",
+    "0500FMARC009",
+    "0500FMARC011",
+    "0500FMARC017",
+    "0500FMARC023",
+    "0500FMARC024",
+    "0500FMARC032",
+    "0500FMARC042",
+    "0500FMARC053",
+    "0500FMARC084",
+    "0500FMARC087",
+    "0500FMARC096",
+    "0500FMARC097"
+   ],
    "reasons": [
     "services"
    ],
@@ -499,7 +834,7 @@
     "Stagecoach East Midlands|56",
     "Stagecoach East|46"
    ],
-   "why": "redrawn, 6 routes before and 6 now"
+   "why": "same sheets"
   },
   "Ramsey": {
    "builtAt": "2026-12-08",
@@ -510,7 +845,7 @@
     -0.10797
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "be6df71fa4da45d974c06624e1b42659c5e473799095ce83bcacacddf7b01d9f",
@@ -538,8 +873,8 @@
     52.33541,
     0.33738
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-26",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "unchanged",
    "fingerprint": "5cc2851588dc21b56c69172882e9e7949b241badcff1e6cca54026e8d51ded85",
@@ -629,18 +964,18 @@
    "why": "same sheets"
   },
   "St Ives (Huntingdonshire)": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.33303,
     -0.07426
    ],
-   "changeComing": "2026-12-15",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-26",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "611ee3de0113dbeacb9a8b4b2f3b1372b707f57c57c338d0684e528fbf1ff8b5",
+   "fingerprint": "4ef0d247b159c8c93d0217265713fe69c055e6f0b95a242176944e06881b3ae3",
    "kind": "T6",
    "reasons": [
     "services"
@@ -660,18 +995,18 @@
    "why": "no sheets before or now (T6)"
   },
   "St Neots": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.23085,
     -0.25468
    ],
-   "changeComing": null,
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-26",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "eaffcd7a82b4b6b8fd4a3f9adec75bb1aeb5af0dc67a19508b9121e9ebdbdc8a",
+   "fingerprint": "b101994015e6d5115e8c828f7c46982f4e3bedf0a71bf77112727a6b176c88dc",
    "kind": "T6",
    "reasons": [
     "services"
@@ -695,8 +1030,8 @@
     52.55771,
     -0.12331
    ],
-   "changeComing": "2026-12-15",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-19",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "publish",
    "fingerprint": "c3adc846a5aec6b1122777f71f0856bce2e2a428f4237dbe6f03a585d42e4360",
@@ -762,32 +1097,152 @@
    "why": "redrawn, 3 routes before and 3 now"
   },
   "Wisbech": {
-   "builtAt": "2026-12-08",
+   "builtAt": "2026-12-12",
    "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.66479,
     0.16139
    ],
-   "changeComing": "2026-12-15",
-   "checkedAt": "2026-12-08",
+   "changeComing": "2026-12-19",
+   "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "publish",
-   "fingerprint": "1d6d3e59d83a026861bd84ded4181be9456af548136db691725a453febb60e08",
+   "drawnRoutes": [
+    "43A",
+    "46",
+    "50",
+    "52",
+    "56",
+    "60",
+    "66",
+    "A",
+    "B",
+    "C",
+    "T7",
+    "X46"
+   ],
+   "fingerprint": "9275c9d885c3e9c6eeaa7204d299c1b28c495c63699ab6efbf6ee19bb01612f4",
    "kind": "S5",
+   "ownStops": 98,
    "published": {
-    "drawnOn": "2026-12-08",
+    "drawnOn": "2026-12-12",
     "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-    "feed": "20261208_045041",
+    "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 120043,
-     "external.jpg": 303977,
-     "external.pdf": 152003,
-     "internal-1200.jpg": 186925,
-     "internal.jpg": 511843,
-     "internal.pdf": 558189,
+     "external-1200.jpg": 120095,
+     "external.jpg": 304076,
+     "external.pdf": 152007,
+     "internal-1200.jpg": 186905,
+     "internal.jpg": 511839,
+     "internal.pdf": 557931,
      "landmarks.json": 12095
     },
+    "places": [
+     {
+      "places": [
+       "Kings Lynn"
+      ],
+      "routes": [
+       "A",
+       "B",
+       "C",
+       "X46"
+      ]
+     },
+     {
+      "places": [
+       "Guyhirn",
+       "Thorney Toll",
+       "Thorney",
+       "Peterborough"
+      ],
+      "routes": [
+       "B"
+      ]
+     },
+     {
+      "places": [
+       "Wisbech St Mary",
+       "Bunkers Hill",
+       "Tholomas Drove",
+       "Guyhirn",
+       "March"
+      ],
+      "routes": [
+       "46"
+      ]
+     },
+     {
+      "places": [
+       "Leverington",
+       "Gorefield",
+       "Tydd St Mary",
+       "Foul Anchor",
+       "Long Sutton"
+      ],
+      "routes": [
+       "50"
+      ]
+     },
+     {
+      "places": [
+       "Emneth",
+       "Salters Lode",
+       "Stradsett",
+       "Swaffham",
+       "Easton College"
+      ],
+      "routes": [
+       "52"
+      ]
+     },
+     {
+      "places": [
+       "Emneth",
+       "Friday Bridge",
+       "Chainbridge",
+       "Town End",
+       "Benwick"
+      ],
+      "routes": [
+       "56"
+      ]
+     },
+     {
+      "places": [
+       "Emneth",
+       "Outwell",
+       "Upwell"
+      ],
+      "routes": [
+       "60",
+       "X46"
+      ]
+     },
+     {
+      "places": [
+       "Emneth",
+       "Three Holes",
+       "Chatteris"
+      ],
+      "routes": [
+       "T7"
+      ]
+     },
+     {
+      "places": [
+       "Leverington",
+       "Bellamys Bridge",
+       "Murrow",
+       "Gedney Hill",
+       "Sutton St James"
+      ],
+      "routes": [
+       "43A"
+      ]
+     }
+    ],
     "services": [
      {
       "colour": "#4477AA",
@@ -925,6 +1380,39 @@
      }
     ]
    },
+   "reachStops": [
+    "0500FWISH002",
+    "0500FWISH003",
+    "0500FWISH005",
+    "0500FWISH006",
+    "0500FWISH007",
+    "0500FWISH008",
+    "0500FWISH009",
+    "0500FWISH010",
+    "0500FWISH011",
+    "0500FWISH012",
+    "0500FWISH013",
+    "0500FWISH014",
+    "0500FWISH018",
+    "0500FWISH021",
+    "0500FWISH022",
+    "0500FWISH025",
+    "0500FWISH026",
+    "0500FWISH027",
+    "0500FWISH030",
+    "0500FWISH031",
+    "0500FWISH032",
+    "0500FWISH034",
+    "0500FWISH035",
+    "0500FWISH037",
+    "0500FWISH038",
+    "0500FWISH039",
+    "0500FWISH050",
+    "0500FWISH051",
+    "0500FWISH052",
+    "0500FWISH053",
+    "0500FWISH059"
+   ],
    "reasons": [
     "services"
    ],

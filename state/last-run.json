@@ -1,64 +1,57 @@
 {
- "at": "2026-12-08T15:19:00+00:00",
+ "at": "2026-12-12T03:28:12+00:00",
  "dryRun": false,
  "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
- "failed": {
-  "at": "2026-12-12T01:22:37+00:00",
-  "jobs": {
-   "prepare": "success",
-   "publish": "failure",
-   "tile": "success"
-  },
-  "run": "https://github.com/PeterC66/busmaps/actions/runs/48908598142"
- },
  "feedCheck": {
   "accepted": false,
   "baseline": {
-   "operators": 622,
-   "routes": 14654,
-   "trips": 2391769
+   "operators": 626,
+   "routes": 14759,
+   "trips": 2664444
   },
   "falls": {
-   "operators": -0.0064,
-   "routes": -0.0072,
-   "trips": -0.114
+   "operators": 0.0016,
+   "routes": -0.0016,
+   "trips": -0.0335
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
-  "operators": 626,
-  "routes": 14759,
-  "trips": 2664444
+  "operators": 625,
+  "routes": 14782,
+  "trips": 2753601
  },
- "feedVersion": "20261208_045041",
+ "feedVersion": "20261211_050640",
  "force": false,
  "gate": {
-  "none": 6,
-  "publish": 4,
+  "none": 4,
+  "publish": 3,
   "unchanged": 1
  },
  "issues": {
-  "close": 2
+  "close": 1
  },
+ "keepersHeld": [],
  "massHold": false,
+ "nearCopies": {},
  "osm": {
-  "extract": "england-261207",
-  "key": "osm-index-england-261207-fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-  "refresh": true,
-  "why": "rebuild requests #2 are newer than england-261203"
+  "extract": "england-261211",
+  "key": "osm-index-england-261211-fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+  "refresh": false,
+  "why": "england-261211 is 1 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/48082401736",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/48924023072",
  "scope": "12 towns",
  "selected": {
   "asked": 1,
-  "services": 11
+  "services": 7
  },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-08",
+ "today": "2026-12-12",
  "townsChecked": 12,
  "upload": {
   "bucket": "busmapsuk01",
@@ -67,7 +60,6 @@
   "uploaded": [
    "Chatteris",
    "Huntingdon",
-   "March",
    "Wisbech"
   ],
   "why": null
