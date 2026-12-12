@@ -4,19 +4,21 @@
   "Beaconsfield": {
    "builtAt": "2026-12-12",
    "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtFeed": "20261212_050025",
    "centre": [
     51.61066,
     -0.65046
    ],
    "changeComing": "2026-12-26",
    "checkedAt": "2026-12-12",
-   "datedEnd": null,
+   "datedEnd": [
+    "631 (Carousel Buses) ends 20261218"
+   ],
    "decision": "none",
-   "fingerprint": "6076ce8aa478bb30d803e12b9d7021454189f18b9994d25ade8c7f9af82da24d",
-   "kind": "RED",
+   "fingerprint": "eaa32a9f1e821897b869922391dd1b7ddb0eb7af349fba3ebe2971229e7d595b",
+   "kind": "census",
    "reasons": [
-    "engine"
+    "services"
    ],
    "routes": [
     "Carousel Buses|102",
@@ -26,7 +28,6 @@
     "Carousel Buses|31",
     "Carousel Buses|604",
     "Carousel Buses|623",
-    "Carousel Buses|631",
     "Imperial Coaches Ltd|BHS1",
     "Imperial Coaches Ltd|BHS2",
     "Imperial Coaches Ltd|BS1",
@@ -34,7 +35,7 @@
     "Thomas Murphy|RGS02B",
     "Thomas Murphy|RGS02C"
    ],
-   "why": "no sheets before or now (RED)"
+   "why": "no sheets before or now (census)"
   },
   "Chatteris": {
    "builtAt": "2026-12-12",
@@ -242,7 +243,7 @@
   "High Wycombe": {
    "builtAt": "2026-12-12",
    "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtFeed": "20261212_050025",
    "centre": [
     51.63108,
     -0.75622
@@ -251,10 +252,10 @@
    "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "09550e8097146a05449bda4371fd65c779447203b07b9ab6883173fd67a772c1",
+   "fingerprint": "7f25eaa3ef6d98dfa52adcfaededddb4bc8dfc902d13efa82a8eeadd11cdca70",
    "kind": "RED",
    "reasons": [
-    "engine"
+    "services"
    ],
    "routes": [
     "Carousel Buses|1",
@@ -281,7 +282,6 @@
     "Carousel Buses|38",
     "Carousel Buses|41",
     "Carousel Buses|604",
-    "Carousel Buses|631",
     "Carousel Buses|643",
     "Carousel Buses|644",
     "Carousel Buses|654",
@@ -640,7 +640,7 @@
   "March": {
    "builtAt": "2026-12-12",
    "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.54757,
     0.09578
@@ -648,7 +648,7 @@
    "changeComing": "2026-12-19",
    "checkedAt": "2026-12-12",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "unchanged",
    "drawnRoutes": [
     "302",
     "32",
@@ -657,7 +657,7 @@
     "X32",
     "ZIP2"
    ],
-   "fingerprint": "0c34327bf096184fcdd72e760b60a36a814972399da0880051d5ade875c1bbe2",
+   "fingerprint": "32711a7b8f3444553602e091d9b0418e44282c0a8ecf14768082db62079cdb9c",
    "kind": "S5",
    "ownStops": 82,
    "published": {
@@ -824,7 +824,7 @@
     "0500FMARC097"
    ],
    "reasons": [
-    "engine"
+    "services"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -834,7 +834,7 @@
     "Stagecoach East Midlands|56",
     "Stagecoach East|46"
    ],
-   "why": "redrawn, 6 routes before and 6 now"
+   "why": "same sheets"
   },
   "Ramsey": {
    "builtAt": "2026-12-12",
@@ -1224,7 +1224,7 @@
   "Wisbech": {
    "builtAt": "2026-12-12",
    "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.66479,
     0.16139
@@ -1247,21 +1247,21 @@
     "T7",
     "X46"
    ],
-   "fingerprint": "9275c9d885c3e9c6eeaa7204d299c1b28c495c63699ab6efbf6ee19bb01612f4",
+   "fingerprint": "d3a383c82fe8b7b68731c4a57abd65fc594def44ce111479bf3b1dea701392e4",
    "kind": "S5",
    "ownStops": 98,
    "published": {
     "drawnOn": "2026-12-12",
     "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-    "feed": "20261211_050640",
+    "feed": "20261212_050025",
     "files": {
      "external-1200.jpg": 122564,
      "external.jpg": 310949,
      "external.pdf": 156740,
-     "internal-1200.jpg": 188574,
-     "internal.jpg": 516020,
-     "internal.pdf": 566482,
-     "landmarks.json": 12119
+     "internal-1200.jpg": 187494,
+     "internal.jpg": 513459,
+     "internal.pdf": 565787,
+     "landmarks.json": 12113
     },
     "places": [
      {
@@ -1539,7 +1539,7 @@
     "0500FWISH059"
    ],
    "reasons": [
-    "engine"
+    "services"
    ],
    "routes": [
     "First Norfolk & Suffolk|A",

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T04:54:21+00:00",
+ "at": "2026-12-12T17:13:17+00:00",
  "dryRun": false,
  "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
  "feedCheck": {
@@ -11,22 +11,23 @@
   },
   "falls": {
    "operators": 0.0,
-   "routes": 0.0,
-   "trips": 0.0
+   "routes": -0.001,
+   "trips": -0.0139
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
   "operators": 625,
-  "routes": 14782,
-  "trips": 2753601
+  "routes": 14797,
+  "trips": 2791910
  },
- "feedVersion": "20261211_050640",
+ "feedVersion": "20261212_050025",
  "force": false,
  "gate": {
-  "none": 6,
-  "publish": 6
+  "none": 2,
+  "publish": 1,
+  "unchanged": 1
  },
  "issues": {},
  "keepersHeld": [],
@@ -35,14 +36,14 @@
  "osm": {
   "extract": "england-261211",
   "key": "osm-index-england-261211-f343fcb6811db8e7e9be15ada1552496de103bd7",
-  "refresh": true,
-  "why": "no cached index for this engine"
+  "refresh": false,
+  "why": "england-261211 is 1 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/48930723031",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/49001166731",
  "scope": "12 towns",
  "selected": {
-  "engine": 12
+  "services": 4
  },
  "suppressed": [],
  "tilesNotReported": [],
@@ -54,11 +55,6 @@
   "notLive": [],
   "status": "done",
   "uploaded": [
-   "Chatteris",
-   "Huntingdon",
-   "March",
-   "Soham",
-   "Whittlesey",
    "Wisbech"
   ],
   "why": null

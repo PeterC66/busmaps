@@ -10,7 +10,7 @@
    "104",
    "105"
   ],
-  "exit": 0,
+  "exit": 1,
   "kept": [
    "31",
    "102",
@@ -20,7 +20,6 @@
    "222",
    "380",
    "604",
-   "631",
    "662",
    "808",
    "BHS1",
@@ -29,12 +28,17 @@
    "RGS02A",
    "RGS02C"
   ],
-  "kind": "RED",
-  "lost": [],
+  "kind": "census",
+  "lost": [
+   "631 (Carousel Buses)"
+  ],
   "missing": [],
-  "refused": [],
+  "refused": [
+   "S1's services leave out a live route that calls within 1 km of the centre:",
+   "LOST 631 (Carousel Buses): calls at Waitrose (040000001223), 0.26 km from the centre; ends 20261218, inside 28 days and not at a date most of its operator's routes end on, so the feed cannot say whether it is being withdrawn; a person must, in notOnLeaflet[]; dropped by S1: its registration runs out on 20261218 -- inside the 28-day horizon from today (20261212), and not at a date most of its operator's routes end on. Use --expiring-days -1 to draft it anyway."
+  ],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 6,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -269,7 +273,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 6,
+  "secs": 7,
   "sheets": {
    "external.svg": "b2c2703c0d8a3702f98031549b067067d804dde15e761354e4fc3cd3a2605a43",
    "internal.svg": "147a6e10e0263328fdaebc22aa9bb668a124e88b3ede45c3139885bfcbb9d2e0"
@@ -525,10 +529,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 13,
   "sheets": {
    "external.svg": "09f55d884439cf04fb1864338a0468120264548e71f28588810fb297f4f62e62",
-   "internal.svg": "9ac3fede2af03d7d71581bf5c76fbef3d350b374e3ced120bd643f1d35eb8073"
+   "internal.svg": "0dd50de83c58be20925514088b49cb4dcde6a7c60842cff2bc8b21b980ccec8a"
   },
   "t6": [
    "PASS"
