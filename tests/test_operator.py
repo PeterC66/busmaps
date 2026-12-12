@@ -163,6 +163,7 @@ class FakeAws:
 
     def __init__(self, fail_key=None):
         self.bucket, self.fail_key = {}, fail_key
+        self.dispositions = {}
 
     def __call__(self, cmd, endpoint):
         ok = lambda out="": mock.Mock(returncode=0, stdout=out, stderr="")  # noqa: E731
@@ -171,10 +172,16 @@ class FakeAws:
             if key == self.fail_key:
                 return mock.Mock(returncode=1, stdout="", stderr="refused")
             self.bucket[key] = (os.path.getsize(cmd[3]), cmd[cmd.index("--content-type") + 1])
+            if "--content-disposition" in cmd:
+                self.dispositions[key] = cmd[cmd.index("--content-disposition") + 1]
             return ok()
         if cmd[1:3] == ["s3api", "head-object"]:
-            size, ctype = self.bucket[cmd[cmd.index("--key") + 1]]
-            return ok(json.dumps({"ContentLength": size, "ContentType": ctype}))
+            key = cmd[cmd.index("--key") + 1]
+            size, ctype = self.bucket[key]
+            head = {"ContentLength": size, "ContentType": ctype}
+            if key in self.dispositions:
+                head["ContentDisposition"] = self.dispositions[key]
+            return ok(json.dumps(head))
         if cmd[1:3] == ["s3", "mv"]:
             src = cmd[3].split("/", 3)[3]
             dst = cmd[4].split("/", 3)[3]
@@ -218,6 +225,13 @@ class Upload(unittest.TestCase):
         self.assertEqual(doc["_upload"]["status"], "done")
         self.assertEqual(sorted(k for k in doc if not k.startswith("_")), list(self.TOWNS))
         self.assertEqual(len(fake.bucket), 12)
+
+    def test_a_pdf_downloads_under_its_own_name(self):
+        fake = FakeAws()
+        self.assertEqual(self.run_upload(fake), 0)
+        self.assertEqual(len(fake.dispositions), 6)   # the PDFs only, not the pictures
+        for key, disp in fake.dispositions.items():
+            self.assertEqual(disp, f'attachment; filename="busmaps-{key.replace("/", "-")}"')
 
     def test_towns_go_up_side_by_side(self):
         import threading

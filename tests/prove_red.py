@@ -62,6 +62,8 @@ BREAKS = [
   ("pipeline/publish.py", "and name not in uploaded and name not in into):", "and False):",
    "test_publish.Publish.test_publish_not_uploaded_is_not_live"),
   # The operator's guards (site readiness review E-01, O-01, O-03, O-04, O-05; tests/test_operator.py)
+  ('pipeline/upload_sheets.py', 'extra = ["--content-disposition", disp] if disp else []', 'extra = []',
+   'test_operator.Upload.test_a_pdf_downloads_under_its_own_name'),
   ('pipeline/upload_sheets.py', 'max_workers=a.workers', 'max_workers=1',
    'test_operator.Upload.test_towns_go_up_side_by_side'),
   ('pipeline/upload_sheets.py', 'if deadline is not None and time.monotonic() >= deadline:', 'if False:',

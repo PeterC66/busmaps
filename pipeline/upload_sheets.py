@@ -16,7 +16,9 @@ every object answered a HEAD with the size that was sent, and publish.py moves o
                                       optional, so a town printed before C18 still uploads)
   <slug>/landmarks.json              application/json, the places considered (when the build made it)
 
-each with Cache-Control "public, max-age=86400"; the page adds ?v=<drawnOn> to its links, so a
+each PDF also with Content-Disposition "attachment; filename=busmaps-<slug>-<file>", because a browser
+ignores a link's download attribute when the file is on another address, as the sheets are; each
+object with Cache-Control "public, max-age=86400"; the page adds ?v=<drawnOn> to its links, so a
 redraw is never hidden behind a cached copy. <slug> is the address the sheet's own footer prints,
 from the engine's public_page(), imported and never copied, as site/build_site.py does.
 
@@ -125,9 +127,12 @@ def aws(cmd, endpoint):
 def put_and_read_back(awscli, endpoint, bucket, path, key, ctype):
     """'' when the object is live at the size sent with the content type asked for, else why not."""
     size, why = os.path.getsize(path), ""
+    # The page's download="..." is ignored across addresses, so the PDF carries its own name.
+    disp = f'attachment; filename="busmaps-{key.replace("/", "-")}"' if key.endswith(".pdf") else ""
+    extra = ["--content-disposition", disp] if disp else []
     for _ in range(TRIES):
         p = aws([awscli, "s3", "cp", path, f"s3://{bucket}/{key}", "--content-type", ctype,
-                 "--cache-control", CACHE, "--only-show-errors"], endpoint)
+                 "--cache-control", CACHE, *extra, "--only-show-errors"], endpoint)
         if p.returncode:
             why = f"upload failed: {(p.stderr or p.stdout).strip()[-300:]}"
             continue
@@ -145,6 +150,9 @@ def put_and_read_back(awscli, endpoint, bucket, path, key, ctype):
             continue
         if (head.get("ContentType") or "").split(";")[0] != ctype:
             why = f"read back as {head.get('ContentType')!r}, sent {ctype}"
+            continue
+        if disp and head.get("ContentDisposition") != disp:
+            why = f"read back disposition {head.get('ContentDisposition')!r}, sent {disp!r}"
             continue
         return ""
     return why
