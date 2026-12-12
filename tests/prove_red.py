@@ -193,6 +193,17 @@ BREAKS = [
    'node:a mistake report opens a labelled issue with the words fenced'),
   ('worker/report.mjs', '  if (!pkcs1) return der;\n', '  return der;\n',
    "node:the App's token is a valid RS256 JWT from a PKCS#1, as GitHub downloads it key"),
+  # The build's clock: the Worker's cron dispatches build.yml on Tuesdays and Fridays (worker/README.md).
+  ('worker/report.mjs', '  if (!BUILD_DAYS.includes(new Date(scheduledTime).getUTCDay())) return "not a build day";\n', '',
+   'node:on the other five days the cron asks GitHub nothing'),
+  ('worker/report.mjs', 'inputs: { scope: "scheduled" }', 'inputs: {}',
+   'node:on a Tuesday and a Friday the cron dispatches build.yml on main with scope scheduled'),
+  ('worker/report.mjs', '  if (r.status !== 204) throw', '  if (false) throw',
+   'node:a refused dispatch or a missing token fails the cron event loudly'),
+  ('worker/report.mjs', 'ctx.waitUntil(dispatchBuild(', 'void (dispatchBuild(',
+   "node:the default export's scheduled handler dispatches through waitUntil"),
+  ('.github/workflows/build.yml', "SCOPE: ${{ inputs.scope != 'scheduled' && inputs.scope ||", "SCOPE: ${{ inputs.scope ||",
+   'test_operator.Workflow.test_the_workers_dispatch_builds_what_a_schedule_builds'),
   # The places each bus reaches (plan C19; tests/test_tile_record.py, test_publish.py, test_build_site.py)
   ('pipeline/tile_record.py', 'if f"stop:{s}@{key}#{i}" not in unplaced]', ']',
    'test_tile_record.PlacesOf.test_spokes_in_order_with_their_badges_and_only_the_printed_names'),

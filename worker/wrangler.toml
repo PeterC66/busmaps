@@ -1,5 +1,6 @@
 # The report Worker (report.mjs; how to set it up: README.md in this folder).
-# The two secrets, GITHUB_APP_KEY and TURNSTILE_SECRET, are never here: `wrangler secret put` stores them.
+# The three secrets, GITHUB_APP_KEY, TURNSTILE_SECRET and GITHUB_DISPATCH_TOKEN, are never here:
+# `wrangler secret put` stores them.
 name = "busmaps-report"
 main = "report.mjs"
 compatibility_date = "2026-12-01"
@@ -15,3 +16,8 @@ GITHUB_APP_ID = ""
 TURNSTILE_SITEKEY = ""
 MAX_OPEN_REBUILDS = "50"
 MAX_MISTAKES_PER_DAY = "20"
+
+# The build's clock (report.mjs, "the build's clock"): every day at 05:45 UTC; the Worker itself
+# dispatches build.yml on Tuesdays and Fridays only.
+[triggers]
+crons = ["45 5 * * *"]

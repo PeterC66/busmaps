@@ -598,6 +598,14 @@ class Workflow(unittest.TestCase):
         self.assertIn("record_failure.py", rec)
         self.assertIn("contents: write", rec)
 
+    def test_the_workers_dispatch_builds_what_a_schedule_builds(self):
+        """The report Worker's cron dispatches with scope "scheduled" (worker/report.mjs, "the build's
+        clock"); that must reach SCHEDULE_SCOPE exactly as a scheduled run with no inputs does, and a
+        town named by hand must still win."""
+        self.assertIn("SCOPE: ${{ inputs.scope != 'scheduled' && inputs.scope || vars.SCHEDULE_SCOPE || 'built' }}", self.text)
+        self.assertIn('"scheduled"', re.search(r"\n      scope:\n(.*\n){1,3}", self.text).group(0))
+        self.assertIn('cron: "41 7 * * 2,5"', self.text)   # the backstop stays
+
     def test_the_pause_and_the_site_only_dispatch(self):
         self.assertIn("PAUSED: ${{ vars.PUBLISH_PAUSED }}", self.text)
         self.assertIn("if: ${{ !inputs.site_only }}", self.jobs["prepare"])

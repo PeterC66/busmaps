@@ -28,8 +28,17 @@
 //   MAX_MISTAKES_PER_DAY   optional, default 20
 // With any of the first six missing, every page says the form is not set up yet and gives the email.
 // How to set it up from nothing: worker/README.md.
-
-// The build's own schedule, as in .github/workflows/build.yml; tests/test_operator.py checks the two agree.
+//
+// The build's clock. GitHub's own schedule for build.yml fires hours late or not at all (4 December:
+// 8h37m late; 8 December: never; 11 December: 17h late), so a Cloudflare cron trigger calls this
+// Worker every day at 05:45 UTC and, on a Tuesday or a Friday only, asks GitHub to run build.yml on
+// main with scope "scheduled", which builds what a scheduled run builds. The day is decided here,
+// not in the cron, because Cloudflare numbers weekdays from Sunday = 1 and GitHub from Sunday = 0,
+// and a "2,5" typed into the wrong box would run on the wrong days without a word. GitHub's cron
+// stays in build.yml as the later backstop. One more setting, a secret, and only for this:
+//   GITHUB_DISPATCH_TOKEN  secret: a fine-grained token with Actions read and write on this one
+//                          repository and nothing else (the App above can only open issues)
+// Unset, the daily call fails, and the failure shows in the Worker's cron events; the form is unaffected.
 
 export const SHEETS = [
   "The town map (Buses within ...)",
@@ -48,7 +57,29 @@ export default {
   async fetch(request, env) {
     return handle(request, env, { fetch: (...a) => fetch(...a), now: () => Date.now() });
   },
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(dispatchBuild(env, { fetch: (...a) => fetch(...a) }, controller.scheduledTime));
+  },
 };
+
+// ---- the build's clock ---------------------------------------------------------------------------
+
+export const BUILD_DAYS = [2, 5];   // Tuesday and Friday, as Date.getUTCDay() numbers them
+export const BUILD_WORKFLOW = "build.yml";
+
+// Returns "dispatched" or "not a build day"; throws when GitHub refuses, so the cron event shows failed.
+export async function dispatchBuild(env, deps, scheduledTime) {
+  if (!BUILD_DAYS.includes(new Date(scheduledTime).getUTCDay())) return "not a build day";
+  if (!env.GITHUB_DISPATCH_TOKEN || !env.GITHUB_REPO) throw new Error("GITHUB_DISPATCH_TOKEN or GITHUB_REPO is not set");
+  const r = await deps.fetch(`${GH}/repos/${env.GITHUB_REPO}/actions/workflows/${BUILD_WORKFLOW}/dispatches`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`, accept: "application/vnd.github+json",
+               "x-github-api-version": "2022-11-28", "user-agent": UA, "content-type": "application/json" },
+    body: JSON.stringify({ ref: "main", inputs: { scope: "scheduled" } }),
+  });
+  if (r.status !== 204) throw new Error(`GitHub refused the build dispatch: ${r.status}`);
+  return "dispatched";
+}
 
 // ---- the request ---------------------------------------------------------------------------------
 

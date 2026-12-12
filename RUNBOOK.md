@@ -104,7 +104,9 @@ Open the run and read its summary. By what failed:
 
 ## The schedule stopped
 
-GitHub disables a public repository's schedules after sixty days without activity, and may drop a scheduled run when it is busy. Every run on `main` commits to `state/`, success or failure, so the first should not happen; if *Actions* shows the workflow disabled, re-enable it there. If a Tuesday or Friday run is missing, start one by hand: `gh workflow run build.yml --repo PeterC66/busmaps`.
+GitHub disables a public repository's schedules after sixty days without activity, and may drop a scheduled run when it is busy. Every run on `main` commits to `state/`, success or failure, so the first should not happen; if *Actions* shows the workflow disabled, re-enable it there. If a Tuesday or Friday run is missing, start one by hand: `gh workflow run build.yml --repo PeterC66/busmaps -f scope=scheduled`.
+
+The run is normally started at 05:45 UTC by the report Worker's Cloudflare cron, and GitHub's own schedule at 07:41 is the backstop ([pipeline/README.md](pipeline/README.md#the-schedule-enabled-2-december-2026)). If the 05:45 run is missing, look in the Cloudflare dashboard, *Workers & Pages*, `busmaps-report`, *Settings*, *Trigger events*, at the cron's past events: a failed event means GitHub refused the call, most often because the token `GITHUB_DISPATCH_TOKEN` has expired or been revoked. Make a new one as [worker/README.md](worker/README.md#the-builds-clock) says, step 1, and replace the secret, step 2.
 
 ## Roll back the pages
 

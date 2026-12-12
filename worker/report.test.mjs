@@ -8,7 +8,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, createVerify } from "node:crypto";
-import worker, { handle, fence, clean, appJwt, _forgetTowns, SHEETS } from "./report.mjs";
+import worker, { handle, fence, clean, appJwt, _forgetTowns, SHEETS, dispatchBuild } from "./report.mjs";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const PKCS1 = privateKey.export({ type: "pkcs1", format: "pem" });
@@ -217,4 +217,53 @@ test("fence and clean", () => {
 test("the default export answers through fetch", async () => {
   const r = await worker.fetch(get("/"), ENV);
   assert.equal(r.status, 404);
+});
+
+// ---- the build's clock: the cron trigger dispatches build.yml on Tuesdays and Fridays only ----------
+
+function dispatchFake(status = 204) {
+  const sent = [];
+  const fetch = async (url, init = {}) => { sent.push({ url, init }); return new Response(null, { status }); };
+  return { deps: { fetch }, sent };
+}
+const DENV = { GITHUB_REPO: "PeterC66/busmaps", GITHUB_DISPATCH_TOKEN: "github_pat_test" };
+const at = (d) => Date.UTC(2026, 11, d, 5, 45);   // December 2026, 05:45 UTC: the 8th is a Tuesday
+
+test("on a Tuesday and a Friday the cron dispatches build.yml on main with scope scheduled", async () => {
+  for (const day of [8, 11]) {
+    const f = dispatchFake();
+    assert.equal(await dispatchBuild(DENV, f.deps, at(day)), "dispatched");
+    assert.equal(f.sent.length, 1);
+    assert.equal(f.sent[0].url, "https://api.github.com/repos/PeterC66/busmaps/actions/workflows/build.yml/dispatches");
+    assert.equal(f.sent[0].init.method, "POST");
+    assert.equal(f.sent[0].init.headers.authorization, "Bearer github_pat_test");
+    assert.deepEqual(JSON.parse(f.sent[0].init.body), { ref: "main", inputs: { scope: "scheduled" } });
+  }
+});
+
+test("on the other five days the cron asks GitHub nothing", async () => {
+  for (const day of [6, 7, 9, 10, 12]) {
+    const f = dispatchFake();
+    assert.equal(await dispatchBuild(DENV, f.deps, at(day)), "not a build day");
+    assert.equal(f.sent.length, 0);
+  }
+});
+
+test("a refused dispatch or a missing token fails the cron event loudly", async () => {
+  await assert.rejects(dispatchBuild(DENV, dispatchFake(403).deps, at(8)), /refused the build dispatch: 403/);
+  const f = dispatchFake();
+  await assert.rejects(dispatchBuild({ GITHUB_REPO: "PeterC66/busmaps" }, f.deps, at(8)), /GITHUB_DISPATCH_TOKEN/);
+  assert.equal(f.sent.length, 0);
+});
+
+test("the default export's scheduled handler dispatches through waitUntil", async () => {
+  const waits = [];
+  const real = globalThis.fetch;
+  const sent = [];
+  globalThis.fetch = async (url, init) => { sent.push(url); return new Response(null, { status: 204 }); };
+  try {
+    await worker.scheduled({ scheduledTime: at(11), cron: "45 5 * * *" }, DENV, { waitUntil: (p) => waits.push(p) });
+    assert.equal(await waits[0], "dispatched");
+    assert.equal(sent.length, 1);
+  } finally { globalThis.fetch = real; }
 });

@@ -32,7 +32,7 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: 'Towns: "all", "built" (the twelve built by hand, C13), or names as spelt in the town list, separated by ";"'
+        description: 'Towns: "all", "built" (the twelve built by hand, C13), "scheduled" (what a scheduled run builds: the report Worker sends this), or names as spelt in the town list, separated by ";"'
         default: built
         type: string
       force:
@@ -55,9 +55,12 @@ on:
         description: Build nothing; rebuild and deploy the pages from state/ on main as it stands (a suppression, a rollback)
         default: false
         type: boolean
-  # Tuesday and Friday at 07:41 UTC, moved from 06:17 on 8 December 2026 because the 06:00 hour is
-  # when GitHub's scheduler is busiest (the 4 December run started 8h37m late); why these times, and
-  # the sixty-day clock a schedule starts, are in pipeline/README.md.
+  # The BACKSTOP. The run is started at 05:45 UTC on Tuesdays and Fridays by the report Worker's
+  # Cloudflare cron (worker/report.mjs, "the build's clock"), with scope "scheduled", because this
+  # schedule fired 8h37m late on 4 December, not at all on 8 December and 17h late on 11 December.
+  # It stays at 07:41 UTC in case the Worker's call does not arrive; when both run, the second waits
+  # in the concurrency group and skips the unchanged towns. Why these times, and the sixty-day clock
+  # a schedule starts, are in pipeline/README.md.
   schedule:
     - cron: "41 7 * * 2,5"
 
@@ -78,7 +81,8 @@ env:
   BODS_URL: https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/
   # A scheduled run has no inputs: it builds the repository variable SCHEDULE_SCOPE, or the twelve
   # "built" towns while that is unset, so a schedule cannot start the whole catalogue before stage D.
-  SCOPE: ${{ inputs.scope || vars.SCHEDULE_SCOPE || 'built' }}
+  # A dispatch with scope "scheduled", which is what the report Worker's cron sends, builds the same.
+  SCOPE: ${{ inputs.scope != 'scheduled' && inputs.scope || vars.SCHEDULE_SCOPE || 'built' }}
   FORCE: ${{ inputs.force && 'true' || 'false' }}
   DRY_RUN: ${{ (inputs.dry_run || github.ref != 'refs/heads/main') && 'true' || 'false' }}
   # Who may release a held town (review O-01): Peter alone, decided by him on 4 December 2026.

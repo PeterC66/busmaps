@@ -6,7 +6,7 @@ A reader must not need a GitHub account to tell us a map is wrong or to ask for 
 |---|---|
 | [`report.mjs`](report.mjs) | The Worker: one file, no imports, no packages |
 | [`report.test.mjs`](report.test.mjs) | Its tests, against a fake GitHub, Turnstile and `towns.json`; Node's own test runner |
-| [`wrangler.toml`](wrangler.toml) | Its plain settings, for anyone who deploys with Cloudflare's `wrangler` tool rather than the dashboard |
+| [`wrangler.toml`](wrangler.toml) | Its plain settings and its cron trigger, for anyone who deploys with Cloudflare's `wrangler` tool rather than the dashboard |
 
 ## What a reader sees
 
@@ -48,9 +48,24 @@ gh variable set REPORT_URL --repo PeterC66/busmaps --body "<worker address>"
 
 When `busmaps.uk` is on Cloudflare the Worker can be given `report.busmaps.uk` as a custom domain instead; change `REPORT_URL` and the Turnstile hostname to match.
 
+## The build's clock
+
+GitHub's scheduler started build.yml 8h37m late on 4 December 2026, not at all on 8 December and 17 hours late on 11 December, so this Worker also starts the build. A Cloudflare cron trigger calls it every day at 05:45 UTC, and on Tuesdays and Fridays only it asks GitHub to run `build.yml` on `main` with `scope` set to `scheduled`, which builds what a scheduled run builds. Which days is decided in [`report.mjs`](report.mjs), not in the cron, because Cloudflare numbers weekdays from Sunday = 1 and GitHub from Sunday = 0, and a `2,5` typed into Cloudflare would quietly run on Mondays and Thursdays. GitHub's own schedule stays in the workflow at 07:41 as the backstop. Nothing about any reader is involved, and nothing is logged.
+
+It needs one more secret, a token that can start a workflow and do nothing else: the GitHub App above can only open issues, and widening it would put workflow control behind the public form's key.
+
+Steps 1 to 3 are Peter's, because the first makes a token and the next two handle it; step 4 is a session's.
+
+1. **The token.** At github.com, your picture, *Settings*, *Developer settings*, *Personal access tokens*, *Fine-grained tokens*, *Generate new token*. Name it *busmaps build clock*; *Resource owner* PeterC66; *Expiration* as long as GitHub offers (no expiry if it offers that, otherwise a year, with the date in your diary, although the worklist row below will notice if it lapses); *Repository access* *Only select repositories*, and pick `busmaps`; under *Permissions*, *Repository permissions*, set *Actions* to *Read and write* and leave everything else as it is (*Metadata* read-only is added by itself). *Generate token* and copy it; GitHub shows it once.
+2. **The secret and the code.** In the Cloudflare dashboard, *Workers & Pages*, `busmaps-report`: first *Edit code*, replace everything with the contents of [`report.mjs`](report.mjs) as it is on `main`, and *Deploy*. Then *Settings*, *Variables and secrets*, *Add*, type *Secret*, name `GITHUB_DISPATCH_TOKEN`, value the token from step 1, and *Deploy*. Close the page that showed the token; it is not needed again.
+3. **The cron.** Still on `busmaps-report`, *Settings*, *Trigger events*, *Add*, *Cron Triggers*, and enter `45 5 * * *` exactly, which is every day at 05:45 UTC. *Add*. The Worker ignores the five days that are not Tuesday or Friday.
+4. **Read it back** (a session), on the first Tuesday or Friday after: `gh run list --repo PeterC66/busmaps --workflow build.yml --limit 3` shows a `workflow_dispatch` run created a minute or two after 05:45 UTC, and its prepare job's log shows the scope `SCHEDULE_SCOPE` gives (`built` until stage D). In the dashboard, the cron's past events show that call as a success.
+
+**When it stops.** A refused call (an expired or revoked token, the workflow disabled) makes the cron event fail, which the dashboard shows under *Trigger events*; the backstop still runs the build, late. The bus-work worklist in claude-skills raises a row when the newest scheduled or dispatched run on `main` is more than four days old, which catches both clocks failing. To stop the Worker starting builds, delete the cron trigger; the form is unaffected.
+
 ## Turning it off
 
-Delete the repository variable `REPORT_URL` and dispatch a site-only build, and the buttons go back to GitHub's issue forms. To stop the forms at once without a build, remove the Worker's `TURNSTILE_SECRET`: every page then says the form is not working and gives the email address. [`RUNBOOK.md`](../RUNBOOK.md) has both under *Spam through the report form*.
+This section is about the forms; the build's clock has its own off switch, above. Delete the repository variable `REPORT_URL` and dispatch a site-only build, and the buttons go back to GitHub's issue forms. To stop the forms at once without a build, remove the Worker's `TURNSTILE_SECRET`: every page then says the form is not working and gives the email address. [`RUNBOOK.md`](../RUNBOOK.md) has both under *Spam through the report form*.
 
 ## Tests
 
