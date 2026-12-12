@@ -6,8 +6,8 @@
 #            when the cached one is old or a rebuild request is newer), the twenty tiles, and the
 #            plan (scope, rebuild requests). The large inputs go to the cache for the tile jobs.
 #   tile     one job per tile, all at once: cut the tile's slice of the feed, fingerprint every
-#            town, rebuild the towns a trigger names with engine fedcc0b (engine-1.1: the hand maps'
-#            house style, claude-skills #439), classify, gate against the published outcomes,
+#            town, rebuild the towns a trigger names with engine f343fcb (engine-1.2.1: engine-1.2's
+#            house style, claude-skills #447), classify, gate against the published outcomes,
 #            print each published town's sheets to PDF and check them against its JPG (C12), and
 #            hand on a record and the PDFs and previews of every town the gate publishes.
 #   publish  upload the new sheets to the R2 bucket and read them back (C12), fold the records into
@@ -72,7 +72,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ENGINE_SHA: fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1   # engine-1.1 (claude-skills #439): the hand maps' house style - chequer railway, colour register, edge captions, feed-lacks note, frequency tiers, via subtitles
+  ENGINE_SHA: f343fcb6811db8e7e9be15ada1552496de103bd7   # engine-1.2.1 (claude-skills #447): engine-1.2's house style, plus a note with no room going under the Key (#444) and a feature name giving way to an exit caption (#447). Was engine-1.1 (fedcc0b, #439) until 12 December 2026
   TOWNS_CSV: towns/town-count_2026-11-27.csv
   K: "20"
   OSM_MAX_AGE_DAYS: "28"
