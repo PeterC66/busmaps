@@ -122,7 +122,9 @@ import sys
 import math
 from collections import Counter
 
-import near_copies
+# build.yml runs this as `python -I`, which leaves this folder off sys.path (run 48908598142).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import near_copies  # noqa: E402
 
 SOURCES = ("bus routes and times are corrected by the operator in the Bus Open Data Service, and places "
            "by anyone in OpenStreetMap (https://www.openstreetmap.org)")
