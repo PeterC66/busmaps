@@ -2,9 +2,9 @@
  "_about": "Per town: what its map was last built from, and the fingerprint that decides the next rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
  "towns": {
   "Beaconsfield": {
-   "builtAt": "2026-12-08",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtAt": "2026-12-12",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtFeed": "20261211_050640",
    "centre": [
     51.61066,
     -0.65046
@@ -16,7 +16,7 @@
    "fingerprint": "6076ce8aa478bb30d803e12b9d7021454189f18b9994d25ade8c7f9af82da24d",
    "kind": "RED",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Carousel Buses|102",
@@ -38,7 +38,7 @@
   },
   "Chatteris": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     52.45488,
@@ -59,16 +59,16 @@
    "ownStops": 28,
    "published": {
     "drawnOn": "2026-12-12",
-    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
     "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 94457,
-     "external.jpg": 240661,
-     "external.pdf": 125771,
-     "internal-1200.jpg": 120205,
-     "internal.jpg": 325568,
-     "internal.pdf": 397834,
-     "landmarks.json": 3286
+     "external-1200.jpg": 97439,
+     "external.jpg": 249368,
+     "external.pdf": 129775,
+     "internal-1200.jpg": 123544,
+     "internal.jpg": 332156,
+     "internal.pdf": 402407,
+     "landmarks.json": 3289
     },
     "places": [
      {
@@ -169,8 +169,8 @@
       "colour": "#CC3311",
       "days": "Mon-Fri",
       "notes": [
-       "via Mepal & Sutton",
-       "morning and evening only"
+       "morning and evening only",
+       "ZIP3 runs the same way"
       ],
       "operator": "Dews Coaches",
       "route": "ZIP2",
@@ -202,7 +202,7 @@
     "0500FCHAT034"
    ],
    "reasons": [
-    "asked"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -215,7 +215,7 @@
   },
   "Great Shelford and Stapleford": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     52.15028,
@@ -228,7 +228,7 @@
    "fingerprint": "dfbcafc6ed6ca109de82b6439ef499606f380949a7736b96723ea177f28a6bf4",
    "kind": "T6",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "A2B Bus and Coach|132",
@@ -241,7 +241,7 @@
   },
   "High Wycombe": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     51.63108,
@@ -254,7 +254,7 @@
    "fingerprint": "09550e8097146a05449bda4371fd65c779447203b07b9ab6883173fd67a772c1",
    "kind": "RED",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Carousel Buses|1",
@@ -308,7 +308,7 @@
   },
   "Huntingdon": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     52.33904,
@@ -337,16 +337,16 @@
    "ownStops": 46,
    "published": {
     "drawnOn": "2026-12-12",
-    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
     "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 115683,
-     "external.jpg": 291159,
-     "external.pdf": 151542,
-     "internal-1200.jpg": 198799,
-     "internal.jpg": 549435,
-     "internal.pdf": 576413,
-     "landmarks.json": 12147
+     "external-1200.jpg": 119292,
+     "external.jpg": 301881,
+     "external.pdf": 155286,
+     "internal-1200.jpg": 200099,
+     "internal.jpg": 548742,
+     "internal.pdf": 589879,
+     "landmarks.json": 12331
     },
     "places": [
      {
@@ -620,7 +620,7 @@
     "0500HTHES004"
    ],
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|303",
@@ -639,7 +639,7 @@
   },
   "March": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     52.54757,
@@ -648,7 +648,7 @@
    "changeComing": "2026-12-19",
    "checkedAt": "2026-12-12",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "302",
     "32",
@@ -661,17 +661,17 @@
    "kind": "S5",
    "ownStops": 82,
    "published": {
-    "drawnOn": "2026-12-08",
-    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-    "feed": "20261208_045041",
+    "drawnOn": "2026-12-12",
+    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+    "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 93621,
-     "external.jpg": 236969,
-     "external.pdf": 111908,
-     "internal-1200.jpg": 125878,
-     "internal.jpg": 343328,
-     "internal.pdf": 438296,
-     "landmarks.json": 5806
+     "external-1200.jpg": 95696,
+     "external.jpg": 243931,
+     "external.pdf": 115051,
+     "internal-1200.jpg": 139705,
+     "internal.jpg": 381830,
+     "internal.pdf": 444994,
+     "landmarks.json": 5753
     },
     "places": [
      {
@@ -824,7 +824,7 @@
     "0500FMARC097"
    ],
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -834,12 +834,12 @@
     "Stagecoach East Midlands|56",
     "Stagecoach East|46"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 6 routes before and 6 now"
   },
   "Ramsey": {
-   "builtAt": "2026-12-08",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtAt": "2026-12-12",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.45031,
     -0.10797
@@ -851,7 +851,7 @@
    "fingerprint": "be6df71fa4da45d974c06624e1b42659c5e473799095ce83bcacacddf7b01d9f",
    "kind": "RED",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|301",
@@ -866,9 +866,9 @@
    "why": "no sheets before or now (RED)"
   },
   "Soham": {
-   "builtAt": "2026-12-08",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261208_045041",
+   "builtAt": "2026-12-12",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.33541,
     0.33738
@@ -876,22 +876,83 @@
    "changeComing": "2026-12-26",
    "checkedAt": "2026-12-12",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
+   "drawnRoutes": [
+    "112",
+    "117",
+    "12",
+    "B2",
+    "T5"
+   ],
    "fingerprint": "5cc2851588dc21b56c69172882e9e7949b241badcff1e6cca54026e8d51ded85",
    "kind": "S5",
+   "ownStops": 26,
    "published": {
-    "drawnOn": "2026-12-04",
-    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-    "feed": "20261127_042338",
+    "drawnOn": "2026-12-12",
+    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+    "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 92135,
-     "external.jpg": 233646,
-     "external.pdf": 101776,
-     "internal-1200.jpg": 126533,
-     "internal.jpg": 344174,
-     "internal.pdf": 416758,
-     "landmarks.json": 2918
+     "external-1200.jpg": 94713,
+     "external.jpg": 241995,
+     "external.pdf": 104729,
+     "internal-1200.jpg": 136803,
+     "internal.jpg": 369923,
+     "internal.pdf": 438408,
+     "landmarks.json": 2810
     },
+    "places": [
+     {
+      "places": [
+       "Ely"
+      ],
+      "routes": [
+       "12",
+       "112",
+       "117"
+      ]
+     },
+     {
+      "places": [
+       "Fordham",
+       "Newmarket"
+      ],
+      "routes": [
+       "12",
+       "112"
+      ]
+     },
+     {
+      "places": [
+       "Fordham",
+       "Burwell",
+       "Exning",
+       "Bury St Edmunds"
+      ],
+      "routes": [
+       "B2"
+      ]
+     },
+     {
+      "places": [
+       "Fordham",
+       "Burwell",
+       "Swaffham Bulbeck",
+       "Lode",
+       "Cambridge"
+      ],
+      "routes": [
+       "T5"
+      ]
+     },
+     {
+      "places": [
+       "Wicken"
+      ],
+      "routes": [
+       "117"
+      ]
+     }
+    ],
     "services": [
      {
       "colour": "#4477AA",
@@ -952,20 +1013,37 @@
      }
     ]
    },
+   "reachStops": [
+    "0500ESOHA003",
+    "0500ESOHA004",
+    "0500ESOHA006",
+    "0500ESOHA007",
+    "0500ESOHA008",
+    "0500ESOHA009",
+    "0500ESOHA010",
+    "0500ESOHA011",
+    "0500ESOHA013",
+    "0500ESOHA015",
+    "0500ESOHA017",
+    "0500ESOHA018",
+    "0500ESOHA019",
+    "0500ESOHA020",
+    "0500ESOHA023",
+    "0500ESOHA031"
+   ],
    "reasons": [
-    "services",
-    "asked"
+    "engine"
    ],
    "routes": [
     "A2B Bus and Coach|T5",
     "Star Cabs|12",
     "Stephensons of Essex|112"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 5 routes before and 5 now"
   },
   "St Ives (Huntingdonshire)": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     52.33303,
@@ -978,7 +1056,7 @@
    "fingerprint": "4ef0d247b159c8c93d0217265713fe69c055e6f0b95a242176944e06881b3ae3",
    "kind": "T6",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|300",
@@ -996,7 +1074,7 @@
   },
   "St Neots": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     52.23085,
@@ -1009,7 +1087,7 @@
    "fingerprint": "b101994015e6d5115e8c828f7c46982f4e3bedf0a71bf77112727a6b176c88dc",
    "kind": "T6",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|150",
@@ -1023,9 +1101,9 @@
    "why": "no sheets before or now (T6)"
   },
   "Whittlesey": {
-   "builtAt": "2026-12-04",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-   "builtFeed": "20261127_042338",
+   "builtAt": "2026-12-12",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtFeed": "20261211_050640",
    "centre": [
     52.55771,
     -0.12331
@@ -1034,21 +1112,56 @@
    "checkedAt": "2026-12-12",
    "datedEnd": null,
    "decision": "publish",
+   "drawnRoutes": [
+    "32",
+    "33",
+    "X32"
+   ],
    "fingerprint": "c3adc846a5aec6b1122777f71f0856bce2e2a428f4237dbe6f03a585d42e4360",
    "kind": "S5",
+   "ownStops": 35,
    "published": {
-    "drawnOn": "2026-12-04",
-    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
-    "feed": "20261127_042338",
+    "drawnOn": "2026-12-12",
+    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+    "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 76682,
-     "external.jpg": 195647,
-     "external.pdf": 76731,
-     "internal-1200.jpg": 121176,
-     "internal.jpg": 322141,
-     "internal.pdf": 412685,
-     "landmarks.json": 4237
+     "external-1200.jpg": 80333,
+     "external.jpg": 206476,
+     "external.pdf": 80796,
+     "internal-1200.jpg": 124081,
+     "internal.jpg": 330312,
+     "internal.pdf": 417529,
+     "landmarks.json": 3892
     },
+    "places": [
+     {
+      "places": [
+       "March"
+      ],
+      "routes": [
+       "32",
+       "X32"
+      ]
+     },
+     {
+      "places": [
+       "Pondersbridge",
+       "Ramsey"
+      ],
+      "routes": [
+       "32"
+      ]
+     },
+     {
+      "places": [
+       "Kings Delph",
+       "Peterborough"
+      ],
+      "routes": [
+       "33"
+      ]
+     }
+    ],
     "services": [
      {
       "colour": "#4477AA",
@@ -1076,9 +1189,7 @@
      {
       "colour": "#CC3311",
       "days": "Mon-Sat",
-      "notes": [
-       "morning and evening only"
-      ],
+      "notes": [],
       "operator": "Dews Coaches",
       "route": "X32",
       "textOn": "#fff",
@@ -1086,6 +1197,20 @@
      }
     ]
    },
+   "reachStops": [
+    "0500FWHIY003",
+    "0500FWHIY004",
+    "0500FWHIY005",
+    "0500FWHIY006",
+    "0500FWHIY009",
+    "0500FWHIY023",
+    "0500FWHIY054",
+    "0500FWHIY057",
+    "0500FWHIY059",
+    "0500FWHIY062",
+    "0500FWHIY063",
+    "0500FWHIY066"
+   ],
    "reasons": [
     "engine"
    ],
@@ -1098,7 +1223,7 @@
   },
   "Wisbech": {
    "builtAt": "2026-12-12",
-   "builtEngine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
    "builtFeed": "20261211_050640",
    "centre": [
     52.66479,
@@ -1127,16 +1252,16 @@
    "ownStops": 98,
    "published": {
     "drawnOn": "2026-12-12",
-    "engine": "fedcc0b1ba5ade693f3be6be3b90dbfafdce53f1",
+    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
     "feed": "20261211_050640",
     "files": {
-     "external-1200.jpg": 120095,
-     "external.jpg": 304076,
-     "external.pdf": 152007,
-     "internal-1200.jpg": 186905,
-     "internal.jpg": 511839,
-     "internal.pdf": 557931,
-     "landmarks.json": 12095
+     "external-1200.jpg": 122564,
+     "external.jpg": 310949,
+     "external.pdf": 156740,
+     "internal-1200.jpg": 188574,
+     "internal.jpg": 516020,
+     "internal.pdf": 566482,
+     "landmarks.json": 12119
     },
     "places": [
      {
@@ -1223,7 +1348,7 @@
      {
       "places": [
        "Emneth",
-       "Three Holes",
+       "Outwell",
        "Chatteris"
       ],
       "routes": [
@@ -1414,7 +1539,7 @@
     "0500FWISH059"
    ],
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "First Norfolk & Suffolk|A",
