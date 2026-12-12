@@ -380,7 +380,7 @@ def beacon():
     """Cloudflare Web Analytics' snippet, word for word as its dashboard gives it, when a token is set."""
     if not ANALYTICS:
         return ""
-    return ("\n<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+    return ("\n<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
             f"data-cf-beacon='{{\"token\": \"{ANALYTICS}\"}}'></script><!-- End Cloudflare Web Analytics -->")
 
 
