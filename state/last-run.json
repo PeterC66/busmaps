@@ -1,18 +1,18 @@
 {
- "at": "2026-12-12T17:13:17+00:00",
+ "at": "2026-12-13T08:53:00+00:00",
  "dryRun": false,
- "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+ "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
  "feedCheck": {
   "accepted": false,
   "baseline": {
    "operators": 625,
-   "routes": 14782,
-   "trips": 2753601
+   "routes": 14797,
+   "trips": 2791910
   },
   "falls": {
    "operators": 0.0,
-   "routes": -0.001,
-   "trips": -0.0139
+   "routes": 0.0,
+   "trips": 0.0
   },
   "maxFall": 0.2,
   "verdict": "passed"
@@ -25,37 +25,35 @@
  "feedVersion": "20261212_050025",
  "force": false,
  "gate": {
-  "none": 2,
-  "publish": 1,
-  "unchanged": 1
+  "publish": 1
  },
  "issues": {},
  "keepersHeld": [],
  "massHold": false,
  "nearCopies": {},
  "osm": {
-  "extract": "england-261211",
-  "key": "osm-index-england-261211-f343fcb6811db8e7e9be15ada1552496de103bd7",
-  "refresh": false,
-  "why": "england-261211 is 1 days old"
+  "extract": "england-261212",
+  "key": "osm-index-england-261212-d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+  "refresh": true,
+  "why": "no cached index for this engine"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/49001166731",
- "scope": "12 towns",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/49083556271",
+ "scope": "1 towns",
  "selected": {
-  "services": 4
+  "engine": 1
  },
  "suppressed": [],
  "tilesNotReported": [],
- "tilesPlanned": 4,
- "today": "2026-12-12",
- "townsChecked": 12,
+ "tilesPlanned": 1,
+ "today": "2026-12-13",
+ "townsChecked": 1,
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
   "status": "done",
   "uploaded": [
-   "Wisbech"
+   "Chatteris"
   ],
   "why": null
  }

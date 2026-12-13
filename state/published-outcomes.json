@@ -72,10 +72,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 8,
   "sheets": {
-   "external.svg": "46071d41db606835118dd89fc75d7fa9285492e56096b71261b93281c4824365",
-   "internal.svg": "81c52e5cefa5bf2dfafb95f6ec2e79871dedb3d1d8c765f699f6b3fd187f6c88"
+   "external.svg": "823c60185d72d9ff5c1aa2d884fb9ed65c509c4aa3aa22965637904186c69ee7",
+   "internal.svg": "15c9f0199909d68a8370199dee0101974756568f0a28695edeb4e11161800764"
   },
   "t6": [
    "PASS"

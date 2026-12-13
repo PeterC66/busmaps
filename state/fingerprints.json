@@ -38,15 +38,15 @@
    "why": "no sheets before or now (census)"
   },
   "Chatteris": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.45488,
     0.04729
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-12",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -59,17 +59,17 @@
    "kind": "S5",
    "ownStops": 28,
    "published": {
-    "drawnOn": "2026-12-12",
-    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-    "feed": "20261211_050640",
+    "drawnOn": "2026-12-13",
+    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+    "feed": "20261212_050025",
     "files": {
-     "external-1200.jpg": 97439,
-     "external.jpg": 249368,
-     "external.pdf": 129775,
-     "internal-1200.jpg": 123544,
-     "internal.jpg": 332156,
-     "internal.pdf": 402407,
-     "landmarks.json": 3289
+     "external-1200.jpg": 97450,
+     "external.jpg": 249423,
+     "external.pdf": 129772,
+     "internal-1200.jpg": 126331,
+     "internal.jpg": 340273,
+     "internal.pdf": 403635,
+     "landmarks.json": 3336
     },
     "places": [
      {
@@ -153,7 +153,7 @@
       "operator": "Dews Coaches",
       "route": "302",
       "textOn": "#111",
-      "where": "Chatteris – St Ives / March"
+      "where": "St Ives – Chatteris – March"
      },
      {
       "colour": "#332288",
@@ -176,7 +176,7 @@
       "operator": "Dews Coaches",
       "route": "ZIP2",
       "textOn": "#fff",
-      "where": "Chatteris – March / Ely"
+      "where": "March – Chatteris – Ely"
      }
     ]
    },
