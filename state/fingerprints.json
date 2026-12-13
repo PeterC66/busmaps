@@ -2,15 +2,15 @@
  "_about": "Per town: what its map was last built from, and the fingerprint that decides the next rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
  "towns": {
   "Beaconsfield": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     51.61066,
     -0.65046
    ],
-   "changeComing": "2026-12-26",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-27",
+   "checkedAt": "2026-12-13",
    "datedEnd": [
     "631 (Carousel Buses) ends 20261218"
    ],
@@ -18,7 +18,7 @@
    "fingerprint": "eaa32a9f1e821897b869922391dd1b7ddb0eb7af349fba3ebe2971229e7d595b",
    "kind": "census",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Carousel Buses|102",
@@ -215,20 +215,21 @@
    "why": "redrawn, 5 routes before and 5 now"
   },
   "Great Shelford and Stapleford": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.15028,
     0.13935
    ],
-   "changeComing": "2026-12-19",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-20",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "dfbcafc6ed6ca109de82b6439ef499606f380949a7736b96723ea177f28a6bf4",
+   "fingerprint": "c73bd3a2c3ded10fac00d30ca7cae62abddfc05d3eb3329f0c457c63fe857bf1",
    "kind": "T6",
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
@@ -241,21 +242,21 @@
    "why": "no sheets before or now (T6)"
   },
   "High Wycombe": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     51.63108,
     -0.75622
    ],
-   "changeComing": "2026-12-19",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-20",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "7f25eaa3ef6d98dfa52adcfaededddb4bc8dfc902d13efa82a8eeadd11cdca70",
    "kind": "RED",
    "reasons": [
-    "services"
+    "engine"
    ],
    "routes": [
     "Carousel Buses|1",
@@ -307,15 +308,15 @@
    "why": "no sheets before or now (RED)"
   },
   "Huntingdon": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.33904,
     -0.18406
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-12",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -336,17 +337,17 @@
    "kind": "S5",
    "ownStops": 46,
    "published": {
-    "drawnOn": "2026-12-12",
-    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-    "feed": "20261211_050640",
+    "drawnOn": "2026-12-13",
+    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+    "feed": "20261212_050025",
     "files": {
-     "external-1200.jpg": 119292,
-     "external.jpg": 301881,
-     "external.pdf": 155286,
-     "internal-1200.jpg": 200099,
-     "internal.jpg": 548742,
-     "internal.pdf": 589879,
-     "landmarks.json": 12331
+     "external-1200.jpg": 119309,
+     "external.jpg": 301918,
+     "external.pdf": 155281,
+     "internal-1200.jpg": 201399,
+     "internal.jpg": 552901,
+     "internal.pdf": 600070,
+     "landmarks.json": 12325
     },
     "places": [
      {
@@ -638,17 +639,17 @@
    "why": "redrawn, 12 routes before and 12 now"
   },
   "March": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.54757,
     0.09578
    ],
-   "changeComing": "2026-12-19",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-20",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "302",
     "32",
@@ -657,21 +658,21 @@
     "X32",
     "ZIP2"
    ],
-   "fingerprint": "32711a7b8f3444553602e091d9b0418e44282c0a8ecf14768082db62079cdb9c",
+   "fingerprint": "b64243bb94e819f82133516d47a6cb886c8d2823ca84540f0090220bb5536a84",
    "kind": "S5",
    "ownStops": 82,
    "published": {
-    "drawnOn": "2026-12-12",
-    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-    "feed": "20261211_050640",
+    "drawnOn": "2026-12-13",
+    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+    "feed": "20261212_050025",
     "files": {
-     "external-1200.jpg": 95696,
-     "external.jpg": 243931,
-     "external.pdf": 115051,
-     "internal-1200.jpg": 139705,
-     "internal.jpg": 381830,
-     "internal.pdf": 444994,
-     "landmarks.json": 5753
+     "external-1200.jpg": 95707,
+     "external.jpg": 244007,
+     "external.pdf": 115047,
+     "internal-1200.jpg": 141610,
+     "internal.jpg": 384423,
+     "internal.pdf": 449578,
+     "landmarks.json": 5941
     },
     "places": [
      {
@@ -769,7 +770,7 @@
       "operator": "Stagecoach East Midlands",
       "route": "56",
       "textOn": "#fff",
-      "where": "March – Wisbech / Benwick"
+      "where": "Wisbech – March – Benwick"
      },
      {
       "colour": "#228833",
@@ -824,7 +825,8 @@
     "0500FMARC097"
    ],
    "reasons": [
-    "services"
+    "services",
+    "engine"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -834,18 +836,18 @@
     "Stagecoach East Midlands|56",
     "Stagecoach East|46"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 6 routes before and 6 now"
   },
   "Ramsey": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.45031,
     -0.10797
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-12",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "be6df71fa4da45d974c06624e1b42659c5e473799095ce83bcacacddf7b01d9f",
@@ -866,15 +868,15 @@
    "why": "no sheets before or now (RED)"
   },
   "Soham": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.33541,
     0.33738
    ],
-   "changeComing": "2026-12-26",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-27",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -888,16 +890,16 @@
    "kind": "S5",
    "ownStops": 26,
    "published": {
-    "drawnOn": "2026-12-12",
-    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-    "feed": "20261211_050640",
+    "drawnOn": "2026-12-13",
+    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+    "feed": "20261212_050025",
     "files": {
-     "external-1200.jpg": 94713,
-     "external.jpg": 241995,
-     "external.pdf": 104729,
-     "internal-1200.jpg": 136803,
-     "internal.jpg": 369923,
-     "internal.pdf": 438408,
+     "external-1200.jpg": 94725,
+     "external.jpg": 242087,
+     "external.pdf": 104723,
+     "internal-1200.jpg": 135534,
+     "internal.jpg": 367093,
+     "internal.pdf": 442735,
      "landmarks.json": 2810
     },
     "places": [
@@ -964,7 +966,7 @@
       "operator": "Star Cabs",
       "route": "12",
       "textOn": "#fff",
-      "where": "Soham – Ely / Newmarket"
+      "where": "Ely – Soham – Newmarket"
      },
      {
       "colour": "#CCBB44",
@@ -998,7 +1000,7 @@
       "operator": "Stephensons of Essex",
       "route": "112",
       "textOn": "#111",
-      "where": "Soham – Ely / Newmarket"
+      "where": "Ely – Soham – Newmarket"
      },
      {
       "colour": "#228833",
@@ -1009,7 +1011,7 @@
       "operator": "Lord's Travel",
       "route": "117",
       "textOn": "#fff",
-      "where": "Soham – Ely / Wicken"
+      "where": "Ely – Soham – Wicken"
      }
     ]
    },
@@ -1042,15 +1044,15 @@
    "why": "redrawn, 5 routes before and 5 now"
   },
   "St Ives (Huntingdonshire)": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.33303,
     -0.07426
    ],
-   "changeComing": "2026-12-26",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-20",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "4ef0d247b159c8c93d0217265713fe69c055e6f0b95a242176944e06881b3ae3",
@@ -1073,15 +1075,15 @@
    "why": "no sheets before or now (T6)"
   },
   "St Neots": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.23085,
     -0.25468
    ],
-   "changeComing": "2026-12-26",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-27",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "b101994015e6d5115e8c828f7c46982f4e3bedf0a71bf77112727a6b176c88dc",
@@ -1101,15 +1103,15 @@
    "why": "no sheets before or now (T6)"
   },
   "Whittlesey": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-   "builtFeed": "20261211_050640",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+   "builtFeed": "20261212_050025",
    "centre": [
     52.55771,
     -0.12331
    ],
-   "changeComing": "2026-12-19",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-20",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1121,16 +1123,16 @@
    "kind": "S5",
    "ownStops": 35,
    "published": {
-    "drawnOn": "2026-12-12",
-    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
-    "feed": "20261211_050640",
+    "drawnOn": "2026-12-13",
+    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
+    "feed": "20261212_050025",
     "files": {
-     "external-1200.jpg": 80333,
-     "external.jpg": 206476,
-     "external.pdf": 80796,
-     "internal-1200.jpg": 124081,
-     "internal.jpg": 330312,
-     "internal.pdf": 417529,
+     "external-1200.jpg": 80339,
+     "external.jpg": 206523,
+     "external.pdf": 80793,
+     "internal-1200.jpg": 125375,
+     "internal.jpg": 333799,
+     "internal.pdf": 418481,
      "landmarks.json": 3892
     },
     "places": [
@@ -1173,7 +1175,7 @@
       "operator": "Dews Coaches",
       "route": "32",
       "textOn": "#fff",
-      "where": "Whittlesey – March / Ramsey"
+      "where": "March – Whittlesey – Ramsey"
      },
      {
       "colour": "#CCBB44",
@@ -1222,15 +1224,15 @@
    "why": "redrawn, 3 routes before and 3 now"
   },
   "Wisbech": {
-   "builtAt": "2026-12-12",
-   "builtEngine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+   "builtAt": "2026-12-13",
+   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.66479,
     0.16139
    ],
-   "changeComing": "2026-12-19",
-   "checkedAt": "2026-12-12",
+   "changeComing": "2026-12-20",
+   "checkedAt": "2026-12-13",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1247,21 +1249,21 @@
     "T7",
     "X46"
    ],
-   "fingerprint": "d3a383c82fe8b7b68731c4a57abd65fc594def44ce111479bf3b1dea701392e4",
+   "fingerprint": "9170960a38e744e61dbde00fa88dde389a13c5878fe12032c8bd3ae8844bb0a9",
    "kind": "S5",
    "ownStops": 98,
    "published": {
-    "drawnOn": "2026-12-12",
-    "engine": "f343fcb6811db8e7e9be15ada1552496de103bd7",
+    "drawnOn": "2026-12-13",
+    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
     "feed": "20261212_050025",
     "files": {
-     "external-1200.jpg": 122564,
-     "external.jpg": 310949,
-     "external.pdf": 156740,
-     "internal-1200.jpg": 187494,
-     "internal.jpg": 513459,
-     "internal.pdf": 565787,
-     "landmarks.json": 12113
+     "external-1200.jpg": 122565,
+     "external.jpg": 310990,
+     "external.pdf": 156737,
+     "internal-1200.jpg": 191136,
+     "internal.jpg": 522866,
+     "internal.pdf": 581542,
+     "landmarks.json": 12119
     },
     "places": [
      {
@@ -1501,7 +1503,7 @@
       "operator": "Lynx",
       "route": "X46",
       "textOn": "#111",
-      "where": "Wisbech – Kings Lynn / Upwell"
+      "where": "Kings Lynn – Wisbech – Upwell"
      }
     ]
    },
@@ -1539,7 +1541,8 @@
     "0500FWISH059"
    ],
    "reasons": [
-    "services"
+    "services",
+    "engine"
    ],
    "routes": [
     "First Norfolk & Suffolk|A",

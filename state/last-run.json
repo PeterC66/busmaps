@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T08:53:00+00:00",
+ "at": "2026-12-13T10:00:12+00:00",
  "dryRun": false,
  "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
  "feedCheck": {
@@ -25,7 +25,8 @@
  "feedVersion": "20261212_050025",
  "force": false,
  "gate": {
-  "publish": 1
+  "none": 6,
+  "publish": 5
  },
  "issues": {},
  "keepersHeld": [],
@@ -34,26 +35,31 @@
  "osm": {
   "extract": "england-261212",
   "key": "osm-index-england-261212-d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-  "refresh": true,
-  "why": "no cached index for this engine"
+  "refresh": false,
+  "why": "england-261212 is 1 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/49083556271",
- "scope": "1 towns",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/49094601459",
+ "scope": "12 towns",
  "selected": {
-  "engine": 1
+  "engine": 11,
+  "services": 3
  },
  "suppressed": [],
  "tilesNotReported": [],
- "tilesPlanned": 1,
+ "tilesPlanned": 4,
  "today": "2026-12-13",
- "townsChecked": 1,
+ "townsChecked": 12,
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
   "status": "done",
   "uploaded": [
-   "Chatteris"
+   "Huntingdon",
+   "March",
+   "Soham",
+   "Whittlesey",
+   "Wisbech"
   ],
   "why": null
  }
