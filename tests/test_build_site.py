@@ -531,6 +531,68 @@ class SiteReview(unittest.TestCase):
             self.assertIn('media="(prefers-color-scheme: dark)"', head, p)
 
 
+class Embed(unittest.TestCase):
+    """"Use these maps on your website" (13 December 2026): a snippet a reader pastes into their own page,
+    which must name the sheet's FIXED address (no ?v=, so it follows each redraw), link the address the
+    sheets' footer prints rather than wherever the site happens to be served, and carry the CC BY credit."""
+
+    SHEETS = "https://sheets.example.invalid/"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = os.path.join(cls.tmp.name, "site")
+        cls.rc = build(cls.out, GITHUB_IO)
+        cls.p = pages(cls.out)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def snippets(self, text):
+        return [html.unescape(s) for s in re.findall(r'<textarea class="code"[^>]*>(.*?)</textarea>', text, re.S)]
+
+    def test_a_town_with_maps_offers_a_snippet_per_sheet_at_its_fixed_address(self):
+        self.assertEqual(self.rc, 0)
+        page = self.p["chatteris/index.html"]
+        self.assertIn("<summary>Use these maps on your website</summary>", page)
+        self.assertIn("link to them rather than copying them, because the maps redraw themselves", plain(page))
+        got = self.snippets(page)
+        self.assertEqual(len(got), 2)
+        for side, s in zip(("internal", "external"), got):
+            # no 1200-pixel file in this fixture, so the 2400-pixel preview, at its fixed address
+            self.assertIn(f'<img src="{self.SHEETS}chatteris/{side}.jpg" width="2400" height="1697"', s)
+            self.assertNotIn("?v=", s)
+            # the printed address, even though this build's site is github.io
+            self.assertIn('<a href="https://busmaps.uk/chatteris/">', s)
+            self.assertNotIn("github.io", s)
+            self.assertIn(f'a map by BusMaps.uk, <a href="{CC_BY}">CC BY 4.0</a>', s)
+        self.assertIn(f'href="{self.SHEETS}chatteris/internal.pdf">{self.SHEETS}chatteris/internal.pdf</a>', page)
+        self.assertIn(f'href="{self.SHEETS}chatteris/external.pdf">', page)
+        self.assertIn("it will disappear from your page too, and the link will explain why", plain(page))
+
+    def test_a_town_without_maps_offers_nothing_to_embed(self):
+        self.assertNotIn("Use these maps on your website", self.p["beaconsfield/index.html"])
+        self.assertNotIn("Use these maps on your website", self.p["wootton-bedford/index.html"])
+
+    def test_the_phone_sized_picture_is_the_one_embedded_where_the_store_has_it(self):
+        base = "https://sheets.busmaps.uk/soham/"
+        files = {f: base + f for f in ("internal.jpg", "external.jpg", "internal-1200.jpg", "external-1200.jpg",
+                                       "internal.pdf", "external.pdf")}
+        got = self.snippets(build_site.embed_html({"slug": "soham"}, files, "Soham"))
+        self.assertIn(f'<img src="{base}internal-1200.jpg" width="1200" height="848"', got[0])
+        self.assertIn('alt="Bus map: Buses from Soham to nearby places"', got[1])
+
+    def test_a_near_copy_embeds_its_keepers_sheets_and_links_its_own_page(self):
+        files = {f: "https://sheets.busmaps.uk/keeper/" + f for f in ("internal.jpg", "external.jpg")}
+        s = self.snippets(build_site.embed_html({"slug": "copy"}, files, "Keeper"))[0]
+        self.assertIn('src="https://sheets.busmaps.uk/keeper/internal.jpg"', s)
+        self.assertIn('<a href="https://busmaps.uk/copy/">', s)
+
+    def test_a_local_folder_build_has_no_fixed_address_so_shows_nothing(self):
+        self.assertEqual(build_site.embed_html({"slug": "soham"}, {"internal.jpg": "internal.jpg"}, "Soham"), "")
+
+
 class StoryPage(unittest.TestCase):
     """Plan item 9 (C17): the story page, with the text Peter gave on 9 December 2026, and the feedback
     period that data/feedback.json switches. The facts are written out here, not imported, so a change to

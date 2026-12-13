@@ -89,6 +89,11 @@ E = html.escape
 # sets it: the workflow passes where Pages serves the site, so it is right before and after the
 # domain moves (stage E); busmaps.uk is the address every sheet's footer prints.
 SITE = "https://busmaps.uk/"
+# The address a town's embed snippet links to (embed_html). Not SITE: a snippet is pasted into
+# somebody else's page and stays there for years, so it names the address every sheet's footer
+# prints, which redirects to wherever the site is served (plan item 2) and is the site itself
+# once the domain moves (stage E).
+PRINTED = "https://busmaps.uk/"
 # Where the two buttons go. --report-url (the repository variable REPORT_URL) is the address of the
 # Worker in worker/, which opens the same GitHub issues for a reader with no GitHub account; unset,
 # the buttons open GitHub's issue forms, which need one. worker/README.md says how to set it up.
@@ -529,6 +534,47 @@ def ink_on(hexcol):
     return "#ffffff" if (1.05 / (lum + 0.05)) >= ((lum + 0.05) / (luminance("#1e2925") + 0.05)) else "#1e2925"
 
 
+def embed_html(t, files, hsb):
+    """"Use these maps on your website": a snippet per sheet to paste into another page, and the PDF
+    addresses (13 December 2026). Each snippet names the sheet's FIXED address, with no ?v=, because
+    the store serves the latest drawing there (max-age 86400), so a page that embeds it follows each
+    redraw within a day, where a downloaded copy goes stale. It links the address the sheet's footer
+    prints (PRINTED), not SITE. Only with --sheets-url: a local --sheets build has no fixed address
+    to give, so it shows nothing.
+
+    WITHDRAWN. upload_sheets.py moves a suppressed town's files to _withdrawn/<slug>/, so the fixed
+    address answers 404 and an embedding page shows the snippet's alt text where the map was; its
+    link still reaches the town page, which says the map is withdrawn and will be back. Lifting the
+    suppression uploads to the same address, so the embed comes back with no change on that page.
+    Nothing is put at the address in the map's place: a placeholder would have to be written into a
+    prefix the withdrawal reads back as empty, for something that happens rarely."""
+    if not (files.get("internal.jpg") or "").startswith(("https://", "http://")):
+        return ""
+    page_url = PRINTED + t["slug"] + "/"
+    blocks = ""
+    for side, cap in SHEETS:
+        cap = cap.format(name=hsb)
+        img, (w, h) = ((files[f"{side}-1200.jpg"], (1200, 848)) if files.get(f"{side}-1200.jpg")
+                       else (files[f"{side}.jpg"], (2400, 1697)))
+        code = (f'<a href="{page_url}"><img src="{img}" width="{w}" height="{h}" '
+                f'style="max-width:100%;height:auto" alt="Bus map: {cap}"></a><br>\n'
+                f'<a href="{page_url}">{cap}</a>, a map by BusMaps.uk, '
+                f'<a href="{LICENCE}">CC BY 4.0</a>')
+        pdf = files.get(f"{side}.pdf")
+        blocks += (f'<h3>{E(cap)}</h3>'
+                   f'<textarea class="code" readonly rows="4" spellcheck="false" '
+                   f'aria-label="Code to show the {E(cap)} map on your website">{E(code)}</textarea>'
+                   f'<button class="btn ghost copy" type="button" hidden>Copy the code</button>'
+                   + (f'<p class="pdf">To link to the print file: <a href="{E(pdf)}">{E(pdf)}</a></p>' if pdf else ""))
+    return f"""<details class="how embed"><summary>Use these maps on your website</summary>
+<p>You are welcome to show these maps on your own website. Please link to them rather than copying them, because the maps redraw themselves when the buses change. The addresses below always show the latest map, so your page stays up to date, while a copy goes out of date without anyone noticing.</p>
+<p>Paste the code into your page. It shows the map, links to this page and gives the credit the <a href="{LICENCE}">CC BY 4.0</a> licence asks for.</p>
+{blocks}
+<p>If we ever take a map down because it is wrong, it will disappear from your page too, and the link will explain why. It comes back by itself once the map is put right.</p>
+</details>
+<script>document.querySelectorAll("button.copy").forEach(function(b){{var t=b.previousElementSibling;b.hidden=!navigator.clipboard;b.addEventListener("click",function(){{navigator.clipboard.writeText(t.value).then(function(){{b.textContent="Copied"}},function(){{t.select();b.textContent="Selected: now copy it"}})}})}})</script>"""
+
+
 def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
     name, b, hb = t["name"], bare(t["name"]), shown(t["name"])
     sizes = sizes or {}
@@ -626,7 +672,8 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
 <p>The next scheduled run redraws both maps from the latest data and closes the request with a note saying whether anything changed.</p>
 <h3>Which landmarks are drawn</h3>
 <p>{E(landmark_rule(lm))} <a href="{OSM_GUIDE}">OpenStreetMap's beginners' guide</a> says how.{data}</p>
-</details>"""
+</details>
+{embed_html(t, files, hsb)}"""
     here = absolute(t["slug"] + "/")
     desc = (f"Free bus maps of {hb}: the buses within the town and to nearby places, from open data."
             + (f" {len(svcs)} bus service{'s' if len(svcs) != 1 else ''}: "

@@ -74,6 +74,12 @@ details.how > summary::marker { color: var(--brand); }
 details.how[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 details.how > :not(summary) { margin-left: 18px; }
 details.how > p:last-child { margin-bottom: 18px; }
+/* "Use these maps on your website" sits under "How these maps are made": one rule between them, not two */
+details.how + details.embed { margin-top: 0; border-top: 0; }
+details.embed textarea.code { display: block; box-sizing: border-box; width: calc(100% - 18px); font: 14px/1.45 ui-monospace, Consolas, "Courier New", monospace; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; resize: vertical; }
+details.embed .copy { margin-top: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+details.embed .btn[hidden] { display: none; }
+details.embed .pdf { overflow-wrap: anywhere; }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 8px 40px; }
 .cols > div { min-width: 0; }
