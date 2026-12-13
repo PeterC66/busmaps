@@ -50,6 +50,16 @@ The named town keeps the sheet of any group it is in, but only once its own shee
 
 **A Keeper held email.** When the rule would change the keeper of a group that already has one, for example because a place's stops changed, the run keeps the old keeper and opens an issue titled *Keeper held: &lt;town&gt; - the near-copy rule would now keep &lt;other&gt;*, labelled `held`, because the change would swap the sheet two pages show. Nothing is wrong meanwhile. Decide which you want and name it in `state/keepers.json` as above; the run after that closes the issue.
 
+## Which towns have a fault
+
+A town with no map has a fault, the reason its page gives under *Why there is no map here*: `T6` (names or lines in the wrong places), `RED` (too many routes share its streets), `census` (a route could not be traced; a route ending inside 28 days is named), `sanity`, `centre`, `other`, `withdrawn` (in `state/suppressed.json`), and `held` (drawn, but the change gate held the new map). [`pipeline/faults.py`](pipeline/faults.py) lists them, grouped by fault, from the committed `state/`, in the town pages' own words. Pull `main` first, because every build run commits a new `state/`. From the repository's root, with no placeholders:
+
+```
+python -I pipeline/faults.py
+```
+
+Add `--kind T6` (any fault above, case ignored) for the towns with one fault, `--town "St Neots"` (spelt as in the town list) for one town's whole record, `--all` to list the towns that drew as well, and `--json` for a program.
+
 ## A Rebuild held email
 
 GitHub emails you when a build run opens an issue titled *Rebuild held: &lt;town&gt; - &lt;reason&gt;*, labelled `held`. Whatever the reason, the town's published sheets stay up, so nothing is urgent, and the only part that is a person's alone is a release. Read the reason after the town's name:

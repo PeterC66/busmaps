@@ -369,7 +369,7 @@ def page(title, body, depth, description="", path=None, image=None, graph=None, 
 <main>
 {body}
 </main>
-<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and the national register of bus stops, and place names from the Office for National Statistics, under the <a href="{OGL}">Open Government Licence v3.0</a>. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Open Database Licence. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a></footer>
+<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and the national register of bus stops, and place names from the Office for National Statistics, under the <a href="{OGL}">Open Government Licence v3.0</a>. Streets and landmarks © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Open Database Licence. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a></footer>
 </div>{beacon()}
 </body>
 </html>
@@ -462,8 +462,9 @@ def authority_maps(auth, ltas, up):
 def landmark_rule(lm):
     r = (lm or {}).get("rule") or {}
     cap, walk = r.get("sheetCap", 30), r.get("walkM", 500)
-    return (f"A map shows up to {cap} places within {walk:,} m of a stop, picked by kind and by whether there "
-            f"is room to print them. A place that is missing or wrongly tagged in OpenStreetMap cannot appear; "
+    return (f"A map shows up to {cap} landmarks within {walk:,} m of a stop, picked by kind and by whether there "
+            f"is room to print them. A landmark (a point of interest, in OpenStreetMap's words) that is missing or "
+            f"wrongly tagged in OpenStreetMap cannot appear; "
             f"fix it there and the next rebuild will consider it.")
 
 
@@ -601,7 +602,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
     # Until the report Worker is set, the buttons need a GitHub account, so the email address stands
     # beside both of them as plain text (design review U-06).
     email_too = "" if REPORT else ' or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>'
-    data = (f' The places considered for this map are <a href="{E(files["landmarks.json"] + v)}">published as data</a>, © OpenStreetMap contributors, under the <a href="{ODBL}">Open Database Licence</a>.'
+    data = (f' The landmarks considered for this map are <a href="{E(files["landmarks.json"] + v)}">published as data</a>, © OpenStreetMap contributors, under the <a href="{ODBL}">Open Database Licence</a>.'
             if files.get("landmarks.json") else "")
     body = f"""<p class="crumb">{crumb}</p>
 <h1>Bus maps for {E(hb)}</h1>
@@ -620,10 +621,10 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
 <p>A program drew both maps on {drawn} from the Bus Open Data Service and OpenStreetMap, and nobody checks them before they go up. You can print, share and change them under <a href="{LICENCE}">CC BY 4.0</a>, saying they came from BusMaps.uk.</p>
 {seen}
 <h3>Fixing a mistake</h3>
-<p>{E(where_it_goes())} Most mistakes have to be fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the bus data changes.</p>
-<p><a class="btn ghost" href="{E(rebuild)}">Fixed a place in OpenStreetMap? Rebuild this map</a>{email_too}</p>
+<p>{E(where_it_goes())} Most mistakes have to be fixed at the source: a bus by its operator in the Bus Open Data Service, a landmark by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the bus data changes.</p>
+<p><a class="btn ghost" href="{E(rebuild)}">Fixed a landmark in OpenStreetMap? Rebuild this map</a>{email_too}</p>
 <p>The next scheduled run redraws both maps from the latest data and closes the request with a note saying whether anything changed.</p>
-<h3>Which places are drawn</h3>
+<h3>Which landmarks are drawn</h3>
 <p>{E(landmark_rule(lm))} <a href="{OSM_GUIDE}">OpenStreetMap's beginners' guide</a> says how.{data}</p>
 </details>"""
     here = absolute(t["slug"] + "/")
@@ -638,7 +639,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
         dist.append({"@type": "DataDownload", "name": f"Bus services in {b}", "encodingFormat": "application/json",
                      "contentUrl": here + "services.json"})
     if files.get("landmarks.json"):
-        dist.append({"@type": "DataDownload", "name": f"Places considered for the {b} map",
+        dist.append({"@type": "DataDownload", "name": f"Landmarks considered for the {b} map",
                      "encodingFormat": "application/json", "license": ODBL,
                      "creditText": "© OpenStreetMap contributors",
                      "contentUrl": urllib.parse.urljoin(here, files["landmarks.json"] + v)})
@@ -1012,7 +1013,7 @@ q.addEventListener("input",function(){{if(!asked){{asked=true;var s=document.cre
 def about_page(last, story=True):
     statements = "\n".join(f"<li>{E(src)}: “{E(st)}”</li>" for src, st in STATEMENTS)
     body = f"""<h1>About these maps</h1>
-<p>Every map here is drawn by a program, from open data, with no person checking it. Each town gets two A4 sheets: the buses within the town, on its streets, and the buses from the town to the places they go. A town is redrawn when its buses change, when someone asks after fixing a place in OpenStreetMap, and at least every ninety days.</p>
+<p>Every map here is drawn by a program, from open data, with no person checking it. Each town gets two A4 sheets: the buses within the town, on its streets, and the buses from the town to the places they go. A town is redrawn when its buses change, when someone asks after fixing a landmark in OpenStreetMap, and at least every ninety days.</p>
 <h2 id="who">Who is behind this</h2>
 <p>BusMaps.uk is run by me, Peter Cooper, as a volunteer, with no funding and no company behind it. I started it because good bus maps make buses easier to use, and many towns in England don't have a current one. I also enjoy using AI to do useful things. The maps on this site are a starting point. A program draws them with no person checking them, so they will sometimes be wrong or awkward, and I hope to make them better over time.</p>
 <p>One person can only take this so far, so I'd love to hear from anyone who might want to take the whole project on and carry it forward. I'd also like to hear from anyone who cares about the map for their own town, whether that's a council, a bus operator, a community group or a keen local. My original idea was maps checked and shaped by the people who know the town, and I can't promise anything, but it may still be worth doing. If either sounds like you, or if you've found a mistake, please email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
@@ -1020,9 +1021,9 @@ def about_page(last, story=True):
 <h2>Where the data comes from</h2>
 <p>The buses, routes and times come from the <a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service</a>, which every operator of a local bus service in England must publish to, under the Open Government Licence v3.0. The streets and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, under the Open Database Licence. Bus stops come from NaPTAN, the Department for Transport's national register of bus stops, and town names and centres from the Office for National Statistics' index of place names.</p>
 <h2 id="england">England only</h2>
-<p>The Bus Open Data Service covers England, so these maps do too. Scotland and Wales are not in it, and no maps are drawn there.</p>
+<p>The Bus Open Data Service covers England, so these maps do too. Scotland, Wales and Northern Ireland are not in it, and no maps are drawn there.</p>
 <h2>Reusing the maps</h2>
-<p>The maps, the town pages and the services and towns data are © BusMaps.uk and licensed under <a href="{LICENCE}">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from and keeping the statements below. Each town's list of the places considered for its map, <code>landmarks.json</code>, is OpenStreetMap data, so it is licensed under the <a href="{ODBL}">Open Database Licence 1.0</a> instead, © OpenStreetMap contributors.</p>
+<p>The maps, the town pages and the services and towns data are © BusMaps.uk and licensed under <a href="{LICENCE}">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from and keeping the statements below. Each town's list of the landmarks considered for its map, <code>landmarks.json</code>, is OpenStreetMap data, so it is licensed under the <a href="{ODBL}">Open Database Licence 1.0</a> instead, © OpenStreetMap contributors.</p>
 <p>The pipeline that builds the maps and this site is open source, under the MIT licence, at <a href="https://github.com/PeterC66/busmaps">github.com/PeterC66/busmaps</a>, which also keeps the record of every town's last build. The program that draws the maps is published at <a href="{ENGINE}">github.com/PeterC66/claude-skills</a> under the Business Source License 1.1, which allows non-commercial use and becomes the Apache License 2.0 on 9 August 2030.</p>
 <h2 id="sources">Sources and licences</h2>
 <p>The bus data, bus stops and place names are used under the <a href="{OGL}">Open Government Licence v3.0</a>, and the streets and places under the <a href="https://www.openstreetmap.org/copyright">Open Database Licence</a>. Each source asks for this statement:</p>
@@ -1161,10 +1162,10 @@ def llms_txt(towns):
 ## Licences
 
 - Maps, town pages, services.json and towns.json: CC BY 4.0, credit "BusMaps.uk"
-- <town>/landmarks.json, the places considered for a map: OpenStreetMap data, ODbL 1.0 ({ODBL}), © OpenStreetMap contributors
+- <town>/landmarks.json, the landmarks considered for a map: OpenStreetMap data, ODbL 1.0 ({ODBL}), © OpenStreetMap contributors
 - Bus data: Bus Open Data Service and NaPTAN, Open Government Licence v3.0 ({OGL}): "Contains public sector information licensed under the Open Government Licence v3.0."
 - Place names: ONS Index of Place Names, Open Government Licence v3.0: "Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains Ordnance Survey data © Crown copyright and database right 2024."
-- Places and streets: © OpenStreetMap contributors, ODbL
+- Streets and landmarks: © OpenStreetMap contributors, ODbL
 """
 
 
@@ -1186,14 +1187,14 @@ STORY = """<h1>How BusMaps.uk is made</h1>
 <p>The maps themselves are not drawn by AI. When a town's bus data changes, an ordinary program runs on its own and draws the map again. Given the same data it draws the same map every time, and nothing in it guesses or makes anything up: if a bus or a place is on a map, it is in the data. So when a map is wrong, either the data is wrong or the program has a fault, and a fault in the program affects every town alike.</p>
 <p>No AI checks a map before it is published, and no AI answers email. From time to time an AI may be asked to check a sample of maps against other sources, to measure how often they are wrong. That is a measurement only: it never holds a map back or changes one.</p>
 <h2>What people did</h2>
-<p>Before the program ran on its own, I drew maps for twelve towns with it and checked them by hand, several of them with people who live there. What those maps taught us became the rules the program now follows for every town: which buses to show, how to colour them, which places to label, and when a town is too crowded to draw well and is better left without a map.</p>
+<p>Before the program ran on its own, I drew maps for twelve towns with it and checked them by hand, several of them with people who live there. What those maps taught us became the rules the program now follows for every town: which buses to show, how to colour them, which landmarks to label, and when a town is too crowded to draw well and is better left without a map.</p>
 <h2>Where it might go</h2>
 <p>None of these is a promise. They are directions I'd like to explore if time and interest allow.</p>
 <ul>
 <li>Larger and busier towns, which are too crowded for the program to draw well today and so have no map.</li>
 <li>Maps centred on one place, such as a hospital, a school or a station, showing the buses that serve it.</li>
 <li>Someone to take the project on: a group or organisation that cares about buses and could keep it going for years.</li>
-<li>Scotland and Wales, if their bus data is ever published openly in the same way.</li>
+<li>Scotland, Wales and Northern Ireland, if their bus data is ever published openly in the same way.</li>
 </ul>"""
 
 # What happened to each piece of feedback: every response gets exactly one of these.
@@ -1224,7 +1225,7 @@ def feedback_panel(fb, town=None):
 <h2>Tell us what you think, until {long_date(fb["closes"])}</h2>
 <p>This site is new, and we'd like to know how the maps work for you: what helps, what gets in the way, what is missing. We can only make changes that the program can apply to every town in the same way; we can't change one town's map by hand.</p>
 <p><a class="btn" href="{E(url)}">Give feedback</a></p>
-<p class="small">We read everything, but we can't reply to everyone or promise that anything will change. Wrong buses are put right in the bus company's published data, and missing or wrong places by correcting OpenStreetMap.</p>
+<p class="small">We read everything, but we can't reply to everyone or promise that anything will change. Wrong buses are put right in the bus company's published data, and missing or wrong landmarks by correcting OpenStreetMap.</p>
 </section>"""
 
 

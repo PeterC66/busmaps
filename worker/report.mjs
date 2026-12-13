@@ -177,27 +177,27 @@ async function postMistake(env, deps, town, form) {
     "### What is wrong, and what should it be?", "", fence(text),
   ].join("\n");
   const issue = await createIssue(gh, env, deps, { title: `Mistake: ${town.name}`, labels: ["mistake"], body });
-  return html(200, "Thank you: mistake reported", `<p>Your report about ${E(town.name)} has been published for whoever looks after the maps. Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the data changes.</p>${follow(issue)}${back(town)}`);
+  return html(200, "Thank you: mistake reported", `<p>Your report about ${E(town.name)} has been published for whoever looks after the maps. Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a landmark by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the data changes.</p>${follow(issue)}${back(town)}`);
 }
 
 // ---- the pages -----------------------------------------------------------------------------------
 
 function rebuildForm(env, town) {
-  return `<p>Fixed a place in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, or know the bus data has changed? Ask for the maps of <b>${E(town.name)}</b> to be redrawn from the latest data. Runs are on Tuesdays and Fridays.</p>
+  return `<p>Fixed a landmark in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, or know the bus data has changed? Ask for the maps of <b>${E(town.name)}</b> to be redrawn from the latest data. Runs are on Tuesdays and Fridays.</p>
 <form method="post" action="rebuild">
 <input type="hidden" name="town" value="${E(town.name)}">
 <label for="what">What did you fix? <span class="small">(optional)</span></label>
 <textarea id="what" name="what" rows="3" maxlength="${NOTE_MAX}"></textarea>
 ${published()}
 <div class="cf-turnstile" data-sitekey="${E(env.TURNSTILE_SITEKEY)}"></div>
-<p><button type="submit">Ask for a rebuild</button></p>
-</form>${back(town)}`;
+<p class="act"><button type="submit">Ask for a rebuild</button> ${cancel(town)}</p>
+</form>`;
 }
 
 function mistakeForm(env, town, sheet, text = "") {
   const opts = [`<option value=""${sheet ? "" : " selected"} disabled>Choose one</option>`]
     .concat(SHEETS.map((s) => `<option${s === sheet ? " selected" : ""}>${E(s)}</option>`)).join("");
-  return `<p>Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a place by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. Tell us what is wrong on the maps of <b>${E(town.name)}</b> and we will say where it comes from.</p>
+  return `<p>Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a landmark by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. Tell us what is wrong on the maps of <b>${E(town.name)}</b> and we will say where it comes from.</p>
 <form method="post" action="mistake">
 <input type="hidden" name="town" value="${E(town.name)}">
 <label for="sheet">Where is the mistake?</label>
@@ -206,8 +206,8 @@ function mistakeForm(env, town, sheet, text = "") {
 <textarea id="what" name="what" rows="6" minlength="${TEXT_MIN}" maxlength="${TEXT_MAX}" required>${E(text)}</textarea>
 ${published()}
 <div class="cf-turnstile" data-sitekey="${E(env.TURNSTILE_SITEKEY)}"></div>
-<p><button type="submit">Send</button></p>
-</form>${back(town)}`;
+<p class="act"><button type="submit">Send</button> ${cancel(town)}</p>
+</form>`;
 }
 
 function published() {
@@ -221,12 +221,15 @@ function notHuman(env, town, kind) {
 
 const follow = (issue) => `<p class="small">The request is public at <a href="${E(issue.html_url)}">${E(issue.html_url)}</a>, where the answer will appear. You do not need an account to read it.</p>`;
 const back = (town) => `<p><a href="${E(town.page)}">Back to the maps of ${E(town.name)}</a></p>`;
+// Beside a form's button, in place of back(): a link, so it never sends the form (Peter, 13 December 2026).
+const cancel = (town) => `<a class="cancel" href="${E(town.page)}">Cancel</a>`;
 
 const STYLE = `body{font:17px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
 h1{font-size:1.5rem;line-height:1.25}label{display:block;font-weight:600;margin:1rem 0 .3rem}
 textarea,select{width:100%;font:inherit;padding:.4rem;border:1px solid #767676;border-radius:4px;box-sizing:border-box}
 button{font:inherit;font-weight:600;padding:.55rem 1.1rem;border:0;border-radius:4px;background:#1b5e20;color:#fff;cursor:pointer}
-.small{font-size:.9rem;color:#444}.err{color:#b00020;font-weight:600}.cf-turnstile{margin-top:1rem}a{color:#1b5e20}`;
+.small{font-size:.9rem;color:#444}.err{color:#b00020;font-weight:600}.cf-turnstile{margin-top:1rem}a{color:#1b5e20}
+.act{display:flex;gap:.75rem;align-items:center}.cancel{font-weight:600;padding:.5rem 1.05rem;border:1px solid #1b5e20;border-radius:4px;text-decoration:none}`;
 
 function html(status, title, body, headers = {}, turnstile = "") {
   const script = turnstile ? `<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n` : "";

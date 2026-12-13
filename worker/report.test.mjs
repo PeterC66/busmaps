@@ -76,6 +76,15 @@ test("a GET never opens an issue, and shows the bot check", async () => {
   assert.ok(!f.seen.calls.some((c) => c.includes("/issues")), "a GET must not even list issues");
 });
 
+test("each form has a Cancel link back to the town's page, beside its button", async () => {
+  const f = fakes();
+  for (const p of ["/rebuild?town=Chatteris", "/mistake?town=Chatteris&sheet=Both"]) {
+    const { text } = await run(get(p), f);
+    assert.match(text, /<\/button> <a class="cancel" href="https:\/\/site\.example\.invalid\/busmaps\/chatteris\/">Cancel<\/a>/);
+  }
+  assert.equal(f.seen.created.length, 0);
+});
+
 test("a rebuild request opens the issue the build reads", async () => {
   const f = fakes();
   const { status, text } = await run(post("/rebuild", { town: "chatteris", what: "Added the new Tesco @someone" }), f);
