@@ -140,6 +140,9 @@ REPORT = ""
 SHARED, DISTRICT, APOS, APOS_RE = set(), {}, {}, None
 # The council link check (plan item 14, change 2): check_links.py's result, read with --links.
 LINKS = {}
+# The most of our towns the council directory lists in a line under one council; more become a count
+# that opens to the list (Peter, 13 December 2026: a county's line would be unwieldy across England).
+OURS_INLINE = 6
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
 # Why a town has no map, in words for the public, by classify's kind (sample_build.py). Each is
@@ -1013,10 +1016,16 @@ def directory_page(auth, towns):
             ours.setdefault(l, []).append(t)
     rows, letters = "", {}
     for lta in sorted(auth.rows, key=str.lower):
-        here = ours.get(lta, [])
-        mine = ("<p class=\"small\">Our maps here: " + ", ".join(
-            f'<a href="../{t["slug"]}/index.html">{E(t["name"])}</a>' for t in here if t["drawn"]) + "</p>"
-            if any(t["drawn"] for t in here) else "")
+        drawn = [t for t in ours.get(lta, []) if t["drawn"]]
+        links = ", ".join(f'<a href="../{t["slug"]}/index.html">{E(t["name"])}</a>' for t in drawn)
+        # Up to OURS_INLINE towns are listed in a line; past that (a county, once all of England is
+        # drawn) the line is a count that opens to the list, so no council's entry grows a paragraph.
+        if not drawn:
+            mine = ""
+        elif len(drawn) <= OURS_INLINE:
+            mine = f'<p class="small">Our maps here: {links}</p>'
+        else:
+            mine = f'<details class="ours small"><summary>Our maps here: {len(drawn)} towns</summary><p>{links}</p></details>'
         letters.setdefault(lta[:1].upper(), anchor(lta))
         rows += f'<section class="lta" id="{anchor(lta)}"><h2>{E(lta)}</h2>{authority_maps(auth, [lta], "../")}{mine}</section>'
     # One date line for the page, in place of the same date under every entry (plan item 14, change 2):
@@ -1029,10 +1038,10 @@ def directory_page(auth, towns):
                  f"the council&rsquo;s home page is linked instead.")
     index = "".join(f'<a href="#{a}">{l}</a>' for l, a in sorted(letters.items()))
     body = f"""<h1>Council bus maps</h1>
-<p class="lead">What each of England's local transport authorities publishes: a map of its bus network, maps of its towns, or a page of bus information. Where a town has no map of ours, its council's map is the next place to look.</p>
+<p class="lead">Where a town has no map of ours, its council's website is the next place to look. Here is what each of England's local transport authorities publishes: a map of its bus network, maps of its towns, or a page of bus information.</p>
 <p class="small">{when}</p>
 <form class="find" role="search" onsubmit="return false">
-<label for="cq">Type your town to find its council</label>
+<label for="cq">Start typing your town to find its council</label>
 <input id="cq" type="search" autocomplete="off" placeholder="Town name">
 </form>
 <ul id="chits" class="hits" aria-live="polite"></ul>

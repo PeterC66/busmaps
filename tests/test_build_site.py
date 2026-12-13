@@ -382,6 +382,28 @@ class SiteReview(unittest.TestCase):
         self.assertEqual(rows["Chatteris"][2], "chatteris")
         self.assertEqual(len(rows["King's Lynn"]), 2)          # no page of its own
 
+    def test_the_directory_leads_with_where_to_look_and_says_start_typing(self):
+        words = plain(self.p["directory/index.html"])
+        self.assertIn("Where a town has no map of ours, its council's website is the next place to look. Here is what", words)
+        self.assertIn("Start typing your town to find its council", words)
+
+    def test_a_council_with_many_of_our_towns_shows_a_count_that_opens(self):
+        # Peter, 13 December 2026: listed in a line, a county's towns would be unwieldy across England.
+        class Auth:
+            rows = {"Few": {"landingPage": "https://few/buses"}, "Many": {"landingPage": "https://many/buses"}}
+        n = build_site.OURS_INLINE
+        towns = ([{"name": f"F{i}", "slug": f"f{i}", "drawn": True, "ltas": ["Few"]} for i in range(n)]
+                 + [{"name": f"M{i}", "slug": f"m{i}", "drawn": True, "ltas": ["Many"]} for i in range(n + 1)]
+                 + [{"name": "Undrawn", "slug": "u", "drawn": False, "ltas": ["Many"]}])
+        d = build_site.directory_page(Auth(), towns)
+        few = re.search(r'<section class="lta" id="few">(.*?)</section>', d, re.S).group(1)
+        many = re.search(r'<section class="lta" id="many">(.*?)</section>', d, re.S).group(1)
+        self.assertNotIn("<details", few)
+        self.assertEqual(few.count('index.html">F'), n)
+        self.assertIn(f"<summary>Our maps here: {n + 1} towns</summary>", many)
+        self.assertEqual(many.count('index.html">M'), n + 1)    # every town still linked, inside the fold
+        self.assertNotIn("Undrawn", many)
+
     # (3) The home page
     def test_the_home_page_shows_one_real_sheet_and_counts_the_maps(self):
         home = self.p["index.html"]

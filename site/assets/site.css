@@ -104,6 +104,9 @@ ul.az li { break-inside: avoid; margin-bottom: 6px; }
 .dir { columns: 2 380px; column-gap: 40px; }
 .lta { break-inside: avoid; padding-bottom: 4px; }
 .lta h2 { margin-top: 18px; }
+details.ours > summary { cursor: pointer; min-height: 44px; display: list-item; line-height: 44px; }
+details.ours > summary::marker { color: var(--brand); }
+details.ours > p { margin-top: 0; }
 footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 footer a { color: var(--muted); }
 
