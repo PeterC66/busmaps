@@ -119,6 +119,8 @@ ATTRIBUTION = ("BusMaps.uk. Bus data from the Bus Open Data Service and NaPTAN, 
 HEX = re.compile(r"^#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?$")
 SHEETS = (("internal", "Buses within {name}"), ("external", "Buses from {name} to nearby places"))
 OSM_GUIDE = "https://wiki.openstreetmap.org/wiki/Beginners%27_guide"
+# The "not official" sentence agreed by Peter on 14 December 2026 (review L-08): every page's footer, and About.
+INDEPENDENT = "BusMaps.uk is independent. It is not made, checked or endorsed by any council, bus operator or government department."
 # Cloudflare Web Analytics, cookieless (agreed by Peter 4 December 2026, review L-04). --analytics-token
 # sets it: the workflow passes the repository variable CF_ANALYTICS_TOKEN, and while that is empty no
 # page carries the beacon and the privacy page says nothing is counted. The token is public by design
@@ -377,7 +379,7 @@ def page(title, body, depth, description="", path=None, image=None, graph=None, 
 <main>
 {body}
 </main>
-<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and the national register of bus stops, and place names from the Office for National Statistics, under the <a href="{OGL}">Open Government Licence v3.0</a>. Streets and landmarks © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Open Database Licence. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a></footer>
+<footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and the national register of bus stops, and place names from the Office for National Statistics, under the <a href="{OGL}">Open Government Licence v3.0</a>. Streets and landmarks © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Open Database Licence. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a> {INDEPENDENT}</footer>
 </div>{beacon()}
 </body>
 </html>
@@ -1072,12 +1074,16 @@ def about_page(last, story=True):
 <p>Every map here is drawn by a program, from open data, with no person checking it. Each town gets two A4 sheets: the buses within the town, on its streets, and the buses from the town to the places they go. A town is redrawn when its buses change, when someone asks after fixing a landmark in OpenStreetMap, and at least every ninety days.</p>
 <h2 id="who">Who is behind this</h2>
 <p>BusMaps.uk is run by me, Peter Cooper, as a volunteer, with no funding and no company behind it. I started it because good bus maps make buses easier to use, and many towns in England don't have a current one. I also enjoy using AI to do useful things. The maps on this site are a starting point. A program draws them with no person checking them, so they will sometimes be wrong or awkward, and I hope to make them better over time.</p>
+<p>{INDEPENDENT}</p>
 <p>One person can only take this so far, so I'd love to hear from anyone who might want to take the whole project on and carry it forward. I'd also like to hear from anyone who cares about the map for their own town, whether that's a council, a bus operator, a community group or a keen local. My original idea was maps checked and shaped by the people who know the town, and I can't promise anything, but it may still be worth doing. If either sounds like you, or if you've found a mistake, please email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
 <p class="small">If you're curious how this is made, how AI is and isn't involved, and where it might go next, there is <a href="story/index.html">a longer note about the project</a>.</p>
 <h2>Where the data comes from</h2>
 <p>The buses, routes and times come from the <a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service</a>, which every operator of a local bus service in England must publish to, under the Open Government Licence v3.0. The streets and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, under the Open Database Licence. Bus stops come from NaPTAN, the Department for Transport's national register of bus stops, and town names and centres from the Office for National Statistics' index of place names.</p>
 <h2 id="england">England only</h2>
 <p>The Bus Open Data Service covers England, so these maps do too. Scotland, Wales and Northern Ireland are not in it, and no maps are drawn there.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>Each town's page gives, as ordinary text, a table of its bus services and a table of the places you can reach by bus, with the buses that go there. The two maps are pictures, and their PDFs are not set up for screen readers. The streets each bus uses and the landmarks are shown only on the maps.</p>
+<p>If you need something from a map in another form, or any part of this site is hard to use, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a> and I will try to help.</p>
 <h2>Reusing the maps</h2>
 <p>The maps, the town pages and the services and towns data are © BusMaps.uk and licensed under <a href="{LICENCE}">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from and keeping the statements below. Each town's list of the landmarks considered for its map, <code>landmarks.json</code>, is OpenStreetMap data, so it is licensed under the <a href="{ODBL}">Open Database Licence 1.0</a> instead, © OpenStreetMap contributors.</p>
 <p>The pipeline that builds the maps and this site is open source, under the MIT licence, at <a href="https://github.com/PeterC66/busmaps">github.com/PeterC66/busmaps</a>, which also keeps the record of every town's last build. The program that draws the maps is published at <a href="{ENGINE}">github.com/PeterC66/claude-skills</a> under the Business Source License 1.1, which allows non-commercial use and becomes the Apache License 2.0 on 9 August 2030.</p>
@@ -1091,11 +1097,26 @@ def about_page(last, story=True):
                 graph=[breadcrumbs([("England", SITE), ("About", absolute("about/"))])])
 
 
-def privacy_page(repo):
+def privacy_date(fb, state):
+    """The privacy page's date. The feedback section appears by itself when the window opens, so from then
+    the page has changed on that day."""
+    return max(PRIVACY_CHANGED, fb["opens"]) if state else PRIVACY_CHANGED
+
+
+# Text agreed by Peter on 14 December 2026. It stays after the window closes, while the answers are held.
+FEEDBACK_PRIVACY = """<h2 id="feedback">The feedback form</h2>
+<p>While feedback is open, <em>Give feedback</em> takes you to a Google Form. It does not ask for your name or email address, and you don't need to sign in. Please put nothing in your answers that identifies you or anyone else.</p>
+<p>I am responsible for the answers. I use them only to improve the maps and the site, and the law calls the basis for this "legitimate interests". I read them, and I may use an AI (Anthropic's Claude) to help group them into themes. I publish the themes, not your words. I won't pass your answers to anyone who later takes over the project.</p>
+<p>I delete the answers six months after the form closes. The published themes stay.</p>
+<p>Google hosts the form and the answers in my Google account, and may process them outside the UK. Like any website, Google receives your internet address and browser details when you open the form, and may set cookies. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>You can ask me to show or delete your answer, or object to my using it. Because I don't know who sent what, you would need to tell me roughly what you wrote and when. Email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>. If you are not happy with my reply, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>"""
+
+
+def privacy_page(repo, fb=None, state=""):
     """/privacy/ (review L-04). Each paragraph says only what this build does: the counting paragraph
     follows --analytics-token, and the search paragraph appears once the site is at its own address,
     because on github.io every page is noindex and Search Console has nothing to report. The feedback
-    form adds its own section when it opens (plan item 6)."""
+    form's section appears once its window has opened (feedback_state)."""
     if ANALYTICS:
         counting = """<h2 id="counting">Counting visits</h2>
 <p>To know which towns' maps are used, and so what to improve, these pages use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>. It sets no cookies, stores nothing on your device and does not follow you from site to site. When a page loads, a small script from Cloudflare sends it the page's address, the page you came from, the kind of browser and device you are using and how long the page took to load. Cloudflare works out your country from your internet address.</p>
@@ -1115,10 +1136,10 @@ def privacy_page(repo):
 {counting}{search}
 <h2 id="near">Towns near me</h2>
 <p>The home page's <em>Towns near me</em> button asks your browser where you are, and only if you press it. Your location is used inside the page to find the nearest towns, and is not sent anywhere or kept.</p>
-{reports_section(repo)}
+{reports_section(repo)}{chr(10) + FEEDBACK_PRIVACY if state else ''}
 <h2 id="rights">Your rights</h2>
 <p>You can ask me what I hold about you, and ask me to correct it or delete it, and you can object to being counted. Email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>. If you are not happy with my answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
-<p class="nomap">Last changed {E(long_date(PRIVACY_CHANGED))}.</p>"""
+<p class="nomap">Last changed {E(long_date(privacy_date(fb, state)))}.</p>"""
     return page("Privacy | BusMaps.uk", body, 1, path="privacy/",
                 description="What reaches anyone when you use BusMaps.uk: no cookies, the hosts' records, counting visits, and your rights.",
                 graph=[breadcrumbs([("England", SITE), ("Privacy", absolute("privacy/"))])])
@@ -1158,11 +1179,11 @@ def not_found_page():
     return page("Page not found | BusMaps.uk", body, 0, up=SITE, noindex=True)
 
 
-def sitemap(towns, last):
+def sitemap(towns, last, privacy_changed=PRIVACY_CHANGED):
     """sitemap.xml: every page, dated by what it shows (a town by its drawn date, a town without
     maps by its last check), never by the clock."""
     today = last.get("today")
-    rows = [("", today), ("towns/", today), ("directory/", None), ("about/", None), ("about/story/", None), ("privacy/", PRIVACY_CHANGED)]
+    rows = [("", today), ("towns/", today), ("directory/", None), ("about/", None), ("about/story/", None), ("privacy/", privacy_changed)]
     for t in towns:
         st = t["state"]
         rows.append((t["slug"] + "/", ((st.get("published") or {}).get("drawnOn") if t["drawn"]
@@ -1448,12 +1469,12 @@ def main(argv=None):
     write(os.path.join(a.out, "directory", "councils.js"), councils_js(auth, listed, towns))
     write(os.path.join(a.out, "about", "index.html"), about_page(last))
     write(os.path.join(a.out, "about", "story", "index.html"), story_page(fb, fstate))
-    write(os.path.join(a.out, "privacy", "index.html"), privacy_page(a.repo))
+    write(os.path.join(a.out, "privacy", "index.html"), privacy_page(a.repo, fb, fstate))
     # For search engines and agents (plan C18). robots.txt is read only at a host's root, so it
     # works once the site is at busmaps.uk; under github.io/busmaps/ it is ignored, harmlessly, and
     # every page carries noindex instead (temporary_host(), review M-01).
     write(os.path.join(a.out, "404.html"), not_found_page())
-    write(os.path.join(a.out, "sitemap.xml"), sitemap(towns, last))
+    write(os.path.join(a.out, "sitemap.xml"), sitemap(towns, last, privacy_date(fb, fstate)))
     write(os.path.join(a.out, "robots.txt"), robots())
     write(os.path.join(a.out, "llms.txt"), llms_txt(towns))
     write(os.path.join(a.out, "towns.json"), dumps(towns_index(towns)))

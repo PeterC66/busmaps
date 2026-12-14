@@ -40,6 +40,8 @@ ISSUE_FORM = "https://github.com/PeterC66/busmaps/issues/new?"
 TOWN_PAGES = ("beaconsfield/index.html", "chatteris/index.html", "leyburn/index.html", "wootton-bedford/index.html")
 
 
+INDEPENDENT = ("BusMaps.uk is independent. It is not made, checked or endorsed by any council, bus operator "
+               "or government department.")
 TOKEN = "0123456789abcdef0123456789abcdef"
 BEACON = "static.cloudflareinsights.com/beacon.min.js"
 
@@ -260,6 +262,17 @@ class BuildSite(unittest.TestCase):
         self.assertNotIn("Search Console", pages(self.gh)["privacy/index.html"])
         self.assertIn("Search Console", pages(self.uk)["privacy/index.html"])
         self.assertIn("privacy/", files(self.uk)["sitemap.xml"].decode("utf-8"))
+
+    def test_every_page_says_the_site_is_independent(self):
+        got = pages(self.uk)
+        self.assertEqual(sorted(p for p, t in got.items() if INDEPENDENT not in plain(t.split("<footer>")[1])), [])
+        self.assertIn(INDEPENDENT, plain(got["about/index.html"].split("<footer>")[0]))
+
+    def test_about_has_the_accessibility_statement(self):
+        text = plain(pages(self.uk)["about/index.html"])
+        for want in ("Accessibility", "PDFs are not set up for screen readers", "shown only on the maps",
+                     "I will try to help"):
+            self.assertIn(want, text)
 
     def test_privacy_names_the_controller_rights_and_the_ico(self):
         text = plain(pages(self.uk)["privacy/index.html"])
@@ -684,6 +697,16 @@ class StoryPage(unittest.TestCase):
         for path, text in p.items():
             self.assertNotIn('class="ask"', text, path)
         self.assertIn("That period has ended", self.story("closed"))
+
+    def test_privacy_describes_the_form_only_once_the_window_has_opened(self):
+        for name in ("off", "noform", "early"):
+            self.assertNotIn('id="feedback"', self.dirs[name]["privacy/index.html"], name)
+        for name in ("open", "closed"):
+            text = plain(self.dirs[name]["privacy/index.html"])
+            self.assertIn("I delete the answers six months after the form closes", text, name)
+        # the section is new on the day the window opens, so the page's date follows it
+        self.assertEqual(build_site.privacy_date({"opens": "2027-01-04"}, "open"), "2027-01-04")
+        self.assertEqual(build_site.privacy_date({}, ""), build_site.PRIVACY_CHANGED)
 
     def test_the_window_is_judged_on_the_last_run_not_the_clock(self):
         # the fixture's last run is 4 December 2026: a window opening in January is not yet open, whatever today is
