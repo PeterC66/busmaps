@@ -9,8 +9,8 @@
     51.61066,
     -0.65046
    ],
-   "changeComing": "2026-12-27",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": [
     "631 (Carousel Buses) ends 20261218"
    ],
@@ -46,7 +46,7 @@
     0.04729
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-13",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -215,22 +215,21 @@
    "why": "redrawn, 5 routes before and 5 now"
   },
   "Great Shelford and Stapleford": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-15",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.15028,
     0.13935
    ],
-   "changeComing": "2026-12-20",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "c73bd3a2c3ded10fac00d30ca7cae62abddfc05d3eb3329f0c457c63fe857bf1",
+   "fingerprint": "c28146722229d27d7824ac0673b23c1f09ca5b312cea640d2fb1485920dd14e0",
    "kind": "T6",
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "A2B Bus and Coach|132",
@@ -242,21 +241,21 @@
    "why": "no sheets before or now (T6)"
   },
   "High Wycombe": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-15",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     51.63108,
     -0.75622
    ],
-   "changeComing": "2026-12-20",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "7f25eaa3ef6d98dfa52adcfaededddb4bc8dfc902d13efa82a8eeadd11cdca70",
+   "fingerprint": "a5d598002ebb14924ba8a0df4f774ab9dfa39fbf0ba2fb8b644cfb9543542311",
    "kind": "RED",
    "reasons": [
-    "engine"
+    "services"
    ],
    "routes": [
     "Carousel Buses|1",
@@ -316,7 +315,7 @@
     -0.18406
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-13",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -646,8 +645,8 @@
     52.54757,
     0.09578
    ],
-   "changeComing": "2026-12-20",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -847,7 +846,7 @@
     -0.10797
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-13",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "be6df71fa4da45d974c06624e1b42659c5e473799095ce83bcacacddf7b01d9f",
@@ -875,8 +874,8 @@
     52.33541,
     0.33738
    ],
-   "changeComing": "2026-12-27",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1051,8 +1050,8 @@
     52.33303,
     -0.07426
    ],
-   "changeComing": "2026-12-20",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "4ef0d247b159c8c93d0217265713fe69c055e6f0b95a242176944e06881b3ae3",
@@ -1082,8 +1081,8 @@
     52.23085,
     -0.25468
    ],
-   "changeComing": "2026-12-27",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "b101994015e6d5115e8c828f7c46982f4e3bedf0a71bf77112727a6b176c88dc",
@@ -1103,23 +1102,23 @@
    "why": "no sheets before or now (T6)"
   },
   "Whittlesey": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-15",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.55771,
     -0.12331
    ],
-   "changeComing": "2026-12-20",
-   "checkedAt": "2026-12-13",
+   "changeComing": null,
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "unchanged",
    "drawnRoutes": [
     "32",
     "33",
     "X32"
    ],
-   "fingerprint": "c3adc846a5aec6b1122777f71f0856bce2e2a428f4237dbe6f03a585d42e4360",
+   "fingerprint": "8e97f0a74dee5635c774d47dbfbf40416ee46b0d930591db4aeed78608cd295f",
    "kind": "S5",
    "ownStops": 35,
    "published": {
@@ -1214,27 +1213,27 @@
     "0500FWHIY066"
    ],
    "reasons": [
-    "engine"
+    "services"
    ],
    "routes": [
     "Dews Coaches|32",
     "Dews Coaches|X32",
     "Stagecoach East|33"
    ],
-   "why": "redrawn, 3 routes before and 3 now"
+   "why": "same sheets"
   },
   "Wisbech": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-15",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.66479,
     0.16139
    ],
-   "changeComing": "2026-12-20",
-   "checkedAt": "2026-12-13",
+   "changeComing": "2026-12-22",
+   "checkedAt": "2026-12-15",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "unchanged",
    "drawnRoutes": [
     "43A",
     "46",
@@ -1249,7 +1248,7 @@
     "T7",
     "X46"
    ],
-   "fingerprint": "9170960a38e744e61dbde00fa88dde389a13c5878fe12032c8bd3ae8844bb0a9",
+   "fingerprint": "12b9f5a0f83d8b7ce5732209500dac8c1bc50f7b660867c85c2d937c3506bde8",
    "kind": "S5",
    "ownStops": 98,
    "published": {
@@ -1541,8 +1540,7 @@
     "0500FWISH059"
    ],
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "First Norfolk & Suffolk|A",
@@ -1557,7 +1555,7 @@
     "Stagecoach East Midlands|T7",
     "Stagecoach East|46"
    ],
-   "why": "redrawn, 12 routes before and 12 now"
+   "why": "same sheets"
   }
  }
 }

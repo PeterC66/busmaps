@@ -181,7 +181,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 10,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -471,7 +471,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 10,
   "sheets": {
    "external.svg": "b49b6a85baee931d8ec64a4198eed7bee04f31da4d3921eeb904888cc5b69d59",
    "internal.svg": "d197f3cae3a155503d4f845e33a025dac7b2514d14da9aaaa0f6d895d18238c8"
@@ -529,7 +529,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 15,
+  "secs": 13,
   "sheets": {
    "external.svg": "cec38b9b43afb800c7e32cc0ba0bf351a1951518aed2b209b76d7733210d4385",
    "internal.svg": "d238d0b095ea26533a11bd187b7b7b9b84966a436cdb9a661dac0d9033066725"
