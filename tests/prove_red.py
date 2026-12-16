@@ -32,6 +32,13 @@ BREAKS = [
    "test_main_district.WholeScript.test_the_evidence_counts_bus_stops_of_that_name_within_reach"),
   ("towns/town-count_2026-11-27.csv", "St Neots,Huntingdonshire / Bedford,", "St Neots,Bedford / Huntingdonshire,",
    "test_main_district.CommittedList.test_border_towns_name_their_own_authority"),
+  # The point a border town's routes are counted round (16 December 2026).
+  ("towns/town-count_2026-11-27.py", 'b["parts"][order[0]]', 'next(iter(b["parts"].values()))',
+   "test_town_point.WholeScript.test_routes_are_counted_round_the_main_part"),
+  ("towns/town-count_2026-11-27.py", 'if sorted(order) != sorted(b["parts"]):', "if not order:",
+   "test_town_point.Point.test_evidence_that_does_not_fit_the_index_stops_the_run"),
+  ("towns/town-count_2026-11-27.csv", "E63002505,Telford,Telford and Wrekin / Shropshire,52.69902,-2.46792,", "E63002505,Telford,Telford and Wrekin / Shropshire,52.63215,-2.51341,",
+   "test_town_point.CommittedList.test_towns_the_old_points_missed_are_measured_in_the_town"),
   ("site/build_site.py", 'return host == "github.io" or host.endswith(".github.io")', 'return True',
    "test_build_site.BuildSite.test_busmaps_uk_only_404_is_noindex"),
   ("site/build_site.py", 'body = f"""<h1>About these maps</h1>', 'body = f"""<h1>About these maps</h1><!-- {dt.datetime.now().isoformat()} -->',

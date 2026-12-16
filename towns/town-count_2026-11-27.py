@@ -20,18 +20,25 @@ the radius, days of the week it runs).
 
 A place QUALIFIES at R when it has at least 2 regular routes.
 
-A built-up area in more than one district lists them alphabetically here: run
-main_district.py afterwards to put each town's main one first, which the site
-relies on to name the right council.
+A built-up area in more than one district has one ONS row, and one point, per
+district, in alphabetical order. Its routes must be counted round the part that
+is the town: St Neots was measured in a Bedford corner of it, and Telford 8 km
+out, in Shropshire, with no regular route near (found 16 December 2026). --main names
+each such town's main district, which main_district.py works out: the point is
+that district's, and the `district` column is in its order, main one first, which
+the site relies on to name the right council. Without --main both follow the
+alphabet. A town in more than one district that --main lacks, or gives other
+districts, stops the run: the evidence is then for another edition of the index.
 
 Run from anywhere (the paths are arguments; there are no defaults):
   python -I town-count_2026-11-27.py --ipn <IPN csv> --gtfs <all_gtfs.zip>
-      --week 2026-11-30 --out <dir>
+      --week 2026-11-30 --out <dir> [--main <main-district.csv>]
 <IPN csv> is IPN_GB_2024.csv from the zip at the URL in
 community-bus-maps/src/search/data/places-source.json; <all_gtfs.zip> is
 https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/ ;
 --week is the Monday of the reference week; <dir> receives town-count.csv and
-sample.csv.
+sample.csv; <main-district.csv> is main_district.py's evidence file,
+main-district_2026-12-16.csv beside this script, its `district` column read.
 """
 import argparse, csv, io, math, os, random, sys, zipfile, datetime
 from collections import defaultdict
@@ -64,7 +71,14 @@ def fix(s):
         return s
 
 
-def load_buas(path):
+def read_main(path):
+    """BUA code -> its districts, the main one first (main_district.py's evidence file)."""
+    with open(path, encoding="utf-8", newline="") as f:
+        return {r["code"]: r["district"].split(" / ") for r in csv.DictReader(f)}
+
+
+def load_buas(path, main=None):
+    """Every English BUA with its point: its main district's part by `main`, else its first part."""
     with open(path, encoding="latin-1", newline="") as f:
         rd = csv.reader(f)
         hdr = [h.strip().lower() for h in next(rd)]
@@ -84,13 +98,21 @@ def load_buas(path):
             # one IPN row per part, all sharing its bua22cd
             key = r[code] if code is not None and r[code] else (name, round(lat, 3), round(lon, 3))
             if key in seen:
-                b = seen[key]   # another part of a split BUA: keep the first point, add the district
+                b = seen[key]   # another part of a split BUA: add the district and its point
                 if lad not in b["lad"].split(" / "):
                     b["lad"] += " / " + lad
+                b["parts"].setdefault(lad, (lat, lon))
                 continue
             seen[key] = {"name": name, "lad": lad, "lat": lat, "lon": lon,
-                         "code": r[code] if code is not None else ""}
+                         "code": r[code] if code is not None else "", "parts": {lad: (lat, lon)}}
             out.append(seen[key])
+    for b in out if main is not None else ():
+        if len(b["parts"]) > 1:
+            order = main.get(b["code"], [])
+            if sorted(order) != sorted(b["parts"]):
+                sys.exit(f"--main has {' / '.join(order) or 'no row'} for {b['name']} ({b['code']}), and the ONS "
+                         f"index has {b['lad']}: run main_district.py again")
+            b["lad"], (b["lat"], b["lon"]) = " / ".join(order), b["parts"][order[0]]
     return out
 
 
@@ -108,6 +130,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ipn", required=True); ap.add_argument("--gtfs", required=True)
     ap.add_argument("--week", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--main")
     a = ap.parse_args()
     monday = datetime.date.fromisoformat(a.week)
     if monday.weekday() != 0:
@@ -115,7 +138,7 @@ def main():
     days = [monday + datetime.timedelta(d) for d in range(7)]
     ymd = [d.strftime("%Y%m%d") for d in days]
 
-    buas = load_buas(a.ipn)
+    buas = load_buas(a.ipn, read_main(a.main) if a.main else None)
     print(f"English BUAs: {len(buas)}", file=sys.stderr)
 
     zf = zipfile.ZipFile(a.gtfs)
@@ -255,7 +278,7 @@ def main():
         rows.append(row)
     rows.sort(key=lambda r: (r["name"], r["district"]))
     with open(os.path.join(a.out, "town-count.csv"), "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader(); w.writerows(rows)
 
     for r in RADII:
@@ -265,7 +288,7 @@ def main():
     pool = [x for x in rows if x["routes_1.0km"] >= MIN_ROUTES and not x["built"]]
     sample = random.Random(SEED).sample(pool, SAMPLE_N)
     with open(os.path.join(a.out, "sample.csv"), "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader(); w.writerows(sample)
     print(f"sample: {SAMPLE_N} of {len(pool)} qualifying unbuilt places, seed {SEED}", file=sys.stderr)
 
