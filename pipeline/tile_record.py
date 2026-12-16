@@ -26,7 +26,7 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
           read from the routes.json its S4 folder drew from (plan C18; services_of says how),
           and `places`, the places its external sheet names, spoke by spoke (plan C19;
           places_of says how).
-          A rebuilt town that did not draw carries `buses` instead, the buses its S1 record lists, for
+          A rebuilt town that did not draw, or whose map was held, carries `buses`, the buses its S1 record lists, for
           the page of a town without a map (Peter, 16 December 2026; buses_of says how).
           It also carries what the near-copy rule compares (plan C10, near_copies.py):
           `reachStops`, the ids of the feed's stops within 1.2 km of the centre the build drew
@@ -164,7 +164,7 @@ def services_of(s4):
 
 
 def buses_of(root, town, log=""):
-    """The buses of a town that did not draw (Peter, 16 December 2026): its newest S1 record, one row a
+    """The buses of a town that did not draw, or was held (Peter, 16 December 2026): its newest S1 record, one row a
     service, {"route", "operator", "days"}, with `few` for FEW_A_WEEK journeys a week or fewer. Never
     where it goes: a drawn town's destinations are read off its sheet, and S1 has only stop names.
     A route the census refused the town for is in the log and not in `services`, so it is added, with
@@ -354,8 +354,10 @@ def cmd_pack(a):
                 svc = services_of(s4) if o.get("kind") == "S5" else None
                 if svc is not None:
                     rec["services"] = svc
-                # The buses of a town without a map, for its page; publish.py keeps them in state/.
-                buses = buses_of(a.root, town_name(name), text) if o.get("kind") != "S5" else None
+                # The buses of a town without a map, for its page; publish.py keeps them in state/. A
+                # held map counts: if it is the town's first, its page has no sheet to show.
+                no_map = o.get("kind") != "S5" or g.get("decision") == "hold"
+                buses = buses_of(a.root, town_name(name), text) if no_map else None
                 if buses is not None:
                     rec["buses"] = buses
                 # What the near-copy rule compares (C10), for a drawn town on a known centre.

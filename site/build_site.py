@@ -171,9 +171,9 @@ NOT_DRAWN = {
 }
 
 # The kinds whose page gives links only, never the list of buses (Peter, 16 December 2026): the build
-# stopped before it had the right list (centre), or did not finish (other, and any kind not above); a
-# first map is waiting (S5); or a person has taken the maps down (withdrawn).
-LINKS_ONLY = ("centre", "other", "S5", "withdrawn")
+# stopped before it had the right list (centre), or did not finish (other, and any kind not above);
+# or a person has taken the maps down (withdrawn). A first map held for a person (S5) gives the list.
+LINKS_ONLY = ("centre", "other", "withdrawn")
 
 
 def load_json(p, default=None):
@@ -820,7 +820,7 @@ def services_doc(t, svcs):
 
 def known_buses_html(b, st):
     """The buses of a town without a map (Peter, 16 December 2026): number, days and operator from the
-    build that did not draw it, in the order of the services table. No destinations, and no colour,
+    build that did not draw it, or whose first map is held, in the order of the services table. No destinations, and no colour,
     since there is no sheet for either to match. Empty for a kind in LINKS_ONLY, and for a town not
     rebuilt since the list was first recorded."""
     kind, buses = st.get("kind"), st.get("buses")

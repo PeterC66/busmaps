@@ -19,8 +19,9 @@ THE STATE, in <state folder>:
                            Services panel as data (tile_record.py services_of), and since C19
                            `places`, the external sheet's places spoke by spoke (places_of),
                            each of which an `unchanged` rebuild also fills in where it is missing;
-                           and `buses`, for a town whose last build did not draw, the buses its S1
-                           record lists (tile_record.py buses_of), dropped once it draws
+                           and `buses`, for a town whose last build did not draw or was held, the buses
+                           its S1 record lists (tile_record.py buses_of), dropped once its map
+                           is live
   published-outcomes.json  per town, the outcome now published (sample_build.py classify's shape,
                            sheet hashes as tile_record.py rehash makes them): what the next run's
                            gate compares with. A held town keeps its old outcome, because its old

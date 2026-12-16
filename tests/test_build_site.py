@@ -367,7 +367,7 @@ class SiteReview(unittest.TestCase):
             return build_site.refused_page(dict(t, state={"kind": kind, "checkedAt": "2026-12-16", **st}),
                                            build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
         title = "The buses we know of, without a map"
-        for kind in ("RED", "census", "T6", "sanity", "colours"):
+        for kind in ("RED", "census", "T6", "sanity", "colours", "S5"):
             text = page_of(kind, buses=buses)
             links, at, why = text.find('<ul class="links">'), text.find(title), text.find("Why there is no map here")
             self.assertTrue(0 < links < at < why, kind)
@@ -378,7 +378,7 @@ class SiteReview(unittest.TestCase):
             self.assertEqual(words.count("a few journeys a week"), 1)
             self.assertNotIn("Where it goes", words)
             self.assertNotIn("Carousel <b>Buses", text)
-        for kind in ("centre", "other", "S5", "withdrawn", "a kind not yet known"):
+        for kind in ("centre", "other", "withdrawn", "a kind not yet known"):
             text = page_of(kind, buses=buses)
             self.assertNotIn(title, text, kind)
             self.assertIn('<ul class="links">', text, kind)

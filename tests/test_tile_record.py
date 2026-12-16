@@ -194,11 +194,13 @@ class BusesOf(unittest.TestCase):
             self.s1(root, "Emptyton", services=[])
             self.assertIsNone(tile_record.buses_of(root, "Emptyton"))
 
-    def test_pack_carries_the_buses_for_every_kind_but_s5(self):
+    def test_pack_carries_the_buses_unless_the_map_drew_and_was_not_held(self):
         with tempfile.TemporaryDirectory() as d:
-            root, kinds = os.path.join(d, "build"), {"Redton": "RED", "Endham": "census", "Tsixby": "T6", "Drewly": "S5"}
+            root, kinds = os.path.join(d, "build"), {"Redton": "RED", "Endham": "census", "Tsixby": "T6", "Drewly": "S5",
+                                                     "Heldby": "S5"}
             write(os.path.join(root, "outcomes.json"), {t: {"kind": k, "sheets": {}} for t, k in kinds.items()})
-            write(os.path.join(root, "gate.json"), {t: {"decision": "none", "why": "x"} for t in kinds})
+            write(os.path.join(root, "gate.json"), {t: {"decision": "hold" if t == "Heldby" else "none", "why": "x"}
+                                                    for t in kinds})
             write(os.path.join(root, "runs.json"), {"_run": {"feedVersion": "f1", "engineCommit": "e" * 40}})
             write(os.path.join(root, "logs", "Endham.log"), LOST_LOG)
             for t in kinds:
@@ -215,7 +217,7 @@ class BusesOf(unittest.TestCase):
                 rec = json.load(fh)
         self.assertEqual({t: [b["route"] for b in rec[t].get("buses") or []] for t in kinds},
                          {"Redton": ["102", "BS1"], "Endham": ["102", "631", "7", "BS1"], "Tsixby": ["102", "BS1"],
-                          "Drewly": []})
+                          "Drewly": [], "Heldby": ["102", "BS1"]})
 
 
 if __name__ == "__main__":
