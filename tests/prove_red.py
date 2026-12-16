@@ -25,7 +25,7 @@ BREAKS = [
    "test_build_site.BuildSite.test_busmaps_uk_only_404_is_noindex"),
   ("site/build_site.py", 'body = f"""<h1>About these maps</h1>', 'body = f"""<h1>About these maps</h1><!-- {dt.datetime.now().isoformat()} -->',
    "test_build_site.BuildSite.test_second_build_gives_identical_bytes"),
-  ("site/build_site.py", "write(out, refused_page(t, auth, a.repo))", "pass",
+  ("site/build_site.py", "        write(out, refused_page(t, auth, a.repo,", "        dict(x=dict(",
    "test_build_site.BuildSite.test_builds_exit_zero_with_every_town_page"),
   # Review L-04, Cloudflare Web Analytics and the privacy page (4 December 2026).
   ("site/build_site.py", 'if not ANALYTICS:\n        return ""', 'if True:\n        return ""',
@@ -336,8 +336,12 @@ BREAKS = [
    'test_publish.Publish.test_the_buses_of_a_town_without_a_map_follow_its_last_build'),
   ('site/build_site.py', 'kind not in NOT_DRAWN or kind in LINKS_ONLY', 'False',
    'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
-  ('site/build_site.py', '{known_buses_html(b, st)}\n<h2>Why', '<h2>Why',
+  ('site/build_site.py', '{known_buses_html(b, st)}\n<h2>{E(heading)}', '<h2>{E(heading)}',
    'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
+  ('site/build_site.py', 'had = kind in ("withdrawn", "S5")', 'had = False',
+   'test_build_site.SiteReview.test_a_no_map_page_says_not_yet_except_where_a_map_exists_or_did'),
+  ('site/build_site.py', '{ask}<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""',
+   '"""', 'test_build_site.StoryPage.test_an_open_window_puts_the_panel_on_the_home_and_town_pages_with_the_town_filled_in'),
 ]
 bad = 0
 for f, old, new, test in BREAKS:

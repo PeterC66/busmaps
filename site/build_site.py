@@ -833,16 +833,17 @@ def known_buses_html(b, st):
         note = f'<span class="via">{E(" · ".join(notes))}</span>' if notes else ""
         rows += (f'<tr><th scope="row"><span class="num">{E(s["route"])}</span></th>'
                  f'<td>{E(days_text(s.get("days")))}{note}</td><td class="op">{operator_html(s.get("operator"))}</td></tr>')
-    return (f'<h2 id="buses">The buses we know of, without a map</h2>'
-            f'<table class="services"><caption>Buses that stop in or near {E(b)}, and the days they run, not departure '
-            f'times</caption><thead><tr><th scope="col">Bus</th><th scope="col">Days</th>'
+    # The heading and caption are services_html's, word for word (Peter, 16 December 2026).
+    return (f'<h2 id="services">Bus services in {E(b)}</h2>'
+            f'<table class="services"><caption>Bus services and operating days, not departure times</caption>'
+            f'<thead><tr><th scope="col">Bus</th><th scope="col">Days</th>'
             f'<th scope="col">Operator</th></tr></thead><tbody>{rows}</tbody></table>'
             f'<p class="small">From the Bus Open Data Service, not checked by a person. For where each bus goes and its '
             f'times, its operator&rsquo;s name links to bustimes.org. Not shown: school, community and pre-booked buses '
             f'missing from the open data.</p>')
 
 
-def refused_page(t, auth, repo, up="../"):
+def refused_page(t, auth, repo, up="../", ask=""):
     name, b, hb, st = t["name"], bare(t["name"]), shown(t["name"]), t["state"]
     crumb = crumb_html(t, up)
     kind = st.get("kind") or "other"
@@ -854,7 +855,7 @@ def refused_page(t, auth, repo, up="../"):
             ends.append(f"route {E(m.group(1))} ({E(m.group(2))}) is due to end on "
                         f"{long_date(dt.datetime.strptime(m.group(3), '%Y%m%d').date().isoformat())}")
     if kind == "census" and ends:
-        why = "; ".join(ends) + ", so a map drawn now would soon be wrong. It is tried again when the bus data changes."
+        why = "; ".join(ends) + ", so a map drawn now would soon be wrong. We try again when the bus data changes."
     report = ask_url(repo, "mistake", name, sheet="The web page")
     # Plan item 14, change 1: the places that DO show this town's buses come first, then why there
     # is no map here, in a sentence that promises nothing ("its maps will appear here once they draw
@@ -863,21 +864,30 @@ def refused_page(t, auth, repo, up="../"):
     items.append(f'<li><a href="{E(bustimes(name))}">bustimes.org: every bus in the open data for {E(b)}, with times</a></li>')
     none = ("" if len(items) > 1 else
             f'<p>We know of no bus map published by its council. <a href="{up}directory/index.html">The council bus maps</a> lists every council&rsquo;s.</p>')
+    # "Not yet" (Peter, 16 December 2026), and a hope for the future that promises nothing. Neither is
+    # said of a town that has had a map (withdrawn) or has one waiting for a person (S5), and a town
+    # refused for a route's end date already says when it is tried again.
+    had = kind in ("withdrawn", "S5")
+    lead = f"There is no BusMaps.uk map of {b} at the moment." if had else f"There is not yet a BusMaps.uk map of {b}."
+    heading = f"Why there is no map of {b} " + ("at the moment" if had else "yet")
+    if not had and not (kind == "census" and ends):
+        why += " We may find a way to draw a suitable map in future."
+    why = why[0].upper() + why[1:]
     after = ("They will be back here once the mistake is put right." if kind == "withdrawn" else
              f"Last updated on {long_date(st.get('checkedAt') or st.get('builtAt'))}.")
     body = f"""<p class="crumb">{crumb}</p>
 <h1>Where to find buses in {E(hb)}</h1>
 {council_line(t, up)}
-<p class="lead">There is no BusMaps.uk map of {E(b)}. These show its buses:</p>
+<p class="lead">{E(lead)} These show its buses:</p>
 <ul class="links">{"".join(items)}</ul>
 {none}
 {known_buses_html(b, st)}
-<h2>Why there is no map here</h2>
-<p>There is no map of {E(b)} here, because {why} {E(after)}</p>
-<h2>Something wrong here?</h2>
-<p><a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>. {E(where_it_goes())}</p>"""
+<h2>{E(heading)}</h2>
+<p>{why} {E(after)}</p>
+{ask}<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""
     return page(f"{hb} buses | BusMaps.uk", body, 1,
-                description=f"Where to find the buses of {hb}, which has no BusMaps.uk map.",
+                description=f"Where to find the buses of {hb}, which " + ("has no BusMaps.uk map at the moment." if had
+                                                                              else "does not yet have a BusMaps.uk map."),
                 path=t["slug"] + "/", graph=[breadcrumbs(town_crumbs(t)), place_node(t)])
 
 
@@ -1327,14 +1337,15 @@ def feedback_state(fb, today):
     return "open" if today <= fb["closes"] else "closed"
 
 
-def feedback_panel(fb, town=None):
-    """The 'tell us what you think' panel on the home page and each town page, while the window is open."""
+def feedback_panel(fb, town=None, drawn=True):
+    """The 'tell us what you think' panel on the home page and each town page, while the window is open.
+    A town without a map (`drawn` false) is asked about the site, having no maps to ask about."""
     url = fb["formUrl"]
     if town and fb.get("townField"):
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode({fb["townField"]: town})
     return f"""<section class="ask">
 <h2>Tell us what you think, until {long_date(fb["closes"])}</h2>
-<p>This site is new, and we'd like to know how the maps work for you: what helps, what gets in the way, what is missing. We can only make changes that the program can apply to every town in the same way; we can't change one town's map by hand.</p>
+<p>This site is new, and we'd like to know how {'the maps work' if drawn else 'it works'} for you: what helps, what gets in the way, what is missing. We can only make changes that the program can apply to every town in the same way; we can't change one town's map by hand.</p>
 <p><a class="btn" href="{E(url)}">Give feedback</a></p>
 <p class="small">We read everything, but we can't reply to everyone or promise that anything will change. Wrong buses are put right in the bus company's published data, and missing or wrong landmarks by correcting OpenStreetMap.</p>
 </section>"""
@@ -1494,7 +1505,8 @@ def main(argv=None):
                 if svcs:
                     write(os.path.join(a.out, t["slug"], "services.json"), dumps(services_doc(t, svcs)))
                 continue
-        write(out, refused_page(t, auth, a.repo))
+        write(out, refused_page(t, auth, a.repo,
+                                ask=feedback_panel(fb, t["name"], drawn=False) if fstate == "open" else ""))
 
     write(os.path.join(a.out, "index.html"),
           home_page(towns, last, outline, ask=feedback_panel(fb) if fstate == "open" else ""))

@@ -182,7 +182,8 @@ class BuildSite(unittest.TestCase):
             town = re.search(r"<h1>(?:Bus maps for|Where to find buses in) ([^<]+)</h1>", text)
             self.assertIn(REPORT_URL + "/mistake?town=", text, p)
             self.assertNotIn("opens a public issue on GitHub", plain(got[p]), p)
-            self.assertIn("you do not need an account", plain(got[p]), p)
+            if "<h1>Bus maps for" in text:      # a page without a map leaves it to the form, which says the same
+                self.assertIn("you do not need an account", plain(got[p]), p)
             self.assertTrue(town, p)
         drawn = html.unescape(got["chatteris/index.html"])
         self.assertIn(REPORT_URL + "/rebuild?town=Chatteris", drawn)
@@ -353,7 +354,7 @@ class SiteReview(unittest.TestCase):
             self.assertNotIn("will appear here", words, p)
             self.assertNotIn("draw cleanly", words, p)
             self.assertNotIn("found a fault in the map", words, p)
-            first_list, why = text.find('<ul class="links">'), text.find("Why there is no map here")
+            first_list, why = text.find('<ul class="links">'), text.find("Why there is no map of ")
             self.assertTrue(0 < first_list < why, p)
             self.assertIn("https://bustimes.org/search?q=", text[first_list:why], p)
 
@@ -366,10 +367,10 @@ class SiteReview(unittest.TestCase):
         def page_of(kind, **st):
             return build_site.refused_page(dict(t, state={"kind": kind, "checkedAt": "2026-12-16", **st}),
                                            build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
-        title = "The buses we know of, without a map"
+        title = "Bus services in Beaconsfield"
         for kind in ("RED", "census", "T6", "sanity", "colours", "S5"):
             text = page_of(kind, buses=buses)
-            links, at, why = text.find('<ul class="links">'), text.find(title), text.find("Why there is no map here")
+            links, at, why = text.find('<ul class="links">'), text.find(title), text.find("Why there is no map of ")
             self.assertTrue(0 < links < at < why, kind)
             self.assertNotIn("did not finish", text, kind)
             words = plain(text[at:why])
@@ -383,6 +384,31 @@ class SiteReview(unittest.TestCase):
             self.assertNotIn(title, text, kind)
             self.assertIn('<ul class="links">', text, kind)
         self.assertNotIn(title, page_of("RED"))      # not rebuilt since the list was first recorded
+
+    def test_a_no_map_page_says_not_yet_except_where_a_map_exists_or_did(self):
+        """Peter, 16 December 2026: "not yet", and a hope for the future, on a town never mapped; and the
+        same report line as a town with maps."""
+        def page_of(kind, **st):
+            return plain(build_site.refused_page(
+                {"name": "Beaconsfield", "slug": "beaconsfield", "ltas": [], "at": None,
+                 "state": {"kind": kind, "checkedAt": "2026-12-16", **st}},
+                build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y"))
+        hope = "We may find a way to draw a suitable map in future."
+        for kind in ("RED", "census", "T6", "sanity", "colours", "centre", "other"):
+            words = page_of(kind)
+            self.assertIn("There is not yet a BusMaps.uk map of Beaconsfield.", words, kind)
+            self.assertIn("Why there is no map of Beaconsfield yet", words, kind)
+            self.assertIn(hope, words, kind)
+        for kind in ("S5", "withdrawn"):
+            words = page_of(kind)
+            self.assertIn("There is no BusMaps.uk map of Beaconsfield at the moment.", words, kind)
+            self.assertNotIn("not yet", words, kind)
+            self.assertNotIn(hope, words, kind)
+        ending = page_of("census", datedEnd=["631 (Carousel Buses) ends 20261218"])
+        self.assertIn("Route 631 (Carousel Buses) is due to end on 18 December 2026", ending)
+        self.assertIn("We try again when the bus data changes.", ending)
+        self.assertNotIn(hope, ending)
+        self.assertRegex(ending, r"Found something wrong\?\s+Report a mistake\s+or email\s+info@busmaps\.uk\s*\.")
 
     # (2) The council directory and its links
     def test_a_dead_council_link_becomes_its_sites_home_page(self):
@@ -716,6 +742,10 @@ class StoryPage(unittest.TestCase):
         self.assertIn("Tell us what you think, until 1 March 2027", section(p["index.html"], "ask"))
         town = section(p["chatteris/index.html"], "ask")
         self.assertIn(html.escape(self.FORM + "?entry.42=Chatteris"), town)
+        none = section(p["beaconsfield/index.html"], "ask")       # a town without a map has the panel too
+        self.assertIn(html.escape(self.FORM + "?entry.42=Beaconsfield"), none)
+        self.assertIn("how it works for you", none)
+        self.assertNotIn("how the maps work", none)
         self.assertIn("Until 1 March 2027", self.story("open"))
         self.assertIn("Bigger print on the key", self.story("open"))
 
