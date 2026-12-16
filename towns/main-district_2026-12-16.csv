@@ -1,0 +1,1053 @@
+code,name,district,rule,stops_named,ons_locality,ons_area,stops_1km
+E63004551,Abbots Langley and Kings Langley,Three Rivers / Dacorum,stops,Three Rivers 68; Dacorum 34,Dacorum 1; Three Rivers 1,Dacorum 4; Three Rivers 2,Three Rivers 36; Dacorum 30
+E63000742,Aberford,Leeds / North Yorkshire,stops,Leeds 17,Leeds 1,Leeds 1,Leeds 13
+E63004647,Abingdon-on-Thames,Vale of White Horse / South Oxfordshire,locality,,Vale of White Horse 1,Vale of White Horse 2,Vale of White Horse 52
+E63000864,Accrington,Hyndburn / Rossendale,stops,Hyndburn 209,Hyndburn 1,,Hyndburn 141; Rossendale 9
+E63000624,Addingham,Bradford / North Yorkshire,stops,Bradford 69,Bradford 1,Bradford 2,Bradford 42
+E63001060,Adlington (Chorley),Chorley / Bolton,stops,Chorley 36,Chorley 1,Bolton 1; Chorley 1,Chorley 38; Bolton 5
+E63006420,Alderholt,Dorset / New Forest,stops,Dorset 20,Dorset 1,Dorset 1,Dorset 20
+E63005571,Aldershot,Rushmoor / Waverley / Guildford,stops,Rushmoor 94,Rushmoor 1,,Rushmoor 86; Waverley 28; Guildford 25
+E63001801,Alfreton,Amber Valley / Bolsover / North East Derbyshire,stops,Amber Valley 85; Bolsover 2,Amber Valley 1,Amber Valley 2,Amber Valley 77; North East Derbyshire 6; Bolsover 2
+E63001803,Alsager,Cheshire East / Newcastle-under-Lyme,stops,Cheshire East 118,Cheshire East 1,Cheshire East 6,Cheshire East 49; Newcastle-under-Lyme 1
+E63000808,Altham,Hyndburn / Burnley,stops,Hyndburn 19,Hyndburn 1,Hyndburn 2,Hyndburn 11; Burnley 3
+E63001980,Alton (Staffordshire Moorlands),Staffordshire Moorlands / East Staffordshire,stops,Staffordshire Moorlands 5,,Staffordshire Moorlands 6,Staffordshire Moorlands 5
+E63001395,Altrincham,Trafford / Manchester,stops,Trafford 494,Trafford 1,Trafford 1,Trafford 114; Manchester 43
+E63001940,Ancaster,South Kesteven / North Kesteven,stops,South Kesteven 8,South Kesteven 1,South Kesteven 1,South Kesteven 8
+E63002839,Ansley,North Warwickshire / Nuneaton and Bedworth,stops,North Warwickshire 24; Nuneaton and Bedworth 2,North Warwickshire 1,North Warwickshire 2,North Warwickshire 12; Nuneaton and Bedworth 3
+E63002532,Anstey,Charnwood / Leicester,stops,Charnwood 44,,Charnwood 3; Leicester 1,Charnwood 44; Leicester 11
+E63001454,Appleton Thorn,Warrington / Cheshire East,stops,Warrington 11,Warrington 1,,Warrington 8
+E63001124,Appley Bridge,West Lancashire / Wigan,stops,West Lancashire 21,West Lancashire 1,,Wigan 24; West Lancashire 20
+E63003971,Apsley End,Central Bedfordshire / North Hertfordshire,locality,,Central Bedfordshire 1,,Central Bedfordshire 7
+E63001927,Arnold,Gedling / Nottingham,stops,Gedling 228; Nottingham 4,Gedling 1,,Gedling 131; Nottingham 69
+E63005161,Ascot,Windsor and Maidenhead / Bracknell Forest / Surrey Heath / Runnymede,stops,Windsor and Maidenhead 26; Bracknell Forest 9,Windsor and Maidenhead 1,,Windsor and Maidenhead 26; Bracknell Forest 16; Surrey Heath 4; Runnymede 2
+E63005234,Ash (Sevenoaks),Sevenoaks / Tonbridge and Malling,stops,Sevenoaks 1,Sevenoaks 1,,Sevenoaks 4
+E63005564,Ash and Ash Vale,Guildford / Rushmoor / Surrey Heath,stops,Guildford 68,Guildford 1,Guildford 6,Guildford 50; Rushmoor 16; Surrey Heath 15
+E63003515,Ashbocking,Mid Suffolk / East Suffolk,stops,Mid Suffolk 6; East Suffolk 4,Mid Suffolk 1,Mid Suffolk 1,East Suffolk 8; Mid Suffolk 4
+E63006865,Ashburton,Teignbridge / South Hams,stops,Teignbridge 23; South Hams 2,Teignbridge 1,Teignbridge 5,Teignbridge 20
+E63005076,Ashford (Spelthorne),Spelthorne / Hounslow,stops,Spelthorne 83,Spelthorne 1,,Spelthorne 40; Hounslow 2
+E63005108,Ashford Common,Spelthorne / Hounslow,stops,Spelthorne 16,Spelthorne 1,Spelthorne 1,Spelthorne 38; Hounslow 3
+E63003368,Ashley (East Cambridgeshire),East Cambridgeshire / West Suffolk,stops,East Cambridgeshire 4,,East Cambridgeshire 1,East Cambridgeshire 4
+E63006566,Ashley Heath,Dorset / New Forest,stops,Dorset 22,Dorset 1,,Dorset 37
+E63003437,Ashorne,Stratford-on-Avon / Warwick,stops,Stratford-on-Avon 2,Stratford-on-Avon 1,,Stratford-on-Avon 2; Warwick 2
+E63005399,Ashtead,Mole Valley / Epsom and Ewell,stops,Mole Valley 39,Mole Valley 1,,Mole Valley 31; Epsom and Ewell 9
+E63001269,Ashton-in-Makerfield,Wigan / St. Helens,stops,Wigan 186,Wigan 1,,Wigan 102; St. Helens 39
+E63001268,Ashton-under-Lyne,Tameside / Oldham,stops,Tameside 430,Tameside 1,,Tameside 225; Oldham 10
+E63005908,Ashurst Wood,Mid Sussex / Wealden,stops,Mid Sussex 10,Mid Sussex 1,Mid Sussex 1; Wealden 1,Mid Sussex 10; Wealden 3
+E63003915,Aspley Guise,Central Bedfordshire / Milton Keynes,stops,Central Bedfordshire 10,Central Bedfordshire 1,Central Bedfordshire 1; Milton Keynes 1,Milton Keynes 10; Central Bedfordshire 9
+E63003184,Aspley Heath,Stratford-on-Avon / Bromsgrove,stops,Stratford-on-Avon 4,Stratford-on-Avon 1,,Stratford-on-Avon 6; Bromsgrove 5
+E63001137,Aspull,Wigan / Bolton,stops,Wigan 82,Wigan 1,,Wigan 55; Bolton 14
+E63004148,Aston (East Hertfordshire),East Hertfordshire / Stevenage,stops,East Hertfordshire 5,East Hertfordshire 1,East Hertfordshire 2,Stevenage 10; East Hertfordshire 5
+E63003360,Astwood Bank,Redditch / Wychavon / Stratford-on-Avon,stops,Redditch 37; Wychavon 1,Redditch 1,,Redditch 32; Wychavon 3
+E63002733,Atherstone,North Warwickshire / Hinckley and Bosworth,stops,North Warwickshire 56,,North Warwickshire 1,North Warwickshire 51
+E63001213,Atherton,Wigan / Bolton,stops,Wigan 197; Bolton 3,Wigan 1,,Wigan 135; Bolton 28
+E63001299,Audenshaw,Tameside / Manchester,stops,Tameside 27,Tameside 1,Tameside 2,Tameside 98; Manchester 28
+E63004923,Aveley,Thurrock / Havering,stops,Thurrock 35,Thurrock 1,,Thurrock 35; Havering 2
+E63004977,Avonmouth,"Bristol, City of / North Somerset / South Gloucestershire",stops,"Bristol, City of 19","Bristol, City of 1",,"Bristol, City of 18; North Somerset 1; South Gloucestershire 1"
+E63005532,Aylesham,Dover / Canterbury,stops,Dover 30; Canterbury 2,Dover 1,Dover 2,Dover 30
+E63006414,Bachelor's Bump,Rother / Hastings,stops,Rother 3; Hastings 2,Hastings 1,,Hastings 26; Rother 11
+E63000063,Backworth,North Tyneside / Northumberland,stops,North Tyneside 30,North Tyneside 1,,North Tyneside 32
+E63002249,Badersfield,North Norfolk / Broadland,stops,North Norfolk 2,,,North Norfolk 4; Broadland 2
+E63005625,Badshot Lea,Waverley / Rushmoor,stops,Waverley 8,Waverley 1,,Rushmoor 26; Waverley 13
+E63001853,Balderton,Newark and Sherwood / South Kesteven,stops,Newark and Sherwood 57,,Newark and Sherwood 1,Newark and Sherwood 56
+E63005259,Ball Hill,Basingstoke and Deane / West Berkshire,stops,Basingstoke and Deane 4,Basingstoke and Deane 1,,Basingstoke and Deane 4
+E63000893,Bamber Bridge,South Ribble / Chorley / Preston,stops,South Ribble 66,South Ribble 1,,South Ribble 75; Chorley 44; Preston 3
+E63003818,Banbury,Cherwell / West Northamptonshire,stops,Cherwell 295,Cherwell 1,Cherwell 2,Cherwell 71
+E63005355,Banstead,Reigate and Banstead / Sutton,stops,Reigate and Banstead 80,Reigate and Banstead 1; Sutton 1,,Reigate and Banstead 42; Sutton 3
+E63001624,Bardney,West Lindsey / East Lindsey / North Kesteven,stops,West Lindsey 13,West Lindsey 1,West Lindsey 2,West Lindsey 11
+E63002471,Bardon,North West Leicestershire / Hinckley and Bosworth,stops,North West Leicestershire 15; Hinckley and Bosworth 1,North West Leicestershire 1,North West Leicestershire 2,North West Leicestershire 13; Hinckley and Bosworth 1
+E63004859,Barking and Dagenham,Barking and Dagenham / Havering / Redbridge / Newham,stops,Barking and Dagenham 141; Havering 4,Barking and Dagenham 2,Barking and Dagenham 4,Barking and Dagenham 87; Redbridge 18; Newham 15; Havering 6
+E63001220,Barnburgh and Harlington,Doncaster / Barnsley,stops,Doncaster 23; Barnsley 2,Doncaster 2,Doncaster 1,Doncaster 20
+E63004747,Barnet,Barnet / Hertsmere / Brent / Enfield / Haringey / Harrow / Camden,stops,Barnet 18,Barnet 1,Barnet 3,Barnet 128; Hertsmere 35; Brent 33; Enfield 30; Haringey 20; Harrow 19; Camden 16
+E63002690,Barrowden,Rutland / North Northamptonshire,stops,Rutland 3,Rutland 1,North Northamptonshire 1; Rutland 1,North Northamptonshire 5; Rutland 3
+E63000761,Barton (Preston),Preston / Wyre,stops,Preston 10; Wyre 2,,Preston 1,Preston 8; Wyre 2
+E63006697,Barton on Sea,"New Forest / Bournemouth, Christchurch an",stops,New Forest 37,New Forest 1,,"New Forest 41; Bournemouth, Christchurch an 10"
+E63006385,Barwick and Stoford,Somerset / Dorset,stops,Somerset 9,Somerset 1,Somerset 1,Somerset 11
+E63003334,Bascote Heath,Stratford-on-Avon / Warwick,locality,,Stratford-on-Avon 1,,
+E63004799,Basildon,Basildon / Thurrock,stops,Basildon 440,Basildon 1,Basildon 3,Basildon 56; Thurrock 3
+E63000916,Batley,Kirklees / Leeds,stops,Kirklees 335; Leeds 2,Kirklees 1,,Kirklees 115; Leeds 6
+E63004696,Battlesbridge,Chelmsford / Rochford,stops,Chelmsford 5; Rochford 2,Chelmsford 1,,Chelmsford 15; Rochford 2
+E63002533,Battram,North West Leicestershire / Hinckley and Bosworth,stops,North West Leicestershire 1,North West Leicestershire 1,,North West Leicestershire 1
+E63001343,Bawtry,Doncaster / Bassetlaw,stops,Doncaster 36; Bassetlaw 1,Doncaster 1,Doncaster 1,Doncaster 25; Bassetlaw 2
+E63001464,Bebington,Wirral / Cheshire West and Chester,stops,Wirral 122,Wirral 1,Wirral 1,Wirral 76; Cheshire West and Chester 3
+E63002864,Beccles,East Suffolk / South Norfolk,stops,East Suffolk 122,East Suffolk 1,East Suffolk 3,East Suffolk 94; South Norfolk 1
+E63004519,Bedmond,Three Rivers / St Albans,stops,Three Rivers 13,Three Rivers 1,,Three Rivers 11
+E63002915,Bedworth,Nuneaton and Bedworth / Coventry / North Warwickshire,stops,Nuneaton and Bedworth 266; Coventry 4; North Warwickshire 1,Nuneaton and Bedworth 1,,Nuneaton and Bedworth 137; Coventry 28; North Warwickshire 1
+E63002057,Beeston (Broxtowe),Broxtowe / Nottingham / Erewash,stops,Broxtowe 118,Broxtowe 1,,Broxtowe 116; Nottingham 24; Erewash 13
+E63002677,Belton-in-Rutland,Rutland / Harborough,stops,Rutland 6,Rutland 1,Rutland 1,Rutland 6
+E63004307,Bentham,Tewkesbury / Cotswold,locality,,Tewkesbury 1,,Cotswold 7; Tewkesbury 3
+E63003746,Besford,Wychavon / Malvern Hills,stops,Wychavon 5,,Wychavon 1,
+E63001898,Bestwood Village,Gedling / Ashfield / Nottingham,stops,Gedling 12; Ashfield 6,Gedling 1,Gedling 2,Nottingham 36; Ashfield 13; Gedling 11
+E63006492,Bexhill-on-Sea,Rother / Hastings / Wealden,area,,,Rother 1,Rother 98; Hastings 9
+E63004992,Bexley,Bexley / Dartford / Greenwich / Bromley,stops,Bexley 31,Bexley 1,Bexley 3; Bromley 1,Bexley 106; Dartford 31; Greenwich 13; Bromley 8
+E63002041,Bicker,Boston / South Holland,stops,Boston 14,Boston 1,Boston 1; South Holland 1,Boston 14; South Holland 2
+E63001780,Biddulph,Staffordshire Moorlands / Newcastle-under-Lyme,stops,Staffordshire Moorlands 122,Staffordshire Moorlands 1,Staffordshire Moorlands 2,Staffordshire Moorlands 93
+E63004701,Billericay,Basildon / Chelmsford,stops,Basildon 118; Chelmsford 2,Basildon 1,Basildon 2,Basildon 40; Chelmsford 4
+E63001262,Billinge,St. Helens / Wigan,stops,St. Helens 63; Wigan 4,St. Helens 1,,St. Helens 61; Wigan 8
+E63000298,Billingham,Stockton-on-Tees / Hartlepool,stops,Stockton-on-Tees 253,Stockton-on-Tees 1,Hartlepool 1; Stockton-on-Tees 1,Stockton-on-Tees 110; Hartlepool 2
+E63000718,Bilsborrow,Wyre / Preston,stops,Wyre 4,,,Wyre 9
+E63002772,Bilston (Wolverhampton),Wolverhampton / Sandwell / Walsall / Dudley,stops,Wolverhampton 38,Wolverhampton 1,,Wolverhampton 96; Sandwell 44; Walsall 42; Dudley 12
+E63000805,Bilton,"East Riding of Yorkshire / Kingston upon Hull, City of",stops,"East Riding of Yorkshire 13; Kingston upon Hull, City of 1",,East Riding of Yorkshire 1,"Kingston upon Hull, City of 41; East Riding of Yorkshire 15"
+E63005092,Binfield,Bracknell Forest / Wokingham,stops,Bracknell Forest 45,Bracknell Forest 1,Bracknell Forest 1,Bracknell Forest 26
+E63002904,Birmingham,Birmingham / Sandwell / Walsall / Solihull / Bromsgrove / Dudley / North Warwickshire,stops,Birmingham 5340; Sandwell 133; Walsall 61; Solihull 44; Bromsgrove 39; Dudley 24,Birmingham 1,Birmingham 11,Birmingham 261; Solihull 43; Sandwell 41; Dudley 37; Bromsgrove 29; Walsall 15; North Warwickshire 1
+E63002516,Birstall,Charnwood / Leicester,stops,Charnwood 56; Leicester 3,,Charnwood 1,Charnwood 56; Leicester 18
+E63000130,Birtley,Gateshead / County Durham / Sunderland,stops,Gateshead 96; County Durham 2,,Gateshead 1,Gateshead 96; Sunderland 34; County Durham 8
+E63004191,Bishop's Stortford,East Hertfordshire / Uttlesford,stops,East Hertfordshire 202; Uttlesford 26,East Hertfordshire 1,East Hertfordshire 1; Uttlesford 1,East Hertfordshire 71; Uttlesford 14
+E63002521,Bishops Wood,South Staffordshire / Shropshire,stops,South Staffordshire 6,South Staffordshire 2,,South Staffordshire 6
+E63005065,Bishopsgate,Runnymede / Windsor and Maidenhead,locality,,Runnymede 2,,Runnymede 20; Windsor and Maidenhead 10
+E63006411,Bishopswood,Somerset / East Devon,stops,Somerset 4,Somerset 2,,Somerset 4
+E63005365,Bisley (Surrey Heath),Surrey Heath / Woking,stops,Surrey Heath 12,Surrey Heath 1,Surrey Heath 2,Surrey Heath 12; Woking 11
+E63000869,Blackburn (Blackburn with Darwen),Blackburn with Darwen / Hyndburn / Ribble Valley,stops,Blackburn with Darwen 984; Hyndburn 21; Ribble Valley 1,Blackburn with Darwen 1,,Blackburn with Darwen 194; Ribble Valley 23; Hyndburn 14
+E63000128,Blackhall Mill,Gateshead / County Durham,stops,Gateshead 6,Gateshead 1,,County Durham 13; Gateshead 9
+E63002907,Blackheath,Sandwell / Dudley,stops,Sandwell 26; Dudley 1,Sandwell 1,Sandwell 1,Sandwell 67; Dudley 29
+E63006296,Blackhill,Test Valley / New Forest,stops,Test Valley 4; New Forest 2,Test Valley 1,,New Forest 5; Test Valley 5
+E63004290,Blackmore End,North Hertfordshire / St Albans,stops,North Hertfordshire 4; St Albans 2,North Hertfordshire 1,,North Hertfordshire 6; St Albans 4
+E63000792,Blackpool,Blackpool / Fylde / Wyre,stops,Blackpool 831; Fylde 20; Wyre 1,,Blackpool 2,Blackpool 150; Wyre 28; Fylde 12
+E63005349,Blackwater (Hart),Hart / Bracknell Forest,stops,Hart 17,Hart 1,,Hart 29; Bracknell Forest 3
+E63004316,Bladon,West Oxfordshire / Cherwell,stops,West Oxfordshire 9; Cherwell 2,,West Oxfordshire 1,West Oxfordshire 12; Cherwell 2
+E63005432,Bleadon,North Somerset / Somerset,stops,North Somerset 34,North Somerset 1,North Somerset 1; Somerset 1,North Somerset 20; Somerset 2
+E63004152,Bledington,Cotswold / West Oxfordshire,stops,Cotswold 7,Cotswold 1,Cotswold 1,Cotswold 7; West Oxfordshire 5
+E63003960,Bletchley,Milton Keynes / Buckinghamshire,stops,Milton Keynes 181,Milton Keynes 1,,Milton Keynes 76; Buckinghamshire 2
+E63002672,Bloxwich,Walsall / South Staffordshire,stops,Walsall 23,Walsall 1,,Walsall 139; South Staffordshire 2
+E63001995,Blythe Bridge and Forsbrook,Staffordshire Moorlands / Stafford / Stoke-on-Trent,locality,Stafford 17; Staffordshire Moorlands 16; Stoke-on-Trent 1,Staffordshire Moorlands 2,Staffordshire Moorlands 4; Stoke-on-Trent 1,Stafford 17; Staffordshire Moorlands 15; Stoke-on-Trent 13
+E63001427,Bole,Bassetlaw / West Lindsey,stops,Bassetlaw 4,Bassetlaw 1,Bassetlaw 1,
+E63001629,Bolsover,Bolsover / Chesterfield / North East Derbyshire,stops,Bolsover 119,Bolsover 1,Bolsover 2,Bolsover 84; Chesterfield 10; North East Derbyshire 6
+E63001109,Bolton (Bolton),Bolton / Bury / Blackburn with Darwen,stops,Bolton 431,,Bolton 5,Bolton 124; Bury 24
+E63001221,Bolton upon Dearne,Barnsley / Rotherham / Doncaster,stops,Barnsley 50,Barnsley 1,,Barnsley 52; Rotherham 9; Doncaster 3
+E63001310,Bootle (Sefton),Sefton / Liverpool,stops,Sefton 226; Liverpool 1,Sefton 1,,Sefton 131; Liverpool 19
+E63003201,Bordesley,Redditch / Bromsgrove,stops,Redditch 11; Bromsgrove 7,Redditch 1,,Redditch 12; Bromsgrove 9
+E63004665,Borehamwood,Hertsmere / Barnet,stops,Hertsmere 215,Hertsmere 1,,Hertsmere 80; Barnet 8
+E63002082,Borrowash,Erewash / Derby,stops,Erewash 36,Erewash 1,,Erewash 41; Derby 12
+E63005617,Bossingham,Canterbury / Folkestone and Hythe,stops,Canterbury 4,Canterbury 1,,Canterbury 4; Folkestone and Hythe 4
+E63006399,Botley,Eastleigh / Winchester,stops,Eastleigh 16; Winchester 2,,Eastleigh 2,Eastleigh 14; Winchester 8
+E63004823,Bourne End,Buckinghamshire / Windsor and Maidenhead,stops,Buckinghamshire 29,Buckinghamshire 1,,Buckinghamshire 23
+E63006699,Bournemouth,"Bournemouth, Christchurch an / Dorset",stops,"Bournemouth, Christchurch an 805","Bournemouth, Christchurch an 1",,"Bournemouth, Christchurch an 81; Dorset 8"
+E63006037,Bourton (Dorset),Dorset / Somerset,stops,Dorset 11,,Dorset 2; Somerset 1,Dorset 9
+E63005829,Brabourne Lees,Ashford / Folkestone and Hythe,stops,Ashford 19,Ashford 1,,Ashford 10; Folkestone and Hythe 4
+E63005145,Bracknell,Bracknell Forest / Wokingham,stops,Bracknell Forest 305,Bracknell Forest 1,Bracknell Forest 2,Bracknell Forest 45; Wokingham 8
+E63000803,Bradford,Bradford / Kirklees / Leeds / Calderdale,stops,Bradford 1709; Kirklees 66; Leeds 15,,Bradford 5,Bradford 197; Kirklees 28; Calderdale 20; Leeds 3
+E63001475,Bradwell (Derbyshire Dales),Derbyshire Dales / High Peak,stops,Derbyshire Dales 9,,Derbyshire Dales 3; High Peak 1,Derbyshire Dales 9
+E63002888,Bramcote,Rugby / Nuneaton and Bedworth,locality,Nuneaton and Bedworth 2; Rugby 2,Rugby 1,,Nuneaton and Bedworth 2; Rugby 2
+E63005705,Bramley and Wonersh,Waverley / Guildford,stops,Waverley 35; Guildford 1,Waverley 2,Waverley 3,Waverley 19; Guildford 7
+E63001246,Brampton (Rotherham),Rotherham / Barnsley,stops,Rotherham 43,Rotherham 1,,Rotherham 63; Barnsley 15
+E63005968,Bramshott Chase,East Hampshire / Waverley,locality,,East Hampshire 1,,Waverley 17
+E63002909,Brandon (West Suffolk),West Suffolk / Breckland,stops,West Suffolk 86; Breckland 1,,West Suffolk 2,West Suffolk 52; Breckland 4
+E63006646,Bransgore,"New Forest / Bournemouth, Christchurch an",stops,New Forest 10,New Forest 1,New Forest 2,"New Forest 10; Bournemouth, Christchurch an 2"
+E63004937,Bray,Windsor and Maidenhead / Buckinghamshire,stops,Windsor and Maidenhead 10,Windsor and Maidenhead 1,Windsor and Maidenhead 3,Windsor and Maidenhead 16; Buckinghamshire 5
+E63001360,Bredbury and Woodley,Stockport / Tameside,stops,Stockport 99,Stockport 2,Stockport 1,Stockport 74; Tameside 30
+E63004844,Brent,Brent / Westminster / Ealing / Kensington and Chelsea / Camden / Harrow / Hammersmith and Fulham / Barnet,area,,,Brent 4,Brent 174; Westminster 42; Ealing 40; Kensington and Chelsea 34; Camden 32; Harrow 23; Hammersmith and Fulham 9; Barnet 8
+E63004553,Bricket Wood,St Albans / Three Rivers,stops,St Albans 25,St Albans 1,,St Albans 25; Three Rivers 4
+E63000768,Brierfield,Pendle / Burnley,stops,Pendle 18,Pendle 1,Pendle 1,Pendle 37; Burnley 26
+E63002913,Brierley Hill,Dudley / Sandwell,stops,Dudley 24,Dudley 1,Dudley 1,Dudley 139; Sandwell 17
+E63000937,Brighouse,Calderdale / Bradford / Kirklees,stops,Calderdale 270,Calderdale 1,Calderdale 1,Calderdale 149; Bradford 25; Kirklees 13
+E63006520,Brighton and Hove,Brighton and Hove / Adur / Lewes,stops,Brighton and Hove 1272; Adur 25; Lewes 3,Brighton and Hove 1,Brighton and Hove 7,Brighton and Hove 136; Adur 19; Lewes 12
+E63003233,Brimfield,"Herefordshire, County of / Shropshire",stops,"Herefordshire, County of 4; Shropshire 2","Herefordshire, County of 1","Herefordshire, County of 1","Herefordshire, County of 6; Shropshire 4"
+E63001596,Brimington,Chesterfield / North East Derbyshire,stops,Chesterfield 65,Chesterfield 1,Chesterfield 1,Chesterfield 77; North East Derbyshire 19
+E63005270,Brimpton Common,West Berkshire / Basingstoke and Deane,stops,West Berkshire 12,West Berkshire 2,,West Berkshire 6; Basingstoke and Deane 4
+E63003505,Brinkley,East Cambridgeshire / South Cambridgeshire,stops,East Cambridgeshire 10; South Cambridgeshire 2,,East Cambridgeshire 1,East Cambridgeshire 10; South Cambridgeshire 4
+E63001868,Brinsley and Underwood,Ashfield / Broxtowe,stops,Ashfield 32; Broxtowe 18,Ashfield 1; Broxtowe 1,Broxtowe 2; Ashfield 1,Ashfield 37; Broxtowe 12
+E63001385,Brinsworth,Rotherham / Sheffield,stops,Rotherham 56,Rotherham 1,Rotherham 2,Rotherham 68; Sheffield 5
+E63005057,Bristol,"Bristol, City of / North Somerset / South Gloucestershire / Bath and North East Somerset",stops,"Bristol, City of 1599; North Somerset 26","Bristol, City of 2",,"Bristol, City of 79; South Gloucestershire 29; North Somerset 10; Bath and North East Somerset 2"
+E63006936,Brixham,Torbay / South Hams,stops,Torbay 144,Torbay 1,Torbay 2,Torbay 101; South Hams 1
+E63001342,Broadbottom,Tameside / High Peak,stops,Tameside 18,Tameside 1,,Tameside 27; High Peak 8
+E63004289,Brockworth,Tewkesbury / Stroud,stops,Tewkesbury 49; Stroud 2,Tewkesbury 1,Tewkesbury 1,Tewkesbury 43; Stroud 4
+E63005189,Bromley,Bromley / Croydon / Lewisham / Bexley / Greenwich / Southwark / Lambeth / Sevenoaks / Tandridge,stops,Bromley 150,Bromley 1,Bromley 6,Bromley 153; Croydon 48; Lewisham 34; Bexley 21; Greenwich 20; Southwark 17; Lambeth 12; Sevenoaks 3; Tandridge 2
+E63005429,Brookwood,Woking / Guildford,stops,Woking 12; Guildford 5,Woking 1,,Guildford 16; Woking 14
+E63002656,Broseley,Shropshire / Telford and Wrekin,stops,Shropshire 30,Shropshire 1,Shropshire 3,Shropshire 27; Telford and Wrekin 15
+E63000897,Brotherton,North Yorkshire / Wakefield,stops,North Yorkshire 29,North Yorkshire 1,North Yorkshire 2,North Yorkshire 29
+E63001831,Brown Edge,Staffordshire Moorlands / Stoke-on-Trent,stops,Staffordshire Moorlands 22,Staffordshire Moorlands 1,Staffordshire Moorlands 1; Stoke-on-Trent 1,Staffordshire Moorlands 21; Stoke-on-Trent 8
+E63001824,Brown Knowl,Cheshire West and Chester / Cheshire East,stops,Cheshire West and Chester 2,Cheshire West and Chester 1,,Cheshire West and Chester 6; Cheshire East 2
+E63002598,Brownhills,Walsall / Lichfield / Cannock Chase,stops,Walsall 16,Walsall 1,Walsall 2,Walsall 82; Lichfield 2; Cannock Chase 1
+E63002541,Brundall,Broadland / Norwich,stops,Broadland 22,Broadland 1,Broadland 6,Broadland 19
+E63000771,Bubwith,East Riding of Yorkshire / North Yorkshire,stops,East Riding of Yorkshire 9,East Riding of Yorkshire 1,East Riding of Yorkshire 1,East Riding of Yorkshire 9
+E63006885,Buckfast,Teignbridge / South Hams,stops,Teignbridge 5,Teignbridge 1,,Teignbridge 9
+E63006892,Buckfastleigh,Teignbridge / South Hams,stops,Teignbridge 21; South Hams 1,Teignbridge 1,South Hams 2; Teignbridge 2,Teignbridge 19
+E63004716,Buckhurst Hill,Epping Forest / Redbridge,stops,Epping Forest 28,Epping Forest 1,Epping Forest 1,Epping Forest 26; Redbridge 8
+E63005816,Bullingstone,Tunbridge Wells / Sevenoaks,locality,,Tunbridge Wells 1,,Tunbridge Wells 6
+E63001770,Bunbury,Cheshire East / Cheshire West and Chester,stops,Cheshire East 17,Cheshire East 1,Cheshire East 2,Cheshire East 18; Cheshire West and Chester 2
+E63002871,Bungay,East Suffolk / South Norfolk,stops,East Suffolk 38,East Suffolk 1,East Suffolk 4,East Suffolk 38; South Norfolk 4
+E63003950,Bures,Braintree / Babergh,stops,Braintree 7; Babergh 3,Babergh 1; Braintree 1,,Braintree 9; Babergh 3
+E63006275,Burgess Hill,Mid Sussex / Lewes,stops,Mid Sussex 222; Lewes 13,Mid Sussex 1,Mid Sussex 2; Lewes 1,Mid Sussex 99; Lewes 1
+E63000657,Burley in Wharfedale,Bradford / North Yorkshire,stops,Bradford 45,,,Bradford 37; North Yorkshire 3
+E63000800,Burnley,Burnley / Pendle,stops,Burnley 569; Pendle 6,Burnley 1,Burnley 4,Burnley 108; Pendle 5
+E63005801,Burstow,Tandridge / Crawley,stops,Tandridge 6,Tandridge 1,Tandridge 2,Tandridge 4; Crawley 2
+E63003056,Burton Green,Warwick / Solihull,stops,Warwick 9; Solihull 1,Solihull 1; Warwick 1,Warwick 2,Warwick 13; Solihull 11
+E63001597,Burton Waters,West Lindsey / North Kesteven,stops,West Lindsey 4,West Lindsey 1,,West Lindsey 4
+E63002256,Burton upon Trent,East Staffordshire / South Derbyshire,stops,East Staffordshire 562,East Staffordshire 1,,East Staffordshire 60; South Derbyshire 2
+E63001349,Burtonwood,Warrington / St. Helens,stops,Warrington 45,,,Warrington 29; St. Helens 4
+E63006187,Burwash Common,Rother / Wealden,stops,Rother 2,Rother 1,,Rother 4; Wealden 3
+E63001098,Bury (Bury),Bury / Rochdale,stops,Bury 1106; Rochdale 11,,Bury 4,Bury 69; Rochdale 13
+E63006395,Bury (Chichester),Chichester / Horsham,stops,Chichester 14,Chichester 1,Chichester 1,Chichester 10
+E63004678,Bushey,Hertsmere / Watford / Harrow,stops,Hertsmere 81; Watford 13,Hertsmere 1,,Hertsmere 63; Watford 28; Harrow 10
+E63005288,Byfleet,Woking / Elmbridge / Runnymede / Guildford,stops,Woking 28; Elmbridge 8,Woking 1,,Woking 30; Elmbridge 23; Runnymede 17
+E63006874,Calstock,Cornwall / West Devon,stops,Cornwall 4,Cornwall 1,Cornwall 3,Cornwall 4
+E63005342,Camberley,Surrey Heath / Hart / Bracknell Forest,stops,Surrey Heath 85,Surrey Heath 1,,Surrey Heath 36; Hart 17; Bracknell Forest 4
+E63003443,Cambridge (Cambridge),Cambridge / South Cambridgeshire,stops,Cambridge 554; South Cambridgeshire 159,,Cambridge 3,Cambridge 114; South Cambridgeshire 4
+E63004858,Camden,Camden / Islington / Westminster / City of London / Barnet,area,,,Camden 2,Camden 198; Islington 84; Westminster 62; City of London 45; Barnet 31
+E63002477,Cannock,Cannock Chase / South Staffordshire,stops,Cannock Chase 493; South Staffordshire 19,Cannock Chase 1,,Cannock Chase 83; South Staffordshire 6
+E63002460,Cannock Wood,Cannock Chase / Lichfield,stops,Cannock Chase 7,Cannock Chase 1,Cannock Chase 2,Cannock Chase 8; Lichfield 5
+E63002623,Cantley,Broadland / Norwich,stops,Broadland 4,Broadland 1,,Broadland 2
+E63004875,Canvey Island,Castle Point / Thurrock,stops,Castle Point 94,Castle Point 1,Castle Point 1,Castle Point 31
+E63001644,Canwick,North Kesteven / Lincoln,stops,North Kesteven 7,North Kesteven 1,North Kesteven 2,Lincoln 15; North Kesteven 7
+E63005867,Capel-le-Ferne,Dover / Folkestone and Hythe,stops,Dover 15; Folkestone and Hythe 2,Dover 1,Dover 1,Dover 13; Folkestone and Hythe 12
+E63000721,Carleton,Wyre / Blackpool,stops,Wyre 36,Wyre 1,Wyre 2,Wyre 44; Blackpool 17
+E63001982,Carlton (Gedling),Gedling / Nottingham / Newark and Sherwood,stops,Gedling 166; Nottingham 27,Gedling 1,Gedling 1,Gedling 114; Nottingham 15; Newark and Sherwood 12
+E63005332,Castle Green,Surrey Heath / Woking,locality,Surrey Heath 2; Woking 2,Surrey Heath 1,,Surrey Heath 4; Woking 2
+E63000910,Castleford,Wakefield / Leeds,stops,Wakefield 274; Leeds 107,Wakefield 1,,Wakefield 91; Leeds 2
+E63005450,Caterham,Tandridge / Croydon,stops,Tandridge 79,Tandridge 1,,Tandridge 55; Croydon 2
+E63003684,Cavendish,West Suffolk / Braintree,stops,West Suffolk 6,West Suffolk 1,Braintree 1; West Suffolk 1,West Suffolk 6
+E63005008,Caversham,Reading / South Oxfordshire,stops,Reading 155,Reading 1,Reading 1,Reading 66; South Oxfordshire 2
+E63003750,Chacombe,West Northamptonshire / Cherwell,stops,West Northamptonshire 5,West Northamptonshire 1,West Northamptonshire 2,West Northamptonshire 5
+E63001203,Chadderton,Oldham / Manchester / Rochdale,stops,Oldham 255; Manchester 1,Oldham 1,,Oldham 103; Rochdale 47; Manchester 45
+E63005473,Chaldon,Tandridge / Croydon,stops,Tandridge 10,Tandridge 1,Tandridge 4,Tandridge 11
+E63004531,Chalford,Stroud / Cotswold,stops,Stroud 7,,Stroud 2,Stroud 28
+E63006230,Chandler's Ford,Eastleigh / Test Valley / Winchester,stops,Eastleigh 87; Test Valley 34; Winchester 2,Eastleigh 1,Eastleigh 4,Eastleigh 81; Test Valley 26; Winchester 2
+E63001306,Chapeltown and High Green,Sheffield / Barnsley,stops,Sheffield 124,Sheffield 2,,Sheffield 124; Barnsley 6
+E63005635,Chapmanslade,Wiltshire / Somerset,stops,Wiltshire 8; Somerset 2,Wiltshire 1,Somerset 1; Wiltshire 1,Wiltshire 8; Somerset 2
+E63004748,Charfield,South Gloucestershire / Stroud,stops,South Gloucestershire 18,South Gloucestershire 1,South Gloucestershire 4,South Gloucestershire 16; Stroud 2
+E63005212,Chatham,Medway / Tonbridge and Malling / Maidstone,stops,Medway 371; Tonbridge and Malling 4; Maidstone 1,Medway 1,,Medway 102; Tonbridge and Malling 22; Maidstone 18
+E63004173,Cheltenham,Cheltenham / Tewkesbury,stops,Cheltenham 677; Tewkesbury 9,,Cheltenham 2,Cheltenham 155; Tewkesbury 6
+E63006698,Cheriton Bishop,Mid Devon / Teignbridge,stops,Mid Devon 6; Teignbridge 4,Mid Devon 1,Mid Devon 2,Mid Devon 8; Teignbridge 2
+E63000158,Chester-le-Street,County Durham / Gateshead,stops,County Durham 166; Gateshead 2,County Durham 1,,County Durham 113; Gateshead 20
+E63001616,Chesterfield,Chesterfield / North East Derbyshire,stops,Chesterfield 771; North East Derbyshire 18,,Chesterfield 2,Chesterfield 172; North East Derbyshire 5
+E63004738,Chigwell,Epping Forest / Redbridge,stops,Epping Forest 68,Epping Forest 1,Epping Forest 2; Redbridge 1,Epping Forest 41; Redbridge 21
+E63005504,Chilham,Ashford / Canterbury,stops,Ashford 8,Ashford 1,Ashford 1,Ashford 7; Canterbury 6
+E63005653,Chilworth (Guildford),Guildford / Waverley,stops,Guildford 15,Guildford 1,,Guildford 15; Waverley 2
+E63006307,Chilworth (Test Valley),Test Valley / Southampton,stops,Test Valley 13,,Test Valley 2,Southampton 10; Test Valley 9
+E63004561,Chipperfield,Dacorum / Three Rivers,stops,Dacorum 22,Dacorum 1,Dacorum 1,Dacorum 19; Three Rivers 5
+E63005400,Chipstead and Woodmansterne,Reigate and Banstead / Croydon / Sutton,stops,Reigate and Banstead 20,Reigate and Banstead 2,,Reigate and Banstead 11; Croydon 9; Sutton 2
+E63004447,Cholesbury,Buckinghamshire / Dacorum,stops,Buckinghamshire 4,Buckinghamshire 1,,Buckinghamshire 4; Dacorum 2
+E63004685,Chorleywood,Three Rivers / Buckinghamshire,stops,Three Rivers 53,Three Rivers 1,Buckinghamshire 1; Three Rivers 1,Three Rivers 23; Buckinghamshire 8
+E63006696,"Christchurch (Bournemouth, Christchurch and Poole)","Bournemouth, Christchurch an / New Forest",stops,"Bournemouth, Christchurch an 245",,"Bournemouth, Christchurch an 1","Bournemouth, Christchurch an 36"
+E63002767,Christchurch (Fenland),Fenland / King's Lynn and West Norfolk,stops,Fenland 10; King's Lynn and West Norfolk 2,Fenland 1,Fenland 1; King's Lynn and West Norfolk 1,Fenland 4
+E63004192,Churchdown,Tewkesbury / Gloucester,stops,Tewkesbury 44; Gloucester 1,Tewkesbury 1,Tewkesbury 1,Tewkesbury 32; Gloucester 20
+E63005860,Churt,Waverley / East Hampshire,stops,Waverley 16,Waverley 1,East Hampshire 1; Waverley 1,Waverley 13
+E63004906,City and County of the City of London,City of London / Southwark,near,,,,City of London 107; Southwark 49
+E63004916,City of Westminster,Westminster / Kensington and Chelsea / Camden / City of London,near,,,,Westminster 169; Kensington and Chelsea 57; Camden 37; City of London 37
+E63003428,Cladswell,Wychavon / Stratford-on-Avon,stops,Wychavon 1,Wychavon 1,,Wychavon 7
+E63003708,Clare,West Suffolk / Braintree,stops,West Suffolk 9; Braintree 2,,West Suffolk 2,West Suffolk 9; Braintree 2
+E63000906,Cleckheaton,Kirklees / Calderdale,stops,Kirklees 211; Calderdale 1,Kirklees 1,Kirklees 1,Kirklees 106; Calderdale 1
+E63000687,Cleveleys,Wyre / Blackpool,locality,Wyre 106; Blackpool 74,Wyre 1,,Wyre 93; Blackpool 57
+E63005044,Cliffe Woods,Medway / Gravesham,stops,Medway 8,Medway 1,,Medway 8
+E63004142,Clifford's Mesne,"Forest of Dean / Herefordshire, County of",stops,Forest of Dean 8,Forest of Dean 1,,Forest of Dean 8
+E63005287,Cliffs End,Thanet / Dover,stops,Thanet 10,Thanet 1,Thanet 1,Thanet 15; Dover 2
+E63002092,Clifton (Nottingham),Nottingham / Rushcliffe,stops,Nottingham 127; Rushcliffe 14,Nottingham 1,,Nottingham 108; Rushcliffe 16
+E63001227,Clifton (Salford),Salford / Bolton,stops,Salford 53,Salford 1,,Salford 84; Bolton 8
+E63002487,Clifton Campville,Lichfield / South Derbyshire,stops,Lichfield 6,Lichfield 1,Lichfield 1; South Derbyshire 1,Lichfield 6
+E63003156,Clows Top,Malvern Hills / Wyre Forest,stops,Malvern Hills 2,Malvern Hills 1; Wyre Forest 1,,Malvern Hills 3
+E63006694,Clyst Honiton,East Devon / Exeter,stops,East Devon 19,East Devon 1,East Devon 1,Exeter 27; East Devon 21
+E63004104,Colchester,Colchester / Tendring,stops,Colchester 884; Tendring 15,Colchester 1,Colchester 3,Colchester 102; Tendring 3
+E63004985,Colnbrook,Slough / Windsor and Maidenhead,stops,Slough 18,Slough 1,,Slough 22
+E63002555,Colney,South Norfolk / Norwich,stops,South Norfolk 8,South Norfolk 1,South Norfolk 2,South Norfolk 17; Norwich 13
+E63004469,Colney Heath,St Albans / Welwyn Hatfield,stops,St Albans 11; Welwyn Hatfield 2,St Albans 1,St Albans 4,Welwyn Hatfield 14; St Albans 11
+E63004549,Colney Street,St Albans / Hertsmere,stops,St Albans 3; Hertsmere 2,St Albans 2,,St Albans 5; Hertsmere 4
+E63002510,Colton (South Norfolk),South Norfolk / Broadland,stops,South Norfolk 4; Broadland 2,South Norfolk 1,,South Norfolk 4; Broadland 2
+E63004599,Commonwood,Three Rivers / Dacorum,locality,,Three Rivers 1,,Dacorum 8; Three Rivers 6
+E63001283,Conisbrough,Doncaster / Rotherham,stops,Doncaster 142; Rotherham 1,Doncaster 1,Doncaster 1,Doncaster 56; Rotherham 1
+E63000161,Consett,County Durham / Northumberland,stops,County Durham 293; Northumberland 2,County Durham 1,,County Durham 72; Northumberland 2
+E63004854,Cookham,Windsor and Maidenhead / Buckinghamshire,stops,Windsor and Maidenhead 26,Windsor and Maidenhead 1,Buckinghamshire 1; Windsor and Maidenhead 1,Windsor and Maidenhead 20
+E63005848,Copthorne,Mid Sussex / Tandridge / Crawley,stops,Mid Sussex 45; Tandridge 1,Mid Sussex 1,,Mid Sussex 36; Crawley 11; Tandridge 7
+E63006669,Corfe Mullen,"Dorset / Bournemouth, Christchurch an",stops,Dorset 43,Dorset 1,Dorset 4,"Bournemouth, Christchurch an 38; Dorset 28"
+E63002932,Corley Moor,North Warwickshire / Coventry,stops,North Warwickshire 4,North Warwickshire 2,,North Warwickshire 2; Coventry 1
+E63002815,Coseley,Dudley / Wolverhampton / Sandwell,stops,Dudley 26; Wolverhampton 2,Dudley 1,,Dudley 110; Wolverhampton 47; Sandwell 36
+E63003782,Cosgrove,West Northamptonshire / Milton Keynes,stops,West Northamptonshire 3,West Northamptonshire 1,Milton Keynes 1; West Northamptonshire 1,West Northamptonshire 2
+E63002463,Costessey,South Norfolk / Broadland,stops,South Norfolk 45,South Norfolk 1,South Norfolk 3,South Norfolk 19
+E63000813,Cottam (Preston),Preston / Fylde,stops,Preston 41,Preston 1,,Preston 54
+E63005974,Cousley Wood,Wealden / Tunbridge Wells,stops,Wealden 2,Wealden 1,,Wealden 2
+E63003006,Coventry,Coventry / Warwick / Nuneaton and Bedworth / Rugby / North Warwickshire / Solihull,stops,Coventry 1860; Warwick 12; Nuneaton and Bedworth 10; Rugby 5,Coventry 1,Coventry 5,Coventry 218; Nuneaton and Bedworth 9; Rugby 9; Warwick 9; North Warwickshire 4
+E63005820,Cowden,Sevenoaks / Wealden,stops,Sevenoaks 9,Sevenoaks 1,Sevenoaks 2,Sevenoaks 7
+E63002919,Cradley Heath,Sandwell / Dudley,stops,Sandwell 25,Sandwell 1,,Sandwell 91; Dudley 40
+E63005056,Cranbourne,Bracknell Forest / Windsor and Maidenhead,stops,Bracknell Forest 14,Bracknell Forest 1,,Bracknell Forest 6
+E63005907,Crawley (Crawley),Crawley / Mid Sussex / Horsham,stops,Crawley 534; Mid Sussex 28; Horsham 15,Crawley 1,Crawley 3,Crawley 115; Horsham 11; Mid Sussex 6
+E63004920,Crazies Hill and Cockpole Green,Windsor and Maidenhead / Wokingham,near,,Windsor and Maidenhead 1; Wokingham 1,,Windsor and Maidenhead 1
+E63002590,Cringleford,South Norfolk / Norwich,stops,South Norfolk 46,South Norfolk 1,South Norfolk 4,South Norfolk 46; Norwich 21
+E63000666,Cross Hills,North Yorkshire / Bradford,stops,North Yorkshire 20,North Yorkshire 1,,North Yorkshire 42; Bradford 7
+E63005233,Crowthorne,Bracknell Forest / Wokingham,stops,Bracknell Forest 29; Wokingham 7,Bracknell Forest 1,Bracknell Forest 2,Bracknell Forest 15; Wokingham 4
+E63005267,Croydon,Croydon / Sutton / Merton / Lambeth / Tandridge / Reigate and Banstead / Bromley,stops,Croydon 344; Sutton 6,Croydon 1,Croydon 5,Croydon 128; Merton 34; Lambeth 20; Tandridge 13; Sutton 12; Reigate and Banstead 11
+E63006589,Crumbles,Eastbourne / Wealden,locality,,Eastbourne 1,,Eastbourne 29; Wealden 5
+E63004524,Cuffley,Welwyn Hatfield / Broxbourne,stops,Welwyn Hatfield 27,Welwyn Hatfield 1,,Welwyn Hatfield 22; Broxbourne 4
+E63005276,Culverstone Green,Gravesham / Sevenoaks,stops,Gravesham 5; Sevenoaks 1,Gravesham 1,,Gravesham 6; Sevenoaks 3
+E63002819,Curdworth,North Warwickshire / Birmingham,stops,North Warwickshire 10; Birmingham 1,North Warwickshire 1,North Warwickshire 3,North Warwickshire 10; Birmingham 1
+E63005818,Curtisden Green,Tunbridge Wells / Maidstone,stops,Tunbridge Wells 3,Tunbridge Wells 1,,Tunbridge Wells 7
+E63003223,Cutnall Green,Wychavon / Wyre Forest,stops,Wychavon 2,Wychavon 1,,Wychavon 2
+E63001595,Cutthorpe,North East Derbyshire / Chesterfield,stops,North East Derbyshire 15,North East Derbyshire 1,,North East Derbyshire 19; Chesterfield 16
+E63004476,Danbury,Chelmsford / Maldon,stops,Chelmsford 32,Chelmsford 1,Chelmsford 1; Maldon 1,Chelmsford 18; Maldon 2
+E63001515,Darfoulds,Bassetlaw / Bolsover,locality,,Bassetlaw 1,,
+E63002757,Darlaston,Walsall / Sandwell / Wolverhampton,stops,Walsall 38; Sandwell 1,Walsall 1,,Walsall 115; Sandwell 53; Wolverhampton 25
+E63000339,Darlington,Darlington / North Yorkshire,stops,Darlington 573,Darlington 1,Darlington 2,Darlington 115
+E63005030,Dartford,Dartford / Bexley,stops,Dartford 294,Dartford 1,Dartford 1,Dartford 105; Bexley 14
+E63001110,Darton,Barnsley / Wakefield,stops,Barnsley 32,Barnsley 1,,Barnsley 72
+E63004247,Datchworth,East Hertfordshire / Welwyn Hatfield,stops,East Hertfordshire 12,East Hertfordshire 1,East Hertfordshire 1,East Hertfordshire 14; Welwyn Hatfield 2
+E63003983,Dedham,Colchester / Babergh,stops,Colchester 20,Colchester 1,Colchester 1,Colchester 16
+E63002511,Deeping St James,South Kesteven / Peterborough,stops,South Kesteven 48,South Kesteven 1,South Kesteven 5,South Kesteven 51; Peterborough 4
+E63001323,Denton (Tameside),Tameside / Stockport / Manchester,stops,Tameside 163; Stockport 3,Tameside 1,,Tameside 139; Stockport 21; Manchester 17
+E63002078,Derby,Derby / South Derbyshire / Erewash / Amber Valley,stops,Derby 1418; South Derbyshire 11; Erewash 7; Amber Valley 2,,Derby 3,Derby 163; South Derbyshire 15; Amber Valley 4; Erewash 1
+E63000970,Dewsbury,Kirklees / Wakefield / Leeds,stops,Kirklees 379; Wakefield 1,Kirklees 1,,Kirklees 102; Leeds 18
+E63004772,Didcot,South Oxfordshire / Vale of White Horse,stops,South Oxfordshire 103; Vale of White Horse 13,South Oxfordshire 1,South Oxfordshire 1,South Oxfordshire 49
+E63002213,Diseworth,North West Leicestershire / South Derbyshire,stops,North West Leicestershire 13,North West Leicestershire 1,,North West Leicestershire 28
+E63002996,Diss,South Norfolk / Mid Suffolk,stops,South Norfolk 51,South Norfolk 1,South Norfolk 2,South Norfolk 39; Mid Suffolk 4
+E63005815,Dockenfield,Waverley / East Hampshire,stops,Waverley 4,Waverley 1,Waverley 3,Waverley 4
+E63004943,Dorney Reach,Buckinghamshire / Windsor and Maidenhead,stops,Buckinghamshire 6,Buckinghamshire 1,,Buckinghamshire 11; Windsor and Maidenhead 4
+E63004664,Down Ampney,Cotswold / Wiltshire,stops,Cotswold 6,Cotswold 1,Cotswold 2,Cotswold 6
+E63000854,Drighlington,Leeds / Kirklees,stops,Leeds 54,Leeds 1,Leeds 1,Leeds 44; Kirklees 22
+E63001285,Droylsden,Tameside / Manchester / Oldham,stops,Tameside 149; Manchester 7,Tameside 1,,Tameside 122; Manchester 33
+E63001609,Duckmanton,Chesterfield / North East Derbyshire,stops,Chesterfield 13,Chesterfield 1,,Chesterfield 27; North East Derbyshire 18
+E63002862,Dudley (Dudley),Dudley / Sandwell,stops,Dudley 1794; Sandwell 214,,Dudley 7,Dudley 106; Sandwell 30
+E63000058,Dudley (North Tyneside),North Tyneside / Northumberland,stops,North Tyneside 32,North Tyneside 1,,North Tyneside 39; Northumberland 14
+E63004636,Dunfield,Cotswold / Wiltshire,locality,,Cotswold 1,,Wiltshire 2; Cotswold 1
+E63005997,Durfold Wood,Chichester / Waverley,listed,,,,Chichester 2; Waverley 2
+E63006333,Durley,Winchester / Eastleigh,stops,Winchester 10,,Eastleigh 1; Winchester 1,Eastleigh 16; Winchester 8
+E63004894,Ealing,Ealing / Hammersmith and Fulham / Hounslow / Hillingdon / Brent / Harrow,stops,Ealing 131,Ealing 1,Ealing 4,Ealing 168; Hammersmith and Fulham 37; Hounslow 25; Hillingdon 23; Brent 22; Harrow 8
+E63003082,Earith,Huntingdonshire / East Cambridgeshire / South Cambridgeshire,stops,Huntingdonshire 16,Huntingdonshire 1,Huntingdonshire 1,Huntingdonshire 16
+E63002740,Earl Shilton,Hinckley and Bosworth / Blaby,stops,Hinckley and Bosworth 53,Hinckley and Bosworth 1,Hinckley and Bosworth 2,Hinckley and Bosworth 49; Blaby 1
+E63003105,Earlswood,Stratford-on-Avon / Solihull,stops,Stratford-on-Avon 4,Stratford-on-Avon 1,,Stratford-on-Avon 4; Solihull 2
+E63002874,Earsham,South Norfolk / East Suffolk,stops,South Norfolk 6,South Norfolk 1,South Norfolk 4,South Norfolk 6; East Suffolk 4
+E63000904,East Ardsley,Leeds / Kirklees,stops,Leeds 46,Leeds 2,,Leeds 58; Kirklees 12
+E63006641,East Dean and Friston,Wealden / Eastbourne,stops,Wealden 24; Eastbourne 3,Wealden 1,Wealden 2,Wealden 20; Eastbourne 1
+E63005938,East End,Tunbridge Wells / Ashford,stops,Tunbridge Wells 2,Tunbridge Wells 1,,Tunbridge Wells 2
+E63005876,East Grinstead,Mid Sussex / Tandridge / Wealden,stops,Mid Sussex 159; Tandridge 1; Wealden 1,Mid Sussex 1,Mid Sussex 4,Mid Sussex 67; Tandridge 5
+E63006594,East Saltdean,Lewes / Brighton and Hove,stops,Lewes 14,,,Brighton and Hove 34; Lewes 18
+E63006288,East Wellow,Test Valley / New Forest,stops,Test Valley 2,Test Valley 1,,New Forest 5; Test Valley 5
+E63006602,Eastbourne,Eastbourne / Wealden,stops,Eastbourne 514; Wealden 42,Eastbourne 1,Eastbourne 2,Eastbourne 147; Wealden 19
+E63006272,Eastleigh,Eastleigh / Winchester / Test Valley,stops,Eastleigh 194; Winchester 4,,Eastleigh 3,Eastleigh 67; Winchester 4
+E63002499,Easton (Broadland),South Norfolk / Broadland,stops,South Norfolk 4,,South Norfolk 3,South Norfolk 5
+E63001910,Eastwood,Broxtowe / Amber Valley,stops,Broxtowe 85,,Broxtowe 1,Broxtowe 60; Amber Valley 20
+E63004215,Eaton Bray and Edlesborough,Central Bedfordshire / Buckinghamshire,stops,Central Bedfordshire 18; Buckinghamshire 12,Buckinghamshire 1; Central Bedfordshire 1,Buckinghamshire 2; Central Bedfordshire 2,Central Bedfordshire 18; Buckinghamshire 11
+E63005041,Ebbsfleet Valley,Dartford / Gravesham,near,,,,Dartford 48; Gravesham 11
+E63001281,Eccles (Salford),Salford / Trafford,stops,Salford 293,Salford 1,Salford 2,Salford 114; Trafford 9
+E63000992,Edenfield,Rossendale / Bury,stops,Rossendale 23; Bury 1,Rossendale 1,,Rossendale 23; Bury 10
+E63005100,Egham,Runnymede / Windsor and Maidenhead,stops,Runnymede 46,Runnymede 1,,Runnymede 41; Windsor and Maidenhead 6
+E63001554,Ellesmere Port,Cheshire West and Chester / Wirral,stops,Cheshire West and Chester 324,,,Cheshire West and Chester 76; Wirral 1
+E63002473,Ellistown,North West Leicestershire / Hinckley and Bosworth,stops,North West Leicestershire 19,North West Leicestershire 1,,North West Leicestershire 23; Hinckley and Bosworth 1
+E63002568,Elm and Emneth,Fenland / King's Lynn and West Norfolk,stops,Fenland 37; King's Lynn and West Norfolk 24,Fenland 1; King's Lynn and West Norfolk 1,Fenland 1; King's Lynn and West Norfolk 1,Fenland 12; King's Lynn and West Norfolk 12
+E63002770,Elmesthorpe,Blaby / Hinckley and Bosworth,stops,Blaby 3,Blaby 1,Blaby 1; Hinckley and Bosworth 1,Hinckley and Bosworth 27; Blaby 3
+E63004693,Elstree,Hertsmere / Harrow,stops,Hertsmere 18,Hertsmere 1,Hertsmere 1,Hertsmere 20; Harrow 1
+E63006516,Emsworth,Havant / Chichester,stops,Havant 33; Chichester 2,Havant 1,Havant 3,Havant 19; Chichester 9
+E63004679,Enfield,Enfield / Haringey / Waltham Forest / Broxbourne / Barnet / Epping Forest / Hertsmere,stops,Enfield 264,Enfield 1,Enfield 4,Enfield 152; Haringey 25; Waltham Forest 14; Broxbourne 13; Barnet 5; Epping Forest 4
+E63005334,Epsom,Epsom and Ewell / Mole Valley,stops,Epsom and Ewell 152,Epsom and Ewell 1,,Epsom and Ewell 64; Mole Valley 6
+E63000696,Escrick,North Yorkshire / York,stops,North Yorkshire 10; York 2,North Yorkshire 1,North Yorkshire 2,York 7; North Yorkshire 6
+E63002635,Essington,South Staffordshire / Walsall / Wolverhampton,stops,South Staffordshire 20,,South Staffordshire 5; Wolverhampton 2,Walsall 19; South Staffordshire 17; Wolverhampton 5
+E63000316,Eston,Redcar and Cleveland / Middlesbrough,stops,Redcar and Cleveland 121,Redcar and Cleveland 1,Redcar and Cleveland 1,Redcar and Cleveland 96; Middlesbrough 21
+E63004966,Eton,Windsor and Maidenhead / Slough,stops,Windsor and Maidenhead 9,Windsor and Maidenhead 1,Windsor and Maidenhead 1,Windsor and Maidenhead 19; Slough 12
+E63004961,Eton Wick,Windsor and Maidenhead / Slough / Buckinghamshire,stops,Windsor and Maidenhead 13,Windsor and Maidenhead 1,,Windsor and Maidenhead 9; Slough 2
+E63000984,Euxton,Chorley / South Ribble,stops,Chorley 38; South Ribble 2,Chorley 1,Chorley 4,South Ribble 26; Chorley 24
+E63005268,Eversley,Hart / Wokingham,stops,Hart 5,,Hart 1; Wokingham 1,Wokingham 7; Hart 5
+E63005285,Ewell,Epsom and Ewell / Sutton / Kingston upon Thames,stops,Epsom and Ewell 167; Sutton 2,Epsom and Ewell 1,,Epsom and Ewell 61; Sutton 16; Kingston upon Thames 12
+E63005601,Ewshot,Hart / Waverley,stops,Hart 12,Hart 1,Hart 1,Hart 8; Waverley 2
+E63006718,Exeter,Exeter / Teignbridge / East Devon,stops,Exeter 741; Teignbridge 7,Exeter 1,Exeter 3,Exeter 109; East Devon 8; Teignbridge 8
+E63001254,Failsworth,Oldham / Manchester,stops,Oldham 123; Manchester 2,Oldham 1,,Oldham 106; Manchester 44
+E63006429,Fairlight,Rother / Hastings,stops,Rother 16,Rother 1,Rother 1,Rother 16; Hastings 1
+E63002791,Farcet,Huntingdonshire / Peterborough,stops,Huntingdonshire 10,Huntingdonshire 1,Huntingdonshire 2,Huntingdonshire 10
+E63006527,Fareham,Fareham / Gosport / Winchester,stops,Fareham 218; Gosport 2; Winchester 2,Fareham 1,Fareham 3; Winchester 1,Fareham 80; Gosport 15; Winchester 8
+E63004459,Farmoor,Vale of White Horse / West Oxfordshire,stops,Vale of White Horse 6,Vale of White Horse 1,,Vale of White Horse 4
+E63005482,Farnborough,Rushmoor / Hart / Surrey Heath / Guildford,stops,Rushmoor 167; Hart 2,Rushmoor 1,,Rushmoor 74; Surrey Heath 21; Guildford 7
+E63005704,Farncombe,Waverley / Guildford,stops,Waverley 81,Waverley 1,,Waverley 66; Guildford 4
+E63004863,Farnham Common and Farnham Royal,Buckinghamshire / Slough,stops,Buckinghamshire 24,Buckinghamshire 2,Buckinghamshire 1,Slough 34; Buckinghamshire 20
+E63001172,Farnworth,Bolton / Salford,stops,Bolton 326,Bolton 1,,Bolton 137; Salford 10
+E63005460,Farrington Gurney,Bath and North East Somerset / Somerset,stops,Bath and North East Somerset 10,Bath and North East Somerset 1,Bath and North East Somerset 1,Bath and North East Somerset 10; Somerset 2
+E63002666,Fazeley,Lichfield / Tamworth,stops,Lichfield 16; Tamworth 6,Lichfield 1,Lichfield 2,Lichfield 33; Tamworth 22
+E63005838,Felbridge,Tandridge / Mid Sussex,stops,Tandridge 14; Mid Sussex 6,Tandridge 1,Tandridge 5,Tandridge 13; Mid Sussex 11
+E63003227,Fen Drayton,South Cambridgeshire / Huntingdonshire,stops,South Cambridgeshire 8,South Cambridgeshire 1,South Cambridgeshire 1,Huntingdonshire 6; South Cambridgeshire 6
+E63003118,Fen End,Solihull / Warwick,stops,Solihull 10; Warwick 3,Solihull 1,,Solihull 6; Warwick 3
+E63000165,Fence Houses,Sunderland / County Durham,stops,Sunderland 28; County Durham 2,Sunderland 1,,Sunderland 33; County Durham 25
+E63003226,Fenstanton,Huntingdonshire / South Cambridgeshire,stops,Huntingdonshire 10,Huntingdonshire 1,Huntingdonshire 3,Huntingdonshire 10
+E63003422,Fernhill Heath,Wychavon / Worcester,stops,Wychavon 17; Worcester 2,Wychavon 1,,Worcester 35; Wychavon 17
+E63004935,Filton,"South Gloucestershire / Bristol, City of",stops,"South Gloucestershire 63; Bristol, City of 1",South Gloucestershire 1,South Gloucestershire 2,"South Gloucestershire 44; Bristol, City of 1"
+E63006479,Findon,Arun / Horsham,stops,Arun 15,Arun 1,Arun 3,Arun 13; Horsham 7
+E63003973,Finmere,Cherwell / Buckinghamshire,stops,Cherwell 2,Cherwell 1,Cherwell 2,Buckinghamshire 2; Cherwell 2
+E63006021,Flimwell,Rother / Tunbridge Wells,stops,Rother 9; Tunbridge Wells 1,Rother 1,,Rother 13; Tunbridge Wells 1
+E63004847,Fobbing,Thurrock / Basildon,stops,Thurrock 20; Basildon 1,Thurrock 1,,Thurrock 26; Basildon 10
+E63000113,Follingsby,Gateshead / Sunderland / South Tyneside,stops,Gateshead 8; Sunderland 2,Gateshead 2,,Gateshead 14; South Tyneside 6; Sunderland 4
+E63005825,Fordcombe,Sevenoaks / Tunbridge Wells,stops,Sevenoaks 4,Sevenoaks 1,,Sevenoaks 4
+E63001723,Forest Town,Mansfield / Newark and Sherwood,stops,Mansfield 39,Mansfield 1,,Mansfield 61; Newark and Sherwood 21
+E63001155,Formby,Sefton / West Lancashire,stops,Sefton 130,Sefton 1,Sefton 2; West Lancashire 1,Sefton 85
+E63005378,Forstal,Maidstone / Tonbridge and Malling,locality,,Maidstone 1,,Maidstone 6; Tonbridge and Malling 6
+E63004019,Foxash Estate,Tendring / Colchester,locality,,Tendring 2,,Tendring 4
+E63004317,Friar's Wash,Dacorum / St Albans,stops,Dacorum 4,Dacorum 1,,Dacorum 9; St Albans 2
+E63005853,Furnace Wood,Mid Sussex / Tandridge,locality,,Mid Sussex 1,,Mid Sussex 6; Tandridge 4
+E63000111,Gateshead,Gateshead / Sunderland / South Tyneside,stops,Gateshead 1327; Sunderland 25; South Tyneside 8,Gateshead 1,Gateshead 4,Gateshead 135; South Tyneside 8; Sunderland 6
+E63001402,Gatley,Stockport / Manchester,stops,Stockport 45; Manchester 6,Stockport 1,,Stockport 48; Manchester 28
+E63004507,Gay Bowers,Chelmsford / Maldon,locality,,Chelmsford 1,,Chelmsford 2; Maldon 2
+E63005204,Gillingham (Medway),Medway / Swale / Maidstone,stops,Medway 235,Medway 1,,Medway 98; Swale 10
+E63000081,Gilsland,Cumberland / Northumberland,most,Cumberland 8; Northumberland 6,Cumberland 1; Northumberland 1,,Cumberland 4; Northumberland 4
+E63001296,Glazebury,Warrington / Wigan,stops,Warrington 17,Warrington 1,,Wigan 17; Warrington 16
+E63004269,Gloucester,Gloucester / Tewkesbury / Stroud,stops,Gloucester 550; Tewkesbury 20; Stroud 4,Gloucester 1,Gloucester 2,Gloucester 90; Tewkesbury 21; Stroud 14
+E63005745,Godalming,Waverley / Guildford,stops,Waverley 89,Waverley 1,Waverley 2,Waverley 66
+E63001294,Golborne,Wigan / St. Helens,stops,Wigan 72,Wigan 1,,Wigan 99; St. Helens 1
+E63004163,Golden Valley,Tewkesbury / Cheltenham,stops,Tewkesbury 6; Cheltenham 2,Tewkesbury 1,,Cheltenham 27; Tewkesbury 14
+E63001205,Goldthorpe,Barnsley / Doncaster,stops,Barnsley 24,Barnsley 1,,Barnsley 48; Doncaster 2
+E63000857,Gomersal and Birkenshaw,Kirklees / Bradford,stops,Kirklees 87,Kirklees 2,,Kirklees 62; Bradford 18
+E63001640,Goostrey,Cheshire East / Cheshire West and Chester,stops,Cheshire East 8,Cheshire East 1,Cheshire East 1,Cheshire East 6
+E63004912,Goring,South Oxfordshire / West Berkshire,stops,South Oxfordshire 29,South Oxfordshire 1,South Oxfordshire 1,South Oxfordshire 25; West Berkshire 5
+E63004102,Gorsley Common,"Herefordshire, County of / Forest of Dean",locality,,"Herefordshire, County of 1",,"Herefordshire, County of 8; Forest of Dean 6"
+E63002844,Gospel Ash,South Staffordshire / Shropshire,locality,,South Staffordshire 2,,South Staffordshire 3
+E63006613,Gosport,Gosport / Portsmouth / Fareham,stops,Gosport 239,,Gosport 1,Gosport 82; Portsmouth 34; Fareham 16
+E63003552,Great Barford,Bedford / Central Bedfordshire,stops,Bedford 14,Bedford 1,Bedford 2,Bedford 12
+E63005478,Great Bookham and Fetcham,Mole Valley / Guildford,stops,Mole Valley 50,Mole Valley 2,Mole Valley 2,Mole Valley 38; Guildford 12
+E63003568,Great Bricett,Mid Suffolk / Babergh,stops,Mid Suffolk 5,Mid Suffolk 1,Mid Suffolk 1,Mid Suffolk 5
+E63003774,Great Chesterford,Uttlesford / South Cambridgeshire,stops,Uttlesford 17,Uttlesford 1,Uttlesford 1,Uttlesford 15
+E63000720,Great Eccleston,Wyre / Fylde,stops,Wyre 16,Wyre 1,Wyre 2,Wyre 18; Fylde 3
+E63003478,Great Gransden,Huntingdonshire / South Cambridgeshire,stops,Huntingdonshire 6,Huntingdonshire 1,Huntingdonshire 2,Huntingdonshire 4; South Cambridgeshire 3
+E63003695,Great Malvern,"Malvern Hills / Herefordshire, County of",stops,Malvern Hills 32,Malvern Hills 1,Malvern Hills 1,"Malvern Hills 73; Herefordshire, County of 10"
+E63004817,Great Wakering,Rochford / Southend-on-Sea,stops,Rochford 30; Southend-on-Sea 1,Rochford 1,Rochford 1,Rochford 22
+E63002573,Great Wyrley and Cheslyn Hay,South Staffordshire / Cannock Chase,stops,South Staffordshire 53,South Staffordshire 2,South Staffordshire 3,South Staffordshire 59; Cannock Chase 10
+E63004986,Greenwich,Greenwich / Lewisham / Bexley / Bromley,stops,Greenwich 54; Lewisham 7,Greenwich 1,Greenwich 4,Greenwich 118; Lewisham 32; Bexley 26; Bromley 19
+E63000888,Gregson Lane,South Ribble / Chorley,stops,South Ribble 20; Chorley 1,Chorley 1; South Ribble 1,,South Ribble 28; Chorley 1
+E63003392,Grendon (North Northamptonshire),North Northamptonshire / West Northamptonshire,stops,North Northamptonshire 20,North Northamptonshire 1,North Northamptonshire 1,North Northamptonshire 1; West Northamptonshire 1
+E63000787,Grimsargh,Preston / Ribble Valley,stops,Preston 15; Ribble Valley 2,Preston 1,Preston 3,Preston 13; Ribble Valley 4
+E63005900,Groombridge,Wealden / Tunbridge Wells,stops,Wealden 11; Tunbridge Wells 4,Wealden 1,,Wealden 10; Tunbridge Wells 2
+E63000702,Guiseley,Leeds / Bradford,stops,Leeds 55; Bradford 2,Leeds 1,,Leeds 49; Bradford 7
+E63006860,Gunnislake and St Ann's Chapel,Cornwall / West Devon,stops,Cornwall 30,Cornwall 2,,Cornwall 28
+E63004850,Hackney,Hackney / Islington / Tower Hamlets / Waltham Forest / Haringey,stops,Hackney 96; Islington 2,Hackney 1,Hackney 2,Hackney 200; Islington 47; Tower Hamlets 26; Waltham Forest 20; Haringey 19
+E63001313,Hadfield,High Peak / Tameside,stops,High Peak 66,High Peak 1,,High Peak 58; Tameside 18
+E63002995,Hagley,Bromsgrove / Dudley / Wyre Forest,stops,Bromsgrove 21,,Bromsgrove 3,Bromsgrove 26; Dudley 2; Wyre Forest 2
+E63001440,Hale (Trafford),Trafford / Manchester / Cheshire East,stops,Trafford 34,Trafford 1,Trafford 1,Manchester 50; Trafford 46
+E63002941,Halesowen,Dudley / Sandwell / Birmingham / Bromsgrove,stops,Dudley 44,Dudley 1,,Dudley 148; Sandwell 35; Birmingham 32; Bromsgrove 2
+E63000900,Halifax,Calderdale / Bradford,stops,Calderdale 1628; Bradford 8,Calderdale 1,,Calderdale 139; Bradford 13
+E63006621,Halwill Junction,Torridge / West Devon,stops,Torridge 7,Torridge 1,,Torridge 9
+E63006005,Hammer,Chichester / Waverley / East Hampshire,stops,Chichester 7,Chichester 1,,Waverley 31; Chichester 9
+E63004944,Hammersmith and Fulham,Hammersmith and Fulham / Ealing / Kensington and Chelsea / Hounslow,stops,Hammersmith and Fulham 64,Hammersmith and Fulham 1,Hammersmith and Fulham 2,Hammersmith and Fulham 137; Ealing 49; Kensington and Chelsea 30; Hounslow 20
+E63003182,Hargrave,North Northamptonshire / Bedford,stops,North Northamptonshire 4,,North Northamptonshire 2,North Northamptonshire 4
+E63004793,Haringey,Haringey / Hackney / Islington / Camden / Barnet / Enfield / Waltham Forest,area,,,Haringey 2,Haringey 201; Hackney 51; Islington 44; Camden 18; Barnet 12; Enfield 11; Waltham Forest 11
+E63004408,Harlow,Harlow / Epping Forest / East Hertfordshire,stops,Harlow 354; Epping Forest 4,Harlow 1,Harlow 1,Harlow 76; East Hertfordshire 7; Epping Forest 7
+E63004326,Harpenden,St Albans / Central Bedfordshire,stops,St Albans 166; Central Bedfordshire 1,St Albans 1,,St Albans 64; Central Bedfordshire 4
+E63001783,"Harriseahead, Mow Cop and Newchapel",Newcastle-under-Lyme / Cheshire East / Stoke-on-Trent / Staffordshire Moorlands,stops,Newcastle-under-Lyme 37; Cheshire East 1,Newcastle-under-Lyme 3; Cheshire East 1; Staffordshire Moorlands 1,,Newcastle-under-Lyme 50; Stoke-on-Trent 18; Cheshire East 9
+E63004781,Harrow,Harrow / Brent / Ealing / Hertsmere / Hillingdon / Three Rivers / Barnet,stops,Harrow 221; Brent 56,Harrow 1,Harrow 3,Harrow 90; Brent 23; Ealing 23; Hertsmere 21; Hillingdon 20; Three Rivers 14; Barnet 11
+E63001361,Harworth and Bircotes,Bassetlaw / Doncaster,stops,Bassetlaw 79,Bassetlaw 2,Bassetlaw 1,Bassetlaw 61; Doncaster 9
+E63005985,Haslemere,Waverley / Chichester,stops,Waverley 43; Chichester 1,Waverley 1,Waverley 5,Waverley 58; Chichester 7
+E63006330,Hassocks and Hurstpierpoint,Mid Sussex / Lewes,stops,Mid Sussex 85,Mid Sussex 2,Mid Sussex 9; Lewes 2,Mid Sussex 56; Lewes 9
+E63006439,Hastings,Hastings / Rother,stops,Hastings 557; Rother 4,Hastings 1,Hastings 1; Rother 1,Hastings 70; Rother 8
+E63004421,Hatfield,Welwyn Hatfield / St Albans,stops,Welwyn Hatfield 201,,Welwyn Hatfield 1,Welwyn Hatfield 99; St Albans 2
+E63006507,Havant,Havant / East Hampshire,stops,Havant 194; East Hampshire 4,Havant 1,Havant 4,Havant 89; East Hampshire 4
+E63003709,Haverhill,West Suffolk / Braintree,stops,West Suffolk 178; Braintree 2,West Suffolk 1,West Suffolk 2,West Suffolk 99; Braintree 2
+E63004796,Havering,Havering / Barking and Dagenham / Redbridge / Brentwood,area,,,Havering 3,Havering 101; Barking and Dagenham 11; Redbridge 2
+E63004704,Havering's Grove,Brentwood / Basildon,locality,,Brentwood 1,,Basildon 9; Brentwood 6
+E63002933,Hawkesbury,Nuneaton and Bedworth / Coventry,locality,,Nuneaton and Bedworth 1,,Coventry 33; Nuneaton and Bedworth 29
+E63005843,Hawkinge,Folkestone and Hythe / Dover,stops,Folkestone and Hythe 32,Folkestone and Hythe 1,Folkestone and Hythe 1,Folkestone and Hythe 32
+E63003791,Haynes,Central Bedfordshire / Bedford,stops,Central Bedfordshire 15,Central Bedfordshire 1,Central Bedfordshire 2,Central Bedfordshire 13
+E63006170,Haywards Heath,Mid Sussex / Lewes,stops,Mid Sussex 221; Lewes 2,Mid Sussex 1,Lewes 1; Mid Sussex 1,Mid Sussex 92; Lewes 2
+E63001423,Hazel Grove,Stockport / Cheshire East,stops,Stockport 139,Stockport 1,Stockport 2,Stockport 89; Cheshire East 3
+E63001911,Heanor,Amber Valley / Broxtowe,stops,Amber Valley 84,Amber Valley 1,,Amber Valley 80; Broxtowe 12
+E63000090,Hebburn,South Tyneside / Gateshead,stops,South Tyneside 92,South Tyneside 1,,South Tyneside 41; Gateshead 6
+E63001356,Hellaby,Rotherham / Doncaster,stops,Rotherham 21,Rotherham 1,Rotherham 1,Rotherham 21; Doncaster 3
+E63004449,Hemel Hempstead,Dacorum / St Albans / Three Rivers,stops,Dacorum 451; St Albans 2,Dacorum 1,,Dacorum 128; Three Rivers 6
+E63004893,Henley-on-Thames,South Oxfordshire / Wokingham,stops,South Oxfordshire 59,South Oxfordshire 1,South Oxfordshire 2,South Oxfordshire 40; Wokingham 3
+E63006253,Henstridge Marsh,Somerset / Dorset,stops,Somerset 2; Dorset 1,Somerset 1,,Somerset 2; Dorset 1
+E63000887,Hessle,"East Riding of Yorkshire / Kingston upon Hull, City of",stops,East Riding of Yorkshire 80,,East Riding of Yorkshire 3,"East Riding of Yorkshire 68; Kingston upon Hull, City of 21"
+E63001468,Heswall,Wirral / Cheshire West and Chester,stops,Wirral 125,Wirral 1,Wirral 1,Wirral 80; Cheshire West and Chester 6
+E63005104,Hextable,Sevenoaks / Dartford,stops,Sevenoaks 12; Dartford 2,Sevenoaks 1,Sevenoaks 2,Dartford 12; Sevenoaks 12
+E63001118,Heywood,Rochdale / Bury,stops,Rochdale 255; Bury 1,Rochdale 1,,Rochdale 107
+E63001433,High Lane,Stockport / Cheshire East,stops,Stockport 71,Stockport 1,,Stockport 51; Cheshire East 10
+E63000766,Higham (Pendle),Pendle / Burnley,stops,Pendle 7; Burnley 1,,,Pendle 7; Burnley 1
+E63002771,Higham on the Hill,Hinckley and Bosworth / Nuneaton and Bedworth / North Warwickshire,stops,Hinckley and Bosworth 12,Hinckley and Bosworth 1,Hinckley and Bosworth 2,Nuneaton and Bedworth 3; Hinckley and Bosworth 2; North Warwickshire 2
+E63001476,Highlane,North East Derbyshire / Sheffield,locality,,North East Derbyshire 1,,Sheffield 26; North East Derbyshire 13
+E63006100,Hill Brow and Rake,East Hampshire / Chichester,locality,Chichester 7; East Hampshire 5,East Hampshire 2; Chichester 1,,Chichester 4; East Hampshire 4
+E63004882,Hillingdon,Hillingdon / Harrow / Buckinghamshire / Hounslow / Spelthorne / Three Rivers / Slough / Ealing,stops,Hillingdon 16,Hillingdon 1,Hillingdon 5; Buckinghamshire 1,Hillingdon 92; Harrow 22; Buckinghamshire 16; Hounslow 16; Spelthorne 16; Three Rivers 16; Slough 4; Ealing 2
+E63000299,Hilton (Eden),Westmorland and Furness / County Durham,stops,Westmorland and Furness 1,Westmorland and Furness 1,,
+E63002801,Hinckley,Hinckley and Bosworth / Rugby,stops,Hinckley and Bosworth 185,,,Hinckley and Bosworth 95
+E63005934,Hindhead,Waverley / East Hampshire,stops,Waverley 18,Waverley 1,,Waverley 51; East Hampshire 7
+E63001198,Hindley,Wigan / Bolton,stops,Wigan 170; Bolton 1,Wigan 1,Wigan 2,Wigan 95; Bolton 19
+E63003133,Hockley Heath,Solihull / Stratford-on-Avon / Warwick,locality,Solihull 14; Stratford-on-Avon 8; Warwick 3,Solihull 1,Solihull 3,Solihull 12; Stratford-on-Avon 7; Warwick 4
+E63004427,Hoddesdon,Broxbourne / East Hertfordshire / Epping Forest,stops,Broxbourne 67; East Hertfordshire 3,Broxbourne 1,,Broxbourne 41; Epping Forest 8; East Hertfordshire 7
+E63000882,Hoghton,Chorley / South Ribble,stops,Chorley 12; South Ribble 4,Chorley 1,Chorley 3,Chorley 6; South Ribble 4
+E63005723,Holmbury St Mary,Guildford / Mole Valley / Waverley,stops,Guildford 12; Mole Valley 8,Guildford 1,,Mole Valley 14; Guildford 13
+E63000919,Holmfield,Wakefield / North Yorkshire,near,,,,Wakefield 22; North Yorkshire 14
+E63001223,Holton le Clay,East Lindsey / North East Lincolnshire,stops,East Lindsey 29,,East Lindsey 1,East Lindsey 23
+E63003967,Holwell (North Hertfordshire),North Hertfordshire / Central Bedfordshire,stops,North Hertfordshire 16; Central Bedfordshire 1,,Central Bedfordshire 1; North Hertfordshire 1,North Hertfordshire 15
+E63005486,Hook (Hart),Hart / Basingstoke and Deane,stops,Hart 20,,Hart 2,Hart 22; Basingstoke and Deane 4
+E63005793,Hookwood,Mole Valley / Reigate and Banstead / Crawley / Horsham,stops,Mole Valley 7; Reigate and Banstead 3; Crawley 1,Mole Valley 1,,Crawley 66; Reigate and Banstead 40; Mole Valley 13
+E63002691,Hopton on Sea,Great Yarmouth / East Suffolk,stops,Great Yarmouth 16,,Great Yarmouth 2,Great Yarmouth 12
+E63005746,Horley (Reigate and Banstead),Reigate and Banstead / Mole Valley / Crawley,stops,Reigate and Banstead 157; Mole Valley 2; Crawley 1,Reigate and Banstead 1,Reigate and Banstead 4,Reigate and Banstead 111; Crawley 51; Mole Valley 4
+E63006406,Horndean,East Hampshire / Havant / Winchester,locality,East Hampshire 55; Havant 44,East Hampshire 1,East Hampshire 2,Havant 35; East Hampshire 17
+E63002360,Horning,North Norfolk / Broadland,stops,North Norfolk 8,North Norfolk 1,North Norfolk 4,North Norfolk 8
+E63005012,Horton (Windsor and Maidenhead),Windsor and Maidenhead / Spelthorne,stops,Windsor and Maidenhead 17; Spelthorne 1,,Windsor and Maidenhead 1,Windsor and Maidenhead 17; Spelthorne 1
+E63006315,Horton Heath,Eastleigh / Winchester,stops,Eastleigh 18,Eastleigh 1,,Eastleigh 19; Winchester 4
+E63001095,Horwich,Bolton / Chorley,stops,Bolton 161; Chorley 4,Bolton 1,Bolton 2,Bolton 91; Chorley 7
+E63004127,Houghton Regis,Central Bedfordshire / Luton,stops,Central Bedfordshire 85,Central Bedfordshire 1,Central Bedfordshire 1,Central Bedfordshire 67; Luton 24
+E63005014,Hounslow,Hounslow / Richmond upon Thames / Hammersmith and Fulham / Hillingdon / Spelthorne / Ealing,stops,Hounslow 156,Hounslow 1,Hounslow 3,Hounslow 179; Richmond upon Thames 34; Hammersmith and Fulham 32; Hillingdon 24; Spelthorne 20; Ealing 17
+E63002349,Hoveton and Wroxham,North Norfolk / Broadland,stops,North Norfolk 62; Broadland 13,Broadland 1; North Norfolk 1,Broadland 4; North Norfolk 2,North Norfolk 23; Broadland 11
+E63001889,Hucknall,Ashfield / Broxtowe / Gedling,stops,Ashfield 178; Broxtowe 4; Gedling 2,Ashfield 1,,Ashfield 97; Gedling 10; Broxtowe 4
+E63001017,Huddersfield,Kirklees / Calderdale,stops,Kirklees 1772; Calderdale 18,Kirklees 1,,Kirklees 137; Calderdale 8
+E63001180,Humberston and New Waltham,North East Lincolnshire / East Lindsey,stops,North East Lincolnshire 89,North East Lincolnshire 2,North East Lincolnshire 1,North East Lincolnshire 29
+E63001090,Hunger Hill (West Lancashire),West Lancashire / Wigan,stops,West Lancashire 6,West Lancashire 1,,Wigan 26; West Lancashire 19
+E63002449,Huntington (South Staffordshire),South Staffordshire / Cannock Chase,stops,South Staffordshire 19,,South Staffordshire 1,Cannock Chase 55; South Staffordshire 16
+E63004869,Hurley (Windsor and Maidenhead),Windsor and Maidenhead / Buckinghamshire,stops,Windsor and Maidenhead 18,,Buckinghamshire 1; Windsor and Maidenhead 1,Windsor and Maidenhead 12; Buckinghamshire 10
+E63000354,Hurworth-on-Tees,Darlington / North Yorkshire,stops,Darlington 21; North Yorkshire 2,,,Darlington 19
+E63001757,Huthwaite,Ashfield / Bolsover,stops,Ashfield 43,Ashfield 1,,Ashfield 41; Bolsover 1
+E63001367,Huyton with Roby,Knowsley / Liverpool,locality,,Knowsley 1,,Knowsley 80; Liverpool 22
+E63001320,Hyde (Tameside),Tameside / Stockport,stops,Tameside 263,Tameside 1,,Tameside 98
+E63002306,Hyde Lea and Coppenhall,Stafford / South Staffordshire,area,South Staffordshire 2; Stafford 2,South Staffordshire 1; Stafford 1,Stafford 2; South Staffordshire 1,Stafford 12; South Staffordshire 2
+E63005061,Hythe End,Windsor and Maidenhead / Runnymede / Spelthorne,stops,Windsor and Maidenhead 10,Windsor and Maidenhead 1,,Runnymede 15; Windsor and Maidenhead 12
+E63003756,Ickleton,South Cambridgeshire / Uttlesford,stops,South Cambridgeshire 6,South Cambridgeshire 1,South Cambridgeshire 1,South Cambridgeshire 6
+E63006734,Ide,Teignbridge / Exeter,stops,Teignbridge 7,Teignbridge 1,Teignbridge 1,Exeter 17; Teignbridge 5
+E63005447,Ightham,Tonbridge and Malling / Sevenoaks,stops,Tonbridge and Malling 18; Sevenoaks 2,Tonbridge and Malling 1,Tonbridge and Malling 1,Tonbridge and Malling 13; Sevenoaks 4
+E63001997,Ilkeston,Erewash / Broxtowe / Amber Valley,stops,Erewash 234; Broxtowe 2,Erewash 1,,Erewash 77; Broxtowe 10; Amber Valley 9
+E63000639,Ilkley,Bradford / North Yorkshire,stops,Bradford 257,Bradford 1,Bradford 2; North Yorkshire 2,Bradford 51
+E63001040,Immingham,North East Lincolnshire / North Lincolnshire,stops,North East Lincolnshire 42,North East Lincolnshire 1,North East Lincolnshire 2,North East Lincolnshire 19
+E63001174,Ingbirchworth,Barnsley / Kirklees,stops,Barnsley 19,Barnsley 1,,Barnsley 13; Kirklees 12
+E63003736,Ipswich,Ipswich / East Suffolk / Babergh / Mid Suffolk,stops,Ipswich 972; East Suffolk 17; Babergh 14; Mid Suffolk 2,Ipswich 1,Ipswich 2,Ipswich 207; Babergh 26; Mid Suffolk 24; East Suffolk 13
+E63001334,Irlam,Salford / Trafford / Warrington,stops,Salford 73,Salford 1,,Salford 52; Trafford 10; Warrington 8
+E63004860,Islington,Islington / Hackney,stops,Islington 18,Islington 1,Islington 3,Islington 80; Hackney 36
+E63001850,Jacksdale and Westwood,Ashfield / Amber Valley / Broxtowe,stops,Ashfield 22,Ashfield 2,Ashfield 1,Ashfield 28; Amber Valley 5
+E63005519,Jacobs Well,Guildford / Woking,stops,Guildford 25,Guildford 1; Woking 1,,Guildford 44; Woking 8
+E63005079,Joyden's Wood,Dartford / Sevenoaks / Bexley,stops,Dartford 22,Dartford 1,Dartford 1,Dartford 31; Sevenoaks 9; Bexley 8
+E63002194,Kegworth,North West Leicestershire / Rushcliffe,stops,North West Leicestershire 28,North West Leicestershire 1,North West Leicestershire 2; Rushcliffe 1,North West Leicestershire 26; Rushcliffe 5
+E63004667,Kempsford,Cotswold / Swindon,stops,Cotswold 16,Cotswold 1,Cotswold 2,Cotswold 13
+E63004950,Kensington and Chelsea,Kensington and Chelsea / Hammersmith and Fulham / Westminster,stops,Kensington and Chelsea 70,Kensington and Chelsea 2,Kensington and Chelsea 2; Westminster 1,Kensington and Chelsea 95; Hammersmith and Fulham 21; Westminster 17
+E63003263,Kentford,West Suffolk / East Cambridgeshire,stops,West Suffolk 12,West Suffolk 1,West Suffolk 1,West Suffolk 12; East Cambridgeshire 5
+E63002938,Keresley Newlands,Nuneaton and Bedworth / Coventry / North Warwickshire,locality,,Nuneaton and Bedworth 1,,Nuneaton and Bedworth 27; Coventry 10; North Warwickshire 3
+E63002616,Ketton,Rutland / North Northamptonshire,stops,Rutland 12,Rutland 1,Rutland 4,Rutland 13
+E63005152,Keynsham,Bath and North East Somerset / South Gloucestershire,stops,Bath and North East Somerset 112,Bath and North East Somerset 1,Bath and North East Somerset 1,Bath and North East Somerset 80; South Gloucestershire 5
+E63001813,Kidsgrove,Newcastle-under-Lyme / Cheshire East,stops,Newcastle-under-Lyme 139,Newcastle-under-Lyme 1,Newcastle-under-Lyme 4,Newcastle-under-Lyme 60; Cheshire East 17
+E63001496,Killamarsh,North East Derbyshire / Bolsover / Rotherham,stops,North East Derbyshire 68,North East Derbyshire 1,North East Derbyshire 1,North East Derbyshire 62
+E63000066,Killingworth,North Tyneside / Newcastle upon Tyne,stops,North Tyneside 51,North Tyneside 1,North Tyneside 1,North Tyneside 52
+E63005468,Kings Hill,Tonbridge and Malling / Maidstone,stops,Tonbridge and Malling 33,Tonbridge and Malling 1,Tonbridge and Malling 2,Tonbridge and Malling 27; Maidstone 2
+E63000825,Kingston upon Hull,"Kingston upon Hull, City of / East Riding of Yorkshire",locality,,"Kingston upon Hull, City of 1",,"Kingston upon Hull, City of 55; East Riding of Yorkshire 6"
+E63005164,Kingston upon Thames,Kingston upon Thames / Richmond upon Thames / Sutton / Epsom and Ewell / Merton / Wandsworth / Elmbridge,stops,Kingston upon Thames 81,Kingston upon Thames 1,Kingston upon Thames 5,Kingston upon Thames 102; Richmond upon Thames 10; Sutton 9; Epsom and Ewell 7; Merton 7; Wandsworth 6; Elmbridge 2
+E63002884,Kingswinford,Dudley / South Staffordshire,stops,Dudley 59,Dudley 1,,Dudley 70; South Staffordshire 6
+E63005018,Kingswood and Fishponds,"South Gloucestershire / Bristol, City of",stops,"South Gloucestershire 177; Bristol, City of 54","Bristol, City of 1",South Gloucestershire 3,"South Gloucestershire 63; Bristol, City of 60"
+E63001019,Kirk Smeaton and Little Smeaton,North Yorkshire / Doncaster,stops,North Yorkshire 12,North Yorkshire 1,North Yorkshire 4; Doncaster 1,North Yorkshire 12
+E63001284,Kirkby,Knowsley / West Lancashire / Liverpool / Sefton,stops,Knowsley 265; West Lancashire 1,Knowsley 1,,Knowsley 123; Liverpool 32; Sefton 20; West Lancashire 1
+E63000943,Kirkhamgate,Wakefield / Leeds,stops,Wakefield 13; Leeds 4,Wakefield 1,,Wakefield 15; Leeds 4
+E63004208,Knebworth,North Hertfordshire / Welwyn Hatfield,stops,North Hertfordshire 10,North Hertfordshire 1,North Hertfordshire 3,North Hertfordshire 12; Welwyn Hatfield 8
+E63005352,Knockholt Pound,Sevenoaks / Bromley,stops,Sevenoaks 24,Sevenoaks 1,,Sevenoaks 22; Bromley 4
+E63004947,Knowl Hill,Windsor and Maidenhead / Wokingham,stops,Windsor and Maidenhead 8; Wokingham 3,Windsor and Maidenhead 1,,Wokingham 17; Windsor and Maidenhead 8
+E63006472,Knowle,Winchester / Fareham,locality,,Winchester 1,,Winchester 6; Fareham 1
+E63003075,Knowle and Dorridge,Solihull / Warwick,stops,Solihull 40,Solihull 2,Solihull 1; Warwick 1,Solihull 40
+E63003999,Lamb Corner,Colchester / Tendring,stops,Colchester 4,Colchester 2,,Colchester 6
+E63005063,Lambeth,Lambeth / Southwark / Westminster / Merton / Wandsworth,stops,Lambeth 32; Southwark 12,Lambeth 1,Lambeth 3; Wandsworth 1,Lambeth 219; Westminster 66; Southwark 46; Merton 20; Wandsworth 9
+E63006542,Lancing and Sompting,Adur / Worthing,stops,Adur 232; Worthing 5,Adur 2,Adur 5,Adur 104; Worthing 14
+E63006287,Landford and Nomansland,Wiltshire / New Forest,stops,Wiltshire 26; New Forest 3,Wiltshire 2,Wiltshire 4,Wiltshire 12; New Forest 2
+E63003220,Landwade,West Suffolk / East Cambridgeshire,locality,,West Suffolk 1,,East Cambridgeshire 2
+E63002105,Langar,Rushcliffe / Melton,stops,Rushcliffe 7,Rushcliffe 1,,
+E63001412,Langold,Bassetlaw / Rotherham,stops,Bassetlaw 23,Bassetlaw 1; Rotherham 1,Bassetlaw 1,Bassetlaw 23
+E63001631,Langwith,Bolsover / Bassetlaw,most,Bolsover 17; Bassetlaw 12,Bassetlaw 1; Bolsover 1,Bolsover 3,Bolsover 26; Bassetlaw 8
+E63005748,Lasham,East Hampshire / Basingstoke and Deane,stops,East Hampshire 2,East Hampshire 1,East Hampshire 1,
+E63006581,Lee-on-the-Solent,Gosport / Fareham,stops,Gosport 35; Fareham 2,Gosport 1,,Gosport 29; Fareham 25
+E63001194,Lees,Oldham / Tameside,stops,Oldham 27,Oldham 1,,Oldham 62; Tameside 8
+E63002622,Leicester,Leicester / Blaby / Charnwood / Harborough / Oadby and Wigston,stops,Leicester 1596; Blaby 101; Charnwood 58; Harborough 1,Leicester 1,Leicester 4,Leicester 245; Blaby 65; Harborough 28; Oadby and Wigston 16
+E63002639,Leicester Forest East and Kirby Muxloe,Blaby / Leicester / Hinckley and Bosworth,stops,Blaby 45,Blaby 1,Blaby 5,Blaby 47; Leicester 42
+E63004105,Leighton Buzzard,Central Bedfordshire / Buckinghamshire,stops,Central Bedfordshire 235,,,Central Bedfordshire 85
+E63003096,Lem Hill,Wyre Forest / Shropshire / Malvern Hills,locality,Shropshire 2; Wyre Forest 2,Wyre Forest 1,,Wyre Forest 6; Shropshire 2
+E63003977,Letchworth,North Hertfordshire / Central Bedfordshire,stops,North Hertfordshire 204; Central Bedfordshire 1,North Hertfordshire 1,,North Hertfordshire 101
+E63005035,Lewisham,Lewisham / Greenwich / Southwark / Bromley,stops,Lewisham 97; Greenwich 1,Lewisham 1,Lewisham 4,Lewisham 126; Southwark 49; Greenwich 28; Bromley 15
+E63000947,Leyland,South Ribble / Chorley,stops,South Ribble 209; Chorley 41,South Ribble 1,,South Ribble 66; Chorley 24
+E63005331,Limpley Stoke,Wiltshire / Bath and North East Somerset,stops,Wiltshire 10; Bath and North East Somerset 6,Wiltshire 1,Wiltshire 2,Bath and North East Somerset 20; Wiltshire 18
+E63001859,Linby,Gedling / Ashfield,stops,Gedling 8,Gedling 1,Gedling 1,Ashfield 43; Gedling 8
+E63001650,Lincoln,Lincoln / West Lindsey / North Kesteven,stops,Lincoln 564; West Lindsey 2,Lincoln 1,Lincoln 1,Lincoln 115; North Kesteven 11; West Lindsey 2
+E63003674,Linton (South Cambridgeshire),South Cambridgeshire / Uttlesford,stops,South Cambridgeshire 16,,South Cambridgeshire 4; Uttlesford 1,South Cambridgeshire 16
+E63006022,Liphook,East Hampshire / Chichester,stops,East Hampshire 27; Chichester 2,East Hampshire 1,,East Hampshire 29
+E63001983,Little Eaton,Erewash / Amber Valley / Derby,stops,Erewash 26,Erewash 1,Erewash 1,Erewash 23; Amber Valley 19; Derby 10
+E63004340,Little Gaddesden,Dacorum / Buckinghamshire,stops,Dacorum 8,Dacorum 1,Dacorum 2,Dacorum 6
+E63003500,Little Gransden,South Cambridgeshire / Huntingdonshire,stops,South Cambridgeshire 3,South Cambridgeshire 1,South Cambridgeshire 1,Huntingdonshire 4; South Cambridgeshire 3
+E63001207,Little Hulton,Salford / Bolton / Wigan,stops,Salford 136; Bolton 4,Salford 1,Salford 1,Salford 109; Bolton 11
+E63001153,Little Lever,Bolton / Bury,stops,Bolton 89; Bury 2,Bolton 1,,Bolton 81; Bury 31
+E63001374,Liverpool,Liverpool / Knowsley / Halton / Sefton,stops,Liverpool 2089; Knowsley 21; Halton 2; Sefton 1,Liverpool 1,Liverpool 5,Liverpool 114; Knowsley 62; Sefton 18; Halton 4
+E63006509,Locks Heath,Fareham / Winchester,stops,Fareham 30,Fareham 1,Fareham 1,Fareham 49
+E63000892,Lofthouse and Robin Hood,Leeds / Wakefield,stops,Leeds 52; Wakefield 5,Leeds 2,,Leeds 33; Wakefield 6
+E63002066,Loggerheads,Newcastle-under-Lyme / Stafford,stops,Newcastle-under-Lyme 34,,Newcastle-under-Lyme 3,Newcastle-under-Lyme 22
+E63004521,London Colney,St Albans / Hertsmere,stops,St Albans 39; Hertsmere 6,St Albans 1,St Albans 2,St Albans 37; Hertsmere 7
+E63002115,Long Eaton,Erewash / Broxtowe / North West Leicestershire,stops,Erewash 179,Erewash 1,,Erewash 85; Broxtowe 48; North West Leicestershire 2
+E63003696,Long Melford,Babergh / Braintree,stops,Babergh 38,Babergh 1,Babergh 2,Babergh 28
+E63002251,Long Whatton,North West Leicestershire / Charnwood,stops,North West Leicestershire 18,,,North West Leicestershire 18
+E63000072,Longbenton,North Tyneside / Newcastle upon Tyne,stops,North Tyneside 37; Newcastle upon Tyne 7,North Tyneside 1,North Tyneside 1,North Tyneside 94; Newcastle upon Tyne 5
+E63005211,Longcross,Runnymede / Surrey Heath,stops,Runnymede 1,Runnymede 1,,Runnymede 1
+E63005155,"Longfield, New Ash Green and Hartley",Sevenoaks / Dartford / Gravesham,stops,Sevenoaks 39; Dartford 21,Dartford 1; Sevenoaks 1,Sevenoaks 2,Sevenoaks 18; Dartford 10; Gravesham 10
+E63004197,Longford,Tewkesbury / Gloucester,stops,Tewkesbury 9; Gloucester 2,,Tewkesbury 1,Gloucester 25; Tewkesbury 11
+E63000752,Longridge (Ribble Valley),Ribble Valley / Preston,stops,Ribble Valley 49; Preston 7,,Preston 1; Ribble Valley 1,Ribble Valley 37; Preston 5
+E63005292,Lower Common,Hart / Wokingham,locality,,Hart 1,,Wokingham 7; Hart 3
+E63003202,Lower Heath,Wyre Forest / Wychavon,near,,,,Wyre Forest 7; Wychavon 3
+E63001587,Lower Peover,Cheshire East / Cheshire West and Chester,locality,Cheshire East 4; Cheshire West and Chester 4,Cheshire East 1,,Cheshire East 7; Cheshire West and Chester 4
+E63003925,Lower Stondon,Central Bedfordshire / North Hertfordshire,stops,Central Bedfordshire 8,Central Bedfordshire 1,,Central Bedfordshire 15; North Hertfordshire 2
+E63006570,Lower Willingdon,Wealden / Eastbourne,stops,Wealden 13; Eastbourne 3,Wealden 1,Wealden 4,Wealden 36; Eastbourne 15
+E63002899,Lubenham,Harborough / West Northamptonshire,stops,Harborough 6,Harborough 1,Harborough 3; West Northamptonshire 1,Harborough 4
+E63005574,Ludgershall (Wiltshire),Wiltshire / Test Valley,stops,Wiltshire 18,Wiltshire 1,Wiltshire 1,Wiltshire 16; Test Valley 4
+E63006455,Lunsford's Cross,Rother / Wealden,stops,Rother 3; Wealden 1,Wealden 1,,Rother 6; Wealden 1
+E63004145,Luton,Luton / Central Bedfordshire / North Hertfordshire,stops,Luton 781; Central Bedfordshire 6,,Luton 2,Luton 71; Central Bedfordshire 53; North Hertfordshire 1
+E63002929,Lutterworth,Harborough / Rugby,stops,Harborough 42,Harborough 1,Harborough 1,Harborough 43
+E63005683,Lye's Green,Wiltshire / Somerset,locality,,Wiltshire 1,,Wiltshire 8
+E63006716,Lyme Regis,Dorset / East Devon,stops,Dorset 47; East Devon 1,Dorset 1,Dorset 1,Dorset 42; East Devon 8
+E63001418,Lymm,Warrington / Trafford / Cheshire East,stops,Warrington 86,Warrington 1,Trafford 1; Warrington 1,Warrington 59; Trafford 11
+E63001232,Maghull,Sefton / West Lancashire,stops,Sefton 152,Sefton 1,Sefton 1,Sefton 86; West Lancashire 1
+E63004922,Maidenhead,Windsor and Maidenhead / Buckinghamshire,stops,Windsor and Maidenhead 289,Windsor and Maidenhead 1,,Windsor and Maidenhead 82; Buckinghamshire 4
+E63005466,Maidstone,Maidstone / Tonbridge and Malling,stops,Maidstone 477; Tonbridge and Malling 8,Maidstone 1,Maidstone 4,Maidstone 126; Tonbridge and Malling 2
+E63003032,Major's Green,Bromsgrove / Solihull,stops,Bromsgrove 10,Solihull 1,,Solihull 17; Bromsgrove 12
+E63001960,Makeney,Amber Valley / Erewash,stops,Amber Valley 1,Amber Valley 1,,Amber Valley 30
+E63001358,Maltby,Rotherham / Doncaster,stops,Rotherham 86,Rotherham 1,Rotherham 1,Rotherham 55
+E63002759,Mancetter and Witherley,North Warwickshire / Hinckley and Bosworth,stops,North Warwickshire 28; Hinckley and Bosworth 3,Hinckley and Bosworth 1; North Warwickshire 1,Hinckley and Bosworth 3; North Warwickshire 3,North Warwickshire 26; Hinckley and Bosworth 3
+E63001295,Manchester,Manchester / Salford / Trafford / Oldham / Stockport / Bury / Rochdale / Tameside,stops,Manchester 2402; Salford 34; Trafford 9; Oldham 7; Stockport 3; Bury 2; Rochdale 1,Manchester 1,Manchester 5,Manchester 383; Salford 74; Tameside 45; Rochdale 31; Trafford 30; Bury 25; Oldham 25; Stockport 20
+E63001740,Mansfield,Mansfield / Ashfield / Bolsover,stops,Mansfield 489; Ashfield 4,,Mansfield 1,Mansfield 115; Bolsover 15; Ashfield 6
+E63003282,Mappleborough Green,Stratford-on-Avon / Redditch,stops,Stratford-on-Avon 7; Redditch 1,Redditch 1; Stratford-on-Avon 1,Stratford-on-Avon 3,Redditch 32; Stratford-on-Avon 7
+E63002538,Marham,King's Lynn and West Norfolk / Breckland,stops,King's Lynn and West Norfolk 18,King's Lynn and West Norfolk 1,King's Lynn and West Norfolk 2,
+E63002496,Market Deeping,South Kesteven / Peterborough,stops,South Kesteven 37,South Kesteven 1,South Kesteven 1,South Kesteven 49; Peterborough 4
+E63002087,Market Drayton,Shropshire / Newcastle-under-Lyme,stops,Shropshire 181; Newcastle-under-Lyme 3,Shropshire 1,Shropshire 1,Shropshire 48
+E63002901,Market Harborough,Harborough / North Northamptonshire / West Northamptonshire,stops,Harborough 115; North Northamptonshire 52,Harborough 1,,Harborough 94; West Northamptonshire 3
+E63002515,Markfield,Hinckley and Bosworth / Charnwood,stops,Hinckley and Bosworth 38; Charnwood 2,Hinckley and Bosworth 1,Hinckley and Bosworth 1,Hinckley and Bosworth 33; Charnwood 2
+E63001612,Markham Vale,Chesterfield / North East Derbyshire,stops,Chesterfield 16,,,Chesterfield 27; North East Derbyshire 14
+E63006898,Marldon,South Hams / Torbay,stops,South Hams 24,South Hams 1,South Hams 2; Torbay 1,Torbay 29; South Hams 24
+E63004834,Marlow,Buckinghamshire / Windsor and Maidenhead,stops,Buckinghamshire 86,Buckinghamshire 1,Buckinghamshire 3; Windsor and Maidenhead 1,Buckinghamshire 39; Windsor and Maidenhead 6
+E63001414,Marpleridge,Stockport / Cheshire East,locality,,Stockport 2,,Stockport 34; Cheshire East 4
+E63003216,Marton (Rugby),Rugby / Warwick,stops,Rugby 4,,Rugby 1,Rugby 4
+E63002485,Mattishall,Breckland / South Norfolk,stops,Breckland 11,Breckland 1,Breckland 3,Breckland 12; South Norfolk 2
+E63001051,Mawdesley,Chorley / West Lancashire,stops,Chorley 16,Chorley 1,Chorley 3,Chorley 13
+E63003064,Mawsley Village,North Northamptonshire / West Northamptonshire,near,,,,North Northamptonshire 9
+E63001919,Mayfield (East Staffordshire),East Staffordshire / Derbyshire Dales,stops,East Staffordshire 18,,East Staffordshire 2; Derbyshire Dales 1,East Staffordshire 16; Derbyshire Dales 5
+E63001638,Meden Vale,Mansfield / Bassetlaw,stops,Mansfield 25,Mansfield 1,,Mansfield 25
+E63000681,Menston,Bradford / Leeds,stops,Bradford 30; Leeds 4,Bradford 1,Bradford 2; Leeds 1,Bradford 30; Leeds 6
+E63003675,Meon Vale,Stratford-on-Avon / Wychavon / Cotswold,listed,,,,Stratford-on-Avon 1; Wychavon 1
+E63006650,Merley,"Bournemouth, Christchurch an / Dorset",stops,"Bournemouth, Christchurch an 33","Bournemouth, Christchurch an 1",,"Bournemouth, Christchurch an 41; Dorset 4"
+E63005121,Merton,Merton / Wandsworth / Kingston upon Thames / Sutton / Croydon / Lambeth,stops,Merton 18,Merton 1,Merton 3,Merton 144; Wandsworth 34; Kingston upon Thames 25; Sutton 25; Croydon 24; Lambeth 7
+E63001263,Mexborough,Doncaster / Rotherham,stops,Doncaster 101,Doncaster 1,Doncaster 1,Doncaster 81; Rotherham 19
+E63000324,Middlesbrough,Middlesbrough / Redcar and Cleveland / Stockton-on-Tees,stops,Middlesbrough 615; Redcar and Cleveland 1,Middlesbrough 1,Middlesbrough 2,Middlesbrough 95; Redcar and Cleveland 27
+E63002716,Middleton (North Warwickshire),North Warwickshire / Lichfield,stops,North Warwickshire 6,,North Warwickshire 2,North Warwickshire 5
+E63001168,Middleton (Rochdale),Rochdale / Oldham / Manchester,stops,Rochdale 423,Rochdale 1,,Rochdale 151; Oldham 39; Manchester 32
+E63000348,Middleton St George,Darlington / Stockton-on-Tees,stops,Darlington 39,,Darlington 1,Darlington 5
+E63001688,Middlewich,Cheshire East / Cheshire West and Chester,stops,Cheshire East 76,Cheshire East 1,Cheshire East 2,Cheshire East 58; Cheshire West and Chester 2
+E63005494,Midsomer Norton,Bath and North East Somerset / Somerset,stops,Bath and North East Somerset 55,Bath and North East Somerset 1,Bath and North East Somerset 2,Bath and North East Somerset 56; Somerset 2
+E63005802,Milford and Witley,Waverley / Guildford,stops,Waverley 41,Waverley 2,Waverley 1,Waverley 42
+E63002975,Millison's Wood,Solihull / Coventry,stops,Solihull 6,,,Coventry 6; Solihull 6
+E63003349,Milton (South Cambridgeshire),South Cambridgeshire / Cambridge,stops,South Cambridgeshire 12,,South Cambridgeshire 1,South Cambridgeshire 13; Cambridge 8
+E63003858,Milton Keynes,Milton Keynes / Buckinghamshire / Central Bedfordshire / West Northamptonshire,stops,Milton Keynes 1252; Buckinghamshire 2,Milton Keynes 1,Milton Keynes 3; Buckinghamshire 1,Milton Keynes 97
+E63005319,Mimbridge,Surrey Heath / Woking,stops,Surrey Heath 2,Surrey Heath 1,,Surrey Heath 4
+E63000980,Mirfield,Kirklees / Calderdale,stops,Kirklees 127; Calderdale 8,Kirklees 1,Kirklees 2,Kirklees 74; Calderdale 6
+E63002393,Moira,North West Leicestershire / South Derbyshire,stops,North West Leicestershire 27,North West Leicestershire 1,,North West Leicestershire 30; South Derbyshire 16
+E63005299,Monkton Combe,Bath and North East Somerset / Wiltshire,stops,Bath and North East Somerset 6,Bath and North East Somerset 1,Bath and North East Somerset 2,Bath and North East Somerset 13; Wiltshire 6
+E63004138,Moor End,Forest of Dean / Tewkesbury,locality,,Forest of Dean 1,,Forest of Dean 6
+E63004733,Moor Park,Three Rivers / Hillingdon,stops,Three Rivers 1,Three Rivers 1,,Hillingdon 18; Three Rivers 16
+E63001448,Moore,Halton / Warrington,stops,Halton 16; Warrington 2,Halton 1,Halton 1,Halton 13; Warrington 5
+E63001965,Morley (Amber Valley),Erewash / Amber Valley,stops,Erewash 10,,Erewash 2,Amber Valley 18; Erewash 10
+E63002746,Morley St Peter,South Norfolk / Breckland,locality,,South Norfolk 1,,Breckland 3; South Norfolk 1
+E63005231,Mortimer,West Berkshire / Basingstoke and Deane,stops,West Berkshire 25,West Berkshire 1,,West Berkshire 20
+E63001746,Morton (North East Derbyshire),North East Derbyshire / Bolsover,stops,North East Derbyshire 16; Bolsover 2,,North East Derbyshire 1,North East Derbyshire 30; Bolsover 6
+E63001226,Mossley,Tameside / Oldham,stops,Tameside 74; Oldham 1,Tameside 1,Oldham 2; Tameside 2,Tameside 95; Oldham 27
+E63000826,Myerscough Smithy,Ribble Valley / South Ribble,locality,,Ribble Valley 1,,Ribble Valley 15; South Ribble 12
+E63005488,Mytchett,Surrey Heath / Guildford,stops,Surrey Heath 15,Surrey Heath 1,,Guildford 10; Surrey Heath 3
+E63002451,Narborough,Breckland / King's Lynn and West Norfolk,stops,Breckland 8,,Breckland 2,Breckland 8
+E63003943,Nayland,Babergh / Colchester,stops,Babergh 9,Babergh 1,,Babergh 9
+E63003604,Nedging Tye,Babergh / Mid Suffolk,stops,Babergh 2,Babergh 1,,Babergh 2
+E63001524,Neston (Cheshire West and Chester),Cheshire West and Chester / Wirral,stops,Cheshire West and Chester 126,Cheshire West and Chester 1,Cheshire West and Chester 4,Cheshire West and Chester 48; Wirral 9
+E63002437,Netherseal,South Derbyshire / North West Leicestershire,stops,South Derbyshire 15,South Derbyshire 1,South Derbyshire 2; North West Leicestershire 1,South Derbyshire 11
+E63004857,New Denham,Buckinghamshire / Hillingdon,stops,Buckinghamshire 4,Buckinghamshire 1,,Hillingdon 29; Buckinghamshire 4
+E63003404,New End,Wychavon / Stratford-on-Avon,stops,Wychavon 2,Stratford-on-Avon 1,,Wychavon 9
+E63005293,"New Haw, West Byfleet and Sheerwater",Woking / Runnymede,stops,Woking 46; Runnymede 9,Woking 2; Runnymede 1,Runnymede 1,Woking 47; Runnymede 18
+E63001432,New Mills,High Peak / Cheshire East,stops,High Peak 106; Cheshire East 8,,High Peak 2; Cheshire East 1,High Peak 79; Cheshire East 10
+E63002923,New Wood,South Staffordshire / Dudley,locality,,South Staffordshire 1,,Dudley 43; South Staffordshire 6
+E63000077,Newcastle upon Tyne,Newcastle upon Tyne / North Tyneside,stops,Newcastle upon Tyne 1556; North Tyneside 104,Newcastle upon Tyne 1,Newcastle upon Tyne 3,North Tyneside 45; Newcastle upon Tyne 38
+E63001908,Newcastle-under-Lyme,Newcastle-under-Lyme / Stafford / Stoke-on-Trent,stops,Newcastle-under-Lyme 467; Stafford 3; Stoke-on-Trent 2,Newcastle-under-Lyme 1,Newcastle-under-Lyme 5,Newcastle-under-Lyme 117; Stoke-on-Trent 39; Stafford 7
+E63004881,Newham,Newham / Tower Hamlets / Waltham Forest / Redbridge / Barking and Dagenham / Hackney,area,,,Newham 2; Barking and Dagenham 1; Redbridge 1,Newham 136; Tower Hamlets 38; Waltham Forest 35; Redbridge 32; Barking and Dagenham 30; Hackney 22
+E63001084,Newhey,Rochdale / Oldham,stops,Rochdale 32,Rochdale 1,,Rochdale 48; Oldham 2
+E63006239,Newick,Lewes / Wealden,stops,Lewes 12,Lewes 1,Lewes 2; Wealden 1,Lewes 14
+E63003321,Newmarket,West Suffolk / East Cambridgeshire,stops,West Suffolk 100; East Cambridgeshire 28,West Suffolk 1,West Suffolk 2,West Suffolk 57; East Cambridgeshire 4
+E63005499,Newnham (Basingstoke and Deane),Basingstoke and Deane / Hart,bracket,,,Basingstoke and Deane 1; Hart 1,Basingstoke and Deane 4; Hart 4
+E63001836,Newstead,Gedling / Ashfield,most,Gedling 7; Ashfield 6,,Gedling 1,Ashfield 29; Gedling 5
+E63000283,Newton Aycliffe,County Durham / Darlington,stops,County Durham 210; Darlington 10,County Durham 1,,County Durham 88; Darlington 6
+E63004010,Newton Purcell,Cherwell / Buckinghamshire,stops,Cherwell 4,Cherwell 1,,Cherwell 4; Buckinghamshire 2
+E63001318,Newton-le-Willows,St. Helens / Warrington,stops,St. Helens 148; Warrington 2,St. Helens 1,,St. Helens 64
+E63001989,Normanton (South Kesteven),South Kesteven / Melton,bracket,,Melton 1,,
+E63002246,Normanton on Soar,Rushcliffe / Charnwood,stops,Rushcliffe 4,Charnwood 1,Rushcliffe 1,Rushcliffe 11
+E63001677,North Hykeham,North Kesteven / Lincoln,stops,North Kesteven 104,North Kesteven 1,Lincoln 1; North Kesteven 1,North Kesteven 80; Lincoln 36
+E63001005,North Killingholme,North Lincolnshire / North East Lincolnshire,stops,North Lincolnshire 4,North Lincolnshire 1,North Lincolnshire 1,
+E63004523,North Mymms,Welwyn Hatfield / Hertsmere,stops,Welwyn Hatfield 4,Welwyn Hatfield 1,Hertsmere 1; Welwyn Hatfield 1,Welwyn Hatfield 8
+E63001686,North Wingfield and Holmewood,North East Derbyshire / Bolsover,stops,North East Derbyshire 75; Bolsover 4,North East Derbyshire 2,North East Derbyshire 2,North East Derbyshire 45; Bolsover 5
+E63003390,Northampton,West Northamptonshire / North Northamptonshire,stops,West Northamptonshire 1104; North Northamptonshire 26,,West Northamptonshire 4,West Northamptonshire 77
+E63005039,Northfleet,Gravesham / Dartford,stops,Gravesham 137; Dartford 5,Gravesham 1,,Gravesham 80; Dartford 22
+E63006522,Norton (Arun),Arun / Chichester,stops,Arun 6,Arun 1,,Arun 6; Chichester 4
+E63003567,Norton (Norton Juxta Kempsey),Wychavon / Malvern Hills,stops,Wychavon 14; Malvern Hills 2,,,Wychavon 6; Malvern Hills 3
+E63002550,Norton Canes,Cannock Chase / Lichfield,stops,Cannock Chase 56; Lichfield 1,Cannock Chase 1,Cannock Chase 6,Cannock Chase 66; Lichfield 1
+E63003340,Norton Lindsey,Warwick / Stratford-on-Avon,stops,Warwick 5,Warwick 1,Warwick 2,Warwick 3; Stratford-on-Avon 2
+E63002507,Norwich,Norwich / Broadland / South Norfolk,stops,Norwich 743; Broadland 328; South Norfolk 164,Norwich 1,Norwich 4; South Norfolk 1,Norwich 74; Broadland 51; South Norfolk 33
+E63001992,Nottingham,Nottingham / Gedling / Broxtowe / Ashfield,stops,Nottingham 1790; Gedling 49; Broxtowe 11,Nottingham 1,Nottingham 3; Ashfield 1,Nottingham 162; Broxtowe 37; Gedling 10; Ashfield 4
+E63002833,Nuneaton,Nuneaton and Bedworth / North Warwickshire / Hinckley and Bosworth,stops,Nuneaton and Bedworth 580; North Warwickshire 28; Hinckley and Bosworth 1,Nuneaton and Bedworth 1,,Nuneaton and Bedworth 102; North Warwickshire 23; Hinckley and Bosworth 2
+E63001951,Nuthall and Watnall,Broxtowe / Nottingham,stops,Broxtowe 48,Broxtowe 2,Broxtowe 1; Nottingham 1,Nottingham 47; Broxtowe 38
+E63002684,Oadby,Oadby and Wigston / Leicester / Harborough,stops,Oadby and Wigston 116; Leicester 1,Oadby and Wigston 1,,Oadby and Wigston 85; Leicester 31
+E63000868,Oakenshaw,Bradford / Kirklees,stops,Bradford 17; Kirklees 7,Bradford 1; Kirklees 1,,Bradford 21; Kirklees 7
+E63004254,Oaklands,Welwyn Hatfield / North Hertfordshire,locality,,Welwyn Hatfield 1,,Welwyn Hatfield 8
+E63003810,Old Stratford,West Northamptonshire / Milton Keynes,stops,West Northamptonshire 8,West Northamptonshire 1,West Northamptonshire 1,West Northamptonshire 8; Milton Keynes 3
+E63001305,Old Trafford,Trafford / Manchester / Salford,stops,Trafford 61,Trafford 1,Trafford 1,Trafford 82; Manchester 71; Salford 30
+E63005247,Old Warren,West Berkshire / Basingstoke and Deane,stops,West Berkshire 4,West Berkshire 1,,Basingstoke and Deane 8; West Berkshire 4
+E63005027,Old Windsor and Wraysbury,Windsor and Maidenhead / Runnymede,stops,Windsor and Maidenhead 64,Windsor and Maidenhead 2,Windsor and Maidenhead 6,Windsor and Maidenhead 25; Runnymede 5
+E63002880,Oldbury (Sandwell),Sandwell / Birmingham / Dudley,stops,Sandwell 970; Birmingham 15; Dudley 9,Sandwell 1,Sandwell 1,Sandwell 142; Birmingham 49; Dudley 44
+E63001199,Orrell,Wigan / St. Helens / West Lancashire,stops,Wigan 72; St. Helens 2,Wigan 1,St. Helens 1; Wigan 1,Wigan 54; West Lancashire 26; St. Helens 4
+E63000979,Ossett,Wakefield / Kirklees,stops,Wakefield 155; Kirklees 2,Wakefield 1,Wakefield 1,Wakefield 112; Kirklees 26
+E63000661,Otley (Leeds),Leeds / North Yorkshire,stops,Leeds 148; North Yorkshire 27,Leeds 1,Leeds 3,Leeds 64
+E63001347,Oughtibridge,Sheffield / Barnsley,stops,Sheffield 21,Sheffield 1,,Sheffield 25
+E63001006,Outlane,Kirklees / Calderdale,stops,Kirklees 24; Calderdale 12,Kirklees 1,,Calderdale 34; Kirklees 15
+E63005693,Outwood,Tandridge / Reigate and Banstead,stops,Tandridge 16,Tandridge 1,Tandridge 2,Tandridge 12
+E63002388,Overseal and Castle Gresley,South Derbyshire / North West Leicestershire,stops,South Derbyshire 48,South Derbyshire 2,South Derbyshire 3,South Derbyshire 60; North West Leicestershire 3
+E63004458,Oxford,Oxford / Vale of White Horse / South Oxfordshire / Cherwell,stops,Oxford 683; Vale of White Horse 66; South Oxfordshire 16; Cherwell 7,,Oxford 2,Oxford 73; Vale of White Horse 27; South Oxfordshire 7; Cherwell 2
+E63005707,Paddock Wood,Tunbridge Wells / Maidstone,stops,Tunbridge Wells 44; Maidstone 2,Tunbridge Wells 1,Tunbridge Wells 1,Tunbridge Wells 35
+E63000793,Padiham,Burnley / Pendle / Ribble Valley,stops,Burnley 74,Burnley 1,Burnley 1; Ribble Valley 1,Burnley 55
+E63006916,Paignton,Torbay / South Hams,stops,Torbay 450; South Hams 25,Torbay 1,,Torbay 156
+E63003255,Pakenham,West Suffolk / Mid Suffolk,stops,West Suffolk 10,West Suffolk 1,West Suffolk 1,West Suffolk 6
+E63005006,Pangbourne,West Berkshire / South Oxfordshire,stops,West Berkshire 20,West Berkshire 1,West Berkshire 2,West Berkshire 18; South Oxfordshire 4
+E63004566,Paslow Wood Common,Epping Forest / Brentwood,locality,,Epping Forest 1,,Epping Forest 2
+E63005979,Pease Pottage,Mid Sussex / Crawley / Horsham,stops,Mid Sussex 10,Mid Sussex 1,,Mid Sussex 14; Crawley 12
+E63005691,Peaslake,Guildford / Mole Valley,stops,Guildford 14,Guildford 1,,Guildford 14; Mole Valley 6
+E63006569,Peel Common,Fareham / Gosport,stops,Fareham 8; Gosport 1,Fareham 1,Gosport 1,Gosport 23; Fareham 11
+E63005138,Penton Hook,Runnymede / Spelthorne,stops,Runnymede 1,Runnymede 1; Spelthorne 1,,Runnymede 13; Spelthorne 9
+E63000874,Penwortham,South Ribble / Preston,stops,South Ribble 46,South Ribble 1,South Ribble 2,South Ribble 60; Preston 43
+E63002696,Perton,South Staffordshire / Wolverhampton,stops,South Staffordshire 25,,South Staffordshire 2,South Staffordshire 25; Wolverhampton 25
+E63002720,Peterborough,Peterborough / Huntingdonshire,stops,Peterborough 947,Peterborough 1,Peterborough 3,Peterborough 91; Huntingdonshire 4
+E63006558,Pevensey Bay,Wealden / Eastbourne / Rother,stops,Wealden 22,Wealden 1,Wealden 1,Eastbourne 18; Wealden 18
+E63002778,Pheasey,Walsall / Birmingham,stops,Walsall 49; Birmingham 2,Walsall 1,,Walsall 56; Birmingham 26
+E63005660,Picket Piece,Test Valley / Basingstoke and Deane,stops,Test Valley 6,Test Valley 1,,Test Valley 12
+E63001538,Pickmere,Cheshire East / Cheshire West and Chester,stops,Cheshire East 9,Cheshire East 1,Cheshire East 1,Cheshire West and Chester 9; Cheshire East 8
+E63005013,Pill,"North Somerset / Bristol, City of",stops,North Somerset 14,North Somerset 1,North Somerset 1,"Bristol, City of 33; North Somerset 16"
+E63005448,Pirbright,Guildford / Woking,stops,Guildford 9,Guildford 1,Guildford 2,Guildford 19; Woking 1
+E63006273,Plaitford,Test Valley / Wiltshire,hand,Wiltshire 6; Test Valley 4,,,Test Valley 6; Wiltshire 6
+E63001705,Pleasley,Bolsover / Mansfield,stops,Bolsover 21; Mansfield 3,Bolsover 1,Bolsover 1; Mansfield 1,Bolsover 16; Mansfield 9
+E63006926,Plymouth,Plymouth / South Hams,stops,Plymouth 1518; South Hams 8,Plymouth 1,Plymouth 3,Plymouth 131; South Hams 8
+E63000671,Pool-in-Wharfedale,Leeds / North Yorkshire,locality,,Leeds 1,,Leeds 14; North Yorkshire 3
+E63006720,Poole,"Bournemouth, Christchurch an / Dorset",stops,"Bournemouth, Christchurch an 888",,,"Bournemouth, Christchurch an 79; Dorset 6"
+E63005002,Portishead,"North Somerset / Bristol, City of",stops,North Somerset 146,North Somerset 1,North Somerset 1,North Somerset 86
+E63006574,Portsmouth,Portsmouth / Fareham / Havant / Winchester,stops,Portsmouth 546,,Portsmouth 4,Portsmouth 68; Fareham 43; Havant 4; Winchester 1
+E63004573,Potters Bar,Hertsmere / Welwyn Hatfield,stops,Hertsmere 91; Welwyn Hatfield 6,Hertsmere 1,,Hertsmere 44; Welwyn Hatfield 14
+E63000724,Poulton-le-Fylde,Wyre / Fylde,stops,Wyre 46,Wyre 1,,Wyre 48; Fylde 9
+E63004999,Poyle,Slough / Hillingdon / Spelthorne,stops,Slough 7,Slough 1,,Slough 20; Hillingdon 5; Spelthorne 5
+E63001460,Poynton,Cheshire East / Stockport,stops,Cheshire East 93,,,Cheshire East 61; Stockport 2
+E63001365,Prescot,Knowsley / St. Helens,stops,Knowsley 173; St. Helens 1,Knowsley 1,Knowsley 2,Knowsley 103; St. Helens 33
+E63004130,Prestbury (Cheltenham),Cheltenham / Tewkesbury,stops,Cheltenham 32; Tewkesbury 2,Cheltenham 1,Cheltenham 4,Cheltenham 48; Tewkesbury 4
+E63005324,Preston (Dover),Dover / Canterbury,stops,Dover 12,,Dover 1,Dover 12
+E63001210,Prestwich,Bury / Salford / Manchester,stops,Bury 157,Bury 1,,Bury 141; Salford 22
+E63000789,Pudsey,Leeds / Bradford,stops,Leeds 210,Leeds 1,Leeds 1,Leeds 81
+E63001835,Pye Bridge,Amber Valley / Ashfield,stops,Amber Valley 4,Amber Valley 1,,Amber Valley 19; Ashfield 3
+E63001996,Quarndon,Amber Valley / Derby,stops,Amber Valley 11,Amber Valley 1,Amber Valley 1; Derby 1,Derby 8; Amber Valley 7
+E63004343,Quedgeley and Hardwicke,Gloucester / Stroud,stops,Gloucester 92; Stroud 35,Gloucester 1; Stroud 1,Stroud 2; Gloucester 1,Gloucester 72; Stroud 19
+E63002457,Queen's Hills,South Norfolk / Broadland,near,,,,South Norfolk 12
+E63004611,Radlett,Hertsmere / St Albans,stops,Hertsmere 38,Hertsmere 1,,Hertsmere 29
+E63005481,Radstock,Bath and North East Somerset / Somerset,stops,Bath and North East Somerset 57; Somerset 1,Bath and North East Somerset 1,Bath and North East Somerset 3,Bath and North East Somerset 44
+E63001760,Rainworth,Newark and Sherwood / Mansfield,stops,Newark and Sherwood 52; Mansfield 9,Newark and Sherwood 1,Newark and Sherwood 1,Newark and Sherwood 46; Mansfield 9
+E63001037,Ramsbottom,Bury / Rossendale,stops,Bury 87,Bury 2,Bury 2,Bury 87; Rossendale 9
+E63004715,Ramsden Bellhouse,Basildon / Chelmsford,stops,Basildon 8,Basildon 1,Basildon 2,Basildon 8; Chelmsford 6
+E63000731,Rawdon,Leeds / Bradford,stops,Leeds 44; Bradford 2,Leeds 2,Leeds 1,Leeds 48; Bradford 4
+E63000936,Rawtenstall,Rossendale / Burnley,stops,Rossendale 134,Rossendale 1,,Rossendale 67; Burnley 6
+E63004759,Rayleigh,Rochford / Castle Point / Basildon,stops,Rochford 95,Rochford 1,Rochford 3,Rochford 43; Castle Point 17
+E63006668,Raymond's Hill,East Devon / Dorset,stops,East Devon 9,East Devon 1,,East Devon 9; Dorset 2
+E63004159,Rayne,Braintree / Uttlesford,stops,Braintree 20,,Braintree 2,Braintree 12; Uttlesford 4
+E63005074,Reading,Reading / West Berkshire / Wokingham / South Oxfordshire,stops,Reading 584; West Berkshire 112; Wokingham 47,Reading 1,Reading 3,Reading 87; Wokingham 52; West Berkshire 43
+E63003199,Red Lodge,West Suffolk / East Cambridgeshire,stops,West Suffolk 26,West Suffolk 1,West Suffolk 2,West Suffolk 26
+E63004790,Redbridge,Redbridge / Barking and Dagenham / Epping Forest / Newham / Waltham Forest,stops,Redbridge 21,Redbridge 1,Redbridge 4,Redbridge 144; Barking and Dagenham 14; Epping Forest 10; Newham 10; Waltham Forest 2
+E63001339,Reddish,Stockport / Manchester / Tameside,stops,Stockport 84; Manchester 2,Stockport 1,,Stockport 73; Manchester 37; Tameside 22
+E63003268,Redditch,Redditch / Bromsgrove / Stratford-on-Avon,stops,Redditch 542; Bromsgrove 8; Stratford-on-Avon 3,Redditch 1,Redditch 3,Redditch 141; Stratford-on-Avon 7
+E63005598,Redhill (Reigate and Banstead),Reigate and Banstead / Tandridge,stops,Reigate and Banstead 142,Reigate and Banstead 1,,Reigate and Banstead 94
+E63006248,Redlynch and Woodfalls,Wiltshire / New Forest,stops,Wiltshire 14,Wiltshire 2,Wiltshire 2,Wiltshire 16; New Forest 5
+E63002664,Reedham,Broadland / South Norfolk,stops,Broadland 17,,Broadland 3,Broadland 13
+E63005580,Reigate,Reigate and Banstead / Mole Valley,stops,Reigate and Banstead 130; Mole Valley 2,Reigate and Banstead 1,Reigate and Banstead 2,Reigate and Banstead 52; Mole Valley 6
+E63001531,Renishaw,North East Derbyshire / Bolsover,stops,North East Derbyshire 19; Bolsover 6,North East Derbyshire 1,,North East Derbyshire 19; Bolsover 8
+E63001186,Rhodes,Rochdale / Bury / Manchester,stops,Rochdale 19; Bury 2,Rochdale 1,,Manchester 36; Rochdale 21; Bury 3
+E63005073,Richmond upon Thames,Richmond upon Thames / Hounslow / Wandsworth / Spelthorne,locality,,Richmond upon Thames 1,Richmond upon Thames 3; Hounslow 1,Richmond upon Thames 96; Hounslow 32; Wandsworth 14; Spelthorne 13
+E63004708,Rickmansworth,Three Rivers / Watford / Hillingdon,stops,Three Rivers 55,Three Rivers 1,,Three Rivers 52; Watford 13
+E63005257,Riseley (Wokingham),Wokingham / Hart,stops,Wokingham 9,Wokingham 1,,Wokingham 11; Hart 1
+E63000914,Rising Bridge,Rossendale / Hyndburn,stops,Rossendale 5,Rossendale 1,,Rossendale 11; Hyndburn 8
+E63002019,Rocester,East Staffordshire / Derbyshire Dales,stops,East Staffordshire 12,East Staffordshire 1,East Staffordshire 2,East Staffordshire 12
+E63001069,Rochdale,Rochdale / Rossendale,stops,Rochdale 1212; Rossendale 1,Rochdale 1,Rochdale 5,Rochdale 184; Rossendale 7
+E63005132,Rochester,Medway / Tonbridge and Malling / Gravesham,stops,Medway 130; Tonbridge and Malling 2,Medway 1,,Medway 91; Gravesham 4; Tonbridge and Malling 2
+E63004763,Rochford,Rochford / Southend-on-Sea,stops,Rochford 41,Rochford 1,Rochford 5,Rochford 25; Southend-on-Sea 22
+E63004676,Rodmarton,Cotswold / Wiltshire,stops,Cotswold 5,Cotswold 1,Cotswold 1,Wiltshire 2; Cotswold 1
+E63001350,Rotherham,Rotherham / Sheffield,stops,Rotherham 1667; Sheffield 2,Rotherham 1,Rotherham 3,Rotherham 140; Sheffield 24
+E63006459,Rowlands Castle,East Hampshire / Chichester / Havant,stops,East Hampshire 7; Chichester 1,East Hampshire 1,East Hampshire 6; Chichester 1; Havant 1,Havant 19; East Hampshire 11; Chichester 1
+E63000120,Rowlands Gill,Gateshead / County Durham,stops,Gateshead 32; County Durham 1,Gateshead 1,,Gateshead 31; County Durham 3
+E63002887,Rowley Regis,Sandwell / Dudley,stops,Sandwell 21,Sandwell 1,,Sandwell 75; Dudley 25
+E63006343,Rownhams and Nursling,Test Valley / Southampton,stops,Test Valley 30; Southampton 1,Test Valley 2,,Southampton 29; Test Valley 29
+E63002760,Royal Sutton Coldfield,Birmingham / Walsall / Lichfield / North Warwickshire,locality,,Birmingham 1,,Birmingham 100; Walsall 29; Lichfield 6; North Warwickshire 1
+E63005846,Royal Tunbridge Wells,Tunbridge Wells / Wealden,locality,,Tunbridge Wells 1,,Tunbridge Wells 125; Wealden 3
+E63004406,Roydon (Epping Forest),Epping Forest / East Hertfordshire,stops,Epping Forest 18,Epping Forest 1,Epping Forest 3,Epping Forest 8
+E63001085,Royston (Barnsley),Barnsley / Wakefield,stops,Barnsley 44; Wakefield 2,Barnsley 1,Barnsley 1,Barnsley 40; Wakefield 2
+E63003814,Royston (North Hertfordshire),North Hertfordshire / South Cambridgeshire,stops,North Hertfordshire 82,,North Hertfordshire 1,North Hertfordshire 66
+E63001142,Royton,Oldham / Rochdale,stops,Oldham 132,Oldham 1,,Oldham 95; Rochdale 36
+E63002111,Ruddington,Rushcliffe / Nottingham,stops,Rushcliffe 63,Rushcliffe 1,Rushcliffe 2; Nottingham 1,Rushcliffe 49; Nottingham 45
+E63005971,Rudgwick,Horsham / Waverley,stops,Horsham 25,Horsham 1,Horsham 6,Horsham 21; Waverley 6
+E63001636,Rudheath Woods,Cheshire West and Chester / Cheshire East,locality,,Cheshire West and Chester 1,,Cheshire East 1
+E63003068,Rugby,Rugby / West Northamptonshire,stops,Rugby 471,Rugby 1,Rugby 3,Rugby 80; West Northamptonshire 5
+E63002336,Rugeley,Cannock Chase / Stafford / Lichfield,stops,Cannock Chase 176; Stafford 8; Lichfield 2,Cannock Chase 1,Cannock Chase 1,Cannock Chase 104; Stafford 8; Lichfield 2
+E63001481,Runcorn,Halton / Cheshire West and Chester,stops,Halton 379; Cheshire West and Chester 1,Halton 1,,Halton 63; Cheshire West and Chester 2
+E63005670,Runfold,Waverley / Guildford,stops,Waverley 10,Waverley 1,,Guildford 8; Waverley 4
+E63005062,Runnymede,Runnymede / Windsor and Maidenhead,stops,Runnymede 5; Windsor and Maidenhead 1,Runnymede 1,Runnymede 4,Runnymede 9; Windsor and Maidenhead 8
+E63004703,Runwell,Chelmsford / Basildon,stops,Chelmsford 19; Basildon 3,Chelmsford 1,Chelmsford 2,Basildon 35; Chelmsford 13
+E63003267,Rushden,North Northamptonshire / Bedford,stops,North Northamptonshire 294; Bedford 1,North Northamptonshire 1,North Northamptonshire 1,North Northamptonshire 127; Bedford 8
+E63003525,Rushwick,Malvern Hills / Worcester,stops,Malvern Hills 6,Malvern Hills 1,Malvern Hills 1; Worcester 1,Worcester 19; Malvern Hills 9
+E63006568,Rustington,Arun / Worthing,stops,Arun 60,Arun 1,Arun 1,Arun 66; Worthing 20
+E63001363,Sale,Trafford / Manchester,stops,Trafford 281; Manchester 29,Trafford 1,,Trafford 117; Manchester 22
+E63001274,Salford,Salford / Manchester / Trafford / Bury,stops,Salford 804; Manchester 5; Trafford 1,,Salford 3,Salford 200; Manchester 80; Trafford 58; Bury 25
+E63005306,Sandhurst (Bracknell Forest),Bracknell Forest / Surrey Heath / Hart,stops,Bracknell Forest 39,Bracknell Forest 1,Bracknell Forest 4,Bracknell Forest 19; Surrey Heath 14; Hart 10
+E63002062,Sandiacre,Erewash / Broxtowe,stops,Erewash 46,Erewash 1,Erewash 2,Erewash 45; Broxtowe 18
+E63005644,Sandy Cross,Guildford / Waverley,stops,Guildford 6,Guildford 1,,Guildford 16; Waverley 6
+E63004320,Sawbridgeworth,East Hertfordshire / Epping Forest,stops,East Hertfordshire 31; Epping Forest 1,East Hertfordshire 1,East Hertfordshire 2,East Hertfordshire 24; Epping Forest 7
+E63000901,Scholes (near Cleckheaton),Kirklees / Calderdale,stops,Kirklees 30,Kirklees 1,,Kirklees 45; Calderdale 1
+E63000291,School Aycliffe,County Durham / Darlington,locality,Darlington 10; County Durham 8,County Durham 1,,County Durham 7; Darlington 4
+E63000055,Seaton Sluice,Northumberland / North Tyneside,stops,Northumberland 14,Northumberland 1,,Northumberland 10
+E63002830,Sedgley,Dudley / South Staffordshire / Wolverhampton,stops,Dudley 33; South Staffordshire 1,Dudley 1,Dudley 2,Dudley 94; Wolverhampton 40; South Staffordshire 4
+E63000057,Seghill,Northumberland / North Tyneside,stops,Northumberland 12,Northumberland 1,,Northumberland 10
+E63005872,Sellindge,Folkestone and Hythe / Ashford,stops,Folkestone and Hythe 24,Folkestone and Hythe 1,Folkestone and Hythe 1,Folkestone and Hythe 22
+E63005472,Send,Guildford / Woking,stops,Guildford 17,Guildford 1,Guildford 2,Guildford 26; Woking 16
+E63004878,Severn Beach,"South Gloucestershire / Bristol, City of",stops,"South Gloucestershire 44; Bristol, City of 5",South Gloucestershire 1,,"South Gloucestershire 6; Bristol, City of 3"
+E63005702,Shackleford,Waverley / Guildford,stops,Waverley 3; Guildford 1,Guildford 1,Guildford 2,Guildford 3; Waverley 3
+E63006198,Shaftesbury,Dorset / Wiltshire,stops,Dorset 74,Dorset 1,Dorset 2,Dorset 71; Wiltshire 1
+E63002147,Shardlow,South Derbyshire / North West Leicestershire,stops,South Derbyshire 17,,,South Derbyshire 17; North West Leicestershire 2
+E63005992,Sharpthorne,Mid Sussex / Wealden,locality,Mid Sussex 4; Wealden 3,Mid Sussex 1,,Mid Sussex 9
+E63004339,Sheering,Epping Forest / Uttlesford,stops,Epping Forest 10,Epping Forest 1,Epping Forest 1; Uttlesford 1,Epping Forest 9
+E63005406,Sheet's Heath,Guildford / Woking / Surrey Heath,locality,,Guildford 1,,Guildford 4; Woking 4
+E63001424,Sheffield,Sheffield / Rotherham / North East Derbyshire,stops,Sheffield 3538; Rotherham 12,,Sheffield 7,Sheffield 198; Rotherham 12; North East Derbyshire 2
+E63000879,Shelf and Northowram,Calderdale / Bradford,stops,Calderdale 95; Bradford 1,Calderdale 2,,Calderdale 48; Bradford 42
+E63004563,Shenleybury,Hertsmere / St Albans,locality,,Hertsmere 1,,St Albans 6; Hertsmere 5
+E63005177,Shepperton,Spelthorne / Elmbridge / Runnymede,stops,Spelthorne 64,Spelthorne 1,,Spelthorne 38; Elmbridge 23
+E63006947,Sherford,Plymouth / South Hams,near,Plymouth 2; South Hams 2,,,Plymouth 16; South Hams 4
+E63001099,Shevington Moor,Wigan / West Lancashire,stops,Wigan 29; West Lancashire 5,Wigan 1,,Wigan 51; West Lancashire 13
+E63000278,Shildon,County Durham / Darlington,stops,County Durham 80,County Durham 1,County Durham 2,County Durham 65; Darlington 2
+E63004962,Shiplake,South Oxfordshire / Wokingham,stops,South Oxfordshire 6,South Oxfordshire 1,South Oxfordshire 1,South Oxfordshire 8
+E63005823,Shipley Bridge,Tandridge / Crawley,stops,Tandridge 4,Crawley 1; Tandridge 1,,Tandridge 4; Crawley 2
+E63001666,Shirebrook,Bolsover / Mansfield,stops,Bolsover 122,Bolsover 1,Bolsover 1; Mansfield 1,Bolsover 91; Mansfield 2
+E63001488,Shireoaks,Bassetlaw / Rotherham,stops,Bassetlaw 19,,Bassetlaw 1; Rotherham 1,Bassetlaw 17
+E63001758,Shirland and Stonebroom,North East Derbyshire / Bolsover,stops,North East Derbyshire 43; Bolsover 2,North East Derbyshire 2,North East Derbyshire 1,North East Derbyshire 34; Bolsover 6
+E63000491,Silverdale,Lancaster / Westmorland and Furness,stops,Lancaster 25; Westmorland and Furness 2,,Lancaster 2,Lancaster 18; Westmorland and Furness 2
+E63003787,Silverstone,West Northamptonshire / Buckinghamshire,stops,West Northamptonshire 19; Buckinghamshire 3,West Northamptonshire 1,West Northamptonshire 2,Buckinghamshire 5; West Northamptonshire 2
+E63000797,Simonstone,Ribble Valley / Burnley,stops,Ribble Valley 4,Ribble Valley 1,Ribble Valley 2,Burnley 11; Ribble Valley 6
+E63004251,Slip End,Central Bedfordshire / Dacorum,stops,Central Bedfordshire 9,Central Bedfordshire 1,Central Bedfordshire 1,Central Bedfordshire 22
+E63004918,Slough,Slough / Buckinghamshire / Windsor and Maidenhead,stops,Slough 474; Buckinghamshire 9; Windsor and Maidenhead 2,Slough 1,Slough 2,Slough 114; Buckinghamshire 28; Windsor and Maidenhead 1
+E63005751,Smallfield,Tandridge / Reigate and Banstead,stops,Tandridge 26,Tandridge 1,,Tandridge 16; Reigate and Banstead 5
+E63006460,Smeatharpe,East Devon / Mid Devon,locality,East Devon 1; Mid Devon 1,East Devon 1,,East Devon 1; Mid Devon 1
+E63002889,Smethwick,Sandwell / Birmingham,stops,Sandwell 108; Birmingham 1,Sandwell 1,Sandwell 1,Sandwell 137; Birmingham 29
+E63003238,Snailwell,East Cambridgeshire / West Suffolk,stops,East Cambridgeshire 5,East Cambridgeshire 1,East Cambridgeshire 1,East Cambridgeshire 3
+E63005303,Snodland,Tonbridge and Malling / Medway,stops,Tonbridge and Malling 36,Tonbridge and Malling 1,Tonbridge and Malling 2; Medway 1,Tonbridge and Malling 36; Medway 9
+E63005945,Soldridge,East Hampshire / Winchester,locality,,East Hampshire 1,,East Hampshire 6
+E63003011,Solihull,Solihull / Birmingham / Bromsgrove,stops,Solihull 1217; Birmingham 126; Bromsgrove 3,Solihull 1,Solihull 3,Solihull 129; Birmingham 44; Bromsgrove 9
+E63001830,Somercotes and Swanwick,Amber Valley / Bolsover,stops,Amber Valley 78,Amber Valley 1,Amber Valley 4,Amber Valley 30
+E63006534,Sompting,Adur / Worthing,stops,Adur 48,Adur 1,Adur 3,Adur 29; Worthing 13
+E63005020,Sonning,Wokingham / South Oxfordshire,stops,Wokingham 25,Wokingham 1,Wokingham 3,Wokingham 27
+E63006665,Sopley,"New Forest / Bournemouth, Christchurch an",stops,New Forest 1,New Forest 1,New Forest 2,"Bournemouth, Christchurch an 16; New Forest 1"
+E63005200,South Ascot,Windsor and Maidenhead / Surrey Heath / Bracknell Forest,stops,Windsor and Maidenhead 10,Windsor and Maidenhead 1,,Surrey Heath 4
+E63000108,South Bents,Sunderland / South Tyneside,stops,Sunderland 12,South Tyneside 1,,Sunderland 26; South Tyneside 7
+E63004661,South Cerney,Cotswold / Wiltshire,stops,Cotswold 38; Wiltshire 1,Cotswold 1,Cotswold 2,Cotswold 11; Wiltshire 3
+E63005115,South Darenth and Sutton at Hone,Dartford / Sevenoaks,stops,Dartford 17; Sevenoaks 11,Dartford 1; Sevenoaks 1,,Dartford 14; Sevenoaks 14
+E63000183,South Hetton,County Durham / Sunderland,stops,County Durham 18,County Durham 1,County Durham 2,County Durham 20; Sunderland 15
+E63005526,South Merstham,Reigate and Banstead / Tandridge,stops,Reigate and Banstead 12,Reigate and Banstead 1,,Reigate and Banstead 49
+E63001797,South Normanton and Pinxton,Bolsover / Ashfield / Amber Valley,stops,Bolsover 91,Bolsover 2,Bolsover 4,Bolsover 55; Ashfield 9; Amber Valley 8
+E63005621,South Nutfield,Tandridge / Reigate and Banstead,stops,Tandridge 8,Tandridge 1,,Tandridge 3; Reigate and Banstead 2
+E63006382,Southampton,Southampton / Eastleigh / New Forest / Test Valley,stops,Southampton 830; Eastleigh 19,Southampton 1,Southampton 3,Southampton 63; Eastleigh 8; New Forest 7; Test Valley 6
+E63004820,Southend-on-Sea,Southend-on-Sea / Rochford / Castle Point,stops,Southend-on-Sea 802; Rochford 5; Castle Point 2,Southend-on-Sea 1,Southend-on-Sea 2,Southend-on-Sea 102; Castle Point 17; Rochford 7
+E63001029,Southport,Sefton / West Lancashire,stops,Sefton 555; West Lancashire 3,Sefton 1,,Sefton 93; West Lancashire 6
+E63004965,Southwark,Southwark / City of London / Lambeth / Lewisham / Bromley / Tower Hamlets,stops,Southwark 27; City of London 1,Southwark 1,Southwark 6,Southwark 197; City of London 73; Lambeth 68; Lewisham 55; Bromley 19; Tower Hamlets 16
+E63006535,Southwick (Adur),Adur / Brighton and Hove,stops,Adur 64,Adur 1,,Adur 94; Brighton and Hove 50
+E63005786,Speldhurst,Tunbridge Wells / Sevenoaks,stops,Tunbridge Wells 6,Tunbridge Wells 1,Tunbridge Wells 2,Tunbridge Wells 6
+E63004263,Spellbrook,East Hertfordshire / Uttlesford,stops,East Hertfordshire 6,East Hertfordshire 1,,East Hertfordshire 6; Uttlesford 4
+E63005183,Spencers Wood and Three Mile Cross,Wokingham / Reading,stops,Wokingham 41,Wokingham 2,,Wokingham 40; Reading 12
+E63001514,Spinkhill,North East Derbyshire / Bolsover,stops,North East Derbyshire 2,North East Derbyshire 1,,North East Derbyshire 9
+E63000119,Springwell,Sunderland / Gateshead,stops,Sunderland 34; Gateshead 3,Sunderland 2,,Gateshead 43; Sunderland 23
+E63001325,St Helens (St. Helens),St. Helens / Warrington,stops,St. Helens 765; Warrington 4,St. Helens 1,St. Helens 5,St. Helens 105; Warrington 13
+E63003286,St Michaels,"Malvern Hills / Herefordshire, County of",stops,Malvern Hills 1,Malvern Hills 1,,Malvern Hills 2
+E63003403,St Neots,Huntingdonshire / Bedford,stops,Huntingdonshire 145,,Bedford 1; Huntingdonshire 1,Huntingdonshire 63; Bedford 2
+E63002700,St Olaves,Great Yarmouth / South Norfolk,stops,Great Yarmouth 4,Great Yarmouth 1,,Great Yarmouth 4; South Norfolk 3
+E63002259,Stafford,Stafford / South Staffordshire,stops,Stafford 515; South Staffordshire 1,Stafford 1,Stafford 3,Stafford 121; South Staffordshire 1
+E63005105,Staines-upon-Thames,Spelthorne / Runnymede / Windsor and Maidenhead,locality,,Spelthorne 1,,Spelthorne 69; Runnymede 29; Windsor and Maidenhead 6
+E63000770,Staining,Fylde / Blackpool,stops,Fylde 6,Blackpool 1; Fylde 1,Fylde 2,Fylde 13; Blackpool 1
+E63000319,Staithes,North Yorkshire / Redcar and Cleveland,locality,,North Yorkshire 1,,North Yorkshire 2
+E63002557,Stamford,South Kesteven / Rutland / Peterborough,stops,South Kesteven 132; Rutland 2,,South Kesteven 3,South Kesteven 89; Rutland 9; Peterborough 4
+E63000597,Stamford Bridge,East Riding of Yorkshire / North Yorkshire,stops,East Riding of Yorkshire 15,,East Riding of Yorkshire 1,East Riding of Yorkshire 14
+E63005037,Stanwell,Spelthorne / Hillingdon / Hounslow,stops,Spelthorne 39,Spelthorne 1,,Spelthorne 47; Hillingdon 15; Hounslow 9
+E63005022,Stanwell Moor,Spelthorne / Hillingdon,stops,Spelthorne 11,Spelthorne 1,,Hillingdon 26; Spelthorne 11
+E63002042,Stapleford,Broxtowe / Erewash,stops,Broxtowe 81,,Broxtowe 1,Broxtowe 49; Erewash 11
+E63004706,Stapleford Abbotts,Epping Forest / Havering,stops,Epping Forest 16,Epping Forest 1,Epping Forest 2,Epping Forest 8; Havering 4
+E63000675,Steeton,Bradford / North Yorkshire,stops,Bradford 22,Bradford 1,,Bradford 22; North Yorkshire 16
+E63004113,Stevenage,Stevenage / North Hertfordshire / East Hertfordshire,stops,Stevenage 337; North Hertfordshire 10,Stevenage 1,Stevenage 2,Stevenage 74; North Hertfordshire 6
+E63003781,Stewartby,Bedford / Central Bedfordshire,stops,Bedford 10; Central Bedfordshire 1,Bedford 1,Bedford 2,Bedford 10; Central Bedfordshire 3
+E63000293,Stillington (Stockton-on-Tees),Stockton-on-Tees / Darlington,stops,Stockton-on-Tees 8,Stockton-on-Tees 1,,Stockton-on-Tees 8
+E63001378,Stockport,Stockport / Manchester,stops,Stockport 319,Stockport 1,Stockport 5,Stockport 264; Manchester 49
+E63000593,Stockton on the Forest,York / North Yorkshire,stops,York 16,,York 2,York 15
+E63004949,Stoke Gifford,"South Gloucestershire / Bristol, City of",stops,South Gloucestershire 30,South Gloucestershire 1,South Gloucestershire 2,"South Gloucestershire 59; Bristol, City of 18"
+E63003264,Stoke Prior (Bromsgrove),Bromsgrove / Wychavon,stops,Bromsgrove 9; Wychavon 1,,,Bromsgrove 19; Wychavon 2
+E63001958,Stoke-on-Trent,Stoke-on-Trent / Stafford / Newcastle-under-Lyme / Staffordshire Moorlands,stops,Stoke-on-Trent 1669; Stafford 9; Newcastle-under-Lyme 1; Staffordshire Moorlands 1,Stoke-on-Trent 1,Stoke-on-Trent 6,Stoke-on-Trent 65; Stafford 23; Newcastle-under-Lyme 6; Staffordshire Moorlands 6
+E63004819,Stonebridge,Rochford / Southend-on-Sea,stops,Rochford 10,Rochford 1,,Southend-on-Sea 17; Rochford 4
+E63003504,Stoneton,Stratford-on-Avon / West Northamptonshire,locality,,Stratford-on-Avon 1,Stratford-on-Avon 1,
+E63002632,Stonnall,Lichfield / Walsall,stops,Lichfield 11,Lichfield 1,,Lichfield 10; Walsall 9
+E63003898,Stotfold,Central Bedfordshire / North Hertfordshire,stops,Central Bedfordshire 47,Central Bedfordshire 1,Central Bedfordshire 2,Central Bedfordshire 46; North Hertfordshire 5
+E63002944,Stourbridge,Dudley / South Staffordshire / Bromsgrove,stops,Dudley 532; South Staffordshire 1,Dudley 1,,Dudley 103; Bromsgrove 9; South Staffordshire 2
+E63003157,Stourport-on-Severn,Wyre Forest / Malvern Hills / Wychavon,stops,Wyre Forest 110; Malvern Hills 7; Wychavon 3,Wyre Forest 1,Wyre Forest 2,Wyre Forest 88; Malvern Hills 4; Wychavon 1
+E63003939,Stratford St Mary,Babergh / Colchester,stops,Babergh 9,,Babergh 2,Babergh 9
+E63004917,Streatley (West Berkshire),West Berkshire / South Oxfordshire,stops,West Berkshire 8,West Berkshire 1,South Oxfordshire 1; West Berkshire 1,South Oxfordshire 13; West Berkshire 6
+E63002731,Streetly,Walsall / Birmingham / Lichfield,stops,Walsall 21,Birmingham 1; Lichfield 1; Walsall 1,Walsall 2,Walsall 81; Birmingham 29; Lichfield 7
+E63001326,Stretford,Trafford / Manchester,stops,Trafford 100; Manchester 3,Trafford 1,,Trafford 103; Manchester 30
+E63000999,Stubbins,Rossendale / Bury,stops,Rossendale 9,Rossendale 1,,Bury 29; Rossendale 13
+E63005439,Styants Bottom,Sevenoaks / Tonbridge and Malling,locality,,Sevenoaks 1,,Sevenoaks 2; Tonbridge and Malling 2
+E63003805,Sudbury,Babergh / Braintree,stops,Babergh 151,,Babergh 1,Babergh 76; Braintree 2
+E63003125,Summerfield,Wychavon / Wyre Forest,stops,Wychavon 3; Wyre Forest 2,Wychavon 1,,Wyre Forest 10; Wychavon 4
+E63001001,Summit,Rochdale / Calderdale,stops,Rochdale 13,Rochdale 1,,Rochdale 27; Calderdale 4
+E63005130,Sunbury-on-Thames,Spelthorne / Hounslow / Elmbridge / Richmond upon Thames,locality,,Spelthorne 1,,Spelthorne 85; Hounslow 8; Elmbridge 5; Richmond upon Thames 3
+E63000125,Sunderland,Sunderland / South Tyneside,stops,Sunderland 1835; South Tyneside 1,,Sunderland 3,Sunderland 122
+E63005250,Sutton (Sutton),Sutton / Kingston upon Thames / Reigate and Banstead / Merton / Epsom and Ewell,stops,Sutton 65,Sutton 1,Sutton 4,Sutton 119; Kingston upon Thames 14; Reigate and Banstead 12; Merton 10; Epsom and Ewell 6
+E63005688,Sutton Abinger,Guildford / Mole Valley,stops,Guildford 10,Guildford 1,,Guildford 10
+E63004720,Sutton Courtenay,Vale of White Horse / South Oxfordshire,stops,Vale of White Horse 20,Vale of White Horse 1,Vale of White Horse 2,Vale of White Horse 10; South Oxfordshire 4
+E63005839,Sutton Scotney,Winchester / Test Valley,stops,Winchester 8; Test Valley 2,Winchester 1,,Winchester 8; Test Valley 3
+E63001754,Sutton in Ashfield,Ashfield / Mansfield / Bolsover,stops,Ashfield 193,Ashfield 1,,Ashfield 102; Mansfield 37; Bolsover 35
+E63002300,Swadlincote,South Derbyshire / North West Leicestershire,stops,South Derbyshire 289; North West Leicestershire 3,South Derbyshire 1,South Derbyshire 1,South Derbyshire 116; North West Leicestershire 12
+E63005135,Swanley,Sevenoaks / Dartford / Bromley,stops,Sevenoaks 59; Dartford 3,,Sevenoaks 3,Sevenoaks 58; Dartford 5
+E63005025,Swanscombe,Dartford / Gravesham,stops,Dartford 29,Dartford 1,Dartford 1,Dartford 61; Gravesham 4
+E63004848,Swindon (Swindon),Swindon / Wiltshire,stops,Swindon 859; Wiltshire 15,Swindon 1,Swindon 3,Swindon 153; Wiltshire 10
+E63001280,Swinton (Rotherham),Rotherham / Doncaster,stops,Rotherham 88,Rotherham 1,,Rotherham 67; Doncaster 12
+E63001896,Syerston,Newark and Sherwood / Rushcliffe,stops,Newark and Sherwood 4,Newark and Sherwood 1,Newark and Sherwood 1,Newark and Sherwood 4; Rushcliffe 3
+E63004283,Symonds Yat West,"Herefordshire, County of / Forest of Dean",stops,"Herefordshire, County of 2",,,"Forest of Dean 2; Herefordshire, County of 2"
+E63003279,Sywell and Overstone,North Northamptonshire / West Northamptonshire,stops,North Northamptonshire 15; West Northamptonshire 4,North Northamptonshire 1; West Northamptonshire 1,West Northamptonshire 2; North Northamptonshire 1,North Northamptonshire 5; West Northamptonshire 2
+E63005279,Tadley,Basingstoke and Deane / West Berkshire,stops,Basingstoke and Deane 16; West Berkshire 3,,Basingstoke and Deane 2,Basingstoke and Deane 21; West Berkshire 8
+E63005383,Tadworth and Epsom Downs,Reigate and Banstead / Epsom and Ewell / Sutton,stops,Reigate and Banstead 37; Epsom and Ewell 1,Epsom and Ewell 1; Reigate and Banstead 1,,Reigate and Banstead 83; Epsom and Ewell 22
+E63002644,Tamworth,Tamworth / Lichfield / North Warwickshire,stops,Tamworth 502; Lichfield 55; North Warwickshire 3,,Tamworth 2,Tamworth 123; North Warwickshire 5; Lichfield 4
+E63000949,Tarleton and Hesketh Bank,West Lancashire / Chorley,stops,West Lancashire 57,West Lancashire 2,West Lancashire 1,West Lancashire 29; Chorley 4
+E63005421,Tatsfield,Tandridge / Bromley,stops,Tandridge 18,Tandridge 1,Tandridge 2,Bromley 37; Tandridge 13
+E63006539,Tatworth,Somerset / Dorset,near,,,,Somerset 22; Dorset 1
+E63002413,Taverham and Drayton,Broadland / South Norfolk,stops,Broadland 62,Broadland 1,Broadland 4,Broadland 45
+E63002505,Telford,Telford and Wrekin / Shropshire,stops,Telford and Wrekin 924; Shropshire 10,Telford and Wrekin 1,,Telford and Wrekin 39; Shropshire 3
+E63003231,Tenbury Wells,Malvern Hills / Shropshire,stops,Malvern Hills 19; Shropshire 11,Malvern Hills 1,,Malvern Hills 12
+E63004292,Tewin Wood,East Hertfordshire / Welwyn Hatfield,locality,,East Hertfordshire 1,,East Hertfordshire 10; Welwyn Hatfield 5
+E63003985,Tewkesbury,Tewkesbury / Wychavon,stops,Tewkesbury 211,Tewkesbury 1,Tewkesbury 3,Tewkesbury 61
+E63005678,The Sands,Guildford / Waverley,stops,Guildford 8,Guildford 1,,Guildford 11; Waverley 8
+E63000323,Thornaby-on-Tees,Stockton-on-Tees / Middlesbrough,locality,,Stockton-on-Tees 1,,Stockton-on-Tees 71; Middlesbrough 35
+E63001311,Thorpe Hesley,Rotherham / Sheffield,stops,Rotherham 27,Rotherham 1,,Rotherham 26; Sheffield 8
+E63000078,Throckley,Newcastle upon Tyne / Northumberland,stops,Newcastle upon Tyne 34; Northumberland 2,Newcastle upon Tyne 1,,Newcastle upon Tyne 35; Northumberland 10
+E63004808,Thundersley and South Benfleet,Castle Point / Basildon / Rochford,stops,Castle Point 124,Castle Point 2,,Castle Point 62; Basildon 14; Rochford 10
+E63002491,Thurcaston,Charnwood / Leicester,stops,Charnwood 12,,,Charnwood 14; Leicester 8
+E63002524,Thurmaston,Charnwood / Leicester,stops,Charnwood 67,Charnwood 1,Charnwood 2; Leicester 1,Charnwood 65; Leicester 49
+E63001178,Thurnscoe,Barnsley / Doncaster,stops,Barnsley 68; Doncaster 9,Barnsley 1,,Barnsley 63
+E63003295,Thurston,Mid Suffolk / West Suffolk,stops,Mid Suffolk 45,Mid Suffolk 1,Mid Suffolk 2,Mid Suffolk 41
+E63002293,Tibberton (Telford and Wrekin),Telford and Wrekin / Shropshire,stops,Telford and Wrekin 8,Telford and Wrekin 1,,Telford and Wrekin 8
+E63001733,Tibshelf,Bolsover / Ashfield,stops,Bolsover 33,Bolsover 1,Bolsover 2,Bolsover 25; Ashfield 8
+E63003063,Tidbury Green,Solihull / Bromsgrove,stops,Solihull 14,Solihull 1,Solihull 3,Solihull 14; Bromsgrove 10
+E63002812,Tipton,Sandwell / Dudley / Wolverhampton,stops,Sandwell 57; Dudley 2,Sandwell 1,,Sandwell 96; Dudley 69; Wolverhampton 40
+E63004294,Tiptree,Colchester / Maldon,stops,Colchester 35,Colchester 1,Colchester 2,Colchester 31; Maldon 2
+E63000926,Todmorden,Calderdale / Burnley,stops,Calderdale 246,Calderdale 1,Calderdale 5; Burnley 1,Calderdale 75; Burnley 3
+E63004318,Tolleshunt Knights,Maldon / Colchester,stops,Maldon 11; Colchester 4,Maldon 1,Maldon 1,Maldon 9; Colchester 8
+E63005671,Tonbridge,Tonbridge and Malling / Tunbridge Wells,stops,Tonbridge and Malling 178; Tunbridge Wells 1,Tonbridge and Malling 1,,Tonbridge and Malling 47
+E63006748,Topsham,Exeter / East Devon,stops,Exeter 19,Exeter 1,Exeter 2,Exeter 25
+E63006890,Torquay,Torbay / Teignbridge,stops,Torbay 546; Teignbridge 1,Torbay 1,,Torbay 115; Teignbridge 2
+E63006388,Totton,New Forest / Test Valley,stops,New Forest 112,New Forest 1,,New Forest 51
+E63004898,Tower Hamlets,Tower Hamlets / City of London / Islington / Hackney / Newham,area,,,Tower Hamlets 2,Tower Hamlets 139; City of London 87; Islington 64; Hackney 62; Newham 14
+E63002016,Trowell,Broxtowe / Erewash,stops,Broxtowe 18,Broxtowe 1,Broxtowe 1,Broxtowe 16; Erewash 9
+E63005357,Turgis Green,Basingstoke and Deane / Hart,stops,Basingstoke and Deane 1,Basingstoke and Deane 1,,Basingstoke and Deane 1
+E63001914,Turnditch,Amber Valley / Derbyshire Dales,stops,Amber Valley 6,Amber Valley 1,Amber Valley 1,Amber Valley 12; Derbyshire Dales 5
+E63003546,Turvey,Bedford / Milton Keynes,stops,Bedford 6,Bedford 1,Bedford 2; Milton Keynes 1,Bedford 4; Milton Keynes 2
+E63003878,Turweston,Buckinghamshire / West Northamptonshire,stops,Buckinghamshire 3,Buckinghamshire 1,Buckinghamshire 2,West Northamptonshire 18; Buckinghamshire 2
+E63003895,Twyning,Tewkesbury / Wychavon,stops,Tewkesbury 10,Tewkesbury 1,Tewkesbury 1,Tewkesbury 10
+E63002340,Tydd Gote,South Holland / Fenland,stops,South Holland 5,Fenland 1; South Holland 1,,South Holland 7
+E63002379,Tydd St Giles,Fenland / South Holland,stops,Fenland 17,,Fenland 2,Fenland 12
+E63001543,Unstone Green,North East Derbyshire / Chesterfield,stops,North East Derbyshire 4,North East Derbyshire 1,,North East Derbyshire 13; Chesterfield 5
+E63006270,Upham,Winchester / Eastleigh,locality,,Winchester 1,Winchester 2; Eastleigh 1,Winchester 6; Eastleigh 4
+E63006703,Uplyme,East Devon / Dorset,stops,East Devon 5,East Devon 1,East Devon 2,Dorset 22; East Devon 8
+E63001158,Upper Denby,Kirklees / Barnsley,stops,Kirklees 16,Kirklees 1,,Kirklees 22; Barnsley 2
+E63000605,Upper Poppleton,York / North Yorkshire,stops,York 24,York 1,York 1,York 36
+E63004240,Upper Rissington,Cotswold / West Oxfordshire,stops,Cotswold 14,Cotswold 1,Cotswold 1,Cotswold 10
+E63003128,Upthorpe (West Suffolk),West Suffolk / Mid Suffolk,stops,West Suffolk 2,West Suffolk 1,,West Suffolk 8
+E63006709,Upton (Dorset),"Dorset / Bournemouth, Christchurch an",stops,Dorset 37,,,"Dorset 37; Bournemouth, Christchurch an 18"
+E63005112,Upton Cheyney,South Gloucestershire / Bath and North East Somerset,stops,South Gloucestershire 3,South Gloucestershire 1,,South Gloucestershire 9; Bath and North East Somerset 2
+E63002649,Upwell and Outwell,King's Lynn and West Norfolk / Fenland,stops,King's Lynn and West Norfolk 47; Fenland 2,King's Lynn and West Norfolk 2,King's Lynn and West Norfolk 2; Fenland 1,King's Lynn and West Norfolk 20
+E63006482,Verwood,Dorset / New Forest,stops,Dorset 62,Dorset 1,Dorset 3,Dorset 53
+E63005310,Vigo Village,Gravesham / Tonbridge and Malling / Sevenoaks,stops,Gravesham 20; Tonbridge and Malling 2; Sevenoaks 1,Gravesham 1,,Gravesham 21; Tonbridge and Malling 4; Sevenoaks 3
+E63001702,Waddington (North Kesteven),North Kesteven / Lincoln,stops,North Kesteven 58,,North Kesteven 2,North Kesteven 46; Lincoln 16
+E63000971,Wakefield,Wakefield / Leeds,stops,Wakefield 1098; Leeds 4,Wakefield 1,Wakefield 3,Wakefield 121; Leeds 21
+E63001222,Walkden,Salford / Wigan,stops,Salford 107,Salford 1,,Salford 84; Wigan 38
+E63005880,Walliswood,Mole Valley / Waverley,stops,Mole Valley 11,Mole Valley 1,,Mole Valley 11
+E63000076,Wallsend,North Tyneside / Newcastle upon Tyne,stops,North Tyneside 146; Newcastle upon Tyne 1,North Tyneside 1,North Tyneside 1,North Tyneside 86; Newcastle upon Tyne 29
+E63002734,Walsall,Walsall / Sandwell,stops,Walsall 1776; Sandwell 72,Walsall 1,Walsall 6,Walsall 179; Sandwell 22
+E63004589,Waltham Cross,Broxbourne / Enfield / Epping Forest,stops,Broxbourne 21,Broxbourne 1,Broxbourne 1,Broxbourne 19; Enfield 18; Epping Forest 12
+E63004797,Waltham Forest,Waltham Forest / Redbridge / Newham / Hackney / Epping Forest / Enfield,area,,,Waltham Forest 3,Waltham Forest 179; Redbridge 27; Newham 22; Hackney 16; Epping Forest 6; Enfield 2
+E63005192,Walton-on-Thames,Elmbridge / Spelthorne,stops,Elmbridge 94,Elmbridge 1,,Elmbridge 62; Spelthorne 11
+E63002337,Walton-on-Trent,South Derbyshire / East Staffordshire,stops,South Derbyshire 4,South Derbyshire 1,,South Derbyshire 4; East Staffordshire 1
+E63005033,Wandsworth,Wandsworth / Lambeth / Richmond upon Thames / Merton,stops,Wandsworth 49,Wandsworth 1,Wandsworth 4,Wandsworth 121; Lambeth 21; Richmond upon Thames 11; Merton 5
+E63002698,Wansford,Peterborough / Huntingdonshire / North Northamptonshire,stops,Peterborough 9; Huntingdonshire 1,,Peterborough 1,Peterborough 10; Huntingdonshire 1
+E63002940,Wardy Hill,East Cambridgeshire / Fenland,stops,East Cambridgeshire 2,East Cambridgeshire 1,,
+E63004953,Wargrave,Wokingham / South Oxfordshire,stops,Wokingham 19,,Wokingham 1,Wokingham 15; South Oxfordshire 2
+E63005384,Warlingham,Tandridge / Croydon,stops,Tandridge 34; Croydon 2,Tandridge 1,Tandridge 2,Tandridge 22; Croydon 8
+E63001400,Warrington,Warrington / St. Helens,stops,Warrington 1038,Warrington 1,Warrington 2; St. Helens 1,Warrington 106; St. Helens 4
+E63000124,Washington,Sunderland / Gateshead / County Durham,stops,Sunderland 328; Gateshead 7; County Durham 3,Sunderland 1,,Sunderland 104; Gateshead 52; County Durham 26
+E63002847,Water Orton,North Warwickshire / Solihull / Birmingham,stops,North Warwickshire 16,North Warwickshire 1,North Warwickshire 2,Solihull 32; North Warwickshire 16
+E63005272,Waterham,Swale / Canterbury,stops,Swale 1,Swale 1,,Swale 3
+E63005516,Wateringbury,Tonbridge and Malling / Maidstone,stops,Tonbridge and Malling 15; Maidstone 2,Tonbridge and Malling 1,Tonbridge and Malling 2,Tonbridge and Malling 13; Maidstone 7
+E63006474,Waterlooville,Havant / Winchester / Portsmouth,stops,Havant 55; Winchester 4,Havant 1,,Havant 59; Portsmouth 16; Winchester 4
+E63006347,Watersfield,Chichester / Horsham,stops,Chichester 6; Horsham 2,Horsham 1,,Chichester 6; Horsham 4
+E63004690,Watford (Watford),Watford / Three Rivers / Hertsmere / St Albans / Harrow,bracket,Watford 392; Three Rivers 174; Hertsmere 118; St Albans 1,Watford 1,Watford 1,Watford 96; Three Rivers 74; St Albans 5
+E63001258,Wath upon Dearne,Rotherham / Barnsley,stops,Rotherham 46,Rotherham 1,,Rotherham 52; Barnsley 6
+E63002782,Wednesbury,Sandwell / Walsall,stops,Sandwell 78,Sandwell 1,,Sandwell 119; Walsall 34
+E63002994,Welford (West Northamptonshire),West Northamptonshire / Harborough,stops,West Northamptonshire 18; Harborough 3,West Northamptonshire 1,West Northamptonshire 1,West Northamptonshire 12; Harborough 1
+E63005248,Well Hill,Sevenoaks / Bromley,locality,,Sevenoaks 1,,Bromley 2
+E63004349,Welwyn Garden City,Welwyn Hatfield / East Hertfordshire,stops,Welwyn Hatfield 241,Welwyn Hatfield 1,,Welwyn Hatfield 72; East Hertfordshire 2
+E63002945,Wenny Severals,Fenland / East Cambridgeshire,locality,,Fenland 1,,East Cambridgeshire 2
+E63001901,Werrington,Staffordshire Moorlands / Stoke-on-Trent,stops,Staffordshire Moorlands 8,,Staffordshire Moorlands 4,Stoke-on-Trent 33; Staffordshire Moorlands 21
+E63002051,West Bridgford,Rushcliffe / Nottingham,stops,Rushcliffe 268; Nottingham 2,Rushcliffe 1,,Rushcliffe 119; Nottingham 24
+E63002828,West Bromwich,Sandwell / Walsall / Birmingham,stops,Sandwell 789; Walsall 6; Birmingham 4,Sandwell 1,,Sandwell 109; Walsall 31; Birmingham 23
+E63006677,West Clyst,East Devon / Exeter,stops,East Devon 4,East Devon 1,,Exeter 19; East Devon 4
+E63006111,West Dean (Test Valley),Wiltshire / Test Valley,stops,Wiltshire 6,Test Valley 1,Wiltshire 2,Wiltshire 5
+E63006362,West End (Eastleigh),Eastleigh / Southampton,stops,Eastleigh 15,,Eastleigh 1; Southampton 1,Eastleigh 22; Southampton 16
+E63005011,West End (Windsor and Maidenhead),Windsor and Maidenhead / Wokingham,bracket,,Windsor and Maidenhead 1,,
+E63005302,West End and Chobham,Surrey Heath / Woking,stops,Surrey Heath 40; Woking 2,Surrey Heath 1,Surrey Heath 5,Surrey Heath 19; Woking 2
+E63004815,West Hagbourne,South Oxfordshire / Vale of White Horse,stops,South Oxfordshire 3; Vale of White Horse 1,South Oxfordshire 1,South Oxfordshire 1,South Oxfordshire 5; Vale of White Horse 3
+E63001987,West Hallam,Erewash / Amber Valley,stops,Erewash 55,Erewash 1,Erewash 2; Amber Valley 1,Erewash 51; Amber Valley 2
+E63004803,West Horndon,Brentwood / Thurrock,stops,Brentwood 6,Brentwood 1,Brentwood 2,Brentwood 4
+E63004765,West Hyde,Three Rivers / Buckinghamshire / Hillingdon,stops,Three Rivers 8,Three Rivers 1,,Three Rivers 7; Buckinghamshire 5; Hillingdon 2
+E63005203,West Molesey,Elmbridge / Kingston upon Thames / Richmond upon Thames,stops,Elmbridge 53,Elmbridge 1,,Elmbridge 89; Kingston upon Thames 29
+E63000178,West Rainton,County Durham / Sunderland,stops,County Durham 17,County Durham 1,,County Durham 30; Sunderland 5
+E63006280,West Wellow,Test Valley / New Forest,stops,Test Valley 12; New Forest 3,Test Valley 1,,Test Valley 14
+E63001985,West Willoughby,South Kesteven / North Kesteven,stops,South Kesteven 3,South Kesteven 1,,
+E63006499,Westbourne,Chichester / Havant,stops,Chichester 18,,Chichester 5,Chichester 18; Havant 13
+E63003916,Westbury (Buckinghamshire),Buckinghamshire / Cherwell,stops,Buckinghamshire 6,,Buckinghamshire 2,Buckinghamshire 6
+E63003656,Westerfield,East Suffolk / Ipswich,stops,East Suffolk 8,East Suffolk 1,East Suffolk 1,East Suffolk 8; Ipswich 6
+E63001179,Westhoughton,Bolton / Wigan,stops,Bolton 154; Wigan 1,Bolton 1,Bolton 1,Bolton 83; Wigan 12
+E63002403,Weston Green,Broadland / Breckland,locality,,Broadland 1,,
+E63003786,Weston-sub-Edge,Cotswold / Wychavon,stops,Cotswold 2,,Cotswold 1,Cotswold 2
+E63004786,Westonbirt,Cotswold / Wiltshire,stops,Cotswold 10,Cotswold 1,,Cotswold 8; Wiltshire 2
+E63000631,Wetherby,Leeds / North Yorkshire,stops,Leeds 194; North Yorkshire 16,Leeds 1,Leeds 3; North Yorkshire 1,Leeds 60
+E63005616,Weybourne (Waverley),Waverley / Rushmoor,stops,Waverley 43,Waverley 1,,Waverley 78; Rushmoor 14
+E63005221,Weybridge,Elmbridge / Spelthorne / Runnymede,stops,Elmbridge 44,Elmbridge 1,,Elmbridge 26; Spelthorne 12; Runnymede 2
+E63004345,Whaddon (Stroud),Stroud / Gloucester,stops,Stroud 7,,,Stroud 5
+E63001335,Wharncliffe Side,Sheffield / Barnsley,stops,Sheffield 11,Sheffield 1,,Sheffield 17
+E63006056,Wheatsheaf Common,Chichester / East Hampshire,locality,,Chichester 2,,East Hampshire 3; Chichester 2
+E63000102,Whitburn (South Tyneside),South Tyneside / Sunderland,stops,South Tyneside 32,South Tyneside 1,,South Tyneside 25; Sunderland 16
+E63005163,Whitchurch (Bath and North East Somerset),"Bristol, City of / Bath and North East Somerset",stops,"Bristol, City of 46",,Bath and North East Somerset 1,"Bristol, City of 39; Bath and North East Somerset 9"
+E63006465,Whiteley,Winchester / Fareham,stops,Winchester 31; Fareham 9,Fareham 1; Winchester 1,Winchester 2,Fareham 19; Winchester 12
+E63003046,Whitlock's End,Solihull / Bromsgrove,stops,Solihull 7,Solihull 2,,Solihull 20; Bromsgrove 17
+E63003538,Whittington (Wychavon),Wychavon / Worcester,stops,Wychavon 10; Worcester 5,,Wychavon 1,Worcester 21; Wychavon 5
+E63001007,Whitworth,Rossendale / Rochdale,stops,Rossendale 24,,Rossendale 2,Rossendale 25; Rochdale 1
+E63005403,Whyteleafe,Tandridge / Croydon,stops,Tandridge 26,Tandridge 1,Tandridge 4,Tandridge 34; Croydon 7
+E63002133,Wicken Green Village,King's Lynn and West Norfolk / North Norfolk,listed,,,,
+E63004734,Wickford,Basildon / Chelmsford / Rochford,stops,Basildon 95; Chelmsford 19,Basildon 1,Basildon 3; Chelmsford 1,Basildon 43
+E63004802,Wickwar,South Gloucestershire / Stroud,stops,South Gloucestershire 11,South Gloucestershire 1,South Gloucestershire 1,South Gloucestershire 9
+E63000062,Wideopen,North Tyneside / Newcastle upon Tyne,stops,North Tyneside 16,North Tyneside 2,,North Tyneside 21; Newcastle upon Tyne 17
+E63001425,Widnes,Halton / Knowsley / St. Helens / Warrington,stops,Halton 305; Knowsley 2,Halton 1,,Halton 70; Knowsley 14; St. Helens 3
+E63002711,Wigston,Oadby and Wigston / Blaby / Leicester,stops,Oadby and Wigston 138; Blaby 1,Oadby and Wigston 1,,Leicester 89; Oadby and Wigston 85; Blaby 7
+E63002064,Wilford,Nottingham / Rushcliffe,stops,Nottingham 23; Rushcliffe 8,Nottingham 1,,Nottingham 61; Rushcliffe 37
+E63002699,Willenhall,Walsall / Wolverhampton / South Staffordshire,stops,Walsall 24; Wolverhampton 2,Walsall 1,,Walsall 124; Wolverhampton 34; South Staffordshire 4
+E63000846,Willerby and Anlaby,"East Riding of Yorkshire / Kingston upon Hull, City of",stops,East Riding of Yorkshire 81,East Riding of Yorkshire 2,"East Riding of Yorkshire 1; Kingston upon Hull, City of 1","East Riding of Yorkshire 85; Kingston upon Hull, City of 12"
+E63005232,Windlesham,Surrey Heath / Windsor and Maidenhead,stops,Surrey Heath 28,Surrey Heath 1,Surrey Heath 1; Windsor and Maidenhead 1,Surrey Heath 23; Windsor and Maidenhead 1
+E63005401,Winscombe and Sandford,North Somerset / Somerset,stops,North Somerset 33,North Somerset 1,North Somerset 2,North Somerset 19; Somerset 5
+E63002509,Wisbech,Fenland / King's Lynn and West Norfolk,stops,Fenland 104; King's Lynn and West Norfolk 13,Fenland 1,Fenland 1,Fenland 62; King's Lynn and West Norfolk 8
+E63005359,Wisley,Guildford / Woking,stops,Guildford 5,Guildford 1,Guildford 2,Woking 9
+E63006372,Witheridge,North Devon / Mid Devon,stops,North Devon 6; Mid Devon 2,North Devon 1,North Devon 3; Mid Devon 1,North Devon 6
+E63002650,Wittering,Peterborough / North Northamptonshire,stops,Peterborough 9,Peterborough 1,Peterborough 2,
+E63004157,Wivenhoe,Colchester / Tendring,stops,Colchester 24; Tendring 1,Colchester 1,Colchester 3,Colchester 24; Tendring 3
+E63003738,Wixams,Bedford / Central Bedfordshire,stops,Bedford 13; Central Bedfordshire 4,Bedford 1,Bedford 1,Bedford 14; Central Bedfordshire 4
+E63003911,Woburn Sands,Milton Keynes / Central Bedfordshire,stops,Milton Keynes 11; Central Bedfordshire 1,Milton Keynes 1,Milton Keynes 2,Milton Keynes 14; Central Bedfordshire 6
+E63005413,Woking,Woking / Surrey Heath / Guildford,stops,Woking 354,Woking 1,Woking 4,Woking 133; Surrey Heath 7; Guildford 6
+E63002713,Wolverhampton,Wolverhampton / Dudley / Walsall / South Staffordshire,stops,Wolverhampton 1364; Dudley 108; Walsall 35; South Staffordshire 11,Wolverhampton 1,Wolverhampton 5,Wolverhampton 238; Walsall 38; Dudley 18; South Staffordshire 3
+E63001219,Wombwell,Barnsley / Rotherham,stops,Barnsley 87,Barnsley 1,Barnsley 1,Barnsley 69; Rotherham 42
+E63001469,Woodford (Stockport),Stockport / Cheshire East,stops,Stockport 27,Stockport 1,,Stockport 25
+E63001716,Woodhall Spa,East Lindsey / North Kesteven,stops,East Lindsey 27,East Lindsey 1,East Lindsey 2,East Lindsey 20; North Kesteven 5
+E63005298,Woodham,Runnymede / Woking / Surrey Heath,stops,Runnymede 35; Woking 2,Runnymede 1,,Woking 4
+E63005093,Woodside,Bracknell Forest / Windsor and Maidenhead,near,,Bracknell Forest 1; Windsor and Maidenhead 1,,Bracknell Forest 11; Windsor and Maidenhead 3
+E63004282,Woodstock,West Oxfordshire / Cherwell,stops,West Oxfordshire 25,,West Oxfordshire 1,West Oxfordshire 20; Cherwell 4
+E63002315,Woodville,South Derbyshire / North West Leicestershire,stops,South Derbyshire 25; North West Leicestershire 3,,South Derbyshire 3,South Derbyshire 51; North West Leicestershire 17
+E63000069,Woolsington,Newcastle upon Tyne / Northumberland,stops,Newcastle upon Tyne 8,Newcastle upon Tyne 1,Newcastle upon Tyne 1; Northumberland 1,Northumberland 7; Newcastle upon Tyne 4
+E63003723,Wootton (Bedford),Bedford / Central Bedfordshire,stops,Bedford 28,,Bedford 1,Bedford 29; Central Bedfordshire 9
+E63003490,Worcester,Worcester / Wychavon / Malvern Hills,stops,Worcester 484; Wychavon 15; Malvern Hills 8,Worcester 1,Worcester 2,Worcester 110; Malvern Hills 13; Wychavon 3
+E63005222,Worcester Park and Stoneleigh,Epsom and Ewell / Sutton / Kingston upon Thames,stops,Epsom and Ewell 58; Sutton 12; Kingston upon Thames 3,Epsom and Ewell 2; Sutton 1,Epsom and Ewell 1,Epsom and Ewell 62; Kingston upon Thames 12; Sutton 4
+E63004410,Worminghall,Buckinghamshire / South Oxfordshire,stops,Buckinghamshire 4,Buckinghamshire 1,Buckinghamshire 1,Buckinghamshire 4
+E63005501,Worplesdon,Guildford / Woking,stops,Guildford 19; Woking 2,Guildford 1,Guildford 4,Guildford 17
+E63001256,Worsley,Salford / Wigan,stops,Salford 75,Salford 1,,Salford 45; Wigan 19
+E63006549,Worthing,Worthing / Arun / Adur,stops,Worthing 533; Arun 1,Worthing 1,Worthing 4,Worthing 113; Arun 26; Adur 12
+E63002585,Wothorpe,Peterborough / South Kesteven,stops,Peterborough 4,Peterborough 1,Peterborough 1; South Kesteven 1,South Kesteven 27; Peterborough 6
+E63005730,Wrecclesham,Waverley / East Hampshire,stops,Waverley 37,Waverley 1,,Waverley 43; East Hampshire 6
+E63001211,Wroot,North Lincolnshire / Doncaster,stops,North Lincolnshire 7; Doncaster 2,North Lincolnshire 1,North Lincolnshire 1,North Lincolnshire 5
+E63003307,Wymington,Bedford / North Northamptonshire,stops,Bedford 8,Bedford 1,Bedford 1,North Northamptonshire 31; Bedford 8
+E63000274,Wynyard,Stockton-on-Tees / County Durham / Hartlepool,hand,County Durham 2,,County Durham 1; Hartlepool 1; Stockton-on-Tees 1,Hartlepool 7; Stockton-on-Tees 5
+E63001394,Wythenshawe,Manchester / Trafford / Stockport / Cheshire East,stops,Manchester 259,Manchester 1,,Manchester 124; Trafford 47; Stockport 46; Cheshire East 30
+E63000349,Yarm,Stockton-on-Tees / North Yorkshire,stops,Stockton-on-Tees 125,Stockton-on-Tees 1,Stockton-on-Tees 2,Stockton-on-Tees 60
+E63005343,Yateley,Hart / Bracknell Forest,stops,Hart 36,Hart 1,Hart 2,Hart 26; Bracknell Forest 4
+E63002829,Yaxley (Huntingdonshire),Huntingdonshire / Peterborough,stops,Huntingdonshire 48; Peterborough 1,Huntingdonshire 1,Huntingdonshire 2,Huntingdonshire 36
+E63000710,Yeadon,Leeds / Bradford,stops,Leeds 106; Bradford 1,Leeds 1,,Leeds 61; Bradford 3
+E63006342,Yeovil,Somerset / Dorset,stops,Somerset 394,Somerset 1,Somerset 1,Somerset 99
+E63005273,Yorkletts,Canterbury / Swale,stops,Canterbury 4; Swale 2,,,Canterbury 4; Swale 3
+E63004236,Young's End,Chelmsford / Braintree,locality,Chelmsford 4; Braintree 3,Chelmsford 1,,Chelmsford 7; Braintree 5
+E63006013,Zeals,Wiltshire / Dorset,stops,Wiltshire 4,Wiltshire 1,Dorset 1; Wiltshire 1,Dorset 4; Wiltshire 2

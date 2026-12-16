@@ -20,6 +20,10 @@ the radius, days of the week it runs).
 
 A place QUALIFIES at R when it has at least 2 regular routes.
 
+A built-up area in more than one district lists them alphabetically here: run
+main_district.py afterwards to put each town's main one first, which the site
+relies on to name the right council.
+
 Run from anywhere (the paths are arguments; there are no defaults):
   python -I town-count_2026-11-27.py --ipn <IPN csv> --gtfs <all_gtfs.zip>
       --week 2026-11-30 --out <dir>

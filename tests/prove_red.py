@@ -21,6 +21,17 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(tempfile.mkdtemp(prefix="busmaps-prove-red-"), "copy")
 BREAKS = [
   ("site/build_site.py", "import argparse", "import argparse", "CONTROL"),
+  # The main district, and so the authority a border town's page names (16 December 2026).
+  ("towns/main_district.py", "            return [d] + [x for x in by_stops if x != d], why", "            return sorted(districts), why",
+   "test_main_district.WholeScript.test_only_the_order_changes_and_a_second_run_changes_nothing"),
+  ("towns/main_district.py", "top if share >= SHARE else None", "top",
+   "test_main_district.Rule.test_a_close_split_of_stops_is_settled_by_the_ons_locality"),
+  ("towns/main_district.py", '("bracket", bracket), ("locality", winner(locality))', '("locality", winner(locality)), ("bracket", bracket)',
+   "test_main_district.Rule.test_the_bracket_in_the_name_beats_a_locality_of_the_same_name_nearby"),
+  ("towns/main_district.py", "if within(p, NAMED_KM)", "if True",
+   "test_main_district.WholeScript.test_the_evidence_counts_bus_stops_of_that_name_within_reach"),
+  ("towns/town-count_2026-11-27.csv", "St Neots,Huntingdonshire / Bedford,", "St Neots,Bedford / Huntingdonshire,",
+   "test_main_district.CommittedList.test_border_towns_name_their_own_authority"),
   ("site/build_site.py", 'return host == "github.io" or host.endswith(".github.io")', 'return True',
    "test_build_site.BuildSite.test_busmaps_uk_only_404_is_noindex"),
   ("site/build_site.py", 'body = f"""<h1>About these maps</h1>', 'body = f"""<h1>About these maps</h1><!-- {dt.datetime.now().isoformat()} -->',
@@ -369,7 +380,7 @@ bad = 0
 for f, old, new, test in BREAKS:
     if os.path.exists(WORK):
         shutil.rmtree(WORK)
-    for d in ("site", "pipeline", "tests", ".github", "worker"):
+    for d in ("site", "pipeline", "tests", "towns", ".github", "worker"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(WORK, d), ignore=shutil.ignore_patterns("__pycache__"))
     p = os.path.join(WORK, f)
     text = open(p, encoding="utf-8").read()

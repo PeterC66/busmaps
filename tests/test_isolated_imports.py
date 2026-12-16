@@ -1,4 +1,4 @@
-"""Every script in pipeline/ and site/ finds its own neighbours when run as `python -I`.
+"""Every script in pipeline/, site/ and towns/ finds its own neighbours when run as `python -I`.
 
 build.yml runs each script as `python -I <script>`, and -I leaves the script's own folder off
 sys.path, so a bare `import near_copies` in publish.py raised ModuleNotFoundError in the first
@@ -19,7 +19,7 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOLDERS = ("pipeline", "site")
+FOLDERS = ("pipeline", "site", "towns")
 MISSING = re.compile(r"ModuleNotFoundError: No module named '([A-Za-z0-9_]+)")
 
 
@@ -35,7 +35,7 @@ class IsolatedImports(unittest.TestCase):
     def test_every_script_finds_its_neighbours_under_dash_I(self):
         own = own_modules()
         scripts = sorted(p for f in FOLDERS for p in glob.glob(os.path.join(ROOT, f, "*.py")))
-        self.assertTrue(scripts, "no scripts found under pipeline/ or site/")
+        self.assertTrue(scripts, "no scripts found under pipeline/, site/ or towns/")
         for script in scripts:
             rel = os.path.relpath(script, ROOT)
             with self.subTest(script=rel):
