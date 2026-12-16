@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T05:57:15+00:00",
+ "at": "2026-12-16T02:57:21+00:00",
  "dryRun": false,
  "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
  "feedCheck": {
@@ -23,10 +23,10 @@
   "trips": 2791910
  },
  "feedVersion": "20261212_050025",
- "force": false,
+ "force": true,
  "gate": {
-  "none": 2,
-  "unchanged": 2
+  "none": 6,
+  "unchanged": 6
  },
  "issues": {},
  "keepersHeld": [],
@@ -36,18 +36,19 @@
   "extract": "england-261212",
   "key": "osm-index-england-261212-d5198d89cdddee3c4233ae266bc47cab1ed20f92",
   "refresh": false,
-  "why": "england-261212 is 3 days old"
+  "why": "england-261212 is 4 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/49473598576",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/49704251159",
  "scope": "12 towns",
  "selected": {
-  "services": 4
+  "force": 12,
+  "services": 1
  },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-15",
+ "today": "2026-12-16",
  "townsChecked": 12,
  "upload": {
   "bucket": "busmapsuk01",

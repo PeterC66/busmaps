@@ -2,15 +2,109 @@
  "_about": "Per town: what its map was last built from, and the fingerprint that decides the next rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
  "towns": {
   "Beaconsfield": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
+   "buses": [
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "102"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "103"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "104"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Carousel Buses",
+     "route": "105"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Thomas Murphy",
+     "route": "222"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Carousel Buses",
+     "route": "31"
+    },
+    {
+     "days": "Tue & Fri",
+     "few": true,
+     "operator": "Red Eagle",
+     "route": "380"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "604"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "631",
+     "until": "2026-12-18"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Thomas Murphy",
+     "route": "662"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Thomas Murphy",
+     "route": "808"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Thomas Murphy",
+     "route": "BHS01"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Imperial Coaches Ltd",
+     "route": "BHS1"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Imperial Coaches Ltd",
+     "route": "BHS2"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Thomas Murphy",
+     "route": "RGS02A"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Thomas Murphy",
+     "route": "RGS02C"
+    }
+   ],
    "centre": [
     51.61066,
     -0.65046
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": [
     "631 (Carousel Buses) ends 20261218"
    ],
@@ -18,7 +112,7 @@
    "fingerprint": "eaa32a9f1e821897b869922391dd1b7ddb0eb7af349fba3ebe2971229e7d595b",
    "kind": "census",
    "reasons": [
-    "engine"
+    "force"
    ],
    "routes": [
     "Carousel Buses|102",
@@ -38,7 +132,7 @@
    "why": "no sheets before or now (census)"
   },
   "Chatteris": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
@@ -46,9 +140,9 @@
     0.04729
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "unchanged",
    "drawnRoutes": [
     "302",
     "303",
@@ -203,7 +297,7 @@
     "0500FCHAT034"
    ],
    "reasons": [
-    "engine"
+    "force"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -212,24 +306,53 @@
     "Dews Coaches|ZIP3",
     "Stagecoach East Midlands|T7"
    ],
-   "why": "redrawn, 5 routes before and 5 now"
+   "why": "same sheets"
   },
   "Great Shelford and Stapleford": {
-   "builtAt": "2026-12-15",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
+   "buses": [
+    {
+     "days": "Sun",
+     "few": true,
+     "operator": "A2B Bus and Coach",
+     "route": "132"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "A2B Bus and Coach",
+     "route": "17"
+    },
+    {
+     "days": "Daily",
+     "operator": "Stagecoach East",
+     "route": "7"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "A2B Bus and Coach",
+     "route": "7A"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Stagecoach East",
+     "route": "T3"
+    }
+   ],
    "centre": [
     52.15028,
     0.13935
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "c28146722229d27d7824ac0673b23c1f09ca5b312cea640d2fb1485920dd14e0",
    "kind": "T6",
    "reasons": [
-    "services"
+    "force"
    ],
    "routes": [
     "A2B Bus and Coach|132",
@@ -241,21 +364,228 @@
    "why": "no sheets before or now (T6)"
   },
   "High Wycombe": {
-   "builtAt": "2026-12-15",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
+   "buses": [
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "1"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "102"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "103"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Carousel Buses",
+     "route": "104"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Carousel Buses",
+     "route": "105"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Redline",
+     "route": "130"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "158"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "1A"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Carousel Buses",
+     "route": "1B"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "1S"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Thames Valley Buses",
+     "route": "20"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Red Rose Travel",
+     "route": "275"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Red Eagle",
+     "route": "29"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "30"
+    },
+    {
+     "days": "Daily",
+     "operator": "Redline",
+     "route": "300"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "31"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Carousel Buses",
+     "route": "32"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "32A"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "33"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Red Eagle",
+     "route": "331"
+    },
+    {
+     "days": "Tue & Fri",
+     "few": true,
+     "operator": "Red Eagle",
+     "route": "333"
+    },
+    {
+     "days": "Tue & Fri",
+     "few": true,
+     "operator": "Red Eagle",
+     "route": "334"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "34"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Carousel Buses",
+     "route": "34A"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Carousel Buses",
+     "route": "35"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "36"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "36S"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "37"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "37M"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Carousel Buses",
+     "route": "38"
+    },
+    {
+     "days": "Daily",
+     "operator": "Red Rose Travel",
+     "route": "40"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "41"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "643"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "644"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "654"
+    },
+    {
+     "days": "Daily",
+     "operator": "Redline",
+     "route": "814"
+    },
+    {
+     "days": "Daily",
+     "operator": "Carousel Buses",
+     "route": "850"
+    },
+    {
+     "days": "Daily",
+     "operator": "First Berkshire & The Thames Valley",
+     "route": "M40"
+    },
+    {
+     "days": "Daily",
+     "operator": "First Berkshire & The Thames Valley",
+     "route": "X74"
+    }
+   ],
    "centre": [
     51.63108,
     -0.75622
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "a5d598002ebb14924ba8a0df4f774ab9dfa39fbf0ba2fb8b644cfb9543542311",
    "kind": "RED",
    "reasons": [
-    "services"
+    "force"
    ],
    "routes": [
     "Carousel Buses|1",
@@ -307,7 +637,7 @@
    "why": "no sheets before or now (RED)"
   },
   "Huntingdon": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
@@ -315,9 +645,9 @@
     -0.18406
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "unchanged",
    "drawnRoutes": [
     "303",
     "305",
@@ -620,7 +950,7 @@
     "0500HTHES004"
    ],
    "reasons": [
-    "engine"
+    "force"
    ],
    "routes": [
     "Dews Coaches|303",
@@ -635,20 +965,20 @@
     "Whippet Coaches|X2",
     "Whippet Coaches|X3"
    ],
-   "why": "redrawn, 12 routes before and 12 now"
+   "why": "same sheets"
   },
   "March": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.54757,
     0.09578
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "unchanged",
    "drawnRoutes": [
     "302",
     "32",
@@ -824,8 +1154,7 @@
     "0500FMARC097"
    ],
    "reasons": [
-    "services",
-    "engine"
+    "force"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -835,24 +1164,69 @@
     "Stagecoach East Midlands|56",
     "Stagecoach East|46"
    ],
-   "why": "redrawn, 6 routes before and 6 now"
+   "why": "same sheets"
   },
   "Ramsey": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
+   "buses": [
+    {
+     "days": "Mon-Fri",
+     "operator": "Dews Coaches",
+     "route": "301"
+    },
+    {
+     "days": "Sat",
+     "few": true,
+     "operator": "Dews Coaches",
+     "route": "301S"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Dews Coaches",
+     "route": "301V"
+    },
+    {
+     "days": "Sat",
+     "few": true,
+     "operator": "Dews Coaches",
+     "route": "301X"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Dews Coaches",
+     "route": "303"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Dews Coaches",
+     "route": "305"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Dews Coaches",
+     "route": "32"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Dews Coaches",
+     "route": "X31"
+    }
+   ],
    "centre": [
     52.45031,
     -0.10797
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "be6df71fa4da45d974c06624e1b42659c5e473799095ce83bcacacddf7b01d9f",
    "kind": "RED",
    "reasons": [
-    "engine"
+    "force"
    ],
    "routes": [
     "Dews Coaches|301",
@@ -867,17 +1241,17 @@
    "why": "no sheets before or now (RED)"
   },
   "Soham": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.33541,
     0.33738
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "publish",
+   "decision": "unchanged",
    "drawnRoutes": [
     "112",
     "117",
@@ -1033,31 +1407,91 @@
     "0500ESOHA031"
    ],
    "reasons": [
-    "engine"
+    "force"
    ],
    "routes": [
     "A2B Bus and Coach|T5",
     "Star Cabs|12",
     "Stephensons of Essex|112"
    ],
-   "why": "redrawn, 5 routes before and 5 now"
+   "why": "same sheets"
   },
   "St Ives (Huntingdonshire)": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
+   "buses": [
+    {
+     "days": "Mon-Fri",
+     "operator": "Dews Coaches",
+     "route": "300"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Dews Coaches",
+     "route": "301"
+    },
+    {
+     "days": "Sat",
+     "few": true,
+     "operator": "Dews Coaches",
+     "route": "301S"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Dews Coaches",
+     "route": "301V"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Dews Coaches",
+     "route": "301X"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Dews Coaches",
+     "route": "302"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Stephensons of Essex",
+     "route": "5A"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Stephensons of Essex",
+     "route": "69"
+    },
+    {
+     "days": "Mon & Fri",
+     "few": true,
+     "operator": "Dews Coaches",
+     "route": "9"
+    },
+    {
+     "days": "Daily",
+     "operator": "Stagecoach East",
+     "route": "A"
+    },
+    {
+     "days": "Daily",
+     "operator": "Stagecoach East",
+     "route": "B"
+    }
+   ],
    "centre": [
     52.33303,
     -0.07426
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "4ef0d247b159c8c93d0217265713fe69c055e6f0b95a242176944e06881b3ae3",
    "kind": "T6",
    "reasons": [
-    "engine"
+    "force"
    ],
    "routes": [
     "Dews Coaches|300",
@@ -1074,21 +1508,65 @@
    "why": "no sheets before or now (T6)"
   },
   "St Neots": {
-   "builtAt": "2026-12-13",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
+   "buses": [
+    {
+     "days": "Mon-Sat",
+     "operator": "Dews Coaches",
+     "route": "150"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Whippet Coaches",
+     "route": "18"
+    },
+    {
+     "days": "Mon-Fri",
+     "few": true,
+     "operator": "Whippet Coaches",
+     "route": "18A"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Stephensons of Essex",
+     "route": "61"
+    },
+    {
+     "days": "Mon-Fri",
+     "operator": "Dews Coaches",
+     "route": "65"
+    },
+    {
+     "days": "Mon-Sat",
+     "operator": "Whippet Coaches",
+     "route": "66"
+    },
+    {
+     "days": "Daily",
+     "operator": "Stagecoach East",
+     "route": "905"
+    },
+    {
+     "days": "Thu",
+     "few": true,
+     "operator": "C G Myall & Son",
+     "route": "C2"
+    }
+   ],
    "centre": [
     52.23085,
     -0.25468
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "b101994015e6d5115e8c828f7c46982f4e3bedf0a71bf77112727a6b176c88dc",
    "kind": "T6",
    "reasons": [
-    "engine"
+    "force"
    ],
    "routes": [
     "Dews Coaches|150",
@@ -1102,7 +1580,7 @@
    "why": "no sheets before or now (T6)"
   },
   "Whittlesey": {
-   "builtAt": "2026-12-15",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
@@ -1110,7 +1588,7 @@
     -0.12331
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "unchanged",
    "drawnRoutes": [
@@ -1213,7 +1691,7 @@
     "0500FWHIY066"
    ],
    "reasons": [
-    "services"
+    "force"
    ],
    "routes": [
     "Dews Coaches|32",
@@ -1223,15 +1701,15 @@
    "why": "same sheets"
   },
   "Wisbech": {
-   "builtAt": "2026-12-15",
+   "builtAt": "2026-12-16",
    "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
    "builtFeed": "20261212_050025",
    "centre": [
     52.66479,
     0.16139
    ],
-   "changeComing": "2026-12-22",
-   "checkedAt": "2026-12-15",
+   "changeComing": "2026-12-23",
+   "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "unchanged",
    "drawnRoutes": [
@@ -1248,7 +1726,7 @@
     "T7",
     "X46"
    ],
-   "fingerprint": "12b9f5a0f83d8b7ce5732209500dac8c1bc50f7b660867c85c2d937c3506bde8",
+   "fingerprint": "fb3fa7df1483e6c4a7d89bd83cbbf2f5a32f17844d0a7f271fe1f6bb5f6335bb",
    "kind": "S5",
    "ownStops": 98,
    "published": {
@@ -1540,6 +2018,7 @@
     "0500FWISH059"
    ],
    "reasons": [
+    "force",
     "services"
    ],
    "routes": [

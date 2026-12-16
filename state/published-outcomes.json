@@ -35,10 +35,10 @@
   "missing": [],
   "refused": [
    "S1's services leave out a live route that calls within 1 km of the centre:",
-   "LOST 631 (Carousel Buses): calls at Waitrose (040000001223), 0.26 km from the centre; ends 20261218, inside 28 days and not at a date most of its operator's routes end on, so the feed cannot say whether it is being withdrawn; a person must, in notOnLeaflet[]; dropped by S1: its registration runs out on 20261218 -- inside the 28-day horizon from today (20261213), and not at a date most of its operator's routes end on. Use --expiring-days -1 to draft it anyway."
+   "LOST 631 (Carousel Buses): calls at Waitrose (040000001223), 0.26 km from the centre; ends 20261218, inside 28 days and not at a date most of its operator's routes end on, so the feed cannot say whether it is being withdrawn; a person must, in notOnLeaflet[]; dropped by S1: its registration runs out on 20261218 -- inside the 28-day horizon from today (20261216), and not at a date most of its operator's routes end on. Use --expiring-days -1 to draft it anyway."
   ],
   "sanityHard": [],
-  "secs": 5,
+  "secs": 6,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -72,7 +72,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 10,
   "sheets": {
    "external.svg": "823c60185d72d9ff5c1aa2d884fb9ed65c509c4aa3aa22965637904186c69ee7",
    "internal.svg": "15c9f0199909d68a8370199dee0101974756568f0a28695edeb4e11161800764"
@@ -181,7 +181,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 9,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -230,7 +230,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 13,
+  "secs": 15,
   "sheets": {
    "external.svg": "a794fb1622177f73985085acecb52ad0d7fed1db7f91aeb881f02ba238bfb4eb",
    "internal.svg": "4dd0826113d8a5e15f7e008fac47301aae6995aa0690937944a32da999057eb3"
@@ -342,7 +342,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 11,
   "sheets": {
    "external.svg": "9875a2d09584c9ae80ded5037ad4c3b5eca6c04fab07c124936ee3dce983d15f",
    "internal.svg": "1daa0d819c0f30052626bf0010dcbdf1723d847b12a8265ded395b9ee8c1d231"
@@ -393,7 +393,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 12,
   "sheets": {
    "external.svg": "44ac87e20754acdd8173fb3101fb3d813c3906503a9ba2a5728414d9dc6ddcc4",
    "internal.svg": "9c7711c7bac18d41215c4520ed48f6d7b0ac447a866d6fbbc5fabe2776d0ae33"
@@ -437,7 +437,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 14,
+  "secs": 16,
   "sheets": {
    "external.svg": "abcf081dc1c2583344ffc574d728ed7dfa48e15d8cb65900aedfc362d1763b44",
    "internal.svg": "ebe542123b232af29deda51e0c71bd5c868e52ca79efa987fe27d9f20e6481ea"
@@ -529,7 +529,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 13,
+  "secs": 15,
   "sheets": {
    "external.svg": "cec38b9b43afb800c7e32cc0ba0bf351a1951518aed2b209b76d7733210d4385",
    "internal.svg": "d238d0b095ea26533a11bd187b7b7b9b84966a436cdb9a661dac0d9033066725"
