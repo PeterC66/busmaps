@@ -10,7 +10,7 @@
    "104",
    "105"
   ],
-  "exit": 1,
+  "exit": 0,
   "kept": [
    "31",
    "102",
@@ -20,6 +20,8 @@
    "222",
    "380",
    "604",
+   "624",
+   "631",
    "662",
    "808",
    "BHS1",
@@ -28,17 +30,12 @@
    "RGS02A",
    "RGS02C"
   ],
-  "kind": "census",
-  "lost": [
-   "631 (Carousel Buses)"
-  ],
+  "kind": "RED",
+  "lost": [],
   "missing": [],
-  "refused": [
-   "S1's services leave out a live route that calls within 1 km of the centre:",
-   "LOST 631 (Carousel Buses): calls at Waitrose (040000001223), 0.26 km from the centre; ends 20261218, inside 28 days and not at a date most of its operator's routes end on, so the feed cannot say whether it is being withdrawn; a person must, in notOnLeaflet[]; dropped by S1: its registration runs out on 20261218 -- inside the 28-day horizon from today (20261216), and not at a date most of its operator's routes end on. Use --expiring-days -1 to draft it anyway."
-  ],
+  "refused": [],
   "sanityHard": [],
-  "secs": 6,
+  "secs": 8,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -72,10 +69,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 7,
   "sheets": {
-   "external.svg": "823c60185d72d9ff5c1aa2d884fb9ed65c509c4aa3aa22965637904186c69ee7",
-   "internal.svg": "15c9f0199909d68a8370199dee0101974756568f0a28695edeb4e11161800764"
+   "external.svg": "173954532a89e783cc72d2f103d704dff434c70becdd8f8b969123c58910c46a",
+   "internal.svg": "4eec621e4518eb7cd3a6d424614bae410af8e23baaee6c88690414932ff3d706"
   },
   "t6": [
    "PASS"
@@ -86,11 +83,10 @@
   "band": "3-5",
   "centre": "ons",
   "colours": {
-   "132": "#228833",
+   "132": "#CC79A7",
    "17": "#CCBB44",
    "7": "#4477AA",
-   "7A": "#CC3311",
-   "T3": "#CC79A7"
+   "T3": "#CC3311"
   },
   "count": [
    "7",
@@ -110,10 +106,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 8,
   "sheets": {
-   "external.svg": "80d9c1af386193df148a86b4c59c12ffaf6a1f0fd5902f04e992f11a50c2e979",
-   "internal.svg": "802419eb71daf3af8820a785393739737fedbd771f18ee93a616598ea8ec5537"
+   "external.svg": "2543b2626670718fd8146dd18623c17d1473ee59465e1a24674d0b62875d4819",
+   "internal.svg": "1b749651fdd1f86f50338bfc2917e81d7b426ca92d9a4747c52121ac95403741"
   },
   "t6": [
    "FAIL (text-clipped)"
@@ -158,7 +154,6 @@
    "104",
    "105",
    "130",
-   "158",
    "275",
    "300",
    "32A",
@@ -166,8 +161,6 @@
    "333",
    "334",
    "34A",
-   "36S",
-   "37M",
    "643",
    "644",
    "654",
@@ -230,10 +223,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 15,
+  "secs": 12,
   "sheets": {
-   "external.svg": "a794fb1622177f73985085acecb52ad0d7fed1db7f91aeb881f02ba238bfb4eb",
-   "internal.svg": "4dd0826113d8a5e15f7e008fac47301aae6995aa0690937944a32da999057eb3"
+   "external.svg": "74c395aafa18aa115a2abb64bbf87a4c285591082f9ad8d0a2cc7ea151e86a6c",
+   "internal.svg": "1cbc52ab618de54431a994b2cb4d10c5b5ffcbc72305191caf2ea0be5ccfcb02"
   },
   "t6": [
    "PASS"
@@ -273,10 +266,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 7,
   "sheets": {
-   "external.svg": "b39c26ca92e96b1aa1a4137df1c11a02b235145edd44a300412bbe6b72753685",
-   "internal.svg": "a2748bbc56ea12a8b6800cb574eedb1977bfa83c485996cc4e62ed0736c3732c"
+   "external.svg": "ec5a1a470e22e2cfc39b85cd9c535066ab1ca26b723b7b55aceb12ef22a71033",
+   "internal.svg": "c450360f43669ebcb058dbcdb98cd0dc488d65a3361c58b8a0a98c8e8b16d64b"
   },
   "t6": [
    "PASS"
@@ -321,7 +314,6 @@
   "colours": {
    "112": "#CC79A7",
    "117": "#228833",
-   "12": "#4477AA",
    "B2": "#CCBB44",
    "T5": "#CC3311"
   },
@@ -331,7 +323,6 @@
   ],
   "exit": 0,
   "kept": [
-   "12",
    "B2",
    "T5",
    "112",
@@ -342,10 +333,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 8,
   "sheets": {
-   "external.svg": "9875a2d09584c9ae80ded5037ad4c3b5eca6c04fab07c124936ee3dce983d15f",
-   "internal.svg": "1daa0d819c0f30052626bf0010dcbdf1723d847b12a8265ded395b9ee8c1d231"
+   "external.svg": "22953d9e3fdf7058d16b697b30f48bcdc8d5ca5a532708aabe35f2ac2f37fa4f",
+   "internal.svg": "58ee1e611084d37cdd68f0a7f3bf86f6d23bb96da8d669f98c628e2dea5e909d"
   },
   "t6": [
    "PASS"
@@ -393,10 +384,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 12,
+  "secs": 10,
   "sheets": {
-   "external.svg": "44ac87e20754acdd8173fb3101fb3d813c3906503a9ba2a5728414d9dc6ddcc4",
-   "internal.svg": "9c7711c7bac18d41215c4520ed48f6d7b0ac447a866d6fbbc5fabe2776d0ae33"
+   "external.svg": "7a70c816250ffcc1ac32b2df571c2ba3d5e81767e9fc0e340fe3ab3cffae9131",
+   "internal.svg": "9c2036126622324fc80806e7308e340f848f490e74f508f38233cd4fa8c29624"
   },
   "t6": [
    "FAIL (panel-no-spoke)"
@@ -437,10 +428,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 16,
+  "secs": 13,
   "sheets": {
-   "external.svg": "abcf081dc1c2583344ffc574d728ed7dfa48e15d8cb65900aedfc362d1763b44",
-   "internal.svg": "ebe542123b232af29deda51e0c71bd5c868e52ca79efa987fe27d9f20e6481ea"
+   "external.svg": "3188d67e3673aca95e5cb105795e2331bb61f90f91bd1c7a7fd3349fdea4511b",
+   "internal.svg": "afb80b75d8e22ae8589a127adbe1dd185653b803dbade7290ff0b82bceec65e3"
   },
   "t6": [
    "FAIL (panel-no-spoke)"
@@ -471,10 +462,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 7,
   "sheets": {
-   "external.svg": "b49b6a85baee931d8ec64a4198eed7bee04f31da4d3921eeb904888cc5b69d59",
-   "internal.svg": "d197f3cae3a155503d4f845e33a025dac7b2514d14da9aaaa0f6d895d18238c8"
+   "external.svg": "ea35007ccf547bff64d64c8182cb6a0092220c6b5fdec6428f9e739159d04af6",
+   "internal.svg": "3cc1d11b2c705f8d6285a3e60b3f1922ce1cb2136b761ecb948f6ffd7f73d055"
   },
   "t6": [
    "PASS"
@@ -529,10 +520,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 15,
+  "secs": 11,
   "sheets": {
-   "external.svg": "cec38b9b43afb800c7e32cc0ba0bf351a1951518aed2b209b76d7733210d4385",
-   "internal.svg": "d238d0b095ea26533a11bd187b7b7b9b84966a436cdb9a661dac0d9033066725"
+   "external.svg": "9ebf016496531a5b28b5a195a8e9fd5cfa2b079ca042d202c5a2ba3289aab291",
+   "internal.svg": "4c700f177d10ca2cff52668d59c852930b367bc5acfff78a91782b1c05653b14"
   },
   "t6": [
    "PASS"

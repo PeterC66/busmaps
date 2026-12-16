@@ -3,100 +3,433 @@
  "towns": {
   "Beaconsfield": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
+   "busPlaces": [
+    {
+     "places": [
+      "Penn",
+      "Tylers Green",
+      "Hazlemere",
+      "High Wycombe"
+     ],
+     "routes": [
+      "31"
+     ]
+    },
+    {
+     "places": [
+      "Bulstrode Park",
+      "Gerrards Cross",
+      "Tatling End",
+      "Denham",
+      "New Denham",
+      "Uxbridge",
+      "Pield Heath",
+      "Heathrow Airport"
+     ],
+     "routes": [
+      "102"
+     ]
+    },
+    {
+     "places": [
+      "Wooburn Moor",
+      "Loudwater",
+      "High Wycombe"
+     ],
+     "routes": [
+      "102"
+     ]
+    },
+    {
+     "places": [
+      "Farnham Common",
+      "Hedgerley",
+      "Farnham Royal",
+      "Slough"
+     ],
+     "routes": [
+      "103"
+     ]
+    },
+    {
+     "places": [
+      "Wooburn Moor",
+      "Loudwater",
+      "High Wycombe"
+     ],
+     "routes": [
+      "103"
+     ]
+    },
+    {
+     "places": [
+      "Beaconsfield Wilton Park",
+      "Beaconsfield Services"
+     ],
+     "routes": [
+      "103"
+     ]
+    },
+    {
+     "places": [
+      "Beaconsfield Services",
+      "Beaconsfield Wilton Park"
+     ],
+     "routes": [
+      "103"
+     ]
+    },
+    {
+     "places": [
+      "Seer Green",
+      "Butlers Cross",
+      "Chalfont St Giles",
+      "Chalfont Common",
+      "Chalfont St Peter",
+      "Gerrards Cross",
+      "Tatling End",
+      "Denham",
+      "Uxbridge"
+     ],
+     "routes": [
+      "104"
+     ]
+    },
+    {
+     "places": [
+      "Wooburn Moor",
+      "Loudwater",
+      "High Wycombe"
+     ],
+     "routes": [
+      "104"
+     ]
+    },
+    {
+     "places": [
+      "Coleshill",
+      "Old Amersham",
+      "Chesham Bois",
+      "Chesham",
+      "Chartridge"
+     ],
+     "routes": [
+      "105"
+     ]
+    },
+    {
+     "places": [
+      "Wooburn Moor",
+      "Loudwater",
+      "High Wycombe"
+     ],
+     "routes": [
+      "105"
+     ]
+    },
+    {
+     "places": [
+      "Cliveden",
+      "Taplow",
+      "Lent Rise",
+      "Burnham",
+      "Windsor"
+     ],
+     "routes": [
+      "222"
+     ]
+    },
+    {
+     "places": [
+      "Wooburn Moor",
+      "Loudwater"
+     ],
+     "routes": [
+      "380"
+     ]
+    },
+    {
+     "places": [
+      "Seer Green",
+      "Jordans"
+     ],
+     "routes": [
+      "380"
+     ]
+    },
+    {
+     "places": [
+      "Wooburn Moor",
+      "Loudwater",
+      "Flackwell Heath",
+      "High Wycombe"
+     ],
+     "routes": [
+      "604"
+     ]
+    },
+    {
+     "places": [
+      "Seer Green",
+      "Butlers Cross",
+      "Chalfont St Giles",
+      "Chalfont Common",
+      "Chalfont St Peter",
+      "Gerrards Cross",
+      "Tatling End",
+      "Denham"
+     ],
+     "routes": [
+      "624"
+     ]
+    },
+    {
+     "places": [
+      "Wooburn Moor",
+      "Loudwater",
+      "Flackwell Heath",
+      "Wooburn",
+      "Bourne End",
+      "Henley-on-Thames"
+     ],
+     "routes": [
+      "624"
+     ]
+    },
+    {
+     "places": [
+      "Farnham Common",
+      "Hedgerley",
+      "Farnham Royal",
+      "Slough"
+     ],
+     "routes": [
+      "631"
+     ]
+    },
+    {
+     "places": [
+      "Tylers Green",
+      "Hazlemere",
+      "High Wycombe"
+     ],
+     "routes": [
+      "631"
+     ]
+    },
+    {
+     "places": [
+      "Beaconsfield Services"
+     ],
+     "routes": [
+      "631"
+     ]
+    },
+    {
+     "places": [
+      "Beaconsfield Services"
+     ],
+     "routes": [
+      "631"
+     ]
+    },
+    {
+     "places": [
+      "Gerrards Cross"
+     ],
+     "routes": [
+      "662"
+     ]
+    },
+    {
+     "places": [
+      "Gerrards Cross",
+      "Chalfont St Peter",
+      "Chalfont Common",
+      "Chalfont St Giles"
+     ],
+     "routes": [
+      "808"
+     ]
+    },
+    {
+     "places": [
+      "Hedgerley",
+      "Farnham Common",
+      "Farnham Royal",
+      "Slough"
+     ],
+     "routes": [
+      "BHS1"
+     ]
+    },
+    {
+     "places": [
+      "Stoke Poges",
+      "George Green",
+      "Iver Heath",
+      "Iver",
+      "Richings Park"
+     ],
+     "routes": [
+      "BHS2"
+     ]
+    },
+    {
+     "places": [
+      "Penn",
+      "Tylers Green",
+      "Hazlemere",
+      "Holmer Green",
+      "Great Kingshill"
+     ],
+     "routes": [
+      "BHS01"
+     ]
+    },
+    {
+     "places": [
+      "Tylers Green",
+      "High Wycombe"
+     ],
+     "routes": [
+      "RGS02A"
+     ]
+    },
+    {
+     "places": [
+      "Penn",
+      "High Wycombe"
+     ],
+     "routes": [
+      "RGS02C"
+     ]
+    },
+    {
+     "places": [
+      "Gerrards Cross"
+     ],
+     "routes": [
+      "RGS02C"
+     ]
+    }
+   ],
    "buses": [
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "102"
+     "route": "102",
+     "where": "Heathrow Airport – Beaconsfield – High Wycombe"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "103"
+     "route": "103",
+     "where": "Slough – Beaconsfield – High Wycombe"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "104"
+     "route": "104",
+     "where": "Uxbridge – Beaconsfield – High Wycombe"
     },
     {
      "days": "Mon-Sat",
      "operator": "Carousel Buses",
-     "route": "105"
+     "route": "105",
+     "where": "Chartridge – Beaconsfield – High Wycombe"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Thomas Murphy",
-     "route": "222"
+     "route": "222",
+     "where": "Beaconsfield – Windsor"
     },
     {
      "days": "Mon-Sat",
      "operator": "Carousel Buses",
-     "route": "31"
+     "route": "31",
+     "where": "Beaconsfield – High Wycombe"
     },
     {
      "days": "Tue & Fri",
      "few": true,
      "operator": "Red Eagle",
-     "route": "380"
+     "route": "380",
+     "where": "Loudwater – Beaconsfield – Jordans"
     },
     {
-     "days": "Mon-Fri",
+     "days": "Wed-Fri",
      "few": true,
      "operator": "Carousel Buses",
-     "route": "604"
+     "route": "604",
+     "where": "Beaconsfield – High Wycombe"
     },
     {
-     "days": "Mon-Fri",
+     "days": "Wed-Fri",
+     "few": true,
+     "operator": "Carousel Buses",
+     "route": "624",
+     "where": "Beaconsfield – Denham / Henley-on-Thames"
+    },
+    {
+     "days": "Wed-Fri",
      "few": true,
      "operator": "Carousel Buses",
      "route": "631",
-     "until": "2026-12-18"
+     "where": "Slough – Beaconsfield – High Wycombe"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Thomas Murphy",
-     "route": "662"
+     "route": "662",
+     "where": "Beaconsfield – Gerrards Cross"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Thomas Murphy",
-     "route": "808"
+     "route": "808",
+     "where": "Beaconsfield – Chalfont St Giles"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Thomas Murphy",
-     "route": "BHS01"
+     "route": "BHS01",
+     "where": "Beaconsfield – Great Kingshill"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Imperial Coaches Ltd",
-     "route": "BHS1"
+     "route": "BHS1",
+     "where": "Beaconsfield – Slough"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Imperial Coaches Ltd",
-     "route": "BHS2"
+     "route": "BHS2",
+     "where": "Beaconsfield – Richings Park"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Thomas Murphy",
-     "route": "RGS02A"
+     "route": "RGS02A",
+     "where": "Beaconsfield – High Wycombe"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Thomas Murphy",
-     "route": "RGS02C"
+     "route": "RGS02C",
+     "where": "Beaconsfield – High Wycombe / Gerrards Cross"
     }
    ],
    "centre": [
@@ -105,23 +438,16 @@
    ],
    "changeComing": "2026-12-23",
    "checkedAt": "2026-12-16",
-   "datedEnd": [
-    "631 (Carousel Buses) ends 20261218"
-   ],
+   "datedEnd": null,
    "decision": "none",
-   "fingerprint": "eaa32a9f1e821897b869922391dd1b7ddb0eb7af349fba3ebe2971229e7d595b",
-   "kind": "census",
+   "fingerprint": "dbabcbaa96fcbfdefb3c55f58db4125432132c68b10387b9fc5b98e46a4b48f8",
+   "kind": "RED",
    "reasons": [
-    "force"
+    "services",
+    "engine",
+    "datedEnd"
    ],
    "routes": [
-    "Carousel Buses|102",
-    "Carousel Buses|103",
-    "Carousel Buses|104",
-    "Carousel Buses|105",
-    "Carousel Buses|31",
-    "Carousel Buses|604",
-    "Carousel Buses|623",
     "Imperial Coaches Ltd|BHS1",
     "Imperial Coaches Ltd|BHS2",
     "Imperial Coaches Ltd|BS1",
@@ -129,12 +455,12 @@
     "Thomas Murphy|RGS02B",
     "Thomas Murphy|RGS02C"
    ],
-   "why": "no sheets before or now (census)"
+   "why": "no sheets before or now (RED)"
   },
   "Chatteris": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
    "centre": [
     52.45488,
     0.04729
@@ -142,28 +468,28 @@
    "changeComing": null,
    "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "302",
     "303",
     "T7",
     "ZIP2"
    ],
-   "fingerprint": "c6a629802fb86a894be6e89bbd3e713394c9fbd6233e36de6a8be11a4f7afeae",
+   "fingerprint": "281b99039c180fecad089352eac33b88067bf3080386c9c811b48980dfdb9c3a",
    "kind": "S5",
    "ownStops": 28,
    "published": {
-    "drawnOn": "2026-12-13",
-    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-    "feed": "20261212_050025",
+    "drawnOn": "2026-12-16",
+    "engine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+    "feed": "20261216_043759",
     "files": {
-     "external-1200.jpg": 97450,
-     "external.jpg": 249423,
+     "external-1200.jpg": 97449,
+     "external.jpg": 249402,
      "external.pdf": 129772,
-     "internal-1200.jpg": 126331,
-     "internal.jpg": 340273,
-     "internal.pdf": 403635,
-     "landmarks.json": 3336
+     "internal-1200.jpg": 124905,
+     "internal.jpg": 335539,
+     "internal.pdf": 402078,
+     "landmarks.json": 3289
     },
     "places": [
      {
@@ -297,7 +623,8 @@
     "0500FCHAT034"
    ],
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -306,53 +633,187 @@
     "Dews Coaches|ZIP3",
     "Stagecoach East Midlands|T7"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 5 routes before and 5 now"
   },
   "Great Shelford and Stapleford": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
+   "busPlaces": [
+    {
+     "places": [
+      "Great Shelford",
+      "Cambridge"
+     ],
+     "routes": [
+      "7"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Stapleford",
+      "Sawston",
+      "Pampisford"
+     ],
+     "routes": [
+      "7"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Hauxton",
+      "Harston",
+      "Newton",
+      "Fowlmere",
+      "Melbourn",
+      "Bassingbourn",
+      "Guilden Morden"
+     ],
+     "routes": [
+      "17"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Stapleford",
+      "Cambridge"
+     ],
+     "routes": [
+      "17"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Hauxton",
+      "Harston",
+      "Newton",
+      "Fowlmere",
+      "Barley"
+     ],
+     "routes": [
+      "17"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Cambridge"
+     ],
+     "routes": [
+      "7A"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Stapleford",
+      "Sawston",
+      "Pampisford",
+      "Hinxton",
+      "Heathfield",
+      "Fowlmere"
+     ],
+     "routes": [
+      "7A"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Stapleford",
+      "Cambridge",
+      "Addenbrookes",
+      "Fulbourn"
+     ],
+     "routes": [
+      "T3"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Trumpington",
+      "Grantchester"
+     ],
+     "routes": [
+      "T3"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Cambridge"
+     ],
+     "routes": [
+      "132"
+     ]
+    },
+    {
+     "places": [
+      "Great Shelford",
+      "Stapleford",
+      "Sawston",
+      "Pampisford",
+      "Duxford",
+      "Great Chesterford",
+      "Saffron Walden"
+     ],
+     "routes": [
+      "132"
+     ]
+    }
+   ],
    "buses": [
     {
      "days": "Sun",
      "few": true,
      "operator": "A2B Bus and Coach",
-     "route": "132"
+     "route": "132",
+     "where": "Cambridge – Great Shelford and Stapleford – Saffron Walden"
     },
     {
      "days": "Mon-Sat",
      "operator": "A2B Bus and Coach",
-     "route": "17"
+     "route": "17",
+     "where": "Guilden Morden – Great Shelford and Stapleford – Cambridge"
     },
     {
      "days": "Daily",
      "operator": "Stagecoach East",
-     "route": "7"
+     "route": "7",
+     "where": "Cambridge – Great Shelford and Stapleford – Pampisford"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "A2B Bus and Coach",
-     "route": "7A"
+     "route": "7A",
+     "where": "Cambridge – Great Shelford and Stapleford – Fowlmere"
     },
     {
      "days": "Mon-Sat",
      "operator": "Stagecoach East",
-     "route": "T3"
+     "route": "T3",
+     "where": "Fulbourn – Great Shelford and Stapleford – Grantchester"
     }
    ],
    "centre": [
     52.15028,
     0.13935
    ],
-   "changeComing": "2026-12-23",
+   "changeComing": null,
    "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "c28146722229d27d7824ac0673b23c1f09ca5b312cea640d2fb1485920dd14e0",
+   "fingerprint": "e1182871f6428bc19204a929356da5aea7b7b55eaea47deff7b2b8cdedeb533d",
    "kind": "T6",
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
     "A2B Bus and Coach|132",
@@ -365,213 +826,609 @@
   },
   "High Wycombe": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
+   "busPlaces": [
+    {
+     "places": [
+      "Hazlemere",
+      "Beamond End",
+      "Penn Street",
+      "Winchmore Hill",
+      "Old Amersham",
+      "Amersham",
+      "Chesham Bois",
+      "Chesham",
+      "Botley",
+      "Hemel Hempstead"
+     ],
+     "routes": [
+      "1"
+     ]
+    },
+    {
+     "places": [
+      "Hazlemere",
+      "Beamond End",
+      "Penn Street",
+      "Winchmore Hill",
+      "Old Amersham",
+      "Amersham",
+      "Chesham Bois",
+      "Chesham"
+     ],
+     "routes": [
+      "1A"
+     ]
+    },
+    {
+     "places": [
+      "Hazlemere",
+      "Beamond End",
+      "Penn Street",
+      "Winchmore Hill",
+      "Old Amersham",
+      "Amersham",
+      "Chesham Bois",
+      "Chesham",
+      "Orchard Leigh",
+      "Hemel Hempstead"
+     ],
+     "routes": [
+      "1B"
+     ]
+    },
+    {
+     "places": [
+      "Hazlemere",
+      "Beamond End",
+      "Penn Street",
+      "Winchmore Hill",
+      "Old Amersham",
+      "Amersham",
+      "Chesham Bois",
+      "Chesham"
+     ],
+     "routes": [
+      "1S"
+     ]
+    },
+    {
+     "places": [
+      "Flackwell Heath",
+      "Bourne End",
+      "Cookham",
+      "Cookham Rise",
+      "Maidenhead"
+     ],
+     "routes": [
+      "20"
+     ]
+    },
+    {
+     "places": [
+      "Hazlemere",
+      "Tylers Green",
+      "Penn",
+      "Beaconsfield"
+     ],
+     "routes": [
+      "31"
+     ]
+    },
+    {
+     "places": [
+      "Lane End"
+     ],
+     "routes": [
+      "34"
+     ]
+    },
+    {
+     "places": [
+      "Flackwell Heath",
+      "Bourne End"
+     ],
+     "routes": [
+      "36"
+     ]
+    },
+    {
+     "places": [
+      "Loudwater",
+      "Bourne End",
+      "Cookham",
+      "Cookham Rise",
+      "Belmont",
+      "Maidenhead",
+      "Fishery",
+      "Windsor"
+     ],
+     "routes": [
+      "37"
+     ]
+    },
+    {
+     "places": [
+      "West Wycombe",
+      "Piddington",
+      "Stokenchurch",
+      "Kingston Blount",
+      "Chinnor",
+      "Thame"
+     ],
+     "routes": [
+      "40"
+     ]
+    },
+    {
+     "places": [
+      "Hazlemere",
+      "Widmer End",
+      "Heath End",
+      "Great Kingshill",
+      "Great Missenden",
+      "Amersham"
+     ],
+     "routes": [
+      "41"
+     ]
+    },
+    {
+     "places": [
+      "Loudwater",
+      "Holtspur",
+      "Beaconsfield Old Town",
+      "Beaconsfield",
+      "Tatling End",
+      "Uxbridge",
+      "Heathrow Airport"
+     ],
+     "routes": [
+      "102"
+     ]
+    },
+    {
+     "places": [
+      "Loudwater",
+      "Holtspur",
+      "Beaconsfield Old Town",
+      "Beaconsfield",
+      "Beaconsfield Wilton Park",
+      "Farnham Common",
+      "Slough"
+     ],
+     "routes": [
+      "103"
+     ]
+    },
+    {
+     "places": [
+      "Loudwater",
+      "Holtspur",
+      "Beaconsfield Old Town",
+      "Beaconsfield",
+      "Butlers Cross",
+      "Chalfont St Peter",
+      "Tatling End",
+      "Uxbridge"
+     ],
+     "routes": [
+      "104"
+     ]
+    },
+    {
+     "places": [
+      "Loudwater",
+      "Holtspur",
+      "Beaconsfield Old Town",
+      "Beaconsfield",
+      "Old Amersham",
+      "Amersham",
+      "Chesham Bois",
+      "Chesham Moor",
+      "Chesham",
+      "Chartridge"
+     ],
+     "routes": [
+      "105"
+     ]
+    },
+    {
+     "places": [
+      "West Wycombe",
+      "Saunderton Lee",
+      "Loosley Row",
+      "Monks Risborough",
+      "Little Kimble",
+      "Aylesbury"
+     ],
+     "routes": [
+      "130"
+     ]
+    },
+    {
+     "places": [
+      "West Wycombe",
+      "Stokenchurch",
+      "Tetsworth",
+      "Wheatley",
+      "Oxford"
+     ],
+     "routes": [
+      "275"
+     ]
+    },
+    {
+     "places": [
+      "Hughenden Valley",
+      "Walters Ash",
+      "Lacey Green",
+      "Loosley Row",
+      "Monks Risborough",
+      "Little Kimble",
+      "Aylesbury"
+     ],
+     "routes": [
+      "300"
+     ]
+    },
+    {
+     "places": [
+      "West Wycombe",
+      "Bledlow Ridge",
+      "Chinnor Hill",
+      "Chinnor"
+     ],
+     "routes": [
+      "331"
+     ]
+    },
+    {
+     "places": [
+      "Lower North Dean",
+      "Upper North Dean",
+      "Speen",
+      "Great Hampden",
+      "Bryants Bottom",
+      "Hughenden Valley"
+     ],
+     "routes": [
+      "333"
+     ]
+    },
+    {
+     "places": [
+      "Lower North Dean",
+      "Upper North Dean",
+      "Speen",
+      "Great Hampden",
+      "Bryants Bottom",
+      "Hughenden Valley"
+     ],
+     "routes": [
+      "334"
+     ]
+    },
+    {
+     "places": [
+      "Lane End"
+     ],
+     "routes": [
+      "34A"
+     ]
+    },
+    {
+     "places": [
+      "Lane End",
+      "Frieth",
+      "Piddington",
+      "Waterend",
+      "Stokenchurch",
+      "Ibstone"
+     ],
+     "routes": [
+      "643"
+     ]
+    },
+    {
+     "places": [
+      "Bryants Bottom",
+      "Great Hampden",
+      "Speen",
+      "Upper North Dean",
+      "Lower North Dean",
+      "Hughenden Valley"
+     ],
+     "routes": [
+      "644"
+     ]
+    },
+    {
+     "places": [
+      "West Wycombe",
+      "Bledlow Ridge",
+      "Chinnor Hill"
+     ],
+     "routes": [
+      "654"
+     ]
+    },
+    {
+     "places": [
+      "Hazlemere",
+      "Widmer End",
+      "Heath End",
+      "Great Kingshill",
+      "Hughenden Valley",
+      "Walters Ash",
+      "Lacey Green",
+      "Loosley Row"
+     ],
+     "routes": [
+      "814"
+     ]
+    },
+    {
+     "places": [
+      "Marlow Bottom",
+      "Medmenham",
+      "Henley-on-Thames",
+      "Twyford",
+      "Reading"
+     ],
+     "routes": [
+      "850"
+     ]
+    },
+    {
+     "places": [
+      "Loudwater",
+      "Uxbridge"
+     ],
+     "routes": [
+      "M40"
+     ]
+    },
+    {
+     "places": [
+      "Loudwater",
+      "Beaconsfield",
+      "Farnham Common",
+      "Slough Trading Estate",
+      "Slough",
+      "Upton Lea",
+      "Uxbridge"
+     ],
+     "routes": [
+      "X74"
+     ]
+    }
+   ],
    "buses": [
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "1"
+     "route": "1",
+     "where": "High Wycombe – Hemel Hempstead"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "102"
+     "route": "102",
+     "where": "High Wycombe – Heathrow Airport"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "103"
+     "route": "103",
+     "where": "High Wycombe – Slough"
     },
     {
      "days": "Mon-Sat",
      "operator": "Carousel Buses",
-     "route": "104"
+     "route": "104",
+     "where": "High Wycombe – Uxbridge"
     },
     {
      "days": "Mon-Sat",
      "operator": "Carousel Buses",
-     "route": "105"
+     "route": "105",
+     "where": "High Wycombe – Chartridge"
     },
     {
      "days": "Mon-Fri",
      "operator": "Redline",
-     "route": "130"
-    },
-    {
-     "days": "Mon-Fri",
-     "few": true,
-     "operator": "Carousel Buses",
-     "route": "158"
+     "route": "130",
+     "where": "High Wycombe – Aylesbury"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "1A"
+     "route": "1A",
+     "where": "High Wycombe – Chesham"
     },
     {
      "days": "Mon-Sat",
      "operator": "Carousel Buses",
-     "route": "1B"
+     "route": "1B",
+     "where": "High Wycombe – Hemel Hempstead"
     },
     {
-     "days": "Mon-Fri",
+     "days": "Wed-Fri",
      "few": true,
      "operator": "Carousel Buses",
-     "route": "1S"
+     "route": "1S",
+     "where": "High Wycombe – Chesham"
     },
     {
      "days": "Mon-Sat",
      "operator": "Thames Valley Buses",
-     "route": "20"
+     "route": "20",
+     "where": "High Wycombe – Maidenhead"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Red Rose Travel",
-     "route": "275"
+     "route": "275",
+     "where": "High Wycombe – Oxford"
     },
     {
      "days": "Mon-Fri",
      "operator": "Red Eagle",
-     "route": "29"
+     "route": "29",
+     "where": "High Wycombe Town Service"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "30"
+     "route": "30",
+     "where": "High Wycombe Town Service"
     },
     {
      "days": "Daily",
      "operator": "Redline",
-     "route": "300"
+     "route": "300",
+     "where": "High Wycombe – Aylesbury"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "31"
+     "route": "31",
+     "where": "High Wycombe – Beaconsfield"
     },
     {
      "days": "Mon-Sat",
      "operator": "Carousel Buses",
-     "route": "32"
+     "route": "32",
+     "where": "High Wycombe – Micklefield Estate / Booker"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "32A"
+     "route": "32A",
+     "where": "High Wycombe – Cressex / Micklefield Estate"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "33"
+     "route": "33",
+     "where": "High Wycombe – Totteridge / Desborough Castle"
     },
     {
      "days": "Mon-Fri",
      "operator": "Red Eagle",
-     "route": "331"
+     "route": "331",
+     "where": "High Wycombe – Chinnor"
     },
     {
      "days": "Tue & Fri",
      "few": true,
      "operator": "Red Eagle",
-     "route": "333"
+     "route": "333",
+     "where": "High Wycombe – Hughenden Valley"
     },
     {
      "days": "Tue & Fri",
      "few": true,
      "operator": "Red Eagle",
-     "route": "334"
+     "route": "334",
+     "where": "High Wycombe – Hughenden Valley"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "34"
+     "route": "34",
+     "where": "High Wycombe – Lane End"
     },
     {
      "days": "Mon-Fri",
      "operator": "Carousel Buses",
-     "route": "34A"
+     "route": "34A",
+     "where": "High Wycombe – Lane End"
     },
     {
      "days": "Mon-Fri",
      "operator": "Carousel Buses",
-     "route": "35"
+     "route": "35",
+     "where": "High Wycombe Town Service"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "36"
-    },
-    {
-     "days": "Mon-Fri",
-     "few": true,
-     "operator": "Carousel Buses",
-     "route": "36S"
+     "route": "36",
+     "where": "High Wycombe – Bourne End"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "37"
-    },
-    {
-     "days": "Mon-Fri",
-     "few": true,
-     "operator": "Carousel Buses",
-     "route": "37M"
+     "route": "37",
+     "where": "High Wycombe – Windsor"
     },
     {
      "days": "Mon-Fri",
      "operator": "Carousel Buses",
-     "route": "38"
+     "route": "38",
+     "where": "High Wycombe Town Service"
     },
     {
      "days": "Daily",
      "operator": "Red Rose Travel",
-     "route": "40"
+     "route": "40",
+     "where": "High Wycombe – Thame"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "41"
+     "route": "41",
+     "where": "High Wycombe – Amersham"
     },
     {
-     "days": "Mon-Fri",
+     "days": "Wed-Fri",
      "few": true,
      "operator": "Carousel Buses",
-     "route": "643"
+     "route": "643",
+     "where": "High Wycombe – Ibstone"
     },
     {
-     "days": "Mon-Fri",
+     "days": "Wed-Fri",
      "few": true,
      "operator": "Carousel Buses",
-     "route": "644"
+     "route": "644",
+     "where": "High Wycombe – Hughenden Valley"
     },
     {
-     "days": "Mon-Fri",
+     "days": "Wed-Fri",
      "few": true,
      "operator": "Carousel Buses",
-     "route": "654"
+     "route": "654",
+     "where": "High Wycombe – Chinnor Hill"
     },
     {
      "days": "Daily",
+     "few": true,
      "operator": "Redline",
-     "route": "814"
+     "route": "814",
+     "where": "High Wycombe – Loosley Row"
     },
     {
      "days": "Daily",
      "operator": "Carousel Buses",
-     "route": "850"
+     "route": "850",
+     "where": "High Wycombe – Reading"
     },
     {
      "days": "Daily",
      "operator": "First Berkshire & The Thames Valley",
-     "route": "M40"
+     "route": "M40",
+     "where": "High Wycombe – Uxbridge"
     },
     {
      "days": "Daily",
      "operator": "First Berkshire & The Thames Valley",
-     "route": "X74"
+     "route": "X74",
+     "where": "High Wycombe – Uxbridge"
     }
    ],
    "centre": [
@@ -582,40 +1439,13 @@
    "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "a5d598002ebb14924ba8a0df4f774ab9dfa39fbf0ba2fb8b644cfb9543542311",
+   "fingerprint": "77d0d1c5e7eed86921f5e9e77e103806812ca05f8d92f978891b9ba87a874278",
    "kind": "RED",
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
-    "Carousel Buses|1",
-    "Carousel Buses|102",
-    "Carousel Buses|103",
-    "Carousel Buses|104",
-    "Carousel Buses|105",
-    "Carousel Buses|158",
-    "Carousel Buses|1A",
-    "Carousel Buses|1B",
-    "Carousel Buses|1S",
-    "Carousel Buses|30",
-    "Carousel Buses|31",
-    "Carousel Buses|32",
-    "Carousel Buses|32A",
-    "Carousel Buses|33",
-    "Carousel Buses|34",
-    "Carousel Buses|34A",
-    "Carousel Buses|35",
-    "Carousel Buses|36",
-    "Carousel Buses|36S",
-    "Carousel Buses|37",
-    "Carousel Buses|37M",
-    "Carousel Buses|38",
-    "Carousel Buses|41",
-    "Carousel Buses|604",
-    "Carousel Buses|643",
-    "Carousel Buses|644",
-    "Carousel Buses|654",
-    "Carousel Buses|850",
     "First Berkshire & The Thames Valley|M40",
     "First Berkshire & The Thames Valley|X74",
     "Oxford Bus Company|LGW",
@@ -638,8 +1468,8 @@
   },
   "Huntingdon": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
    "centre": [
     52.33904,
     -0.18406
@@ -647,7 +1477,7 @@
    "changeComing": null,
    "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "303",
     "305",
@@ -662,21 +1492,21 @@
     "X2",
     "X3"
    ],
-   "fingerprint": "70838e8f48c22117202b2bdb276f2eda6f8e0c69fce366ad9bad5b99b66fa0d7",
+   "fingerprint": "1db4964130786d0ffb377da54aeaac8de78518f7e1c43a539f7f64daa697d0c8",
    "kind": "S5",
    "ownStops": 46,
    "published": {
-    "drawnOn": "2026-12-13",
-    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-    "feed": "20261212_050025",
+    "drawnOn": "2026-12-16",
+    "engine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+    "feed": "20261216_043759",
     "files": {
-     "external-1200.jpg": 119309,
-     "external.jpg": 301918,
-     "external.pdf": 155281,
-     "internal-1200.jpg": 201399,
-     "internal.jpg": 552901,
-     "internal.pdf": 600070,
-     "landmarks.json": 12325
+     "external-1200.jpg": 119293,
+     "external.jpg": 301903,
+     "external.pdf": 155289,
+     "internal-1200.jpg": 200311,
+     "internal.jpg": 549871,
+     "internal.pdf": 587967,
+     "landmarks.json": 12319
     },
     "places": [
      {
@@ -950,7 +1780,8 @@
     "0500HTHES004"
    ],
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
     "Dews Coaches|303",
@@ -965,12 +1796,12 @@
     "Whippet Coaches|X2",
     "Whippet Coaches|X3"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 12 routes before and 12 now"
   },
   "March": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
    "centre": [
     52.54757,
     0.09578
@@ -978,7 +1809,7 @@
    "changeComing": "2026-12-23",
    "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "302",
     "32",
@@ -987,20 +1818,20 @@
     "X32",
     "ZIP2"
    ],
-   "fingerprint": "b64243bb94e819f82133516d47a6cb886c8d2823ca84540f0090220bb5536a84",
+   "fingerprint": "40c003c906636a940ac332560403c08c72ec195d4bd89aede51cdfe98c1068c2",
    "kind": "S5",
    "ownStops": 82,
    "published": {
-    "drawnOn": "2026-12-13",
-    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-    "feed": "20261212_050025",
+    "drawnOn": "2026-12-16",
+    "engine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+    "feed": "20261216_043759",
     "files": {
-     "external-1200.jpg": 95707,
-     "external.jpg": 244007,
-     "external.pdf": 115047,
-     "internal-1200.jpg": 141610,
-     "internal.jpg": 384423,
-     "internal.pdf": 449578,
+     "external-1200.jpg": 103340,
+     "external.jpg": 261317,
+     "external.pdf": 122192,
+     "internal-1200.jpg": 142137,
+     "internal.jpg": 386280,
+     "internal.pdf": 448947,
      "landmarks.json": 5941
     },
     "places": [
@@ -1022,6 +1853,16 @@
       ],
       "routes": [
        "46",
+       "56"
+      ]
+     },
+     {
+      "places": [
+       "Wimblington",
+       "Boots Bridge",
+       "Manea"
+      ],
+      "routes": [
        "56"
       ]
      },
@@ -1084,7 +1925,9 @@
      {
       "colour": "#CCBB44",
       "days": "Mon-Sat",
-      "notes": [],
+      "notes": [
+       "gaps of over two hours"
+      ],
       "operator": "Stagecoach East",
       "route": "46",
       "textOn": "#111",
@@ -1094,12 +1937,12 @@
       "colour": "#EE6677",
       "days": "Mon-Sat",
       "notes": [
-       "via Wimblington & Doddington"
+       "via Wimblington & Boots Bridge"
       ],
       "operator": "Stagecoach East Midlands",
       "route": "56",
       "textOn": "#fff",
-      "where": "Wisbech – March – Benwick"
+      "where": "Wisbech – March – Manea"
      },
      {
       "colour": "#228833",
@@ -1154,7 +1997,8 @@
     "0500FMARC097"
    ],
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -1164,55 +2008,181 @@
     "Stagecoach East Midlands|56",
     "Stagecoach East|46"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 6 routes before and 6 now"
   },
   "Ramsey": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
+   "busPlaces": [
+    {
+     "places": [
+      "Bury",
+      "Upwood",
+      "Pondersbridge",
+      "Whittlesey",
+      "Coates",
+      "March"
+     ],
+     "routes": [
+      "32"
+     ]
+    },
+    {
+     "places": [
+      "Bury",
+      "Ramsey End",
+      "Warboys",
+      "Fenton End",
+      "Somersham",
+      "Earith",
+      "St Ives"
+     ],
+     "routes": [
+      "301"
+     ]
+    },
+    {
+     "places": [
+      "Bury",
+      "Wistow",
+      "Ramsey End",
+      "Warboys",
+      "Old Hurst",
+      "Huntingdon"
+     ],
+     "routes": [
+      "303"
+     ]
+    },
+    {
+     "places": [
+      "Chatteris"
+     ],
+     "routes": [
+      "303"
+     ]
+    },
+    {
+     "places": [
+      "Bury",
+      "Wistow",
+      "Ramsey End",
+      "Warboys",
+      "Old Hurst",
+      "Huntingdon"
+     ],
+     "routes": [
+      "305"
+     ]
+    },
+    {
+     "places": [
+      "Bury",
+      "Upwood",
+      "Pondersbridge",
+      "Peterborough"
+     ],
+     "routes": [
+      "X31"
+     ]
+    },
+    {
+     "places": [
+      "Bury",
+      "Ramsey End",
+      "Warboys",
+      "Fenton End",
+      "Old Hurst",
+      "Woodhurst",
+      "Somersham",
+      "Earith",
+      "St Ives"
+     ],
+     "routes": [
+      "301S"
+     ]
+    },
+    {
+     "places": [
+      "Bury",
+      "Ramsey End",
+      "Warboys",
+      "Fenton End",
+      "Old Hurst",
+      "Woodhurst",
+      "Somersham",
+      "Earith",
+      "St Ives"
+     ],
+     "routes": [
+      "301V"
+     ]
+    },
+    {
+     "places": [
+      "Bury",
+      "Ramsey End",
+      "Warboys",
+      "Fenton End",
+      "St Ives"
+     ],
+     "routes": [
+      "301X"
+     ]
+    }
+   ],
    "buses": [
     {
      "days": "Mon-Fri",
      "operator": "Dews Coaches",
-     "route": "301"
+     "route": "301",
+     "where": "Ramsey – St Ives"
     },
     {
      "days": "Sat",
      "few": true,
      "operator": "Dews Coaches",
-     "route": "301S"
+     "route": "301S",
+     "where": "Ramsey – St Ives"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Dews Coaches",
-     "route": "301V"
+     "route": "301V",
+     "where": "Ramsey – St Ives"
     },
     {
      "days": "Sat",
      "few": true,
      "operator": "Dews Coaches",
-     "route": "301X"
+     "route": "301X",
+     "where": "Ramsey – St Ives"
     },
     {
      "days": "Mon-Sat",
      "operator": "Dews Coaches",
-     "route": "303"
+     "route": "303",
+     "where": "Huntingdon – Ramsey – Chatteris"
     },
     {
      "days": "Mon-Fri",
      "operator": "Dews Coaches",
-     "route": "305"
+     "route": "305",
+     "where": "Ramsey – Huntingdon"
     },
     {
      "days": "Mon-Sat",
      "operator": "Dews Coaches",
-     "route": "32"
+     "route": "32",
+     "where": "Ramsey – March"
     },
     {
      "days": "Mon-Sat",
      "operator": "Dews Coaches",
-     "route": "X31"
+     "route": "X31",
+     "where": "Ramsey – Peterborough"
     }
    ],
    "centre": [
@@ -1223,10 +2193,11 @@
    "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "be6df71fa4da45d974c06624e1b42659c5e473799095ce83bcacacddf7b01d9f",
+   "fingerprint": "2189aef1a09e1cd5798977fe49c7d84c9ec1d8521edda635d5b8b8ba4671f6f4",
    "kind": "RED",
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
     "Dews Coaches|301",
@@ -1242,8 +2213,8 @@
   },
   "Soham": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
    "centre": [
     52.33541,
     0.33738
@@ -1251,51 +2222,30 @@
    "changeComing": "2026-12-23",
    "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "112",
     "117",
-    "12",
     "B2",
     "T5"
    ],
-   "fingerprint": "5cc2851588dc21b56c69172882e9e7949b241badcff1e6cca54026e8d51ded85",
+   "fingerprint": "e0043429585794d34cb350018347c4d1d7b86e188cf5d3c13aa94b58522e2eab",
    "kind": "S5",
    "ownStops": 26,
    "published": {
-    "drawnOn": "2026-12-13",
-    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-    "feed": "20261212_050025",
+    "drawnOn": "2026-12-16",
+    "engine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+    "feed": "20261216_043759",
     "files": {
-     "external-1200.jpg": 94725,
-     "external.jpg": 242087,
-     "external.pdf": 104723,
-     "internal-1200.jpg": 135534,
-     "internal.jpg": 367093,
-     "internal.pdf": 442735,
+     "external-1200.jpg": 91513,
+     "external.jpg": 232209,
+     "external.pdf": 102059,
+     "internal-1200.jpg": 124836,
+     "internal.jpg": 337752,
+     "internal.pdf": 402288,
      "landmarks.json": 2810
     },
     "places": [
-     {
-      "places": [
-       "Ely"
-      ],
-      "routes": [
-       "12",
-       "112",
-       "117"
-      ]
-     },
-     {
-      "places": [
-       "Fordham",
-       "Newmarket"
-      ],
-      "routes": [
-       "12",
-       "112"
-      ]
-     },
      {
       "places": [
        "Fordham",
@@ -1321,6 +2271,24 @@
      },
      {
       "places": [
+       "Fordham",
+       "Newmarket"
+      ],
+      "routes": [
+       "112"
+      ]
+     },
+     {
+      "places": [
+       "Ely"
+      ],
+      "routes": [
+       "112",
+       "117"
+      ]
+     },
+     {
+      "places": [
        "Wicken"
       ],
       "routes": [
@@ -1329,18 +2297,6 @@
      }
     ],
     "services": [
-     {
-      "colour": "#4477AA",
-      "days": "Mon-Fri",
-      "notes": [
-       "via Fordham",
-       "a few journeys a day"
-      ],
-      "operator": "Star Cabs",
-      "route": "12",
-      "textOn": "#fff",
-      "where": "Ely – Soham – Newmarket"
-     },
      {
       "colour": "#CCBB44",
       "days": "Mon-Fri",
@@ -1355,7 +2311,7 @@
      },
      {
       "colour": "#CC3311",
-      "days": "Mon-Sat",
+      "days": "Daily",
       "notes": [
        "via Fordham & Burwell"
       ],
@@ -1373,7 +2329,7 @@
       "operator": "Stephensons of Essex",
       "route": "112",
       "textOn": "#111",
-      "where": "Ely – Soham – Newmarket"
+      "where": "Newmarket – Soham – Ely"
      },
      {
       "colour": "#228833",
@@ -1407,77 +2363,272 @@
     "0500ESOHA031"
    ],
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
     "A2B Bus and Coach|T5",
-    "Star Cabs|12",
     "Stephensons of Essex|112"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 5 routes before and 4 now"
   },
   "St Ives (Huntingdonshire)": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
+   "busPlaces": [
+    {
+     "places": [
+      "Hemingford Grey",
+      "Hemingford Abbots"
+     ],
+     "routes": [
+      "9"
+     ]
+    },
+    {
+     "places": [
+      "Hilton",
+      "Elsworth",
+      "Knapwell",
+      "Boxworth",
+      "Fenstanton"
+     ],
+     "routes": [
+      "9"
+     ]
+    },
+    {
+     "places": [
+      "Fen Drayton",
+      "Swavesey",
+      "Longstanton",
+      "Oakington",
+      "Histon",
+      "Cambridge"
+     ],
+     "routes": [
+      "A"
+     ]
+    },
+    {
+     "places": [
+      "Fen Drayton",
+      "Swavesey",
+      "Longstanton",
+      "Oakington",
+      "Histon",
+      "Cambridge"
+     ],
+     "routes": [
+      "B"
+     ]
+    },
+    {
+     "places": [
+      "Wyton Airfield",
+      "Hartford Hill",
+      "Huntingdon"
+     ],
+     "routes": [
+      "B"
+     ]
+    },
+    {
+     "places": [
+      "Fenstanton",
+      "Fen Drayton",
+      "Boxworth End",
+      "Swavesey",
+      "Church End",
+      "Willingham",
+      "Longstanton",
+      "Bar Hill"
+     ],
+     "routes": [
+      "5A"
+     ]
+    },
+    {
+     "places": [
+      "Fenstanton",
+      "Hilton",
+      "Elsworth",
+      "Boxworth"
+     ],
+     "routes": [
+      "69"
+     ]
+    },
+    {
+     "places": [
+      "Papworth Everard",
+      "St Neots"
+     ],
+     "routes": [
+      "69"
+     ]
+    },
+    {
+     "places": [
+      "Needingworth",
+      "Bluntisham",
+      "Earith",
+      "Colne",
+      "Somersham"
+     ],
+     "routes": [
+      "301"
+     ]
+    },
+    {
+     "places": [
+      "Needingworth",
+      "Bluntisham",
+      "Earith",
+      "Colne",
+      "Somersham",
+      "Pidley cum Fenton",
+      "Fenton End",
+      "Warboys",
+      "Ramsey End",
+      "Ramsey"
+     ],
+     "routes": [
+      "301"
+     ]
+    },
+    {
+     "places": [
+      "Pidley cum Fenton",
+      "Fenton End",
+      "Warboys",
+      "Chatteris",
+      "Doddington",
+      "March"
+     ],
+     "routes": [
+      "302"
+     ]
+    },
+    {
+     "places": [
+      "Needingworth",
+      "Bluntisham",
+      "Earith",
+      "Colne",
+      "Somersham",
+      "Old Hurst",
+      "Pidley cum Fenton",
+      "Fenton End",
+      "Warboys",
+      "Ramsey End",
+      "Ramsey"
+     ],
+     "routes": [
+      "301S"
+     ]
+    },
+    {
+     "places": [
+      "Needingworth",
+      "Bluntisham",
+      "Earith",
+      "Colne",
+      "Somersham",
+      "Old Hurst",
+      "Pidley cum Fenton",
+      "Fenton End",
+      "Warboys",
+      "Ramsey End",
+      "Ramsey"
+     ],
+     "routes": [
+      "301V"
+     ]
+    },
+    {
+     "places": [
+      "Pidley cum Fenton",
+      "Fenton End",
+      "Warboys",
+      "Ramsey End",
+      "Ramsey"
+     ],
+     "routes": [
+      "301X"
+     ]
+    }
+   ],
    "buses": [
     {
      "days": "Mon-Fri",
      "operator": "Dews Coaches",
-     "route": "300"
+     "route": "300",
+     "where": "St Ives Town Service"
     },
     {
      "days": "Mon-Fri",
      "operator": "Dews Coaches",
-     "route": "301"
+     "route": "301",
+     "where": "St Ives – Somersham / Ramsey"
     },
     {
      "days": "Sat",
      "few": true,
      "operator": "Dews Coaches",
-     "route": "301S"
+     "route": "301S",
+     "where": "St Ives – Ramsey"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Dews Coaches",
-     "route": "301V"
+     "route": "301V",
+     "where": "St Ives – Ramsey"
     },
     {
      "days": "Mon-Sat",
      "operator": "Dews Coaches",
-     "route": "301X"
+     "route": "301X",
+     "where": "St Ives – Ramsey"
     },
     {
      "days": "Mon-Sat",
      "operator": "Dews Coaches",
-     "route": "302"
+     "route": "302",
+     "where": "St Ives – March"
     },
     {
      "days": "Mon-Sat",
      "operator": "Stephensons of Essex",
-     "route": "5A"
+     "route": "5A",
+     "where": "St Ives – Bar Hill"
     },
     {
      "days": "Mon-Fri",
      "operator": "Stephensons of Essex",
-     "route": "69"
+     "route": "69",
+     "where": "St Ives – Boxworth / St Neots"
     },
     {
      "days": "Mon & Fri",
      "few": true,
      "operator": "Dews Coaches",
-     "route": "9"
+     "route": "9",
+     "where": "St Ives – Hemingford Abbots"
     },
     {
      "days": "Daily",
      "operator": "Stagecoach East",
-     "route": "A"
+     "route": "A",
+     "where": "St Ives – Cambridge"
     },
     {
      "days": "Daily",
      "operator": "Stagecoach East",
-     "route": "B"
+     "route": "B",
+     "where": "Cambridge – St Ives – Huntingdon"
     }
    ],
    "centre": [
@@ -1491,7 +2642,7 @@
    "fingerprint": "4ef0d247b159c8c93d0217265713fe69c055e6f0b95a242176944e06881b3ae3",
    "kind": "T6",
    "reasons": [
-    "force"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|300",
@@ -1509,64 +2660,169 @@
   },
   "St Neots": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
+   "busPlaces": [
+    {
+     "places": [
+      "Croxton",
+      "Cambourne",
+      "Crow End",
+      "Bourn",
+      "Toft",
+      "Cambridge"
+     ],
+     "routes": [
+      "18"
+     ]
+    },
+    {
+     "places": [
+      "Great Paxton",
+      "Offord Darcy",
+      "Offord Cluny",
+      "Buckden"
+     ],
+     "routes": [
+      "65"
+     ]
+    },
+    {
+     "places": [
+      "Little Paxton",
+      "Diddington",
+      "Buckden",
+      "Brampton",
+      "Huntingdon"
+     ],
+     "routes": [
+      "66"
+     ]
+    },
+    {
+     "places": [
+      "Abbotsley",
+      "Gamlingay Cinques",
+      "Great Gransden",
+      "Wimpole",
+      "Hatley"
+     ],
+     "routes": [
+      "C2"
+     ]
+    },
+    {
+     "places": [
+      "Hail Weston",
+      "Staughton Highway",
+      "Stonely",
+      "Kimbolton",
+      "Tilbrook"
+     ],
+     "routes": [
+      "150"
+     ]
+    },
+    {
+     "places": [
+      "Abbotsley",
+      "Great Gransden",
+      "Caxton",
+      "Cambourne",
+      "Crow End",
+      "Bourn",
+      "Toft",
+      "Cambridge"
+     ],
+     "routes": [
+      "18A"
+     ]
+    },
+    {
+     "places": [
+      "Cambridge"
+     ],
+     "routes": [
+      "905"
+     ]
+    },
+    {
+     "places": [
+      "Wyboston",
+      "Roxton",
+      "Great Barford",
+      "Bedford"
+     ],
+     "routes": [
+      "905"
+     ]
+    }
+   ],
    "buses": [
     {
      "days": "Mon-Sat",
      "operator": "Dews Coaches",
-     "route": "150"
+     "route": "150",
+     "where": "St Neots – Tilbrook"
     },
     {
      "days": "Mon-Sat",
      "operator": "Whippet Coaches",
-     "route": "18"
+     "route": "18",
+     "where": "St Neots – Cambridge"
     },
     {
      "days": "Mon-Fri",
      "few": true,
      "operator": "Whippet Coaches",
-     "route": "18A"
+     "route": "18A",
+     "where": "St Neots – Cambridge"
     },
     {
      "days": "Mon-Sat",
      "operator": "Stephensons of Essex",
-     "route": "61"
+     "route": "61",
+     "where": "St Neots – Eynesbury"
     },
     {
      "days": "Mon-Fri",
      "operator": "Dews Coaches",
-     "route": "65"
+     "route": "65",
+     "where": "St Neots – Buckden"
     },
     {
      "days": "Mon-Sat",
      "operator": "Whippet Coaches",
-     "route": "66"
+     "route": "66",
+     "where": "St Neots – Huntingdon"
     },
     {
      "days": "Daily",
      "operator": "Stagecoach East",
-     "route": "905"
+     "route": "905",
+     "where": "Cambridge – St Neots – Bedford"
     },
     {
      "days": "Thu",
      "few": true,
      "operator": "C G Myall & Son",
-     "route": "C2"
+     "route": "C2",
+     "where": "St Neots – Hatley"
     }
    ],
    "centre": [
     52.23085,
     -0.25468
    ],
-   "changeComing": "2026-12-23",
+   "changeComing": null,
    "checkedAt": "2026-12-16",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "b101994015e6d5115e8c828f7c46982f4e3bedf0a71bf77112727a6b176c88dc",
+   "fingerprint": "a5d45fb77c0f4785a21fe268f09d6c283be676908644df813b23b8b694f5896a",
    "kind": "T6",
    "reasons": [
-    "force"
+    "services",
+    "engine"
    ],
    "routes": [
     "Dews Coaches|150",
@@ -1581,8 +2837,8 @@
   },
   "Whittlesey": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
    "centre": [
     52.55771,
     -0.12331
@@ -1590,7 +2846,7 @@
    "changeComing": null,
    "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "32",
     "33",
@@ -1600,16 +2856,16 @@
    "kind": "S5",
    "ownStops": 35,
    "published": {
-    "drawnOn": "2026-12-13",
-    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-    "feed": "20261212_050025",
+    "drawnOn": "2026-12-16",
+    "engine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+    "feed": "20261216_043759",
     "files": {
-     "external-1200.jpg": 80339,
-     "external.jpg": 206523,
-     "external.pdf": 80793,
-     "internal-1200.jpg": 125375,
-     "internal.jpg": 333799,
-     "internal.pdf": 418481,
+     "external-1200.jpg": 80346,
+     "external.jpg": 206503,
+     "external.pdf": 80796,
+     "internal-1200.jpg": 126655,
+     "internal.jpg": 336985,
+     "internal.pdf": 420745,
      "landmarks.json": 3892
     },
     "places": [
@@ -1691,19 +2947,19 @@
     "0500FWHIY066"
    ],
    "reasons": [
-    "force"
+    "engine"
    ],
    "routes": [
     "Dews Coaches|32",
     "Dews Coaches|X32",
     "Stagecoach East|33"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 3 routes before and 3 now"
   },
   "Wisbech": {
    "builtAt": "2026-12-16",
-   "builtEngine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-   "builtFeed": "20261212_050025",
+   "builtEngine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+   "builtFeed": "20261216_043759",
    "centre": [
     52.66479,
     0.16139
@@ -1711,7 +2967,7 @@
    "changeComing": "2026-12-23",
    "checkedAt": "2026-12-16",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "43A",
     "46",
@@ -1726,21 +2982,21 @@
     "T7",
     "X46"
    ],
-   "fingerprint": "fb3fa7df1483e6c4a7d89bd83cbbf2f5a32f17844d0a7f271fe1f6bb5f6335bb",
+   "fingerprint": "604e6444f5c4666fb2c52c3f5e7b021117c14c0a987911aef0b248e21ee1008d",
    "kind": "S5",
    "ownStops": 98,
    "published": {
-    "drawnOn": "2026-12-13",
-    "engine": "d5198d89cdddee3c4233ae266bc47cab1ed20f92",
-    "feed": "20261212_050025",
+    "drawnOn": "2026-12-16",
+    "engine": "14c984a1f6121418005fa07b0a112cc8f184ca67",
+    "feed": "20261216_043759",
     "files": {
-     "external-1200.jpg": 122565,
-     "external.jpg": 310990,
-     "external.pdf": 156737,
-     "internal-1200.jpg": 191136,
-     "internal.jpg": 522866,
-     "internal.pdf": 581542,
-     "landmarks.json": 12119
+     "external-1200.jpg": 128521,
+     "external.jpg": 323621,
+     "external.pdf": 162709,
+     "internal-1200.jpg": 191486,
+     "internal.jpg": 524024,
+     "internal.pdf": 584080,
+     "landmarks.json": 12131
     },
     "places": [
      {
@@ -1767,7 +3023,6 @@
      },
      {
       "places": [
-       "Wisbech St Mary",
        "Bunkers Hill",
        "Tholomas Drove",
        "Guyhirn",
@@ -1780,7 +3035,7 @@
      {
       "places": [
        "Leverington",
-       "Gorefield",
+       "Newton",
        "Tydd St Mary",
        "Foul Anchor",
        "Long Sutton"
@@ -1805,8 +3060,18 @@
       "places": [
        "Emneth",
        "Friday Bridge",
-       "Chainbridge",
-       "Town End",
+       "Manea"
+      ],
+      "routes": [
+       "56"
+      ]
+     },
+     {
+      "places": [
+       "Elm",
+       "Coldham",
+       "March",
+       "Wimblington",
        "Benwick"
       ],
       "routes": [
@@ -1826,7 +3091,6 @@
      },
      {
       "places": [
-       "Emneth",
        "Outwell",
        "Chatteris"
       ],
@@ -1894,8 +3158,7 @@
       "colour": "#AA3377",
       "days": "Mon-Sat",
       "notes": [
-       "via Leverington",
-       "gaps of over two hours"
+       "via Leverington & Newton"
       ],
       "operator": "Stagecoach East Midlands",
       "route": "50",
@@ -1923,7 +3186,7 @@
       "operator": "Stagecoach East Midlands",
       "route": "56",
       "textOn": "#111",
-      "where": "Wisbech – Benwick"
+      "where": "Wisbech – Manea / Benwick"
      },
      {
       "colour": "#009988",
@@ -2018,8 +3281,8 @@
     "0500FWISH059"
    ],
    "reasons": [
-    "force",
-    "services"
+    "services",
+    "engine"
    ],
    "routes": [
     "First Norfolk & Suffolk|A",
@@ -2034,7 +3297,7 @@
     "Stagecoach East Midlands|T7",
     "Stagecoach East|46"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 12 routes before and 12 now"
   }
  }
 }
