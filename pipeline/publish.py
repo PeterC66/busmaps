@@ -18,7 +18,9 @@ THE STATE, in <state folder>:
                            dated line, site/build_site.py), and since C18 `services`, the sheet's
                            Services panel as data (tile_record.py services_of), and since C19
                            `places`, the external sheet's places spoke by spoke (places_of),
-                           each of which an `unchanged` rebuild also fills in where it is missing
+                           each of which an `unchanged` rebuild also fills in where it is missing;
+                           and `buses`, for a town whose last build did not draw, the buses its S1
+                           record lists (tile_record.py buses_of), dropped once it draws
   published-outcomes.json  per town, the outcome now published (sample_build.py classify's shape,
                            sheet hashes as tile_record.py rehash makes them): what the next run's
                            gate compares with. A held town keeps its old outcome, because its old
@@ -238,6 +240,11 @@ def main(argv=None):
         st.update({k: rec[k] for k in ("fingerprint", "routes", "changeComing", "checkedAt", "centre",
                                        "builtAt", "builtFeed", "builtEngine", "datedEnd")})
         st.update(kind=o.get("kind"), decision=g["decision"], why=g.get("why"), reasons=rec["reasons"])
+        # The buses of a town without a map (16 December 2026): those of the build just folded, or none.
+        if rec.get("buses"):
+            st["buses"] = rec["buses"]
+        else:
+            st.pop("buses", None)
         st.pop("suppressed", None)   # a lifted town's rebuild is folded, so the lift is done
         st.pop("unmerged", None)     # so is the rebuild of a town that left its near-copy group
         if g["decision"] in ("publish", "unchanged") and o.get("kind") == "S5" and rec.get("reachStops"):

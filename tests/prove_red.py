@@ -269,7 +269,7 @@ BREAKS = [
    'test_build_site.SiteReview.test_the_services_table_is_sorted_says_not_times_and_links_each_operator'),
   ('site/build_site.py', 'return words + " (no Sunday)"', 'return words',
    'test_build_site.SiteReview.test_the_services_table_is_sorted_says_not_times_and_links_each_operator'),
-  ('site/build_site.py', '{operator_html(s.get("operator"))}', '{E(s.get("operator") or "")}',
+  ('site/build_site.py', '{E(days_text(s.get("days")))}</td><td class="op">{operator_html(s.get("operator"))}', '{E(days_text(s.get("days")))}</td><td class="op">{E(s.get("operator") or "")}',
    'test_build_site.SiteReview.test_the_services_table_is_sorted_says_not_times_and_links_each_operator'),
   ('site/build_site.py', """named = f'<span class="vh">: {E(which)},</span>'""", 'named = ""',
    'test_build_site.SiteReview.test_download_is_the_button_report_is_a_link_and_each_link_names_its_map'),
@@ -317,6 +317,23 @@ BREAKS = [
    'test_operator.Workflow.test_the_council_links_are_tested_and_a_failed_test_never_stops_the_pages'),
   ('.github/workflows/build.yml', ' "${LINKS[@]}"', '',
    'test_operator.Workflow.test_the_council_links_are_tested_and_a_failed_test_never_stops_the_pages'),
+  # The buses of a town without a map (Peter, 16 December 2026).
+  ('pipeline/tile_record.py', 'week <= FEW_A_WEEK', 'week < FEW_A_WEEK',
+   'test_tile_record.BusesOf.test_each_service_once_with_few_marked_and_no_destination'),
+  ('pipeline/tile_record.py', 'for m in LOST.finditer(log):', 'for m in ():',
+   'test_tile_record.BusesOf.test_a_lost_route_is_added_with_its_days_and_end_date'),
+  ('pipeline/tile_record.py', 'doc = load_json(runs[-1]) if runs', 'doc = load_json(runs[0]) if runs',
+   'test_tile_record.BusesOf.test_the_newest_s1_record_is_read_and_none_is_none'),
+  ('pipeline/tile_record.py', 'text) if o.get("kind") != "S5" else None', 'text)',
+   'test_tile_record.BusesOf.test_pack_carries_the_buses_for_every_kind_but_s5'),
+  ('pipeline/publish.py', 'st["buses"] = rec["buses"]', 'pass',
+   'test_publish.Publish.test_the_buses_of_a_town_without_a_map_follow_its_last_build'),
+  ('pipeline/publish.py', 'st.pop("buses", None)', 'pass',
+   'test_publish.Publish.test_the_buses_of_a_town_without_a_map_follow_its_last_build'),
+  ('site/build_site.py', 'kind not in NOT_DRAWN or kind in LINKS_ONLY', 'False',
+   'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
+  ('site/build_site.py', '{known_buses_html(b, st)}\n<h2>Why', '<h2>Why',
+   'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
 ]
 bad = 0
 for f, old, new, test in BREAKS:

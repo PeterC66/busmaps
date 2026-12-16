@@ -127,6 +127,23 @@ class Publish(unittest.TestCase):
         self.assertEqual(fps["Noneham"]["decision"], "none")
         self.assertNotIn("published", fps["Noneham"])
 
+    def test_the_buses_of_a_town_without_a_map_follow_its_last_build(self):
+        """`buses` goes into state for a town that did not draw, and goes once it draws (16 December 2026)."""
+        buses = [{"route": "1", "operator": "Test Buses", "days": "Mon-Sat"}]
+        fp, rp = os.path.join(self.state, "fingerprints.json"), os.path.join(self.records, "record-tile-01", "record.json")
+        with open(fp, encoding="utf-8") as fh:
+            old = json.load(fh)
+        old["towns"]["Pubton"]["buses"] = buses
+        self.write(fp, old)
+        with open(rp, encoding="utf-8") as fh:
+            recs = json.load(fh)
+        recs["Noneham"]["buses"] = buses
+        self.write(rp, recs)
+        self.assertEqual(self.run_publish(), 0)
+        fps = self.read("fingerprints.json")["towns"]
+        self.assertEqual(fps["Noneham"].get("buses"), buses)
+        self.assertNotIn("buses", fps["Pubton"])
+
     def test_publish_not_uploaded_is_not_live(self):
         """A failed upload: the gate said publish, but the sheets are not in the store, so nothing
         about the town moves and the run is red."""

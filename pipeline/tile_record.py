@@ -26,6 +26,8 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
           read from the routes.json its S4 folder drew from (plan C18; services_of says how),
           and `places`, the places its external sheet names, spoke by spoke (plan C19;
           places_of says how).
+          A rebuilt town that did not draw carries `buses` instead, the buses its S1 record lists, for
+          the page of a town without a map (Peter, 16 December 2026; buses_of says how).
           It also carries what the near-copy rule compares (plan C10, near_copies.py):
           `reachStops`, the ids of the feed's stops within 1.2 km of the centre the build drew
           round, read from the tile's slice of the feed (--db), and `ownStops`, the active NaPTAN
@@ -77,6 +79,11 @@ DATE_STAMPS = [
 PUBLISHED = ("internal.pdf", "external.pdf", "internal.jpg", "external.jpg")
 PHONE = ("internal-1200.jpg", "external-1200.jpg")   # the 1200-pixel previews a phone loads (C18)
 REACH_KM = 1.2      # the engine's serve reach, 3/4 of the 1.6 km drafting radius (near_copies.py)
+FEW_A_WEEK = 10     # a service with this many journeys a week or fewer is "a few journeys a week"
+# A route the services census refused the town for (services_census.py run() at engine 1.2.2), and the
+# date its registration ends when that is inside 28 days. An operator's name may hold a bracket.
+LOST = re.compile(r"^\s*LOST (.+?) \(((?:[^()]|\([^()]*\))*)\): calls at (.*)$", re.M)
+LOST_ENDS = re.compile(r"; ends (\d{4})(\d{2})(\d{2}), inside 28 days")
 LOST_DATED = re.compile(r"^\s*LOST (\S+) \(([^)]*)\): .*?; ends (\d{8}), inside 28 days", re.M)
 
 
@@ -154,6 +161,42 @@ def services_of(s4):
                     "days": days, "notes": parts,
                     "colour": (r.get("palette") or {}).get(x), "textOn": (r.get("textOn") or {}).get(x)})
     return out
+
+
+def buses_of(root, town, log=""):
+    """The buses of a town that did not draw (Peter, 16 December 2026): its newest S1 record, one row a
+    service, {"route", "operator", "days"}, with `few` for FEW_A_WEEK journeys a week or fewer. Never
+    where it goes: a drawn town's destinations are read off its sheet, and S1 has only stop names.
+    A route the census refused the town for is in the log and not in `services`, so it is added, with
+    `until`, the date the feed lists it to, where the log gives one; its days are in the record's
+    `notOnLeaflet` and its journeys in gtfs-services.json beside it. None when the build stopped
+    before S1 (a centre refusal) or S1 found nothing."""
+    runs = sorted(glob.glob(os.path.join(root, "Areas", town, "S1-services", "*", "verified-services.json")))
+    doc = load_json(runs[-1]) if runs else None
+    if not isinstance(doc, dict):
+        return None
+    feed = load_json(os.path.join(os.path.dirname(runs[-1]), "gtfs-services.json"), {}) or {}
+    journeys = {str(s.get("route")): s.get("journeysPerWeek") for s in feed.get("services") or []}
+    left_off = {str(s.get("route")): s for s in doc.get("notOnLeaflet") or []}
+    out = {}
+
+    def add(route, operator, days, week, until=None):
+        row = {"route": route, "operator": operator or "", "days": days or ""}
+        if isinstance(week, (int, float)) and week <= FEW_A_WEEK:
+            row["few"] = True
+        if until:
+            row["until"] = until
+        out.setdefault((route, row["operator"]), row)
+
+    for s in doc.get("services") or []:
+        add(str(s.get("route")), s.get("operator"), s.get("days"), s.get("journeysPerWeek"))
+    listed = {route for route, _ in out}
+    for m in LOST.finditer(log):
+        route, ends = m.group(1), LOST_ENDS.search(m.group(3))
+        if route not in listed:
+            add(route, m.group(2), (left_off.get(route) or {}).get("days"), journeys.get(route),
+                "-".join(ends.groups()) if ends else None)
+    return [out[k] for k in sorted(out)] or None
 
 
 def read_stops(db):
@@ -311,6 +354,10 @@ def cmd_pack(a):
                 svc = services_of(s4) if o.get("kind") == "S5" else None
                 if svc is not None:
                     rec["services"] = svc
+                # The buses of a town without a map, for its page; publish.py keeps them in state/.
+                buses = buses_of(a.root, town_name(name), text) if o.get("kind") != "S5" else None
+                if buses is not None:
+                    rec["buses"] = buses
                 # What the near-copy rule compares (C10), for a drawn town on a known centre.
                 if o.get("kind") == "S5" and stops is not None and rec["centre"]:
                     rec["reachStops"] = reach_stops(stops, rec["centre"])

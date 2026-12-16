@@ -357,6 +357,33 @@ class SiteReview(unittest.TestCase):
             self.assertTrue(0 < first_list < why, p)
             self.assertIn("https://bustimes.org/search?q=", text[first_list:why], p)
 
+    def test_a_no_map_page_lists_the_buses_we_know_of(self):
+        buses = [{"route": "102", "operator": "Carousel Buses", "days": "Daily"},
+                 {"route": "31", "operator": "Carousel <b>Buses", "days": "Mon-Sat"},
+                 {"route": "631", "operator": "Carousel Buses", "days": "Mon-Fri", "few": True, "until": "2026-12-18"}]
+        t = {"name": "Beaconsfield", "slug": "beaconsfield", "ltas": [], "at": None}
+
+        def page_of(kind, **st):
+            return build_site.refused_page(dict(t, state={"kind": kind, "checkedAt": "2026-12-16", **st}),
+                                           build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
+        title = "The buses we know of, without a map"
+        for kind in ("RED", "census", "T6", "sanity", "colours"):
+            text = page_of(kind, buses=buses)
+            links, at, why = text.find('<ul class="links">'), text.find(title), text.find("Why there is no map here")
+            self.assertTrue(0 < links < at < why, kind)
+            self.assertNotIn("did not finish", text, kind)
+            words = plain(text[at:why])
+            self.assertEqual(re.findall(r'<span class="num">([^<]*)</span>', text), ["31", "102", "631"], kind)
+            self.assertRegex(words, r"Mon to Fri \(not at weekends\)\s+a few journeys a week · in the bus data until 18 December 2026")
+            self.assertEqual(words.count("a few journeys a week"), 1)
+            self.assertNotIn("Where it goes", words)
+            self.assertNotIn("Carousel <b>Buses", text)
+        for kind in ("centre", "other", "S5", "withdrawn", "a kind not yet known"):
+            text = page_of(kind, buses=buses)
+            self.assertNotIn(title, text, kind)
+            self.assertIn('<ul class="links">', text, kind)
+        self.assertNotIn(title, page_of("RED"))      # not rebuilt since the list was first recorded
+
     # (2) The council directory and its links
     def test_a_dead_council_link_becomes_its_sites_home_page(self):
         bea = self.p["beaconsfield/index.html"]

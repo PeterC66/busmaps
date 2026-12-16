@@ -148,5 +148,75 @@ class PlacesOf(unittest.TestCase):
             self.assertEqual([sp["routes"] for sp in rec.get("places") or []], [["56"], ["242"], ["242", "277"], ["277", "933", "956"]])
 
 
+# A census refusal's log, as services_census.py prints it at engine 1.2.2: a dated end, an operator with
+# a bracket and a route missing from S1 with no dated end, each line printed twice as the draft does.
+LOST_LOG = """services census: 5 route(s) call within 1.0 km of 51.6,-0.6; 2 live and listed, 0 left off by a person, 0 not live, 3 LOST
+  LOST 631 (Carousel Buses): calls at High Street (040000001), 0.10 km from the centre; ends 20261218, inside 28 days and not at a date most of its operator's routes end on, so the feed cannot say whether it is being withdrawn; dropped by S1: its registration runs out on 20261218 -- inside the 28-day horizon
+  LOST 7 (Coaches (Bucks) Ltd): calls at High Street (040000001), 0.10 km from the centre; runs to 20270827; not in S1's record at all
+"""
+LOST_LOG += LOST_LOG
+
+
+class BusesOf(unittest.TestCase):
+    def s1(self, root, town, run="2026-12-15_0610", services=None, not_on=(), feed=()):
+        d = os.path.join(root, "Areas", town, "S1-services", run)
+        write(os.path.join(d, "verified-services.json"), {"services": [
+            {"route": "102", "operator": "Carousel Buses", "days": "Daily", "journeysPerWeek": 11},
+            {"route": "BS1", "operator": "Imperial Coaches Ltd", "days": "Mon-Fri", "journeysPerWeek": 10,
+             "termini": ["The Academy"], "headsigns": ["The Academy"]}] if services is None else services,
+            "notOnLeaflet": list(not_on)})
+        write(os.path.join(d, "gtfs-services.json"), {"services": list(feed)})
+
+    def test_each_service_once_with_few_marked_and_no_destination(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.s1(root, "Beaconsfield")
+            self.assertEqual(tile_record.buses_of(root, "Beaconsfield"), [
+                {"route": "102", "operator": "Carousel Buses", "days": "Daily"},
+                {"route": "BS1", "operator": "Imperial Coaches Ltd", "days": "Mon-Fri", "few": True}])
+
+    def test_a_lost_route_is_added_with_its_days_and_end_date(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.s1(root, "Beaconsfield", not_on=[{"route": "631", "days": "Mon-Fri"}, {"route": "999", "days": "Sat"}],
+                    feed=[{"route": "631", "journeysPerWeek": 5}])
+            got = {b["route"]: b for b in tile_record.buses_of(root, "Beaconsfield", LOST_LOG)}
+        self.assertEqual(sorted(got), ["102", "631", "7", "BS1"])     # 999 was left off but not LOST
+        self.assertEqual(got["631"], {"route": "631", "operator": "Carousel Buses", "days": "Mon-Fri", "few": True,
+                                      "until": "2026-12-18"})
+        self.assertEqual(got["7"], {"route": "7", "operator": "Coaches (Bucks) Ltd", "days": ""})
+
+    def test_the_newest_s1_record_is_read_and_none_is_none(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.s1(root, "Ramsey", services=[{"route": "31", "operator": "Old", "days": "Sat", "journeysPerWeek": 99}],
+                    run="2026-12-01_0610")
+            self.s1(root, "Ramsey", services=[{"route": "32", "operator": "New", "days": "Sat", "journeysPerWeek": 99}])
+            self.assertEqual([b["route"] for b in tile_record.buses_of(root, "Ramsey")], ["32"])
+            self.assertIsNone(tile_record.buses_of(root, "Nowhere"))
+            self.s1(root, "Emptyton", services=[])
+            self.assertIsNone(tile_record.buses_of(root, "Emptyton"))
+
+    def test_pack_carries_the_buses_for_every_kind_but_s5(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, kinds = os.path.join(d, "build"), {"Redton": "RED", "Endham": "census", "Tsixby": "T6", "Drewly": "S5"}
+            write(os.path.join(root, "outcomes.json"), {t: {"kind": k, "sheets": {}} for t, k in kinds.items()})
+            write(os.path.join(root, "gate.json"), {t: {"decision": "none", "why": "x"} for t in kinds})
+            write(os.path.join(root, "runs.json"), {"_run": {"feedVersion": "f1", "engineCommit": "e" * 40}})
+            write(os.path.join(root, "logs", "Endham.log"), LOST_LOG)
+            for t in kinds:
+                self.s1(root, t)
+            sel = os.path.join(d, "select.json")
+            write(sel, {"_select": {"today": "2026-12-16", "feedVersion": "f1"},
+                        **{t: {"fingerprint": "f", "changeComing": None, "routes": [], "reasons": ["force"],
+                               "centre": [51.6, -0.6]} for t in kinds}})
+            a = SimpleNamespace(select=sel, root=root, tile="tile-01", out=os.path.join(d, "out"),
+                                sheets=os.path.join(d, "sheets"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(tile_record.cmd_pack(a), 0)
+            with open(os.path.join(d, "out", "record.json"), encoding="utf-8") as fh:
+                rec = json.load(fh)
+        self.assertEqual({t: [b["route"] for b in rec[t].get("buses") or []] for t in kinds},
+                         {"Redton": ["102", "BS1"], "Endham": ["102", "631", "7", "BS1"], "Tsixby": ["102", "BS1"],
+                          "Drewly": []})
+
+
 if __name__ == "__main__":
     unittest.main()

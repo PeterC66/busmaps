@@ -33,6 +33,9 @@ WHERE EACH THING COMES FROM.
     not. One row a place, A to Z, with every bus whose spoke names it; no via list. It is the
     external sheet's text alternative (site readiness review A-03), and since a village has no page
     of its own, it is how a search for a village finds the town that serves it.
+  * The buses of a town without a map (Peter, 16 December 2026): fingerprints.json's `buses`, the
+    record of the build that did not draw, as tile_record.py buses_of reads it: number, days and
+    operator, and no destinations, because the data has only stop names for them.
   * The authority: the town list's district, through data/lad-to-lta.json, to a row of
     data/bus-map-directory.json. Both are copies of community-bus-maps' public files, which are
     themselves a projection of buses-data's private directory (data/README.md).
@@ -159,12 +162,18 @@ NOT_DRAWN = {
     "T6": "the map the program drew had names or lines in the wrong places, which only a person could put right.",
     "sanity": "the map the program drew did not match the bus data it was drawn from.",
     "centre": "the town centre could not be placed with confidence from the open data.",
+    "colours": "more bus routes serve it than a map has colours to tell apart.",
     "other": "the automatic build did not finish.",
     # drawn, but held before it was ever published (the change gate, or C12's check of the PDF)
     "S5": "its first map is waiting to be checked by a person before it is published.",
     # a person named it in state/suppressed.json (review O-05)
     "withdrawn": "its maps have been withdrawn while a reported mistake is checked.",
 }
+
+# The kinds whose page gives links only, never the list of buses (Peter, 16 December 2026): the build
+# stopped before it had the right list (centre), or did not finish (other, and any kind not above); a
+# first map is waiting (S5); or a person has taken the maps down (withdrawn).
+LINKS_ONLY = ("centre", "other", "S5", "withdrawn")
 
 
 def load_json(p, default=None):
@@ -809,6 +818,30 @@ def services_doc(t, svcs):
                          for s in svcs]}
 
 
+def known_buses_html(b, st):
+    """The buses of a town without a map (Peter, 16 December 2026): number, days and operator from the
+    build that did not draw it, in the order of the services table. No destinations, and no colour,
+    since there is no sheet for either to match. Empty for a kind in LINKS_ONLY, and for a town not
+    rebuilt since the list was first recorded."""
+    kind, buses = st.get("kind"), st.get("buses")
+    if not buses or kind not in NOT_DRAWN or kind in LINKS_ONLY:
+        return ""
+    rows = ""
+    for s in sorted(buses, key=lambda s: (route_key(s), s.get("operator") or "")):
+        notes = (["a few journeys a week"] if s.get("few") else []) + (
+            [f"in the bus data until {long_date(s['until'])}"] if s.get("until") else [])
+        note = f'<span class="via">{E(" · ".join(notes))}</span>' if notes else ""
+        rows += (f'<tr><th scope="row"><span class="num">{E(s["route"])}</span></th>'
+                 f'<td>{E(days_text(s.get("days")))}{note}</td><td class="op">{operator_html(s.get("operator"))}</td></tr>')
+    return (f'<h2 id="buses">The buses we know of, without a map</h2>'
+            f'<table class="services"><caption>Buses that stop in or near {E(b)}, and the days they run, not departure '
+            f'times</caption><thead><tr><th scope="col">Bus</th><th scope="col">Days</th>'
+            f'<th scope="col">Operator</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p class="small">From the Bus Open Data Service, not checked by a person. For where each bus goes and its '
+            f'times, its operator&rsquo;s name links to bustimes.org. Not shown: school, community and pre-booked buses '
+            f'missing from the open data.</p>')
+
+
 def refused_page(t, auth, repo, up="../"):
     name, b, hb, st = t["name"], bare(t["name"]), shown(t["name"]), t["state"]
     crumb = crumb_html(t, up)
@@ -838,6 +871,7 @@ def refused_page(t, auth, repo, up="../"):
 <p class="lead">There is no BusMaps.uk map of {E(b)}. These show its buses:</p>
 <ul class="links">{"".join(items)}</ul>
 {none}
+{known_buses_html(b, st)}
 <h2>Why there is no map here</h2>
 <p>There is no map of {E(b)} here, because {why} {E(after)}</p>
 <h2>Something wrong here?</h2>
@@ -1220,7 +1254,7 @@ def llms_txt(towns):
 
 > Free A4 bus maps for towns in England, two per town (the buses within the town, and the buses from it to nearby places), drawn automatically from the Bus Open Data Service and OpenStreetMap. No person checks them before they are published. The maps are licensed CC BY 4.0.
 
-{drawn} of the {len(towns)} towns with a page have maps. A town's page is {SITE}<town>/, where <town> is the address its map's footer prints. A town with maps also has <town>/services.json, the bus services its map lists (number, operator, where it goes, days, and the places each reaches, in order), and links its two maps as A4 PDFs. Its page lists the places you can reach by bus from it, with the buses that go there. A town without maps says why, and links its council's own bus map.
+{drawn} of the {len(towns)} towns with a page have maps. A town's page is {SITE}<town>/, where <town> is the address its map's footer prints. A town with maps also has <town>/services.json, the bus services its map lists (number, operator, where it goes, days, and the places each reaches, in order), and links its two maps as A4 PDFs. Its page lists the places you can reach by bus from it, with the buses that go there. A town without maps says why, links its council's own bus map and, where the build had them, lists the buses that serve it (number, days, operator).
 
 ## Pages
 
