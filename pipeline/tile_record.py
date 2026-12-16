@@ -27,7 +27,8 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
           and `places`, the places its external sheet names, spoke by spoke (plan C19;
           places_of says how).
           A rebuilt town that did not draw, or whose map was held, carries `buses`, the buses its S1 record lists, for
-          the page of a town without a map (Peter, 16 December 2026; buses_of says how).
+          the page of a town without a map, and `busPlaces`, the places they reach (Peter, 16 December
+          2026; buses_of and bus_places_of say how).
           It also carries what the near-copy rule compares (plan C10, near_copies.py):
           `reachStops`, the ids of the feed's stops within 1.2 km of the centre the build drew
           round, read from the tile's slice of the feed (--db), and `ownStops`, the active NaPTAN
@@ -165,8 +166,9 @@ def services_of(s4):
 
 def buses_of(root, town, log=""):
     """The buses of a town that did not draw, or was held (Peter, 16 December 2026): its newest S1 record, one row a
-    service, {"route", "operator", "days"}, with `few` for FEW_A_WEEK journeys a week or fewer. Never
-    where it goes: a drawn town's destinations are read off its sheet, and S1 has only stop names.
+    service, {"route", "operator", "days"}, with `few` for FEW_A_WEEK journeys a week or fewer and `where`,
+    the sheet's own wording of where it goes, when the engine recorded it (destinations.json, engine 1.2.4
+    on; the rule until that day was no destinations, because S1 had only stop names).
     A route the census refused the town for is in the log and not in `services`, so it is added, with
     `until`, the date the feed lists it to, where the log gives one; its days are in the record's
     `notOnLeaflet` and its journeys in gtfs-services.json beside it. None when the build stopped
@@ -178,6 +180,7 @@ def buses_of(root, town, log=""):
     feed = load_json(os.path.join(os.path.dirname(runs[-1]), "gtfs-services.json"), {}) or {}
     journeys = {str(s.get("route")): s.get("journeysPerWeek") for s in feed.get("services") or []}
     left_off = {str(s.get("route")): s for s in doc.get("notOnLeaflet") or []}
+    goes = (load_json(os.path.join(os.path.dirname(runs[-1]), "destinations.json"), {}) or {}).get("where") or {}
     out = {}
 
     def add(route, operator, days, week, until=None):
@@ -186,6 +189,8 @@ def buses_of(root, town, log=""):
             row["few"] = True
         if until:
             row["until"] = until
+        if goes.get(route):
+            row["where"] = goes[route]
         out.setdefault((route, row["operator"]), row)
 
     for s in doc.get("services") or []:
@@ -197,6 +202,22 @@ def buses_of(root, town, log=""):
             add(route, m.group(2), (left_off.get(route) or {}).get("days"), journeys.get(route),
                 "-".join(ends.groups()) if ends else None)
     return [out[k] for k in sorted(out)] or None
+
+
+def bus_places_of(root, town, buses):
+    """The places the buses of a town without a map reach (Peter, 16 December 2026), in places_of's own
+    shape: [{"routes": [...], "places": [...]}], each list in order outward from the town, from the
+    destinations.json beside the S1 record buses_of read. Only the routes that list carries, so the
+    page's two tables name the same buses. None when the engine recorded none."""
+    runs = sorted(glob.glob(os.path.join(root, "Areas", town, "S1-services", "*", "verified-services.json")))
+    doc = load_json(os.path.join(os.path.dirname(runs[-1]), "destinations.json")) if runs else None
+    listed = {b["route"] for b in buses or []}
+    out = []
+    for sp in (doc or {}).get("spokes") or []:
+        routes = [str(r) for r in sp.get("routes") or [] if str(r) in listed]
+        if routes and sp.get("places"):
+            out.append({"routes": routes, "places": [str(p) for p in sp["places"]]})
+    return out or None
 
 
 def read_stops(db):
@@ -360,6 +381,9 @@ def cmd_pack(a):
                 buses = buses_of(a.root, town_name(name), text) if no_map else None
                 if buses is not None:
                     rec["buses"] = buses
+                    bus_places = bus_places_of(a.root, town_name(name), buses)
+                    if bus_places is not None:
+                        rec["busPlaces"] = bus_places
                 # What the near-copy rule compares (C10), for a drawn town on a known centre.
                 if o.get("kind") == "S5" and stops is not None and rec["centre"]:
                     rec["reachStops"] = reach_stops(stops, rec["centre"])

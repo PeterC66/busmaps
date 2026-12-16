@@ -377,13 +377,44 @@ class SiteReview(unittest.TestCase):
             self.assertEqual(re.findall(r'<span class="num">([^<]*)</span>', text), ["31", "102", "631"], kind)
             self.assertRegex(words, r"Mon to Fri \(not at weekends\)\s+a few journeys a week · in the bus data until 18 December 2026")
             self.assertEqual(words.count("a few journeys a week"), 1)
-            self.assertNotIn("Where it goes", words)
+            self.assertNotIn("Where it goes", words)         # built before engine 1.2.4
+            self.assertNotIn("Places you can reach", words)
+            self.assertIn("For where each bus goes and its times", words)
             self.assertNotIn("Carousel <b>Buses", text)
         for kind in ("centre", "other", "withdrawn", "a kind not yet known"):
             text = page_of(kind, buses=buses)
             self.assertNotIn(title, text, kind)
             self.assertIn('<ul class="links">', text, kind)
         self.assertNotIn(title, page_of("RED"))      # not rebuilt since the list was first recorded
+
+    def test_a_no_map_page_says_where_each_bus_goes_and_the_places_reached(self):
+        """Peter, 16 December 2026, reversing that morning's "never destinations": the same two tables as
+        a mapped town, and a place only a few journeys a week reach says so."""
+        buses = [{"route": "7", "operator": "Stagecoach East", "days": "Daily", "where": "Cambridge – Aby and Bby – Sawston"},
+                 {"route": "132", "operator": "A2B", "days": "Sun", "few": True, "where": "Aby and Bby – Saffron Walden"},
+                 {"route": "9", "operator": "One", "days": "Daily"},
+                 {"route": "9", "operator": "Two", "days": "Sat", "few": True}]
+        places = [{"routes": ["132"], "places": ["Aby", "Sawston", "Saffron Walden"]}, {"routes": ["7"], "places": ["Sawston"]},
+                  {"routes": ["9"], "places": ["Nineby"]}]
+        t = {"name": "Aby and Bby", "slug": "aby-and-bby", "ltas": [], "at": None}
+
+        def page_of(kind):
+            return build_site.refused_page(dict(t, state={"kind": kind, "checkedAt": "2026-12-16", "buses": buses,
+                                                          "busPlaces": places}),
+                                           build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
+        for kind in ("RED", "census", "T6", "S5"):
+            text = page_of(kind)
+            services, reach, why = (text.find(x) for x in ('<h2 id="services">', '<h2 id="places">', "Why there is no map of "))
+            self.assertTrue(0 < services < reach < why, kind)
+            self.assertIn("<td>Cambridge – Aby and Bby – Sawston</td>", text)
+            self.assertIn("<td>Saffron Walden</td>", text)            # the town's own name is left off the front
+            self.assertIn("<td>See the operator</td>", text)          # a loop, whose ends could not be told
+            self.assertIn("For its times, its operator", plain(text))
+            rows = re.findall(r"<tr>.*?</tr>", text[reach:why])[1:]
+            self.assertEqual([re.sub(r"\s+", " ", plain(r)).strip() for r in rows],
+                             ["Nineby 9", "Saffron Walden a few journeys a week 132", "Sawston 7 132"])
+        for kind in ("centre", "other", "withdrawn"):
+            self.assertNotIn('<h2 id="places">', page_of(kind), kind)
 
     def test_a_no_map_page_says_not_yet_except_where_a_map_exists_or_did(self):
         """Peter, 16 December 2026: "not yet", and a hope for the future, on a town never mapped; and the

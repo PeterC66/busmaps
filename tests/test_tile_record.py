@@ -167,7 +167,26 @@ class BusesOf(unittest.TestCase):
             "notOnLeaflet": list(not_on)})
         write(os.path.join(d, "gtfs-services.json"), {"services": list(feed)})
 
-    def test_each_service_once_with_few_marked_and_no_destination(self):
+    def test_where_each_bus_goes_and_the_places_are_read_beside_the_record(self):
+        """Engine 1.2.4's destinations.json: the buses carry its wording, a route it could not tell the
+        ends of carries none, and the places are those of listed routes only."""
+        with tempfile.TemporaryDirectory() as root:
+            self.s1(root, "Beaconsfield", feed=[{"route": "631", "journeysPerWeek": 5}])
+            write(os.path.join(root, "Areas", "Beaconsfield", "S1-services", "2026-12-15_0610", "destinations.json"),
+                  {"where": {"102": "Slough – Beaconsfield – High Wycombe", "BS1": "", "631": "Beaconsfield – Slough"},
+                   "spokes": [{"routes": ["102"], "places": ["Slough"]}, {"routes": ["631"], "places": ["Slough"]},
+                              {"routes": ["999"], "places": ["Nowhere"]}, {"routes": ["BS1"], "places": []}]})
+            plain = tile_record.buses_of(root, "Beaconsfield")
+            lost = tile_record.buses_of(root, "Beaconsfield", LOST_LOG)
+            self.assertEqual({b["route"]: b.get("where") for b in lost},
+                             {"102": "Slough – Beaconsfield – High Wycombe", "BS1": None, "631": "Beaconsfield – Slough",
+                              "7": None})
+            self.assertEqual(tile_record.bus_places_of(root, "Beaconsfield", plain), [{"routes": ["102"], "places": ["Slough"]}])
+            self.assertEqual([s["routes"] for s in tile_record.bus_places_of(root, "Beaconsfield", lost)], [["102"], ["631"]])
+            self.s1(root, "Ramsey")
+            self.assertIsNone(tile_record.bus_places_of(root, "Ramsey", tile_record.buses_of(root, "Ramsey")))
+
+    def test_each_service_once_with_few_marked(self):
         with tempfile.TemporaryDirectory() as root:
             self.s1(root, "Beaconsfield")
             self.assertEqual(tile_record.buses_of(root, "Beaconsfield"), [
@@ -205,6 +224,8 @@ class BusesOf(unittest.TestCase):
             write(os.path.join(root, "logs", "Endham.log"), LOST_LOG)
             for t in kinds:
                 self.s1(root, t)
+                write(os.path.join(root, "Areas", t, "S1-services", "2026-12-15_0610", "destinations.json"),
+                      {"where": {}, "spokes": [{"routes": ["102"], "places": ["Slough"]}]})
             sel = os.path.join(d, "select.json")
             write(sel, {"_select": {"today": "2026-12-16", "feedVersion": "f1"},
                         **{t: {"fingerprint": "f", "changeComing": None, "routes": [], "reasons": ["force"],
@@ -218,6 +239,7 @@ class BusesOf(unittest.TestCase):
         self.assertEqual({t: [b["route"] for b in rec[t].get("buses") or []] for t in kinds},
                          {"Redton": ["102", "BS1"], "Endham": ["102", "631", "7", "BS1"], "Tsixby": ["102", "BS1"],
                           "Drewly": [], "Heldby": ["102", "BS1"]})
+        self.assertEqual({t for t in kinds if rec[t].get("busPlaces")}, {"Redton", "Endham", "Tsixby", "Heldby"})
 
 
 if __name__ == "__main__":

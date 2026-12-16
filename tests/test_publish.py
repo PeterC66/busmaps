@@ -134,17 +134,21 @@ class Publish(unittest.TestCase):
         fp, rp = os.path.join(self.state, "fingerprints.json"), os.path.join(self.records, "record-tile-01", "record.json")
         with open(fp, encoding="utf-8") as fh:
             old = json.load(fh)
-        old["towns"]["Pubton"]["buses"] = buses
+        reach = [{"routes": ["1"], "places": ["Midway"]}]
+        old["towns"]["Pubton"].update(buses=buses, busPlaces=reach)
         self.write(fp, old)
         with open(rp, encoding="utf-8") as fh:
             recs = json.load(fh)
         recs["Noneham"]["buses"] = recs["Holdby"]["buses"] = buses
+        recs["Noneham"]["busPlaces"] = reach
         self.write(rp, recs)
         self.assertEqual(self.run_publish(), 0)
         fps = self.read("fingerprints.json")["towns"]
         self.assertEqual(fps["Noneham"].get("buses"), buses)
         self.assertEqual(fps["Holdby"].get("buses"), buses)
         self.assertNotIn("buses", fps["Pubton"])
+        self.assertEqual(fps["Noneham"].get("busPlaces"), reach)
+        self.assertNotIn("busPlaces", fps["Pubton"])
 
     def test_publish_not_uploaded_is_not_live(self):
         """A failed upload: the gate said publish, but the sheets are not in the store, so nothing

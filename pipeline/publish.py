@@ -20,8 +20,8 @@ THE STATE, in <state folder>:
                            `places`, the external sheet's places spoke by spoke (places_of),
                            each of which an `unchanged` rebuild also fills in where it is missing;
                            and `buses`, for a town whose last build did not draw or was held, the buses
-                           its S1 record lists (tile_record.py buses_of), dropped once its map
-                           is live
+                           its S1 record lists (tile_record.py buses_of) and `busPlaces`, the
+                           places they reach (bus_places_of), dropped once its map is live
   published-outcomes.json  per town, the outcome now published (sample_build.py classify's shape,
                            sheet hashes as tile_record.py rehash makes them): what the next run's
                            gate compares with. A held town keeps its old outcome, because its old
@@ -242,10 +242,12 @@ def main(argv=None):
                                        "builtAt", "builtFeed", "builtEngine", "datedEnd")})
         st.update(kind=o.get("kind"), decision=g["decision"], why=g.get("why"), reasons=rec["reasons"])
         # The buses of a town without a map (16 December 2026): those of the build just folded, or none.
-        if rec.get("buses"):
-            st["buses"] = rec["buses"]
-        else:
-            st.pop("buses", None)
+        # `busPlaces`, the places they reach, moves with them.
+        for k in ("buses", "busPlaces"):
+            if rec.get(k):
+                st[k] = rec[k]
+            else:
+                st.pop(k, None)
         st.pop("suppressed", None)   # a lifted town's rebuild is folded, so the lift is done
         st.pop("unmerged", None)     # so is the rebuild of a town that left its near-copy group
         if g["decision"] in ("publish", "unchanged") and o.get("kind") == "S5" and rec.get("reachStops"):

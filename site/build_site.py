@@ -34,8 +34,9 @@ WHERE EACH THING COMES FROM.
     external sheet's text alternative (site readiness review A-03), and since a village has no page
     of its own, it is how a search for a village finds the town that serves it.
   * The buses of a town without a map (Peter, 16 December 2026): fingerprints.json's `buses`, the
-    record of the build that did not draw, as tile_record.py buses_of reads it: number, days and
-    operator, and no destinations, because the data has only stop names for them.
+    record of the build that did not draw, as tile_record.py buses_of reads it: number, days,
+    operator and where it goes; and `busPlaces`, the places those buses reach, in the same table as
+    a mapped town's, marking one reached only by services with a few journeys a week.
   * The authority: the town list's district, through data/lad-to-lta.json, to a row of
     data/bus-map-directory.json. Both are copies of community-bus-maps' public files, which are
     themselves a projection of buses-data's private directory (data/README.md).
@@ -729,6 +730,12 @@ def place_node(t):
     return node
 
 
+def where_text(b, where):
+    """Where a bus goes, as a town page prints it: "East Grinstead – Crawley" on every row says the
+    town fourteen times, and the page is the town's, so it is left off the front."""
+    return spelt(re.sub(r"^" + re.escape(b) + r"\s*[–—-]\s*", "", where or ""))
+
+
 def services_html(b, svcs):
     """The sheet's Services panel as an HTML table (plan C18): what a search engine, a screen reader
     or an agent can read without the picture. The number wears the sheet's own colour."""
@@ -737,8 +744,7 @@ def services_html(b, svcs):
     # T5, 112, 117 at Soham) reads as no order at all. services.json keeps the panel's order.
     for s in sorted(svcs, key=route_key):
         style = chip(s.get("colour") or "")
-        # "East Grinstead – Crawley" on every row says the town fourteen times; the page is the town's.
-        where = spelt(re.sub(r"^" + re.escape(b) + r"\s*[–—-]\s*", "", s.get("where") or ""))
+        where = where_text(b, s.get("where"))
         notes = spelt(" · ".join(s.get("notes") or []))
         via = f'<span class="via">{E(notes)}</span>' if notes else ""
         rows += (f'<tr><th scope="row"><span class="num"{style}>{E(s["route"])}</span></th>'
@@ -778,6 +784,23 @@ def place_rows(b, places, svcs):
     def rank(r):
         return order.index(r) if r in order else len(order)   # stable: other badges keep spoke order
     return [(p, sorted(rs, key=rank)) for p, rs in sorted(rows.items(), key=lambda kv: (kv[0].lower(), kv[0]))]
+
+
+def bus_places_html(b, rows, few):
+    """The places the buses of a town without a map reach (Peter, 16 December 2026), as places_html
+    lists a mapped town's. There is no sheet to name and no colour to wear, and a place reached only by
+    services with a few journeys a week (`few`, their numbers) says so, because without a sheet nothing
+    else on the page would stop a reader planning on it."""
+    body = ""
+    for p, rs in rows:
+        nums = " ".join(f'<span class="num">{E(r)}</span>' for r in rs)
+        note = '<span class="via">a few journeys a week</span>' if all(r in few for r in rs) else ""
+        body += f'<tr><th scope="row">{E(spelt(p))}{note}</th><td>{nums}</td></tr>'
+    return (f'<h2 id="places">Places you can reach by bus from {E(b)}</h2>'
+            f'<table class="places"><thead><tr><th scope="col">Place</th><th scope="col">Buses</th></tr></thead>'
+            f'<tbody>{body}</tbody></table>'
+            f'<p class="small">The main places on each bus&rsquo;s usual route, not every stop. Not every journey '
+            f'goes all the way.</p>')
 
 
 def places_html(b, rows, svcs):
@@ -820,27 +843,36 @@ def services_doc(t, svcs):
 
 def known_buses_html(b, st):
     """The buses of a town without a map (Peter, 16 December 2026): number, days and operator from the
-    build that did not draw it, or whose first map is held, in the order of the services table. No destinations, and no colour,
-    since there is no sheet for either to match. Empty for a kind in LINKS_ONLY, and for a town not
+    build that did not draw it, or whose first map is held, in the order of the services table, with
+    where each goes and the places reached when the build recorded them (engine 1.2.4 on). No colour,
+    since there is no sheet for it to match. Empty for a kind in LINKS_ONLY, and for a town not
     rebuilt since the list was first recorded."""
     kind, buses = st.get("kind"), st.get("buses")
     if not buses or kind not in NOT_DRAWN or kind in LINKS_ONLY:
         return ""
-    rows = ""
+    rows, goes = "", any(s.get("where") for s in buses)
     for s in sorted(buses, key=lambda s: (route_key(s), s.get("operator") or "")):
         notes = (["a few journeys a week"] if s.get("few") else []) + (
             [f"in the bus data until {long_date(s['until'])}"] if s.get("until") else [])
         note = f'<span class="via">{E(" · ".join(notes))}</span>' if notes else ""
-        rows += (f'<tr><th scope="row"><span class="num">{E(s["route"])}</span></th>'
+        where = f'<td>{E(where_text(b, s.get("where")) or "See the operator")}</td>' if goes else ""
+        rows += (f'<tr><th scope="row"><span class="num">{E(s["route"])}</span></th>{where}'
                  f'<td>{E(days_text(s.get("days")))}{note}</td><td class="op">{operator_html(s.get("operator"))}</td></tr>')
+    few = {s["route"] for s in buses if s.get("few")} - {s["route"] for s in buses if not s.get("few")}
+    # "Great Shelford" is no trip out of Great Shelford and Stapleford.
+    own = {p.strip().lower() for p in re.split(r" and | with ", b)}
+    reach = [r for r in place_rows(b, st.get("busPlaces"), sorted(buses, key=route_key)) if r[0].lower() not in own]
+    places = f'<section class="reach">{bus_places_html(b, reach, few)}</section>' if reach else ""
+    col = '<th scope="col">Where it goes</th>' if goes else ""
+    lookup = "its times" if goes else "where each bus goes and its times"
     # The heading and caption are services_html's, word for word (Peter, 16 December 2026).
     return (f'<h2 id="services">Bus services in {E(b)}</h2>'
             f'<table class="services"><caption>Bus services and operating days, not departure times</caption>'
-            f'<thead><tr><th scope="col">Bus</th><th scope="col">Days</th>'
+            f'<thead><tr><th scope="col">Bus</th>{col}<th scope="col">Days</th>'
             f'<th scope="col">Operator</th></tr></thead><tbody>{rows}</tbody></table>'
-            f'<p class="small">From the Bus Open Data Service, not checked by a person. For where each bus goes and its '
-            f'times, its operator&rsquo;s name links to bustimes.org. Not shown: school, community and pre-booked buses '
-            f'missing from the open data.</p>')
+            f'<p class="small">From the Bus Open Data Service, not checked by a person. For {lookup}, '
+            f'its operator&rsquo;s name links to bustimes.org. Not shown: school, community and pre-booked buses '
+            f'missing from the open data.</p>{places}')
 
 
 def refused_page(t, auth, repo, up="../", ask=""):
