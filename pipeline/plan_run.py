@@ -20,13 +20,17 @@ once however many requests name it. The rest are marked `deferred`, so this run 
 them nor answers them, and they wait, open, for the next. Anyone can ask without a GitHub account
 (worker/), and an unchanged town rebuilds to the same bytes, so the cap bounds what asking costs.
 
-THE EXTRACT. The OpenStreetMap index is kept in the Actions cache, keyed by extract and engine,
+THE EXTRACT. The OpenStreetMap index is kept in the Actions cache, keyed by extract and builder,
 because Geofabrik served the 1.7 GB extract at 0.6 MB/s to a runner (47 minutes). It is refreshed
-when the newest cached index for this engine is --osm-max-age days old or older, or when a matched
+when the newest cached index by this builder is --osm-max-age days old or older, or when a matched
 request is newer than the extract, since a request usually follows a fix in OpenStreetMap. An
 extract is named england-YYMMDD from its own replication timestamp. Only an index saved on a ref
 this run can restore from counts (--cache-refs): GitHub scopes a cache to the branch that saved
 it, and the first run on main listed the C3 proof's index, saved on its branch, then missed it.
+The BUILDER is what the index is made by and nothing else: a hash of the engine's osm_index.py and
+the osmium version its requirements.txt pins (osm_builder). Until 16 December 2026 the key held the
+whole engine commit, so every engine release rebuilt the index, about an hour, on the branch and
+again on main, though osm_index.py had not changed since engine 1.0.
 
 RELEASES (site readiness review O-01, decided by Peter on 4 December 2026). --release
 "<town>=<why the change is real>", several separated by ";", publishes a town the change gate
@@ -44,7 +48,7 @@ Run from any folder; every <...> is a path or value you choose, and there are no
 
     python -I plan_run.py --towns <town list.csv> --tiles <tiles folder> --scope <scope>
            --issues <issues.json> --osm-caches <caches.json> --engine <engine commit>
-           --today <YYYY-MM-DD> --out <plan.json> [--force] [--osm-max-age 28] [--min-routes 2]
+           --engine-dir <make-bus-leaflet folder> --today <YYYY-MM-DD> --out <plan.json> [--force] [--osm-max-age 28] [--min-routes 2]
            [--cache-refs "<ref> <ref>"] [--suppressed <suppressed.json>] [--max-requests 25]
            [--release "<town>=<why>; ..." --actor <login> --releasers "<login> <login>"]
 
@@ -56,25 +60,28 @@ Run from any folder; every <...> is a path or value you choose, and there are no
   --cache-refs      the refs whose caches this run can restore, separated by spaces: its own ref
                     and the default branch's (refs/heads/main); without it every ref counts
   <engine commit>   the full SHA of the engine commit this run builds with
+  <make-bus-leaflet folder>  that folder of the engine's checkout, for osm_builder()
   <plan.json>       receives the plan the tile and publish jobs read
   <suppressed.json> state/suppressed.json; a missing file suppresses nothing
   <login>           a GitHub login: --actor who started the run, --releasers who may release
 
 When GITHUB_OUTPUT is set it also writes the job outputs `tiles` (a JSON list for the matrix),
-`osm_refresh` (true or false) and, when not refreshing, `osm_extract` and `osm_key`.
+`osm_refresh` (true or false), `osm_builder` and, when not refreshing, `osm_extract` and `osm_key`.
 Exit 0 written, 2 bad arguments.
 """
 import argparse
 import csv
 import datetime as dt
 import glob
+import hashlib
 import json
 import os
 import re
 import sys
 
 TITLE = re.compile(r"^\s*rebuild\s*:\s*(.+?)\s*$", re.I)
-OSM_KEY = re.compile(r"^osm-index-(england-(\d{6}))-([0-9a-f]{40})$")
+OSM_KEY = re.compile(r"^osm-index-(england-(\d{6}))-(b[0-9a-f]{16})$")
+OSMIUM = re.compile(r"^osmium==[^\s#]+", re.M)
 LINK = re.compile(r"https?://\S+")
 
 
@@ -108,6 +115,20 @@ def parse_releases(text, lower, scope, suppressed, actor, releasers):
     return ({}, errors) if errors else (out, [])
 
 
+def osm_builder(engine_dir):
+    """What makes the index, as the part of its cache key after the extract: "b" and sixteen hex
+    digits over osm_index.py and the pinned osmium. The "b" tells it from the engine commit older
+    keys held. A missing script or pin stops the run: a key that named no builder would let an index
+    outlive the code that can read it."""
+    with open(os.path.join(engine_dir, "assets", "osm_index.py"), "rb") as fh:
+        script = fh.read().replace(b"\r\n", b"\n")
+    with open(os.path.join(engine_dir, "requirements.txt"), encoding="utf-8") as fh:
+        pin = OSMIUM.search(fh.read())
+    if not pin:
+        raise ValueError(f"{engine_dir}/requirements.txt pins no osmium version")
+    return "b" + hashlib.sha256(script + b"\0" + pin.group(0).encode()).hexdigest()[:16]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--towns", required=True)
@@ -116,6 +137,7 @@ def main(argv=None):
     ap.add_argument("--issues", required=True)
     ap.add_argument("--osm-caches", required=True)
     ap.add_argument("--engine", required=True)
+    ap.add_argument("--engine-dir", required=True)
     ap.add_argument("--today", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--force", action="store_true")
@@ -129,6 +151,11 @@ def main(argv=None):
     ap.add_argument("--releasers", default="")
     a = ap.parse_args(argv)
     refs = set(a.cache_refs.split())
+    try:
+        builder = osm_builder(a.engine_dir)
+    except (OSError, ValueError) as exc:
+        print(f"--engine-dir {a.engine_dir!r}: {exc}", file=sys.stderr)
+        return 2
     today = dt.date.fromisoformat(a.today)
     with open(a.towns, encoding="utf-8", newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if int(r["routes_1.0km"] or 0) >= a.min_routes]
@@ -195,10 +222,10 @@ def main(argv=None):
     mine = []
     for c in caches:
         m = OSM_KEY.match(c.get("key") or "")
-        if m and m.group(3) == a.engine and (not refs or c.get("ref") in refs):
+        if m and m.group(3) == builder and (not refs or c.get("ref") in refs):
             mine.append((m.group(2), m.group(1), c["key"]))
     mine.sort(reverse=True)
-    refresh, why, extract, key = True, "no cached index for this engine", None, None
+    refresh, why, extract, key = True, "no cached index by this builder", None, None
     if mine:
         yymmdd, extract, key = mine[0]
         made = dt.date(2000 + int(yymmdd[:2]), int(yymmdd[2:4]), int(yymmdd[4:]))
@@ -226,7 +253,7 @@ def main(argv=None):
     if gh:
         with open(gh, "a", encoding="utf-8") as fh:
             fh.write(f"tiles={json.dumps(sorted(tiles))}\n")
-            fh.write(f"osm_refresh={'true' if refresh else 'false'}\n")
+            fh.write(f"osm_refresh={'true' if refresh else 'false'}\nosm_builder={builder}\n")
             if not refresh:
                 fh.write(f"osm_extract={extract}\nosm_key={key}\n")
     return 0

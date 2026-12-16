@@ -141,7 +141,7 @@ jobs:
           F=(); [ "$FORCE" = true ] && F=(--force)
           python -I busmaps/pipeline/plan_run.py --towns "busmaps/$TOWNS_CSV" --tiles "$W/tiles" --scope "$SCOPE" \
             --issues "$W/requests.json" --osm-caches "$W/osm-caches.json" --engine "$ENGINE_SHA" \
-            --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}" \
+            --engine-dir skills/make-bus-leaflet --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}" \
             --cache-refs "$GITHUB_REF refs/heads/$DEFAULT_BRANCH" --suppressed busmaps/state/suppressed.json \
             --release "$RELEASE" --actor "$ACTOR" --releasers "$RELEASERS"
 
@@ -159,6 +159,8 @@ jobs:
       - name: The OpenStreetMap index, built from the latest extract
         id: osmbuild
         if: steps.plan.outputs.osm_refresh == 'true' || steps.osmlook.outputs.cache-hit != 'true'
+        env:
+          BUILDER: ${{ steps.plan.outputs.osm_builder }}
         run: |
           mkdir -p "$HOME/w/osm" && cd "$HOME/w/osm"
           for i in 1 2; do
@@ -174,7 +176,7 @@ jobs:
           EXTRACT="england-$(date -u -d "$BASE" +%y%m%d)"
           mv latest.osm.sqlite "$EXTRACT.osm.sqlite"
           echo "extract=$EXTRACT" >> "$GITHUB_OUTPUT"
-          echo "key=osm-index-$EXTRACT-$ENGINE_SHA" >> "$GITHUB_OUTPUT"
+          echo "key=osm-index-$EXTRACT-$BUILDER" >> "$GITHUB_OUTPUT"
 
       - name: Keep the index for the next run
         if: steps.osmbuild.outcome == 'success'

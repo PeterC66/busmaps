@@ -321,6 +321,15 @@ class Release(unittest.TestCase):
         write(os.path.join(d, "issues.json"), [])
         write(os.path.join(d, "caches.json"), [])
         self.out = os.path.join(d, "plan.json")
+        self.engine = os.path.join(d, "engine")
+        self.engine_files()
+
+    def engine_files(self, script="# the index builder\n", pin="osmium==4.3.2   # imported as: osmium"):
+        os.makedirs(os.path.join(self.engine, "assets"), exist_ok=True)
+        with open(os.path.join(self.engine, "assets", "osm_index.py"), "w", encoding="utf-8", newline="") as fh:
+            fh.write(script)
+        with open(os.path.join(self.engine, "requirements.txt"), "w", encoding="utf-8", newline="") as fh:
+            fh.write("# osmium, for osm_index.py\npillow==12.2.0\n" + pin + "\n")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -331,7 +340,7 @@ class Release(unittest.TestCase):
         write(sup, suppressed or {})
         argv = ["--towns", self.towns, "--tiles", os.path.join(d, "tiles"), "--scope", scope,
                 "--issues", os.path.join(d, "issues.json"), "--osm-caches", os.path.join(d, "caches.json"),
-                "--engine", "e" * 40, "--today", "2026-12-04", "--out", self.out, "--suppressed", sup,
+                "--engine", "e" * 40, "--engine-dir", self.engine, "--today", "2026-12-04", "--out", self.out, "--suppressed", sup,
                 "--release", release, "--actor", actor, "--releasers", "PeterC66"]
         return quiet(plan_run.main, argv)
 
@@ -369,10 +378,66 @@ class Release(unittest.TestCase):
         self.assertEqual(buf.getvalue().splitlines(), ["--release", "Alpha=why a https://x.invalid"])
 
 
+class MapIndex(unittest.TestCase):
+    """The OpenStreetMap index is cached by what builds it, not by the engine commit: an engine release
+    that leaves osm_index.py alone reuses it (Peter, 16 December 2026; it cost an hour each time)."""
+    setUp, tearDown, engine_files = Release.setUp, Release.tearDown, Release.engine_files
+    MAIN = "refs/heads/main"
+
+    def osm(self, key, engine="e" * 40, today="2026-12-16", env=None):
+        d = self.tmp.name
+        write(os.path.join(d, "caches.json"), [{"key": key, "createdAt": "2026-12-12T09:00:00Z", "ref": self.MAIN}])
+        argv = ["--towns", self.towns, "--tiles", os.path.join(d, "tiles"), "--scope", "built",
+                "--issues", os.path.join(d, "issues.json"), "--osm-caches", os.path.join(d, "caches.json"),
+                "--engine", engine, "--engine-dir", self.engine, "--today", today, "--out", self.out,
+                "--cache-refs", self.MAIN]
+        with mock.patch.dict(os.environ, env or {"GITHUB_OUTPUT": ""}), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(plan_run.main(argv), 0)
+        return read(self.out)["osm"]
+
+    def key(self):
+        return "osm-index-england-261212-" + plan_run.osm_builder(self.engine)
+
+    def test_a_new_engine_commit_reuses_the_index(self):
+        key = self.key()
+        for engine in ("e" * 40, "f" * 40):
+            got = self.osm(key, engine)
+            self.assertFalse(got["refresh"], got["why"])
+            self.assertEqual((got["key"], got["extract"]), (key, "england-261212"))
+
+    def test_a_changed_builder_or_library_rebuilds_it(self):
+        key = self.key()
+        self.engine_files(script="# the index builder, changed\n")
+        self.assertTrue(self.osm(key)["refresh"])
+        self.engine_files(pin="osmium==4.4.0")
+        self.assertTrue(self.osm(key)["refresh"])
+        self.engine_files(script="# the index builder\r\n")      # a Windows checkout of the same script
+        self.assertFalse(self.osm(key)["refresh"])
+
+    def test_an_old_index_and_one_keyed_by_engine_are_rebuilt(self):
+        self.assertTrue(self.osm(self.key(), today="2027-01-09")["refresh"])      # 28 days
+        self.assertTrue(self.osm("osm-index-england-261212-" + "e" * 40)["refresh"])
+
+    def test_an_engine_with_no_pinned_library_stops_the_run(self):
+        self.engine_files(pin="")
+        with self.assertRaises(ValueError):
+            plan_run.osm_builder(self.engine)
+
+    def test_the_workflow_saves_the_index_under_the_key_the_plan_looks_for(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "build.yml"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn('echo "key=osm-index-$EXTRACT-$BUILDER"', text)
+        self.assertIn("BUILDER: ${{ steps.plan.outputs.osm_builder }}", text)
+        out = os.path.join(self.tmp.name, "gh.txt")
+        self.osm("none", env={"GITHUB_OUTPUT": out})
+        with open(out, encoding="utf-8") as fh:
+            self.assertIn("osm_builder=" + plan_run.osm_builder(self.engine), fh.read().splitlines())
+
+
 class RequestCap(unittest.TestCase):
     """plan_run.py --max-requests: anyone can ask without a GitHub account (worker/), so a run
     rebuilds at most that many asked-for towns, oldest first, and leaves the rest open for the next."""
-    setUp, tearDown = Release.setUp, Release.tearDown
+    setUp, tearDown, engine_files = Release.setUp, Release.tearDown, Release.engine_files
 
     def asked(self, issues, cap):
         write(os.path.join(self.tmp.name, "issues.json"), issues)
@@ -381,7 +446,7 @@ class RequestCap(unittest.TestCase):
         write(sup, {})
         argv = ["--towns", self.towns, "--tiles", os.path.join(d, "tiles"), "--scope", "all",
                 "--issues", os.path.join(d, "issues.json"), "--osm-caches", os.path.join(d, "caches.json"),
-                "--engine", "e" * 40, "--today", "2026-12-04", "--out", self.out, "--suppressed", sup,
+                "--engine", "e" * 40, "--engine-dir", self.engine, "--today", "2026-12-04", "--out", self.out, "--suppressed", sup,
                 "--max-requests", str(cap)]
         self.assertEqual(quiet(plan_run.main, argv), 0)
         return {r["number"]: r for r in read(self.out)["requests"]}
