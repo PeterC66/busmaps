@@ -179,7 +179,7 @@ class BuildSite(unittest.TestCase):
         self.assertEqual(sorted(p for p, t in got.items() if ISSUE_FORM in html.unescape(t)), [])
         for p in TOWN_PAGES:
             text = html.unescape(got[p])
-            town = re.search(r"<h1>(?:Bus maps for|Where to find buses in) ([^<]+)</h1>", text)
+            town = re.search(r"<h1>(?:Bus maps for|Where to find buses in|Buses in) ([^<]+)</h1>", text)
             self.assertIn(REPORT_URL + "/mistake?town=", text, p)
             self.assertNotIn("opens a public issue on GitHub", plain(got[p]), p)
             if "<h1>Bus maps for" in text:      # a page without a map leaves it to the form, which says the same
@@ -367,12 +367,15 @@ class SiteReview(unittest.TestCase):
         def page_of(kind, **st):
             return build_site.refused_page(dict(t, state={"kind": kind, "checkedAt": "2026-12-16", **st}),
                                            build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
-        title = "Bus services in Beaconsfield"
+        title = '<h2 id="services">Bus services</h2>'
         for kind in ("RED", "census", "T6", "sanity", "colours", "S5"):
             text = page_of(kind, buses=buses)
             links, at, why = text.find('<ul class="links">'), text.find(title), text.find("Why there is no map of ")
             self.assertTrue(0 < links < at < why, kind)
             self.assertNotIn("did not finish", text, kind)
+            self.assertIn("<h1>Buses in Beaconsfield</h1>", text, kind)
+            self.assertIn(", but its buses are listed below. For other maps and times, see:", text, kind)
+            self.assertIn('content="The buses of Beaconsfield, with the days each one runs and who runs it."', text, kind)
             words = plain(text[at:why])
             self.assertEqual(re.findall(r'<span class="num">([^<]*)</span>', text), ["31", "102", "631"], kind)
             self.assertRegex(words, r"Mon to Fri \(not at weekends\)\s+a few journeys a week · in the bus data until 18 December 2026")
@@ -385,6 +388,8 @@ class SiteReview(unittest.TestCase):
             text = page_of(kind, buses=buses)
             self.assertNotIn(title, text, kind)
             self.assertIn('<ul class="links">', text, kind)
+            self.assertIn("<h1>Where to find buses in Beaconsfield</h1>", text, kind)      # links only
+            self.assertIn(" These show its buses:</p>", text, kind)
         self.assertNotIn(title, page_of("RED"))      # not rebuilt since the list was first recorded
 
     def test_a_no_map_page_says_where_each_bus_goes_and_the_places_reached(self):
@@ -406,6 +411,9 @@ class SiteReview(unittest.TestCase):
             text = page_of(kind)
             services, reach, why = (text.find(x) for x in ('<h2 id="services">', '<h2 id="places">', "Why there is no map of "))
             self.assertTrue(0 < services < reach < why, kind)
+            self.assertIn("<h1>Buses in Aby and Bby</h1>", text)
+            self.assertIn(", but its buses and the places they reach are listed below. For other maps and times, see:", text)
+            self.assertIn('content="The buses of Aby and Bby: where each one goes, the days it runs and the places you can reach."', text)
             self.assertIn("<td>Cambridge – Aby and Bby – Sawston</td>", text)
             self.assertIn("<td>Saffron Walden</td>", text)            # the town's own name is left off the front
             self.assertIn("<td>See the operator</td>", text)          # a loop, whose ends could not be told

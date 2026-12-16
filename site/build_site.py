@@ -865,8 +865,9 @@ def known_buses_html(b, st):
     places = f'<section class="reach">{bus_places_html(b, reach, few)}</section>' if reach else ""
     col = '<th scope="col">Where it goes</th>' if goes else ""
     lookup = "its times" if goes else "where each bus goes and its times"
-    # The heading and caption are services_html's, word for word (Peter, 16 December 2026).
-    return (f'<h2 id="services">Bus services in {E(b)}</h2>'
+    # The caption is services_html's, word for word. The heading leaves the town to the page's own
+    # heading, "Buses in <town>", just above it (both Peter, 16 December 2026).
+    return (f'<h2 id="services">Bus services</h2>'
             f'<table class="services"><caption>Bus services and operating days, not departure times</caption>'
             f'<thead><tr><th scope="col">Bus</th>{col}<th scope="col">Days</th>'
             f'<th scope="col">Operator</th></tr></thead><tbody>{rows}</tbody></table>'
@@ -907,19 +908,32 @@ def refused_page(t, auth, repo, up="../", ask=""):
     why = why[0].upper() + why[1:]
     after = ("They will be back here once the mistake is put right." if kind == "withdrawn" else
              f"Last updated on {long_date(st.get('checkedAt') or st.get('builtAt'))}.")
+    # "Where to find buses" is a page that only sends people elsewhere; one that lists the buses is
+    # "Buses in <town>", and says so before its links (Peter, 16 December 2026).
+    known = known_buses_html(b, st)
+    title, about = f"Where to find buses in {hb}", "These show its buses:"
+    desc = f"Where to find the buses of {hb}, which " + ("has no BusMaps.uk map at the moment." if had
+                                                         else "does not yet have a BusMaps.uk map.")
+    if known:
+        reach = 'id="places"' in known
+        title = f"Buses in {hb}"
+        lead = lead[:-1] + (", but its buses and the places they reach are listed below." if reach else
+                            ", but its buses are listed below.")
+        about = "For other maps and times, see:"
+        desc = (f"The buses of {hb}: where each one goes, the days it runs and the places you can reach." if reach
+                else f"The buses of {hb}, with the days each one runs and who runs it.")
     body = f"""<p class="crumb">{crumb}</p>
-<h1>Where to find buses in {E(hb)}</h1>
+<h1>{E(title)}</h1>
 {council_line(t, up)}
-<p class="lead">{E(lead)} These show its buses:</p>
+<p class="lead">{E(lead)} {about}</p>
 <ul class="links">{"".join(items)}</ul>
 {none}
-{known_buses_html(b, st)}
+{known}
 <h2>{E(heading)}</h2>
 <p>{why} {E(after)}</p>
 {ask}<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""
     return page(f"{hb} buses | BusMaps.uk", body, 1,
-                description=f"Where to find the buses of {hb}, which " + ("has no BusMaps.uk map at the moment." if had
-                                                                              else "does not yet have a BusMaps.uk map."),
+                description=desc,
                 path=t["slug"] + "/", graph=[breadcrumbs(town_crumbs(t)), place_node(t)])
 
 
