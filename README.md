@@ -15,7 +15,7 @@ Each sheet carries the date it was made and says it was generated automatically 
 | What | Where |
 |---|---|
 | The town list and the script that makes it | [`towns/`](towns/) here |
-| The engine that draws the sheets | [`make-bus-leaflet`](https://github.com/PeterC66/claude-skills/tree/a6547ad8fa9300b7916d72d3021f990c7394417c/make-bus-leaflet) in `PeterC66/claude-skills`, release 1.2.7, commit `a6547ad` |
+| The engine that draws the sheets | [`make-bus-leaflet`](https://github.com/PeterC66/claude-skills/tree/7a4284841a5188669797a96573e34db23295a17b/make-bus-leaflet) in `PeterC66/claude-skills`, release 1.2.8, commit `7a42848` |
 | The build job | [`.github/workflows/build.yml`](.github/workflows/build.yml), with its scripts and how it runs in [`pipeline/`](pipeline/README.md) |
 | What each town was last built from, and what is published | [`state/`](state/), committed by every run |
 | The town pages | Generated from `state/` and the sheets by [`site/build_site.py`](site/README.md); where they are hosted is not yet decided |
@@ -26,7 +26,7 @@ Each sheet carries the date it was made and says it was generated automatically 
 
 ## The town list
 
-[`towns/town-count_2026-11-27.csv`](towns/town-count_2026-11-27.csv) has one row per English built-up area in the ONS Index of Place Names, with the regular bus routes within 0.6, 1.0 and 1.6 km of the centre its sheet is drawn round, in the national timetable feed for the week of 30 November 2026. A place qualifies for a sheet with at least two regular routes within 1 km: 3,363 places on that feed. The `built` column marks the twelve towns built by hand before this pipeline: thirteen rows, because The Shelfords spans two built-up areas.
+[`towns/town-count_2026-11-27.csv`](towns/town-count_2026-11-27.csv) has one row per English built-up area in the ONS Index of Place Names, with the regular bus routes within 0.6, 1.0 and 1.6 km of the centre its sheet is drawn round, in the national timetable feed for the week of 30 November 2026. A place qualifies for a sheet with at least two regular routes within 1 km: 3,389 places on that feed. The `built` column marks the twelve towns built by hand before this pipeline: thirteen rows, because The Shelfords spans two built-up areas.
 
 To make the list again, run this from the `towns` folder of a checkout of this repository:
 
