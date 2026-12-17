@@ -384,6 +384,9 @@ class SiteReview(unittest.TestCase):
             self.assertNotIn("Places you can reach", words)
             self.assertIn("For where each bus goes and its times", words)
             self.assertNotIn("Carousel <b>Buses", text)
+        text = page_of("RED", buses=buses + [{"route": "4S", "operator": "TransportConnect", "days": "Mon-Fri", "book": True}])
+        self.assertEqual(plain(text).count("book before you travel"), 1)          # a dial-a-ride (engine 1.2.7)
+        self.assertRegex(plain(text), r"Mon to Fri \(not at weekends\)\s+book before you travel")
         for kind in ("centre", "other", "withdrawn", "a kind not yet known"):
             text = page_of(kind, buses=buses)
             self.assertNotIn(title, text, kind)

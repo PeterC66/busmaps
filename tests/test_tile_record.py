@@ -203,6 +203,14 @@ class BusesOf(unittest.TestCase):
                                       "until": "2026-12-18"})
         self.assertEqual(got["7"], {"route": "7", "operator": "Coaches (Bucks) Ltd", "days": ""})
 
+    def test_a_dial_a_ride_left_off_the_sheet_is_listed_as_one_to_book(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.s1(root, "Tallington", services=[], not_on=[
+                {"route": "4S", "operator": "TransportConnect", "days": "Mon-Fri", "onDemand": True},
+                {"route": "999", "operator": "X", "days": "Sat"}])
+            self.assertEqual(tile_record.buses_of(root, "Tallington"), [
+                {"route": "4S", "operator": "TransportConnect", "days": "Mon-Fri", "book": True}])
+
     def test_the_newest_s1_record_is_read_and_none_is_none(self):
         with tempfile.TemporaryDirectory() as root:
             self.s1(root, "Ramsey", services=[{"route": "31", "operator": "Old", "days": "Sat", "journeysPerWeek": 99}],

@@ -171,7 +171,8 @@ def buses_of(root, town, log=""):
     on; the rule until that day was no destinations, because S1 had only stop names).
     A route the census refused the town for is in the log and not in `services`, so it is added, with
     `until`, the date the feed lists it to, where the log gives one; its days are in the record's
-    `notOnLeaflet` and its journeys in gtfs-services.json beside it. None when the build stopped
+    `notOnLeaflet` and its journeys in gtfs-services.json beside it. A dial-a-ride the engine left off
+    the sheet (`onDemand` there, engine 1.2.7 on) is added with `book`. None when the build stopped
     before S1 (a centre refusal) or S1 found nothing."""
     runs = sorted(glob.glob(os.path.join(root, "Areas", town, "S1-services", "*", "verified-services.json")))
     doc = load_json(runs[-1]) if runs else None
@@ -201,6 +202,10 @@ def buses_of(root, town, log=""):
         if route not in listed:
             add(route, m.group(2), (left_off.get(route) or {}).get("days"), journeys.get(route),
                 "-".join(ends.groups()) if ends else None)
+    for s in left_off.values():
+        if s.get("onDemand"):
+            add(str(s.get("route")), s.get("operator"), s.get("days"), None)
+            out[(str(s.get("route")), s.get("operator") or "")]["book"] = True
     return [out[k] for k in sorted(out)] or None
 
 

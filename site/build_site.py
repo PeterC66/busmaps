@@ -852,7 +852,8 @@ def known_buses_html(b, st):
         return ""
     rows, goes = "", any(s.get("where") for s in buses)
     for s in sorted(buses, key=lambda s: (route_key(s), s.get("operator") or "")):
-        notes = (["a few journeys a week"] if s.get("few") else []) + (
+        notes = (["book before you travel"] if s.get("book") else []) + (
+            ["a few journeys a week"] if s.get("few") else []) + (
             [f"in the bus data until {long_date(s['until'])}"] if s.get("until") else [])
         note = f'<span class="via">{E(" · ".join(notes))}</span>' if notes else ""
         where = f'<td>{E(where_text(b, s.get("where")) or "See the operator")}</td>' if goes else ""
