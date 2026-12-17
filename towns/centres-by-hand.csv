@@ -1,5 +1,32 @@
-code,name,lat,lon,why
-E63004747,Barnet,51.65181,-0.19909,"the middle of the stops filed under Barnet, on the High Street by Barnet Church; its ONS point is 6.2 km away in Burnt Oak, so the engine refuses it"
-E63005189,Bromley,51.40478,0.01652,"the middle of the stops filed under Bromley, in the town centre by Court Street; its ONS point is 5.1 km away in Crofton, so the engine refuses it"
-E63004738,Chigwell,51.61057,0.08522,"its ONS point, in Grange Hill, where 6 regular routes call within 1 km; the engine's own centre, by Chigwell station, has 1"
-E63001918,Sleaford,52.99677,-0.41303,"the middle of its 115 stops, where 6 regular routes call within 1 km; its ONS point, in the estates south-west of the centre, has 1"
+code,name,lat,lon,stop,why
+E63002942,Barnacle,52.45816,-1.42978,4200F174601,"Village Hall. The engine's own point is an industrial estate, and its sheet was drawn round Ansty's pub stop. The village itself has one regular route, so it comes off the list."
+E63004747,Barnet,51.65181,-0.19909,,"the middle of the stops filed under Barnet, on the High Street by Barnet Church; its ONS point is 6.2 km away in Burnt Oak, so the engine refuses it"
+E63000715,Bishop Burton and Cherry Burton,53.84546,-0.49864,2200YEA00802,"Bishop Burton York Road. The engine's own point is an empty field. The engine's own sheet was already drawn round this stop, and counting here brings the place onto the list."
+E63006520,Brighton and Hove,50.82108,-0.13802,149000007830,Old Steine. The engine's own point is a hillside suburb. Old Steine is where the city's buses meet.
+E63005189,Bromley,51.40478,0.01652,,"the middle of the stops filed under Bromley, in the town centre by Court Street; its ONS point is 5.1 km away in Crofton, so the engine refuses it"
+E63001306,Chapeltown and High Green,53.46039,-1.46619,370022345,"Ecclesfield Road/Park View Road. Lands in Chapeltown's centre, by the shops and the station. High Green goes to the edge."
+E63004738,Chigwell,51.61057,0.08522,,"its ONS point, in Grange Hill, where 6 regular routes call within 1 km; the engine's own centre, by Chigwell station, has 1"
+E63000852,Church,53.75201,-2.3913,2500754,"Alleytroyds. Nearer the place's own name on the map, with twice as many of its own stops around it."
+E63000430,East Ayton and West Ayton,54.25002,-0.48262,3200YNA96560,"Castlegate. Between the two villages, on the road that joins them."
+E63001910,Eastwood,53.01865,-1.30955,3300BR0364,"Morrisons. The town-centre end of the main street. The engine's own point is at the far end, towards Newthorpe."
+E63000610,Hutton Cranswick,53.95755,-0.44495,2200YEA00506,Hutton Beverley Road. The engine's own sheet was already drawn round this stop. The engine's own point is across the railway.
+E63007010,Illogan,50.24597,-5.26739,0800COD41136,Robartes Arms. The middle of the village. The engine's own point is in Park Bottom.
+E63005417,Keevil,51.32112,-2.1162,460000181,Field Head. The middle of the village. The engine's own point is open farmland.
+E63003269,Longstanton and Northstowe,52.286,0.0582,0500SNOST001,Canute Close. The engine's own point is undeveloped land with no regular route. Here there are six.
+E63000903,Luddenden Foot,53.72163,-1.94401,450018583,Luddenden Foot. In the place itself. The engine's own point is up the hill in Luddenden.
+E63000855,Lytham St Anne's,53.75202,-3.03026,2500B0253,"Square. The engine's own point lies between the two towns and its sheet reaches neither centre. This gives St Annes' centre, and Lytham is still off the sheet."
+E63002538,Marham,52.65413,0.53645,2900M0112,"Pine Avenue. The engine's own point is an airfield runway. This is between the village and the base, and the engine's own sheet was already drawn round this stop."
+E63005121,Merton,51.41598,-0.18575,490007938E,"Merton High Street /Haydons Rd. The engine's own sheet was drawn round Morden, the next town. This is Merton's own High Street. It has fewer routes because Morden's buses drop out."
+E63005138,Penton Hook,51.40797,-0.50182,40004401905A,Penton Park Estate. Stops the false map of Chertsey found in release 1. Penton Hook's one bus stop is here.
+E63001210,Prestwich,53.5324,-2.28471,1800NC42351,Longfield Centre. The town centre. The engine's own point is in Heaton Park.
+E63005214,Ramsgate,51.33089,1.41117,2400100406,"Cannonbury Road. Not the exact centre, but it brings the High Street and harbour well inside the sheet. The engine's own point is the railway station."
+E63000901,Scholes (near Cleckheaton),53.72989,-1.75107,450014215,"Wickham Street. The village. The engine's own sheet was drawn round Hartshead Moor Side, a neighbour."
+E63001918,Sleaford,52.99677,-0.41303,,"the middle of its 115 stops, where 6 regular routes call within 1 km; its ONS point, in the estates south-west of the centre, has 1"
+E63004949,Stoke Gifford,51.51659,-2.54659,0170SGP90704,Hatchet Road. The village. The engine's own point is south of the railway in Harry Stoke.
+E63002944,Stourbridge,52.4561,-2.14285,43000822504,Stourbridge Interchange. The bus and rail interchange beside the town centre.
+E63003279,Sywell and Overstone,52.29197,-0.81342,300000270OP,Post Office. On the village street. The engine's own point is in new housing with no regular route.
+E63005963,Tenterden,51.06793,0.68602,2400A022950A,The Vine. The High Street. The engine's own point is half way to St Michaels.
+E63002812,Tipton,52.52405,-2.0743,43009760102,Tipton Cross Roads. Nearer the town centre and more of its own stops. The engine's own point is in Summer Hill.
+E63007001,Wheal Rose,50.26069,-5.20339,0800COD41251,Lansdowne Park Homes. The hamlet itself. The engine's own sheet was drawn round Scorrier.
+E63004734,Wickford,51.61467,0.52286,1500IM451B,"The Swans. The town centre, by the station."
+E63000615,York,53.95696,-1.09253,3290YYA00136,"Rail Station. The station, with 33 routes against 14 at the busiest stop in reach before. Both are the same distance from the city's name point."
