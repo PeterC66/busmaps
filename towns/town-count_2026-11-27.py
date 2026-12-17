@@ -30,15 +30,23 @@ the site relies on to name the right council. Without --main both follow the
 alphabet. A town in more than one district that --main lacks, or gives other
 districts, stops the run: the evidence is then for another edition of the index.
 
+The ONS point is not where the town's sheet is drawn: the engine moves about one in seventeen.
+--centres names the centre the engine uses for each town, which engine_centres.py works out, and
+the routes are counted round that; `lat` and `lon` stay the ONS point, which the build gives the
+engine to check, and `centre_lat`, `centre_lon` and `centre_source` say where the count was made.
+A town the engine refuses a centre is counted at its ONS point, `centre_source` refused. A
+--centres file made from other points, or lacking a town, stops the run.
+
 Run from anywhere (the paths are arguments; there are no defaults):
   python -I town-count_2026-11-27.py --ipn <IPN csv> --gtfs <all_gtfs.zip>
-      --week 2026-11-30 --out <dir> [--main <main-district.csv>]
+      --week 2026-11-30 --out <dir> [--main <main-district.csv>] [--centres <centres.csv>]
 <IPN csv> is IPN_GB_2024.csv from the zip at the URL in
 community-bus-maps/src/search/data/places-source.json; <all_gtfs.zip> is
 https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/ ;
 --week is the Monday of the reference week; <dir> receives town-count.csv and
 sample.csv; <main-district.csv> is main_district.py's evidence file,
-main-district_2026-12-16.csv beside this script, its `district` column read.
+main-district_2026-12-16.csv beside this script, its `district` column read;
+<centres.csv> is engine_centres.py's output, centres_2026-12-16.csv beside this script.
 """
 import argparse, csv, io, math, os, random, sys, zipfile, datetime
 from collections import defaultdict
@@ -116,6 +124,20 @@ def load_buas(path, main=None):
     return out
 
 
+def place_centres(buas, path):
+    """Give each BUA the point its routes are counted round, from engine_centres.py's file."""
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = {r["code"]: r for r in csv.DictReader(f)}
+    for b in buas:
+        r = rows.get(b["code"])
+        if r is None or (r["ons_lat"], r["ons_lon"]) != (f'{b["lat"]:.5f}', f'{b["lon"]:.5f}'):
+            sys.exit(f"--centres has {'no row' if r is None else 'another ONS point'} for {b['name']} "
+                     f"({b['code']}): run engine_centres.py again")
+        b["source"] = r["source"]
+        if r["source"] not in ("ons", "refused"):     # those two are counted at the ONS point itself
+            b["at"] = (float(r["lat"]), float(r["lon"]))
+
+
 def km(lat1, lon1, lat2, lon2):
     x = math.radians(lon2 - lon1) * math.cos(math.radians((lat1 + lat2) / 2))
     y = math.radians(lat2 - lat1)
@@ -130,7 +152,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ipn", required=True); ap.add_argument("--gtfs", required=True)
     ap.add_argument("--week", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--main")
+    ap.add_argument("--main"); ap.add_argument("--centres")
     a = ap.parse_args()
     monday = datetime.date.fromisoformat(a.week)
     if monday.weekday() != 0:
@@ -140,13 +162,16 @@ def main():
 
     buas = load_buas(a.ipn, read_main(a.main) if a.main else None)
     print(f"English BUAs: {len(buas)}", file=sys.stderr)
+    if a.centres:
+        place_centres(buas, a.centres)
+    at = [b.get("at") or (b["lat"], b["lon"]) for b in buas]
 
     zf = zipfile.ZipFile(a.gtfs)
     rmax = max(RADII)
     # grid of BUAs, 0.05 deg cells
     grid = defaultdict(list)
-    for i, b in enumerate(buas):
-        grid[(int(b["lat"] / 0.05), int(b["lon"] / 0.05))].append(i)
+    for i, (la, lo) in enumerate(at):
+        grid[(int(la / 0.05), int(lo / 0.05))].append(i)
     stop_hits = {}   # stop_id -> [(bua, dist)]
     nstops = 0
     for s in reader(zf, "stops.txt"):
@@ -160,7 +185,7 @@ def main():
         for dy in (-1, 0, 1):
             for dx in (-1, 0, 1):
                 for i in grid.get((gy + dy, gx + dx), ()):
-                    d = km(la, lo, buas[i]["lat"], buas[i]["lon"])
+                    d = km(la, lo, *at[i])
                     if d <= rmax:
                         hits.append((i, d))
         if hits:
@@ -270,6 +295,8 @@ def main():
     for i, b in enumerate(buas):
         row = {"code": b["code"], "name": b["name"], "district": b["lad"],
                "lat": f'{b["lat"]:.5f}', "lon": f'{b["lon"]:.5f}',
+               **({"centre_lat": f"{at[i][0]:.5f}", "centre_lon": f"{at[i][1]:.5f}",
+                   "centre_source": b["source"]} if a.centres else {}),
                "built": "yes" if is_built(b["name"], b["lad"]) else ""}
         for ri, r in enumerate(RADII):
             row[f"routes_{r}km"] = len(regular.get((ri, i), []))

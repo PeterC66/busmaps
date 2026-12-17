@@ -61,6 +61,34 @@ class Point(Files):
             self.assertIn("Eastham (E1)", str(stop.exception))
 
 
+class Centres(Files):
+    """--centres: the count is made where the engine draws the town (16 December 2026)."""
+    ROWS = ("E1,Eastham,52.00000,0.00000,name,52.04000,0.01000,4.50,why",
+            "E2,Solo,52.50000,0.30000,refused,,,,why")
+
+    def place(self, *rows):
+        with open(self.at("centres.csv"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(("code,name,ons_lat,ons_lon,source,lat,lon,km_moved,why",) + rows) + "\n")
+        buas = tc.load_buas(self.at("ipn.csv"), tc.read_main(self.at("main.csv")))
+        tc.place_centres(buas, self.at("centres.csv"))
+        return buas
+
+    def test_a_moved_town_is_counted_at_its_centre_and_keeps_its_ons_point(self):
+        east = self.place(*self.ROWS)[0]
+        self.assertEqual((east["at"], east["lat"], east["lon"]), ((52.04, 0.01), 52.0, 0.0))
+
+    def test_a_refused_town_is_counted_at_its_ons_point(self):
+        solo = self.place(*self.ROWS)[1]
+        self.assertNotIn("at", solo)
+        self.assertEqual(solo["source"], "refused")
+
+    def test_centres_made_for_other_points_stop_the_run(self):
+        for rows in (self.ROWS[:1], (self.ROWS[0].replace("52.00000", "52.00010"), self.ROWS[1])):
+            with self.assertRaises(SystemExit) as stop:
+                self.place(*rows)
+            self.assertIn("run engine_centres.py again", str(stop.exception))
+
+
 class WholeScript(Files):
     def test_routes_are_counted_round_the_main_part(self):
         with zipfile.ZipFile(self.at("feed.zip"), "w") as z:
@@ -85,6 +113,13 @@ class WholeScript(Files):
 
         self.assertEqual(count()["Eastham"], ("Ayle / Zeal", "-0.10000", "0"))
         self.assertEqual(count("--main", self.at("main.csv"))["Eastham"], ("Zeal / Ayle", "0.00000", "2"))
+        # the same town when the engine draws it 4.5 km off, and when the engine refuses it
+        for source, at, routes in (("name", "52.04000,0.01000", "0"), ("refused", ",", "2")):
+            with open(self.at("centres.csv"), "w", encoding="utf-8", newline="\n") as f:
+                f.write("code,name,ons_lat,ons_lon,source,lat,lon,km_moved,why\n"
+                        f"E1,Eastham,52.00000,0.00000,{source},{at},,why\nE2,Solo,52.50000,0.30000,ons,52.50000,0.30000,,why\n")
+            got = count("--main", self.at("main.csv"), "--centres", self.at("centres.csv"))["Eastham"]
+            self.assertEqual(got, ("Zeal / Ayle", "0.00000", routes), source)
 
 
 class CommittedList(unittest.TestCase):
@@ -108,6 +143,24 @@ class CommittedList(unittest.TestCase):
                 r = self.by_name[town]
                 self.assertLess(tc.km(float(r["lat"]), float(r["lon"]), *at), 0.1)
                 self.assertGreater(int(r["routes_1.0km"]), old)
+
+    def test_the_list_the_centres_and_the_hand_file_agree(self):
+        def read(name):
+            with open(os.path.join(ROOT, "towns", name), encoding="utf-8", newline="") as f:
+                return {r["code"]: r for r in csv.DictReader(f)}
+        centres, hand = read("centres_2026-12-16.csv"), read("centres-by-hand.csv")
+        self.assertEqual(set(centres), set(self.rows))
+        for code, r in self.rows.items():
+            c = centres[code]
+            self.assertEqual((r["lat"], r["lon"], r["centre_source"]), (c["ons_lat"], c["ons_lon"], c["source"]), r["name"])
+            at = (c["ons_lat"], c["ons_lon"]) if c["source"] == "refused" else (c["lat"], c["lon"])
+            self.assertEqual((r["centre_lat"], r["centre_lon"]), at, r["name"])
+        self.assertEqual({k for k, c in centres.items() if c["source"] == "hand"}, set(hand))
+        for code, h in hand.items():
+            self.assertEqual(h["name"], centres[code]["name"])
+            self.assertTrue(h["why"].strip(), h["name"])
+            for k in ("lat", "lon"):
+                self.assertAlmostEqual(float(h[k]), float(centres[code][k]), places=5)
 
     def test_the_list_and_the_evidence_name_the_same_main_district(self):
         main = tc.read_main(os.path.join(ROOT, "towns", "main-district_2026-12-16.csv"))

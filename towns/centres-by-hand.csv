@@ -1,0 +1,5 @@
+code,name,lat,lon,why
+E63004747,Barnet,51.65181,-0.19909,"the middle of the stops filed under Barnet, on the High Street by Barnet Church; its ONS point is 6.2 km away in Burnt Oak, so the engine refuses it"
+E63005189,Bromley,51.40478,0.01652,"the middle of the stops filed under Bromley, in the town centre by Court Street; its ONS point is 5.1 km away in Crofton, so the engine refuses it"
+E63004738,Chigwell,51.61057,0.08522,"its ONS point, in Grange Hill, where 6 regular routes call within 1 km; the engine's own centre, by Chigwell station, has 1"
+E63001918,Sleaford,52.99677,-0.41303,"the middle of its 115 stops, where 6 regular routes call within 1 km; its ONS point, in the estates south-west of the centre, has 1"
