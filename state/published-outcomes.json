@@ -35,7 +35,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 11,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -69,10 +69,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 8,
   "sheets": {
-   "external.svg": "173954532a89e783cc72d2f103d704dff434c70becdd8f8b969123c58910c46a",
-   "internal.svg": "4eec621e4518eb7cd3a6d424614bae410af8e23baaee6c88690414932ff3d706"
+   "external.svg": "721d6dc6ba8f2632940998b4d82baaaff2ca84c33418cf07b103070b4342c881",
+   "internal.svg": "605826b895807851a655222d649b51fb92e9a20a830f9fc718e56da3b32c4f64"
   },
   "t6": [
    "PASS"
@@ -93,7 +93,7 @@
    "T3",
    "17"
   ],
-  "exit": 1,
+  "exit": 0,
   "kept": [
    "7",
    "17",
@@ -101,18 +101,18 @@
    "T3",
    "132"
   ],
-  "kind": "T6",
+  "kind": "S5",
   "lost": [],
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 13,
   "sheets": {
-   "external.svg": "2543b2626670718fd8146dd18623c17d1473ee59465e1a24674d0b62875d4819",
-   "internal.svg": "1b749651fdd1f86f50338bfc2917e81d7b426ca92d9a4747c52121ac95403741"
+   "external.svg": "b79c6c52d18937cac57d89fbe9a9ef3a22861bf3c78dabbbad7382294982ffa9",
+   "internal.svg": "6ed04638601c1d529cd82f2041b0ca7f4460395f5eceacc675108ed94c1a4af2"
   },
   "t6": [
-   "FAIL (text-clipped)"
+   "PASS"
   ],
   "tail": ""
  },
@@ -124,9 +124,26 @@
    "33",
    "850",
    "32",
+   "102",
+   "103",
+   "31",
+   "1A",
+   "37",
+   "X74",
+   "300",
+   "30",
+   "M40",
    "34",
+   "1",
    "20",
+   "41",
+   "104",
+   "36",
    "32A",
+   "105",
+   "1B",
+   "40",
+   "35",
    "34A",
    "38"
   ],
@@ -174,14 +191,14 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 9,
+  "secs": 14,
   "sheets": {},
   "t6": [],
   "tail": ""
  },
  "Huntingdon": {
-  "band": "3-5",
-  "centre": "ons",
+  "band": "6+",
+  "centre": "meet",
   "colours": {
    "303": "#009988",
    "305": "#332288",
@@ -198,10 +215,14 @@
   },
   "count": [
    "B",
+   "X3",
+   "66",
+   "T1",
    "904",
    "AW1",
    "303",
-   "305"
+   "305",
+   "X2"
   ],
   "exit": 0,
   "kept": [
@@ -216,17 +237,18 @@
    "400",
    "401",
    "904",
-   "AW1"
+   "AW1",
+   "AW1X"
   ],
   "kind": "S5",
   "lost": [],
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 12,
+  "secs": 19,
   "sheets": {
-   "external.svg": "74c395aafa18aa115a2abb64bbf87a4c285591082f9ad8d0a2cc7ea151e86a6c",
-   "internal.svg": "1cbc52ab618de54431a994b2cb4d10c5b5ffcbc72305191caf2ea0be5ccfcb02"
+   "external.svg": "f3fbeb3fddbf16a9a1e71ed143e478fbab2dee3350de45e4f65f6414dffe4103",
+   "internal.svg": "8c418cd80d8c4d07b45b1b96d2ef2f8a16d95c24d215fa4a64a359c8e781a1e6"
   },
   "t6": [
    "PASS"
@@ -266,10 +288,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 8,
   "sheets": {
-   "external.svg": "ec5a1a470e22e2cfc39b85cd9c535066ab1ca26b723b7b55aceb12ef22a71033",
-   "internal.svg": "c450360f43669ebcb058dbcdb98cd0dc488d65a3361c58b8a0a98c8e8b16d64b"
+   "external.svg": "819b31b6a3519cf76ba44682542bff3188d4ede2cc027c9e2dc1c44f31dc44a1",
+   "internal.svg": "600752f1428d1a2f8b962cf892ba18ab8df52f6369233354bb4d7a01fa489dfb"
   },
   "t6": [
    "PASS"
@@ -279,7 +301,13 @@
  "Ramsey": {
   "band": "3-5",
   "centre": "ons",
-  "colours": {},
+  "colours": {
+   "301": "#CCBB44",
+   "303": "#CC3311",
+   "305": "#CC79A7",
+   "32": "#4477AA",
+   "X31": "#228833"
+  },
   "count": [
    "X31",
    "303",
@@ -298,14 +326,19 @@
    "301V",
    "301X"
   ],
-  "kind": "RED",
+  "kind": "S5",
   "lost": [],
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 5,
-  "sheets": {},
-  "t6": [],
+  "secs": 9,
+  "sheets": {
+   "external.svg": "0b60f6296477e07a08450bdf7dfdea5d650158514ad944503eac3da947e5121c",
+   "internal.svg": "36aef90325f3f9d57e86decbc4e1a43dc23e7cfeae4fbfd08c068f3136b077a3"
+  },
+  "t6": [
+   "PASS"
+  ],
   "tail": ""
  },
  "Soham": {
@@ -314,6 +347,7 @@
   "colours": {
    "112": "#CC79A7",
    "117": "#228833",
+   "12": "#332288",
    "B2": "#CCBB44",
    "T5": "#CC3311"
   },
@@ -323,6 +357,7 @@
   ],
   "exit": 0,
   "kept": [
+   "12",
    "B2",
    "T5",
    "112",
@@ -333,10 +368,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 14,
   "sheets": {
-   "external.svg": "22953d9e3fdf7058d16b697b30f48bcdc8d5ca5a532708aabe35f2ac2f37fa4f",
-   "internal.svg": "58ee1e611084d37cdd68f0a7f3bf86f6d23bb96da8d669f98c628e2dea5e909d"
+   "external.svg": "1667732f75f634f563608daac27115dc460441f2d96be519e1a947fe44f65a53",
+   "internal.svg": "e0e8a70f5c65ce9449665f786b936abc4cdab08aa76efa57fbea16e1acf05a50"
   },
   "t6": [
    "PASS"
@@ -344,8 +379,8 @@
   "tail": ""
  },
  "St Ives (Huntingdonshire)": {
-  "band": "3-5",
-  "centre": "ons",
+  "band": "6+",
+  "centre": "meet",
   "colours": {
    "300": "#228833",
    "301": "#E69F00",
@@ -362,10 +397,13 @@
   "count": [
    "A",
    "B",
+   "5A",
    "302",
-   "300"
+   "301",
+   "300",
+   "69"
   ],
-  "exit": 1,
+  "exit": 0,
   "kept": [
    "9",
    "A",
@@ -379,24 +417,24 @@
    "301V",
    "301X"
   ],
-  "kind": "T6",
+  "kind": "S5",
   "lost": [],
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 10,
+  "secs": 17,
   "sheets": {
-   "external.svg": "7a70c816250ffcc1ac32b2df571c2ba3d5e81767e9fc0e340fe3ab3cffae9131",
-   "internal.svg": "9c2036126622324fc80806e7308e340f848f490e74f508f38233cd4fa8c29624"
+   "external.svg": "31ee8437b0a34926df22633dcfcef78f6f68bcdc4c10ab1098798750af148dde",
+   "internal.svg": "252909e6627fa743797a4f7917c57646d4d4708e629e53a05bfbeeb4872c7283"
   },
   "t6": [
-   "FAIL (panel-no-spoke)"
+   "PASS"
   ],
   "tail": ""
  },
  "St Neots": {
-  "band": "3-5",
-  "centre": "name",
+  "band": "6+",
+  "centre": "ons",
   "colours": {
    "150": "#228833",
    "18": "#4477AA",
@@ -408,11 +446,14 @@
    "C2": "#332288"
   },
   "count": [
+   "905",
+   "66",
+   "18",
    "61",
    "150",
-   "18"
+   "65"
   ],
-  "exit": 1,
+  "exit": 0,
   "kept": [
    "18",
    "61",
@@ -423,18 +464,18 @@
    "18A",
    "905"
   ],
-  "kind": "T6",
+  "kind": "S5",
   "lost": [],
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 13,
+  "secs": 20,
   "sheets": {
-   "external.svg": "3188d67e3673aca95e5cb105795e2331bb61f90f91bd1c7a7fd3349fdea4511b",
-   "internal.svg": "afb80b75d8e22ae8589a127adbe1dd185653b803dbade7290ff0b82bceec65e3"
+   "external.svg": "0dcb33d1aea2cbe3b6f1ea34b22ef925eede97116659bc5c5326312d86c4548b",
+   "internal.svg": "00bc836a7a50acaa7ee580cd2545f4a0f2f55cb91cc5c1cab0945bbe4ac08f30"
   },
   "t6": [
-   "FAIL (panel-no-spoke)"
+   "PASS"
   ],
   "tail": ""
  },
@@ -462,10 +503,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 8,
   "sheets": {
-   "external.svg": "ea35007ccf547bff64d64c8182cb6a0092220c6b5fdec6428f9e739159d04af6",
-   "internal.svg": "3cc1d11b2c705f8d6285a3e60b3f1922ce1cb2136b761ecb948f6ffd7f73d055"
+   "external.svg": "f95d3b86c0709c42e4da9fdf96578f67b11ae78360a965adc95f46ba428530e8",
+   "internal.svg": "2ab123faf16a51807481b48507dc31c92a0d67388943dabdf121b8ab4485e10e"
   },
   "t6": [
    "PASS"
@@ -520,10 +561,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 12,
   "sheets": {
-   "external.svg": "9ebf016496531a5b28b5a195a8e9fd5cfa2b079ca042d202c5a2ba3289aab291",
-   "internal.svg": "4c700f177d10ca2cff52668d59c852930b367bc5acfff78a91782b1c05653b14"
+   "external.svg": "8953f16e3e2050c5b2cf17de5db9a430c63bf3a53766be2f9ae22e68a278ff3a",
+   "internal.svg": "3a3f04f1d067aea2837676d662e1e8ff3567abbd04c4ff033a86ce5bfb9e9c1f"
   },
   "t6": [
    "PASS"
