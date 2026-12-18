@@ -674,7 +674,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
 {copy}
 <div class="maps"><div class="sheets">{figs}</div>
 {printing}
-{f'<section class="svc">{services_html(b, svcs)}</section>' if svcs else ""}
+{f'<section class="svc">{services_html(b, svcs)}{ending_html(pub.get("endingSoon"))}</section>' if svcs else ending_html(pub.get("endingSoon"))}
 {f'<section class="reach">{places_html(b, reach, svcs)}</section>' if reach else ""}</div>
 {ask}<p class="missing">Not shown: school, community and pre-booked buses missing from the open data. <a href="{E(bustimes(name))}">bustimes.org</a> may list them.</p>
 <p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
@@ -734,6 +734,25 @@ def where_text(b, where):
     """Where a bus goes, as a town page prints it: "East Grinstead – Crawley" on every row says the
     town fourteen times, and the page is the town's, so it is left off the front."""
     return spelt(re.sub(r"^" + re.escape(b) + r"\s*[–—-]\s*", "", where or ""))
+
+
+def ending_html(ending):
+    """The routes a town's sheets leave off because the bus data lists them only until a date inside
+    28 days (engine 1.2.12, buses-data plan item 15), in the sheet note's words: what the data says,
+    never that the bus is withdrawn. One sentence per operator and date, as the sheet groups them."""
+    groups = {}
+    for e in ending or []:
+        if e.get("route") and e.get("ends"):
+            groups.setdefault((e.get("operators") or "", e["ends"]), []).append(e["route"])
+    out = []
+    for (ops, ends), routes in groups.items():
+        rs = sorted(routes, key=lambda r: route_key({"route": r}))
+        names = rs[0] if len(rs) == 1 else ", ".join(rs[:-1]) + " and " + rs[-1]
+        who = f" ({ops})" if ops else ""
+        one = len(rs) == 1
+        out.append(f'{"Route" if one else "Routes"} {names}{who} {"is" if one else "are"} not shown: the bus data '
+                   f'lists {"it" if one else "them"} only until {long_date(ends)}.')
+    return f'<p class="note ending">{E(" ".join(out))}</p>' if out else ""
 
 
 def services_html(b, svcs):

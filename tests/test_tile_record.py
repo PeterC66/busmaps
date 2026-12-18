@@ -250,5 +250,46 @@ class BusesOf(unittest.TestCase):
         self.assertEqual({t for t in kinds if rec[t].get("busPlaces")}, {"Redton", "Endham", "Tsixby", "Heldby"})
 
 
+
+# A drawn town's census, as services_census.py prints it at engine 1.2.12: two routes left off and named,
+# one of them run by an operator whose name holds a bracket, each printed twice as the draft does.
+ENDING_LOG = """services census: 6 route(s) call within 1.0 km of 51.6,-0.6; 4 live and listed, 0 left off by a person, 2 ending and left off, 0 not live, 0 LOST
+  ENDING 614 (Al's Coaches): ends 20261218, not drawn; 3 trips here, the busiest route has 80
+  ENDING Jo (Coaches (Bucks) Ltd): ends 20261231, not drawn; 1 trips here, the busiest route has 80
+"""
+ENDING_LOG += ENDING_LOG
+
+
+class EndingOf(unittest.TestCase):
+    def test_each_ending_route_once_with_its_operator_and_last_date(self):
+        self.assertEqual(tile_record.ending_of(ENDING_LOG),
+                         [{"route": "614", "operators": "Al's Coaches", "ends": "2026-12-18"},
+                          {"route": "Jo", "operators": "Coaches (Bucks) Ltd", "ends": "2026-12-31"}])
+
+    def test_a_lost_route_is_not_ending_and_no_line_is_none(self):
+        self.assertIsNone(tile_record.ending_of(LOST_LOG))
+        self.assertIsNone(tile_record.ending_of(""))
+
+    def test_pack_carries_ending_soon_only_for_a_town_that_drew(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, kinds = os.path.join(d, "build"), {"Drewly": "S5", "Redton": "RED"}
+            write(os.path.join(root, "outcomes.json"), {t: {"kind": k, "sheets": {}} for t, k in kinds.items()})
+            write(os.path.join(root, "gate.json"), {t: {"decision": "none", "why": "x"} for t in kinds})
+            write(os.path.join(root, "runs.json"), {"_run": {"feedVersion": "f1", "engineCommit": "e" * 40}})
+            for t in kinds:
+                write(os.path.join(root, "logs", t + ".log"), ENDING_LOG)
+            sel = os.path.join(d, "select.json")
+            write(sel, {"_select": {"today": "2026-12-16", "feedVersion": "f1"},
+                        **{t: {"fingerprint": "f", "changeComing": None, "routes": [], "reasons": ["force"],
+                               "centre": [51.6, -0.6]} for t in kinds}})
+            a = SimpleNamespace(select=sel, root=root, tile="tile-01", out=os.path.join(d, "out"),
+                                sheets=os.path.join(d, "sheets"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(tile_record.cmd_pack(a), 0)
+            with open(os.path.join(d, "out", "record.json"), encoding="utf-8") as fh:
+                rec = json.load(fh)
+        self.assertEqual([e["route"] for e in rec["Drewly"]["endingSoon"]], ["614", "Jo"])
+        self.assertIsNone(rec["Redton"]["endingSoon"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,7 @@ writes and fingerprint.py reads; nothing is downloaded.
 """
 import contextlib
 import csv
+import datetime as dt
 import io
 import json
 import os
@@ -135,6 +136,29 @@ class Fingerprint(unittest.TestCase):
         self.assertEqual(sel["Alpha"]["reasons"], ["engine"])
         self.assertEqual(rebuild, ["Alpha", "Beta"])
 
+
+
+class EndingSoon(unittest.TestCase):
+    """A town drawn with a route left off and named as ending (engine 1.2.12) is rebuilt on a new feed,
+    which may extend the route, and once on the day after the date, so the note comes off."""
+    PREV = {"fingerprint": "f", "builtEngine": ENGINE, "builtAt": "2026-12-15", "builtFeed": FEED,
+            "endingSoon": [{"route": "631", "operators": "Carousel Buses", "ends": "2026-12-18"}]}
+
+    def why(self, today, feed=FEED, **prev):
+        return fingerprint.reasons_of(dict(self.PREV, **prev), "f", ENGINE, dt.date.fromisoformat(today), 90, feed)
+
+    def test_not_before_the_day_after_the_end_date_on_the_same_feed(self):
+        self.assertEqual(self.why("2026-12-18"), [])
+
+    def test_the_day_after_the_end_date(self):
+        self.assertEqual(self.why("2026-12-19"), ["endingSoon"])
+
+    def test_a_new_feed(self):
+        self.assertEqual(self.why("2026-12-16", feed="20261216_040000"), ["endingSoon"])
+
+    def test_once_only_and_never_without_an_ending_route(self):
+        self.assertEqual(self.why("2026-12-20", builtAt="2026-12-19"), [])
+        self.assertEqual(self.why("2026-12-19", endingSoon=None), [])
 
 if __name__ == "__main__":
     unittest.main()

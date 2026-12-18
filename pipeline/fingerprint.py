@@ -44,6 +44,9 @@ THE TRIGGERS, read for every town in the tile that is in the run's scope:
   age        the last build is --age-days old or older (90)                       (trigger 4)
   datedEnd   the census refused the town for a route ending inside 28 days, and
              the feed version has changed since                                   (trigger 5)
+  endingSoon the town was drawn with a route left off and named because the bus data lists it only
+             until a date inside 28 days (engine 1.2.12), and the feed version has changed since,
+             or that date has passed since the build, so the note comes off
   engine     the engine commit differs from the one that drew the town: a new engine owes
              every map a rebuild, or the old one would stand until it is ninety days old
   force      the run was started with force
@@ -170,7 +173,22 @@ def reasons_of(prev, now, engine, today, age_days, feed_version):
         why.append("datedEnd")
     if prev.get("unmerged"):
         why.append("unmerged")
+    if ending_due(prev, today, feed_version):
+        why.append("endingSoon")
     return why
+
+
+def ending_due(prev, today, feed_version):
+    """Whether a town drawn with a route left off and named as ending (`endingSoon`, engine 1.2.12) is
+    owed a rebuild: on a new feed, which may extend the route, and on any day after a named end
+    date when the build is older than that day, so the note comes off once the route has gone."""
+    ending = prev.get("endingSoon") or []
+    if not ending:
+        return False
+    if prev.get("builtFeed") != feed_version:
+        return True
+    built = prev.get("builtAt") or ""
+    return any(e.get("ends") and today.isoformat() > e["ends"] and built <= e["ends"] for e in ending)
 
 
 def main(argv=None):

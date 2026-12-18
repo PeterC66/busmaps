@@ -452,6 +452,29 @@ class SiteReview(unittest.TestCase):
         self.assertNotIn(hope, ending)
         self.assertRegex(ending, r"Found something wrong\?\s+Report a mistake\s+or email\s+info@busmaps\.uk\s*\.")
 
+    def test_a_route_left_off_as_ending_is_named_under_the_services_in_the_sheets_words(self):
+        """Engine 1.2.12 (plan item 15): what the data says, never that the bus is withdrawn, one
+        sentence per operator and date, and only for the published sheets."""
+        ending = [{"route": "632", "operators": "Al's Coaches", "ends": "2026-12-18"},
+                  {"route": "614", "operators": "Al's Coaches", "ends": "2026-12-18"},
+                  {"route": "631", "operators": "Carousel Buses", "ends": "2026-12-18"}]
+        self.assertEqual(plain(build_site.ending_html(ending)).strip(),
+                         "Routes 614 and 632 (Al's Coaches) are not shown: the bus data lists them only until "
+                         "18 December 2026. Route 631 (Carousel Buses) is not shown: the bus data lists it only "
+                         "until 18 December 2026.")
+        self.assertEqual(build_site.ending_html(None), "")
+        files = {f: f for f in ("internal.jpg", "external.jpg", "internal.pdf", "external.pdf")}
+        t = {"name": "Beaconsfield", "slug": "beaconsfield", "ltas": [], "at": None,
+             "state": {"kind": "S5", "builtAt": "2026-12-17", "endingSoon": ending[2:],
+                       "published": {"drawnOn": "2026-12-17", "services": [
+                           {"route": "1", "operator": "Test Buses", "where": "A – B", "days": "Mon-Sat"}]}}}
+        auth = build_site.Authorities(os.path.join(ROOT, "site", "data"))
+        without = plain(build_site.town_page(t, auth, "x/y", files, {}))
+        self.assertNotIn("is not shown", without)      # the build's, not the published sheets'
+        t["state"]["published"]["endingSoon"] = ending[2:]
+        svc = plain(section(build_site.town_page(t, auth, "x/y", files, {}), "svc"))
+        self.assertIn("Route 631 (Carousel Buses) is not shown: the bus data lists it only until 18 December 2026.", svc)
+
     # (2) The council directory and its links
     def test_a_dead_council_link_becomes_its_sites_home_page(self):
         bea = self.p["beaconsfield/index.html"]

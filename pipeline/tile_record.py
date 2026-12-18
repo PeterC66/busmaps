@@ -16,7 +16,9 @@ buses-data's `BusMapsUK/Every English town, unattended - the plan 2026-11-30.md`
   pack    After gate and print_sheets.py: one record per town in the run's scope -- its
           fingerprint and reasons from fingerprint.py, and for a rebuilt town its outcome, the gate's decision, the centre the
           build chose, the feed and engine it was built on, and the route a census refusal was
-          for when that route ends inside 28 days (trigger 5), and `drawnOn`, the date in the name
+          for when that route ends inside 28 days (trigger 5), `endingSoon`, the minor routes a
+          drawn town's sheet leaves off and names because they end inside 28 days (engine
+          1.2.12; ending_of says how), and `drawnOn`, the date in the name
           of the S4 folder that drew the sheets, which is the date the sheet's own footer prints
           and the date the town page states (C11) -- into <out>/record.json, and each
           published town's sheets into <sheets>/<town>/: the two vector PDFs and the two
@@ -86,6 +88,9 @@ FEW_A_WEEK = 10     # a service with this many journeys a week or fewer is "a fe
 LOST = re.compile(r"^\s*LOST (.+?) \(((?:[^()]|\([^()]*\))*)\): calls at (.*)$", re.M)
 LOST_ENDS = re.compile(r"; ends (\d{4})(\d{2})(\d{2}), inside 28 days")
 LOST_DATED = re.compile(r"^\s*LOST (\S+) \(([^)]*)\): .*?; ends (\d{8}), inside 28 days", re.M)
+# A minor route the census left off a drawn town because the bus data lists it only until a date inside
+# 28 days (services_census.py run() at engine 1.2.12, buses-data plan item 15); the sheet names it.
+ENDING = re.compile(r"^\s*ENDING (.+?) \(((?:[^()]|\([^()]*\))*)\): ends (\d{8}), not drawn", re.M)
 
 
 def load_json(p, default=None):
@@ -111,6 +116,20 @@ def dump_json(obj, p):
         json.dump(obj, fh, indent=1, ensure_ascii=False, sort_keys=True)
         fh.write("\n")
     os.replace(tmp, p)
+
+
+def ending_of(log):
+    """The routes a drawn town's sheet leaves off and names because the bus data lists them only
+    until a date inside 28 days, from the census's ENDING lines: [{route, operators, ends}], each
+    once and in the census's order, or None. `ends` is the last date listed, YYYY-MM-DD."""
+    out, seen = [], set()
+    for m in ENDING.finditer(log or ""):
+        d = m.group(3)
+        e = {"route": m.group(1), "operators": m.group(2), "ends": f"{d[:4]}-{d[4:6]}-{d[6:]}"}
+        if (e["route"], e["operators"]) not in seen:
+            seen.add((e["route"], e["operators"]))
+            out.append(e)
+    return out or None
 
 
 def town_name(n):
@@ -373,7 +392,8 @@ def cmd_pack(a):
                            builtAt=meta.get("today"), drawnOn=drawn.group(1) if drawn else meta.get("today"),
                            builtFeed=run.get("feedVersion"),
                            builtEngine=run.get("engineCommit"),
-                           datedEnd=dated if o.get("kind") == "census" and dated else None)
+                           datedEnd=dated if o.get("kind") == "census" and dated else None,
+                           endingSoon=ending_of(text) if o.get("kind") == "S5" else None)
                 # The Services panel as data (C18), for any drawn town: publish.py keeps it with the
                 # dated line on a publish, and fills it in on "unchanged" (the same sheets, so the
                 # same panel), so the site job, which reads only state/, can list the buses.

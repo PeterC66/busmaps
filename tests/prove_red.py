@@ -397,6 +397,27 @@ BREAKS = [
    'test_build_site.SiteReview.test_a_no_map_page_says_not_yet_except_where_a_map_exists_or_did'),
   ('site/build_site.py', '{ask}<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""',
    '"""', 'test_build_site.StoryPage.test_an_open_window_puts_the_panel_on_the_home_and_town_pages_with_the_town_filled_in'),
+  # A minor route left off the sheet and named as ending (engine 1.2.12, plan item 15).
+  ('pipeline/tile_record.py', 'endingSoon=ending_of(text) if o.get("kind") == "S5" else None', 'endingSoon=ending_of(text)',
+   "test_tile_record.EndingOf.test_pack_carries_ending_soon_only_for_a_town_that_drew"),
+  ('pipeline/tile_record.py', 'if (e["route"], e["operators"]) not in seen:', 'if True:',
+   "test_tile_record.EndingOf.test_each_ending_route_once_with_its_operator_and_last_date"),
+  ('pipeline/fingerprint.py', 'why.append("endingSoon")', 'pass',
+   "test_fingerprint.EndingSoon.test_the_day_after_the_end_date"),
+  ('pipeline/fingerprint.py', 'today.isoformat() > e["ends"]', 'today.isoformat() >= e["ends"]',
+   "test_fingerprint.EndingSoon.test_not_before_the_day_after_the_end_date_on_the_same_feed"),
+  ('pipeline/fingerprint.py', ' and built <= e["ends"]', '',
+   "test_fingerprint.EndingSoon.test_once_only_and_never_without_an_ending_route"),
+  ('pipeline/publish.py', 'st["published"]["endingSoon"] = rec["endingSoon"]', 'pass',
+   "test_publish.Publish.test_ending_soon_is_kept_from_the_build_and_moves_on_the_page_only_with_its_sheets"),
+  ('pipeline/publish.py', 'st.pop("endingSoon", None)', 'pass',
+   "test_publish.Publish.test_ending_soon_is_kept_from_the_build_and_moves_on_the_page_only_with_its_sheets"),
+  ('site/build_site.py', 'groups.setdefault((e.get("operators") or "", e["ends"]), [])', 'groups.setdefault((e["route"], e["ends"]), [])',
+   "test_build_site.SiteReview.test_a_route_left_off_as_ending_is_named_under_the_services_in_the_sheets_words"),
+  ('site/build_site.py', '{ending_html(pub.get("endingSoon"))}</section>', '</section>',
+   "test_build_site.SiteReview.test_a_route_left_off_as_ending_is_named_under_the_services_in_the_sheets_words"),
+  ('site/build_site.py', '{ending_html(pub.get("endingSoon"))}</section>', '{ending_html(st.get("endingSoon"))}</section>',
+   "test_build_site.SiteReview.test_a_route_left_off_as_ending_is_named_under_the_services_in_the_sheets_words"),
 ]
 bad = 0
 for f, old, new, test in BREAKS:

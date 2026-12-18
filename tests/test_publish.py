@@ -120,6 +120,27 @@ class Publish(unittest.TestCase):
         self.assertEqual(fps["Pubton"]["published"], dict(OLD, services=SERVICES, places=PLACES))
         self.assertEqual(fps["Holdby"]["published"], dict(OLD, services=SERVICES))
 
+    def test_ending_soon_is_kept_from_the_build_and_moves_on_the_page_only_with_its_sheets(self):
+        """engine 1.2.12: the top-level endingSoon is the latest build's, for fingerprint.py's trigger;
+        published.endingSoon is the published sheets', for the town page."""
+        ending = [{"route": "631", "operators": "Carousel Buses", "ends": "2026-12-18"}]
+        fp, rp = os.path.join(self.state, "fingerprints.json"), os.path.join(self.records, "record-tile-01", "record.json")
+        with open(fp, encoding="utf-8") as fh:
+            old = json.load(fh)
+        old["towns"]["Noneham"]["endingSoon"] = ending
+        self.write(fp, old)
+        with open(rp, encoding="utf-8") as fh:
+            recs = json.load(fh)
+        recs["Pubton"]["endingSoon"] = recs["Holdby"]["endingSoon"] = ending
+        self.write(rp, recs)
+        self.assertEqual(self.run_publish(), 0)
+        fps = self.read("fingerprints.json")["towns"]
+        self.assertEqual(fps["Pubton"]["endingSoon"], ending)
+        self.assertEqual(fps["Pubton"]["published"].get("endingSoon"), ending)
+        self.assertEqual(fps["Holdby"]["endingSoon"], ending)          # held: the trigger still sees it
+        self.assertEqual(fps["Holdby"]["published"], OLD)              # but the page keeps the old sheets'
+        self.assertNotIn("endingSoon", fps["Noneham"])                 # a build without one clears it
+
     def test_none_takes_the_sheets_down(self):
         self.assertEqual(self.run_publish(), 0)
         fps, pub = self.read("fingerprints.json")["towns"], self.read("published-outcomes.json")

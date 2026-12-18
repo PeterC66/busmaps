@@ -241,6 +241,12 @@ def main(argv=None):
         st.update({k: rec[k] for k in ("fingerprint", "routes", "changeComing", "checkedAt", "centre",
                                        "builtAt", "builtFeed", "builtEngine", "datedEnd")})
         st.update(kind=o.get("kind"), decision=g["decision"], why=g.get("why"), reasons=rec["reasons"])
+        # The routes the build left off and named as ending (engine 1.2.12), for fingerprint.py's
+        # endingSoon trigger; a record made before 1.2.12 has none.
+        if rec.get("endingSoon"):
+            st["endingSoon"] = rec["endingSoon"]
+        else:
+            st.pop("endingSoon", None)
         # The buses of a town without a map (16 December 2026): those of the build just folded, or none.
         # `busPlaces`, the places they reach, moves with them.
         for k in ("buses", "busPlaces"):
@@ -276,6 +282,9 @@ def main(argv=None):
             # The external sheet's places (C19), likewise moved only with their sheets.
             if rec.get("places") is not None:
                 st["published"]["places"] = rec["places"]
+            # The routes those sheets leave off and name as ending (engine 1.2.12), for the town page.
+            if rec.get("endingSoon"):
+                st["published"]["endingSoon"] = rec["endingSoon"]
             # Which files are in the store, with their bytes (C18), so the page offers the phone's
             # 1200-pixel image only where it was uploaded and states each PDF's size; without
             # --uploaded nothing is known, and none is offered.
