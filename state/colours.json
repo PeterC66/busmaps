@@ -186,7 +186,13 @@
   }
  },
  "St Ives (Huntingdonshire)": {
-  "heldBack": {},
+  "heldBack": {
+   "#EE7733": {
+    "route": "301X",
+    "until": "2027-06-18",
+    "withdrawn": "2026-12-18"
+   }
+  },
   "palette": "busmaps-12",
   "routes": {
    "300": {
@@ -203,10 +209,6 @@
    },
    "301V": {
     "colour": "#009988",
-    "since": "2026-12-18"
-   },
-   "301X": {
-    "colour": "#EE7733",
     "since": "2026-12-18"
    },
    "302": {

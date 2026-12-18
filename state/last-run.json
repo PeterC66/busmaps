@@ -1,28 +1,28 @@
 {
- "at": "2026-12-18T06:00:09+00:00",
+ "at": "2026-12-18T14:36:50+00:00",
  "dryRun": false,
- "engine": "2c5d5e4b492f357b01a82a1ade77cba0eb12d069",
+ "engine": "9394862933fbea0bc329e5402b609141c88c5e69",
  "feedCheck": {
   "accepted": false,
   "baseline": {
-   "operators": 626,
-   "routes": 14770,
-   "trips": 2834438
+   "operators": 607,
+   "routes": 14977,
+   "trips": 2869721
   },
   "falls": {
-   "operators": 0.0304,
-   "routes": -0.014,
-   "trips": -0.0124
+   "operators": 0.0,
+   "routes": 0.0015,
+   "trips": -0.0321
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
   "operators": 607,
-  "routes": 14977,
-  "trips": 2869721
+  "routes": 14954,
+  "trips": 2961735
  },
- "feedVersion": "20261217_044818",
+ "feedVersion": "20261218_045000",
  "force": false,
  "gate": {
   "none": 2,
@@ -39,11 +39,11 @@
   "why": "england-261215 is 3 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/50234680462",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/50314753879",
  "scope": "12 towns",
  "selected": {
   "engine": 12,
-  "services": 6
+  "services": 11
  },
  "suppressed": [],
  "tilesNotReported": [],
