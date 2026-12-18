@@ -6,7 +6,7 @@
 #            when the cached one is old or a rebuild request is newer), the twenty tiles, and the
 #            plan (scope, rebuild requests). The large inputs go to the cache for the tile jobs.
 #   tile     one job per tile, all at once: cut the tile's slice of the feed, fingerprint every
-#            town, rebuild the towns a trigger names with engine 7a42848 (engine 1.2.8: engine-1.2's
+#            town, rebuild the towns a trigger names with engine 2c5d5e4 (engine 1.2.9: engine-1.2's
 #            house style, claude-skills #452), classify, gate against the published outcomes,
 #            print each published town's sheets to PDF and check them against its JPG (C12), and
 #            hand on a record and the PDFs and previews of every town the gate publishes.
@@ -72,7 +72,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ENGINE_SHA: 7a4284841a5188669797a96573e34db23295a17b   # engine 1.2.8 (claude-skills #456): 1.2.7, plus a town centred where its buses meet and its sheet rooted on the stop chosen. Was engine 1.2.7 (a6547ad, #455) until 17 December 2026: 1.2.5, plus the "Also serving" note under the Key (1.2.6, #454), the missing destinations, and dial-a-rides named instead of drawn. Was engine 1.2.5 (10c11b5, #453) until 17 December 2026: 1.2.4, plus a town found by its name without punctuation, and towns/centres-by-hand.csv read by --centres. Was engine 1.2.4 (14c984a, #452) until 17 December 2026: engine-1.2.2, plus a canal drawn solid (1.2.3, #450) and the S1 record saying where each bus goes and the places it reaches before any refusal, so a town that is not drawn can list them. Was engine-1.2.2 (d5198d8, #449) until 16 December 2026
+  ENGINE_SHA: 2c5d5e4b492f357b01a82a1ade77cba0eb12d069   # engine 1.2.9 (claude-skills #457): 1.2.8, plus the complexity gate counting only what the sheet's frame shows, and the outside sheet drawn with and without spokeSpread and the better kept. Was engine 1.2.8 (7a42848, #456) until 18 December 2026: 1.2.7, plus a town centred where its buses meet and its sheet rooted on the stop chosen. Was engine 1.2.7 (a6547ad, #455) until 17 December 2026: 1.2.5, plus the "Also serving" note under the Key (1.2.6, #454), the missing destinations, and dial-a-rides named instead of drawn. Was engine 1.2.5 (10c11b5, #453) until 17 December 2026: 1.2.4, plus a town found by its name without punctuation, and towns/centres-by-hand.csv read by --centres. Was engine 1.2.4 (14c984a, #452) until 17 December 2026: engine-1.2.2, plus a canal drawn solid (1.2.3, #450) and the S1 record saying where each bus goes and the places it reaches before any refusal, so a town that is not drawn can list them. Was engine-1.2.2 (d5198d8, #449) until 16 December 2026
   TOWNS_CSV: towns/town-count_2026-11-27.csv
   K: "20"
   OSM_MAX_AGE_DAYS: "28"

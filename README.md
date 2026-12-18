@@ -15,7 +15,7 @@ Each sheet carries the date it was made and says it was generated automatically 
 | What | Where |
 |---|---|
 | The town list and the script that makes it | [`towns/`](towns/) here |
-| The engine that draws the sheets | [`make-bus-leaflet`](https://github.com/PeterC66/claude-skills/tree/7a4284841a5188669797a96573e34db23295a17b/make-bus-leaflet) in `PeterC66/claude-skills`, release 1.2.8, commit `7a42848` |
+| The engine that draws the sheets | [`make-bus-leaflet`](https://github.com/PeterC66/claude-skills/tree/2c5d5e4b492f357b01a82a1ade77cba0eb12d069/make-bus-leaflet) in `PeterC66/claude-skills`, release 1.2.9, commit `2c5d5e4` |
 | The build job | [`.github/workflows/build.yml`](.github/workflows/build.yml), with its scripts and how it runs in [`pipeline/`](pipeline/README.md) |
 | What each town was last built from, and what is published | [`state/`](state/), committed by every run |
 | The town pages | Generated from `state/` and the sheets by [`site/build_site.py`](site/README.md); where they are hosted is not yet decided |
