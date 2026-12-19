@@ -1,0 +1,7 @@
+# Review L-07: a private route beside the two public issue forms. What is written in an issue is
+# public; the email address is not. The About page's address is the github.io one, which GitHub Pages
+# keeps redirecting once busmaps.uk is the site's custom domain.
+contact_links:
+  - name: Email BusMaps.uk privately
+    url: https://peterc66.github.io/busmaps/about/index.html#who
+    about: Anything you would rather not say in public goes to info@busmaps.uk, which About gives. An issue here is readable by anyone.

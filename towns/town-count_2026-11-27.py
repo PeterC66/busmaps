@@ -138,6 +138,15 @@ def place_centres(buas, path):
             b["at"] = (float(r["lat"]), float(r["lon"]))
 
 
+def shown(sigs):
+    """The spelling most of a place's journeys on a route are filed under; on a tie, the first in
+    code-point order, which puts X81 before x81."""
+    days = defaultdict(int)
+    for (_dir, _dep, m), spelling in sigs.items():
+        days[spelling] += bin(m).count("1")
+    return min(days, key=lambda sp: (-days[sp], sp))
+
+
 def km(lat1, lon1, lat2, lon2):
     x = math.radians(lon2 - lon1) * math.cos(math.radians((lat1 + lat2) / 2))
     y = math.radians(lat2 - lat1)
@@ -219,7 +228,11 @@ def main():
     # route_type 3 is bus; 700-799 are the extended bus types.
     # A route is identified by its NUMBER, not number + operator: the West
     # Midlands files the same 16 under two operator names, which counted twice.
-    route, agencies, skipped = {}, defaultdict(set), 0
+    # And regardless of case (site-readiness review C-07, 19 December 2026): the
+    # Welsh border's x81 and X81, and x76 and X76, are one route each, and five
+    # places qualified only by counting them as two. The list shows, for each
+    # place, the spelling most of its journeys there are filed under.
+    route, agencies, skipped, spelt = {}, defaultdict(set), 0, {}
     for r in reader(zf, "routes.txt"):
         try:
             rtype = int(r.get("route_type", "3") or 3)
@@ -228,7 +241,9 @@ def main():
         if not (rtype == 3 or 700 <= rtype <= 799):
             skipped += 1
             continue
-        num = r.get("route_short_name") or r.get("route_long_name") or r["route_id"]
+        spelling = r.get("route_short_name") or r.get("route_long_name") or r["route_id"]
+        num = spelling.upper()
+        spelt[r["route_id"]] = spelling
         route[r["route_id"]] = num
         agencies[num].add(agency.get(r.get("agency_id", ""), r.get("agency_id", "")))
     print(f"bus routes: {len(route)}, non-bus routes skipped: {skipped}", file=sys.stderr)
@@ -236,18 +251,18 @@ def main():
     for t in reader(zf, "trips.txt"):
         m = mask.get(t["service_id"], 0)
         if m and t["route_id"] in route:
-            trip[t["trip_id"]] = (route[t["route_id"]], t.get("direction_id", ""), m)
+            trip[t["trip_id"]] = (route[t["route_id"]], t.get("direction_id", ""), m, spelt[t["route_id"]])
     print(f"trips running in the week of {a.week}: {len(trip)}", file=sys.stderr)
 
     # (radius index, bua, route) -> set of journey signatures
-    sig = defaultdict(set)
+    sig = defaultdict(dict)   # ... -> {journey signature: the spelling it was filed under}
 
     def flush(tid, first):
         if tid is None or not first:
             return
-        rt, direction, m = trip[tid]
+        rt, direction, m, spelling = trip[tid]
         for (ri, b), dep in first.items():
-            sig[(ri, b, rt)].add((direction, dep, m))
+            sig[(ri, b, rt)].setdefault((direction, dep, m), spelling)
 
     # stop_times.txt is the bulk of the feed (6.4 GB on 2026-11-27): plain
     # csv.reader with column indexes, not DictReader
@@ -301,7 +316,7 @@ def main():
         for ri, r in enumerate(RADII):
             row[f"routes_{r}km"] = len(regular.get((ri, i), []))
         top = sorted(regular.get((RADII.index(1.0), i), []), key=lambda x: -x[1])
-        row["routes_1.0km_list"] = "; ".join(f"{rt} ({j}/wk)" for rt, j in top)
+        row["routes_1.0km_list"] = "; ".join(f"{shown(sig[(RADII.index(1.0), i, rt)])} ({j}/wk)" for rt, j in top)
         rows.append(row)
     rows.sort(key=lambda r: (r["name"], r["district"]))
     with open(os.path.join(a.out, "town-count.csv"), "w", encoding="utf-8", newline="") as f:

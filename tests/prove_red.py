@@ -48,6 +48,9 @@ BREAKS = [
    "test_town_point.Centres.test_a_refused_town_is_counted_at_its_ons_point"),
   ("towns/town-count_2026-11-27.py", '(r["ons_lat"], r["ons_lon"]) != (', '() == (',
    "test_town_point.Centres.test_centres_made_for_other_points_stop_the_run"),
+  # A route filed in two cases is one route (review C-07, 19 December 2026).
+  ("towns/town-count_2026-11-27.py", "num = spelling.upper()", "num = spelling",
+   "test_town_point.Case.test_a_route_filed_in_two_cases_is_one_route"),
   ("towns/centres-by-hand.csv", "E63001918,Sleaford,52.99677,", "E63001918,Sleaford,52.99010,",
    "test_town_point.CommittedList.test_the_list_the_centres_and_the_hand_file_agree"),
   ("site/build_site.py", 'return host == "github.io" or host.endswith(".github.io")', 'return True',

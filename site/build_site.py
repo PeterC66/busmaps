@@ -543,10 +543,11 @@ def luminance(hexcol):
 
 
 def ink_on(hexcol):
-    """White or the brand's ink, whichever reads better on a route colour. The sheet prints white on
-    some colours (#EE6677 is 3.1:1) at a size where that passes; the page's 17 px number would not."""
+    """White or near-black, whichever reads better on a route colour, for the page's 17 px number.
+    Near-black is #111111, the sheet's dark badge text since engine 1.2.13 (review A-06): the brand's
+    ink, #1e2925, reached only 4.23:1 on the palette's teal, and #111111 reaches 4.5:1 or more."""
     lum = luminance(hexcol)
-    return "#ffffff" if (1.05 / (lum + 0.05)) >= ((lum + 0.05) / (luminance("#1e2925") + 0.05)) else "#1e2925"
+    return "#ffffff" if (1.05 / (lum + 0.05)) >= ((lum + 0.05) / (luminance("#111111") + 0.05)) else "#111111"
 
 
 def embed_html(t, files, hsb):
@@ -905,7 +906,9 @@ def refused_page(t, auth, repo, up="../", ask=""):
     for d in st.get("datedEnd") or []:
         m = re.match(r"(\S+) \(([^)]*)\) ends (\d{8})", d)
         if m:
-            ends.append(f"route {E(m.group(1))} ({E(m.group(2))}) is due to end on "
+            # Review C-05: the date may be only how far the operator has published, so the page says
+            # what the data lists, as the drawn page's "not shown" note does, not that the route ends.
+            ends.append(f"the bus data lists route {E(m.group(1))} ({E(m.group(2))}) only until "
                         f"{long_date(dt.datetime.strptime(m.group(3), '%Y%m%d').date().isoformat())}")
     if kind == "census" and ends:
         why = "; ".join(ends) + ", so a map drawn now would soon be wrong. We try again when the bus data changes."
@@ -1190,12 +1193,12 @@ def about_page(last, story=True):
 <h2>Where the data comes from</h2>
 <p>The buses, routes and times come from the <a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service</a>, which every operator of a local bus service in England must publish to, under the Open Government Licence v3.0. The streets and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, under the Open Database Licence. Bus stops come from NaPTAN, the Department for Transport's national register of bus stops, and town names and centres from the Office for National Statistics' index of place names.</p>
 <h2 id="england">England only</h2>
-<p>The Bus Open Data Service covers England, so these maps do too. Scotland, Wales and Northern Ireland are not in it, and no maps are drawn there.</p>
+<p>Every town here is in England, because the Bus Open Data Service is for local buses in England. Its data does reach over the border, with buses that cross into Wales or Scotland and a few that run there, but no town in Scotland, Wales or Northern Ireland has a page. Near the border a map may show no streets on the far side, because the street data used covers England only.</p>
 <h2 id="accessibility">Accessibility</h2>
 <p>Each town's page gives, as ordinary text, a table of its bus services and a table of the places you can reach by bus, with the buses that go there. The two maps are pictures, and their PDFs are not set up for screen readers. The streets each bus uses and the landmarks are shown only on the maps.</p>
 <p>If you need something from a map in another form, or any part of this site is hard to use, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a> and I will try to help.</p>
 <h2>Reusing the maps</h2>
-<p>The maps, the town pages and the services and towns data are © BusMaps.uk and licensed under <a href="{LICENCE}">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from and keeping the statements below. Each town's list of the landmarks considered for its map, <code>landmarks.json</code>, is OpenStreetMap data, so it is licensed under the <a href="{ODBL}">Open Database Licence 1.0</a> instead, © OpenStreetMap contributors.</p>
+<p>The maps, the town pages and the services and towns data are © Peter Cooper, who publishes them as BusMaps.uk, and licensed under <a href="{LICENCE}">Creative Commons Attribution 4.0</a>: print them, share them and change them, saying where they came from and keeping the statements below. Each town's list of the landmarks considered for its map, <code>landmarks.json</code>, is OpenStreetMap data, so it is licensed under the <a href="{ODBL}">Open Database Licence 1.0</a> instead, © OpenStreetMap contributors.</p>
 <p>The pipeline that builds the maps and this site is open source, under the MIT licence, at <a href="https://github.com/PeterC66/busmaps">github.com/PeterC66/busmaps</a>, which also keeps the record of every town's last build. The program that draws the maps is published at <a href="{ENGINE}">github.com/PeterC66/claude-skills</a> under the Business Source License 1.1, which allows non-commercial use and becomes the Apache License 2.0 on 9 August 2030.</p>
 <h2 id="sources">Sources and licences</h2>
 <p>The bus data, bus stops and place names are used under the <a href="{OGL}">Open Government Licence v3.0</a>, and the streets and places under the <a href="https://www.openstreetmap.org/copyright">Open Database Licence</a>. Each source asks for this statement:</p>

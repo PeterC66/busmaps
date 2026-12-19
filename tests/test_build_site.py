@@ -207,7 +207,7 @@ class BuildSite(unittest.TestCase):
                                 ("March", ["T7", "302"]), ("Somersham", ["302"]), ("St Ives", ["302"]),
                                 ("Wisbech", ["T7"])])
         # each number wears its sheet colour, as in the services table
-        self.assertIn('<span class="num" style="background:#CCBB44;color:#1e2925">302</span>', sec.group(1))
+        self.assertIn('<span class="num" style="background:#CCBB44;color:#111111">302</span>', sec.group(1))
         # the external sheet's picture points a screen reader at the list (review A-03)
         self.assertIn('alt="Diagram of the buses from Chatteris to nearby places. Every place it names is in the '
                       'places table below."', text)
@@ -447,7 +447,7 @@ class SiteReview(unittest.TestCase):
             self.assertNotIn("not yet", words, kind)
             self.assertNotIn(hope, words, kind)
         ending = page_of("census", datedEnd=["631 (Carousel Buses) ends 20261218"])
-        self.assertIn("Route 631 (Carousel Buses) is due to end on 18 December 2026", ending)
+        self.assertIn("The bus data lists route 631 (Carousel Buses) only until 18 December 2026, so a map drawn now", ending)
         self.assertIn("We try again when the bus data changes.", ending)
         self.assertNotIn(hope, ending)
         self.assertRegex(ending, r"Found something wrong\?\s+Report a mistake\s+or email\s+info@busmaps\.uk\s*\.")

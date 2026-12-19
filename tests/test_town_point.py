@@ -170,3 +170,32 @@ class CommittedList(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Case(Files):
+    """Review C-07 (19 December 2026): x81 and X81 are one route, and five Welsh-border places qualified
+    only by counting them as two. Neither spelling alone is regular here (2 a day, 10 a week); together
+    they are (20 a week), so the town has one route, shown in capitals, beside the 2."""
+
+    def test_a_route_filed_in_two_cases_is_one_route(self):
+        with zipfile.ZipFile(self.at("feed.zip"), "w") as z:
+            z.writestr("stops.txt", "stop_id,stop_lat,stop_lon\nS,52.501,0.301\n")
+            z.writestr("calendar.txt", "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,"
+                                       "start_date,end_date\nD,1,1,1,1,1,0,0,20261101,20271231\n")
+            z.writestr("agency.txt", "agency_id,agency_name\nA,Buses\nB,Bysiau\n")
+            z.writestr("routes.txt", "route_id,agency_id,route_short_name,route_type\n"
+                                     "Rx,A,x81,3\nRX,B,X81,3\nR2,A,2,3\n")
+            trips = ([(f"Rx-{h}", "Rx", f"{h:02d}:00:00") for h in (8, 9)]
+                     + [(f"RX-{h}", "RX", f"{h:02d}:00:00") for h in (14, 15)]
+                     + [(f"R2-{h}", "R2", f"{h:02d}:00:00") for h in range(8, 13)])
+            z.writestr("trips.txt", "trip_id,route_id,service_id\n" + "".join(f"{t},{r},D\n" for t, r, _ in trips))
+            z.writestr("stop_times.txt", "trip_id,stop_id,arrival_time,departure_time\n"
+                       + "".join(f"{t},S,{at},{at}\n" for t, _r, at in trips))
+        argv = ["x", "--ipn", self.at("ipn.csv"), "--gtfs", self.at("feed.zip"), "--week", "2026-11-30",
+                "--out", self.at("out"), "--main", self.at("main.csv")]
+        with mock.patch.object(tc.sys, "argv", argv), mock.patch.object(tc, "SAMPLE_N", 0), \
+                contextlib.redirect_stderr(io.StringIO()):
+            tc.main()
+        with open(self.at("out/town-count.csv"), encoding="utf-8", newline="") as f:
+            solo = next(r for r in csv.DictReader(f) if r["name"] == "Solo")
+        self.assertEqual((solo["routes_1.0km"], solo["routes_1.0km_list"]), ("2", "2 (25/wk); X81 (20/wk)"))

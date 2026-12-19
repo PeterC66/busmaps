@@ -2,9 +2,9 @@
 
 Bus maps for every English town the open data can draw, built and refreshed by a scheduled job with nobody touching them.
 
-**Status: being built. Nothing here is published yet.** The site at [busmaps.uk](https://busmaps.uk) is still the earlier, hand-checked service, and stays as it is until this pipeline replaces it.
+**Status: live, and not yet announced.** The pages this job builds are published at <https://peterc66.github.io/busmaps/>, hidden from search engines until busmaps.uk points at them. Until then [busmaps.uk](https://busmaps.uk) is still the earlier, hand-checked service.
 
-## What it will do
+## What it does
 
 For each town in the list in [`towns/`](towns/), the job draws two A4 sheets from open data: a map of the buses within the town, and a diagram of where its buses go. A town gets sheets when the engine can draw it and passes its own checks; a town it cannot draw, or that has too many routes for one A4 sheet, gets a page that says so and links its transport authority's own map. **England only**, because the bus timetable data used is published for England.
 
@@ -18,15 +18,16 @@ Each sheet carries the date it was made and says it was generated automatically 
 | The engine that draws the sheets | [`make-bus-leaflet`](https://github.com/PeterC66/claude-skills/tree/ec0ce285f15aaf9a3be53e9e4f261469260aced3/make-bus-leaflet) in `PeterC66/claude-skills`, release 1.2.14, commit `ec0ce28` |
 | The build job | [`.github/workflows/build.yml`](.github/workflows/build.yml), with its scripts and how it runs in [`pipeline/`](pipeline/README.md) |
 | What each town was last built from, and what is published | [`state/`](state/), committed by every run |
-| The town pages | Generated from `state/` and the sheets by [`site/build_site.py`](site/README.md); where they are hosted is not yet decided |
+| The town pages | Generated from `state/` and the sheets by [`site/build_site.py`](site/README.md), and deployed to GitHub Pages by the build job's `site` step, at <https://peterc66.github.io/busmaps/> until busmaps.uk is pointed there |
 | The sheets themselves | An object store, never git: a full catalogue is several gigabytes and is rebuilt every few months |
 | What to do when something goes wrong: pause, take a town down, release a held town, a red run | [`RUNBOOK.md`](RUNBOOK.md) |
 | The report Worker, which lets a reader report a mistake or ask for a rebuild without a GitHub account | [`worker/`](worker/README.md) |
+| How to contribute, and the terms a contribution is made under | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | The tests, and the workflow that runs them on every push and pull request | [`tests/`](tests/) and [`.github/workflows/tests.yml`](.github/workflows/tests.yml); see [Tests](#tests) |
 
 ## The town list
 
-[`towns/town-count_2026-11-27.csv`](towns/town-count_2026-11-27.csv) has one row per English built-up area in the ONS Index of Place Names, with the regular bus routes within 0.6, 1.0 and 1.6 km of the centre its sheet is drawn round, in the national timetable feed for the week of 30 November 2026. A place qualifies for a sheet with at least two regular routes within 1 km: 3,389 places on that feed. The `built` column marks the twelve towns built by hand before this pipeline: thirteen rows, because The Shelfords spans two built-up areas.
+[`towns/town-count_2026-11-27.csv`](towns/town-count_2026-11-27.csv) has one row per English built-up area in the ONS Index of Place Names, with the regular bus routes within 0.6, 1.0 and 1.6 km of the centre its sheet is drawn round, in the national timetable feed for the week of 30 November 2026. A place qualifies for a sheet with at least two regular routes within 1 km: 3,384 places on that feed. A route is its number whatever its case, so `x81` and `X81` are one route; until 19 December 2026 they counted as two, and five places on the Welsh border, Bishop's Castle, Churchstoke, Clun, Llanymynech and Pant, qualified only that way (site readiness review C-07). The list shows each route as most of the place's journeys spell it. The `built` column marks the twelve towns built by hand before this pipeline: thirteen rows, because The Shelfords spans two built-up areas.
 
 To make the list again, run this from the `towns` folder of a checkout of this repository:
 
@@ -88,4 +89,6 @@ If a change to the code means one of its breaks no longer matches, it reports th
 ## Licences
 
 - **Code** in this repository: [MIT](LICENSE).
-- **Maps, sheets and data** made here: [Creative Commons Attribution 4.0](LICENSE-maps.md), with the attributions the sources require, set out in that file.
+- **Maps, sheets and data** made here: [Creative Commons Attribution 4.0](LICENSE-maps.md), © Peter Cooper as BusMaps.uk, with the attributions the sources require, set out in that file. Each town's `landmarks.json` and `site/data/england-outline.json` are OpenStreetMap data under the Open Database Licence instead.
+- **The logo**, symbol and favicon: the project's mark, under neither licence.
+- **Contributions** are made under the licence of what they change: [CONTRIBUTING.md](CONTRIBUTING.md).

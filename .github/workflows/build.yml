@@ -400,9 +400,16 @@ jobs:
       issues: write
       actions: write
     steps:
+      # Review C-06: on main, the state as it stands, not the commit the run started on. "Re-run failed
+      # jobs" keeps a run's original commit, so a re-run's publish would fold onto the state from before
+      # its first attempt and then fail at `pull --rebase` against that attempt's state commit, after
+      # uploading. Folding the same records onto a state that already holds them changes nothing, since
+      # each town's entry is overwritten from its record. A branch run is always dry and commits nothing,
+      # so it keeps its own commit and tests its own code.
       - uses: actions/checkout@v7
         with:
           path: busmaps
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
           fetch-depth: 0
 
       - uses: actions/checkout@v7
