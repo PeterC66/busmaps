@@ -684,7 +684,7 @@ class SiteReview(unittest.TestCase):
     def test_each_a_to_z_row_has_a_role_so_its_label_is_read(self):
         # axe, 21 December 2026: a label on a plain paragraph may not be read out.
         for page, label in (("towns/index.html", "Towns, A to Z"), ("directory/index.html", "Councils, A to Z")):
-            self.assertIn(f'<p class="letters" role="navigation" aria-label="{label}">', self.p[page])
+            self.assertIn(f'<p class="letters" role="group" aria-label="{label}">', self.p[page])
 
     def test_the_directory_leads_with_where_to_look_and_says_start_typing(self):
         words = plain(self.p["directory/index.html"])
