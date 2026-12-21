@@ -1260,7 +1260,7 @@ def az_list(ts, up):
 
 
 def letter_bar(groups, up, here=None):
-    return '<p class="letters" aria-label="Towns, A to Z">' + "".join(
+    return '<p class="letters" role="navigation" aria-label="Towns, A to Z">' + "".join(
         f'<a href="{up}towns/{l.lower()}/index.html" aria-current="page">{l}</a>' if l == here else
         f'<a href="{up}towns/{l.lower()}/index.html">{l}</a>' for l in groups) + "</p>"
 
@@ -1361,7 +1361,7 @@ def directory_page(auth, towns):
 <input id="cq" type="search" autocomplete="off" placeholder="Town name">
 </form>
 <ul id="chits" class="hits" aria-live="polite"></ul>
-<p class="letters" aria-label="Councils, A to Z">{index}</p>
+<p class="letters" role="navigation" aria-label="Councils, A to Z">{index}</p>
 <div class="dir">{rows}</div>
 <script src="../assets/search.js"></script>
 <script>

@@ -681,6 +681,11 @@ class SiteReview(unittest.TestCase):
         self.assertEqual(rows["Chatteris"][2], "chatteris")
         self.assertEqual(len(rows["King's Lynn"]), 2)          # no page of its own
 
+    def test_each_a_to_z_row_has_a_role_so_its_label_is_read(self):
+        # axe, 21 December 2026: a label on a plain paragraph may not be read out.
+        for page, label in (("towns/index.html", "Towns, A to Z"), ("directory/index.html", "Councils, A to Z")):
+            self.assertIn(f'<p class="letters" role="navigation" aria-label="{label}">', self.p[page])
+
     def test_the_directory_leads_with_where_to_look_and_says_start_typing(self):
         words = plain(self.p["directory/index.html"])
         self.assertIn("Where a town has no map of ours, its council's website is the next place to look. Here is what", words)
