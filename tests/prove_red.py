@@ -1,6 +1,6 @@
 """prove_red.py -- break the code under test one way at a time, in a scratch copy, and require the
 named test to FAIL on its assertion; first, a control run of the whole suite on the unbroken copy
-must pass. A test never seen red proves nothing (README.md, "Tests").
+must pass (several run at once, each in a copy of its own). A test never seen red proves nothing (README.md, "Tests").
 
 The tests for the site readiness fixes (busmaps 1c7e7e6) were also run against 10913c8, the commit
 before them, and failed there; this script covers the tests whose code that commit did not change,
@@ -10,15 +10,17 @@ Worker's guards (worker/) are broken the same way; a test named "node:<title>" i
 that title, run with Node's own runner (`node` must be on the PATH), and "node:CONTROL" is its control.
 A break whose text no longer matches the code is reported, never skipped: update it with the code.
 
-Run from any folder; there are no placeholders:
+Run from any folder:
 
-    python -I tests/prove_red.py
+    python -I tests/prove_red.py [<words>]
+
+  <words>   run only the breaks whose test's name contains this, e.g. test_the_search; the controls
+            always run. Omit it for every break, which takes about three minutes.
 
 Exit 0 every break went red and the control passed, 1 otherwise.
 """
-import os, re, shutil, subprocess, sys, tempfile
+import concurrent.futures, os, re, shutil, subprocess, sys, tempfile
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORK = os.path.join(tempfile.mkdtemp(prefix="busmaps-prove-red-"), "copy")
 BREAKS = [
   ("site/build_site.py", "import argparse", "import argparse", "CONTROL"),
   # The main district, and so the authority a border town's page names (16 December 2026).
@@ -277,7 +279,7 @@ BREAKS = [
   ('site/build_site.py', 'if places is not None else {}))', 'if True else {}))',
    'test_build_site.BuildSite.test_a_town_published_before_c19_claims_no_places'),
   # Plan item 14's site-review changes, item 15 and the alt text (tests/test_build_site.py SiteReview, CheckLinks)
-  ('site/build_site.py', """f"Last updated on {long_date(st.get('checkedAt') or st.get('builtAt'))}.")""", """"Its maps will appear here once they draw cleanly.")""",
+  ('site/build_site.py', """f"The program last looked on {looked}." if looked else \"\"""", """"Its maps will appear here once they draw cleanly.\"""",
    'test_build_site.SiteReview.test_a_no_map_page_promises_nothing_and_leads_with_where_to_look'),
   ('site/build_site.py', 'if url in (LINKS.get("dead") or {}):', 'if False:',
    'test_build_site.SiteReview.test_a_dead_council_link_becomes_its_sites_home_page'),
@@ -289,11 +291,11 @@ BREAKS = [
    'test_build_site.SiteReview.test_the_directory_has_one_date_line_an_a_to_z_and_a_lookup'),
   ('site/build_site.py', '{sample_html(sample_town(towns))}', '',
    'test_build_site.SiteReview.test_the_home_page_shows_one_real_sheet_and_counts_the_maps'),
-  ('site/build_site.py', '.replace(/\\bsaint\\b/g,"st")', '',
+  ('site/assets/search.js', '.replace(/\\bsaint\\b/g, "st")', '',
    'test_build_site.SiteReview.test_the_search_ignores_apostrophes_and_reads_saint_as_st'),
-  ('site/build_site.py', "[\\u0300-\\u036f'\\u2019]", '[\\u0300-\\u036f]',
+  ('site/assets/search.js', "[\\u0300-\\u036f'\\u2019]", '[\\u0300-\\u036f]',
    'test_build_site.SiteReview.test_the_search_ignores_apostrophes_and_reads_saint_as_st'),
-  ('site/build_site.py', 'li.insertAdjacentHTML("beforeend",{json.dumps(NOT_LISTED.format(up=""))});', 'li.insertAdjacentHTML("beforeend","");',
+  ('site/build_site.py', '<template id="nohit">{NOT_LISTED.format(up=up)}</template>', '<template id="nohit"></template>',
    'test_build_site.SiteReview.test_a_town_not_found_states_the_rule_and_where_else_to_look'),
   ('site/build_site.py', 'return APOS_RE.sub(lambda m: APOS[m.group(0)], text)', 'return text',
    'test_build_site.SiteReview.test_a_town_name_from_the_feed_takes_its_apostrophe'),
@@ -388,18 +390,18 @@ BREAKS = [
    'test_build_site.SiteReview.test_a_no_map_page_says_where_each_bus_goes_and_the_places_reached'),
   ('site/build_site.py', 'if r[0].lower() not in own]', ']',
    'test_build_site.SiteReview.test_a_no_map_page_says_where_each_bus_goes_and_the_places_reached'),
-  ('site/build_site.py', 'kind not in NOT_DRAWN or kind in LINKS_ONLY', 'False',
+  ('site/build_site.py', 'and kind in NOT_DRAWN and kind not in LINKS_ONLY', '',
    'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
-  ('site/build_site.py', '{known}\n<h2>{E(heading)}', '<h2>{E(heading)}',
+  ('site/build_site.py', '</a>.</p>\n{known}\n{ask}', '</a>.</p>\n{ask}',
    'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
-  ('site/build_site.py', '    if known:\n        reach =', '    if False:\n        reach =',
+  ('site/build_site.py', '    if known:\n        title =', '    if False:\n        title =',
    'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
   ('site/build_site.py', "reach = 'id=\"places\"' in known", 'reach = False',
    'test_build_site.SiteReview.test_a_no_map_page_says_where_each_bus_goes_and_the_places_reached'),
   ('site/build_site.py', 'had = kind in ("withdrawn", "S5")', 'had = False',
    'test_build_site.SiteReview.test_a_no_map_page_says_not_yet_except_where_a_map_exists_or_did'),
-  ('site/build_site.py', '{ask}<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>"""',
-   '"""', 'test_build_site.StoryPage.test_an_open_window_puts_the_panel_on_the_home_and_town_pages_with_the_town_filled_in'),
+  ('site/build_site.py', '</a>.</p>\n{known}\n{ask}', '</a>.</p>\n{known}\n',
+   "test_build_site.StoryPage.test_an_open_window_puts_the_panel_on_the_home_and_town_pages_with_the_town_filled_in"),
   # A minor route left off the sheet and named as ending (engine 1.2.12, plan item 15).
   ('pipeline/tile_record.py', 'endingSoon=ending_of(text) if o.get("kind") == "S5" else None', 'endingSoon=ending_of(text)',
    "test_tile_record.EndingOf.test_pack_carries_ending_soon_only_for_a_town_that_drew"),
@@ -421,43 +423,135 @@ BREAKS = [
    "test_build_site.SiteReview.test_a_route_left_off_as_ending_is_named_under_the_services_in_the_sheets_words"),
   ('site/build_site.py', '{ending_html(pub.get("endingSoon"))}</section>', '{ending_html(st.get("endingSoon"))}</section>',
    "test_build_site.SiteReview.test_a_route_left_off_as_ending_is_named_under_the_services_in_the_sheets_words"),
+  # The site critique of 19 December 2026 and plan item 8 (21 December 2026).
+  ('site/build_site.py', 'return not t.get("drawn") and not lists_buses(t)', 'return False',
+   'test_build_site.BuildSite.test_a_page_with_neither_a_map_nor_buses_is_noindex_follow_and_off_the_sitemap'),
+  ('site/build_site.py', '        if thin(t):\n            continue\n', '',
+   'test_build_site.BuildSite.test_a_page_with_neither_a_map_nor_buses_is_noindex_follow_and_off_the_sitemap'),
+  ('site/build_site.py', 'out[f"m/{slug}/index.html"] = to', 'out[f"m/{slug}/index.html"] = "towns/"',
+   'test_build_site.BuildSite.test_every_old_address_sends_the_reader_on'),
+  ('site/build_site.py', '("#services" if lists else "")', '"#services"',
+   'test_build_site.BuildSite.test_every_old_address_sends_the_reader_on'),
+  ('site/data/old-addresses.json', '"ely-co-op": "Ely"', '"ely-co-op": "Ely (Cambridgeshire)"',
+   'test_build_site.BuildSite.test_the_old_addresses_name_towns_in_the_town_list'),
+  ('site/build_site.py', 'for s_ in RESERVED}', 'for s_ in ()}',
+   'test_build_site.BuildSite.test_no_town_may_take_an_address_of_the_site_itself'),
+  ('site/build_site.py', 'return {"schema": SCHEMA, "about": "Every town', 'return {"about": "Every town',
+   'test_build_site.BuildSite.test_the_data_files_carry_their_schema_and_llms_txt_states_it'),
+  ('site/build_site.py', '"other": "The program stopped before', '"other": "the program did not finish; it stopped before',
+   'test_build_site.SiteReview.test_each_reason_is_a_sentence_in_the_first_paragraph'),
+  ('site/build_site.py', '<= SAME_PLACE_MILES]', '< 9999]',
+   'test_build_site.SiteReview.test_a_page_without_a_map_names_the_maps_near_it_and_the_maps_it_is_on'),
+  ('site/build_site.py', 'if m <= NEAR_MILES]', ']',
+   'test_build_site.SiteReview.test_a_page_without_a_map_names_the_maps_near_it_and_the_maps_it_is_on'),
+  ('site/build_site.py', 'if len(rows) > FOLD_PLACES:', 'if False:',
+   'test_build_site.SiteReview.test_a_long_places_table_is_folded_on_a_page_without_a_map'),
+  ('site/build_site.py', '    if why.startswith("colours changed"):', '    if False:',
+   'test_build_site.SiteReview.test_a_held_rebuild_says_why_in_plain_words'),
+  ('site/build_site.py', '    if len(got) == 6:', '    if False:',
+   'test_build_site.SiteReview.test_days_a_reader_can_check'),
+  ('site/build_site.py', '(districts is None or set(districts) & set(o.get("districts") or []))', 'True',
+   'test_build_site.SiteReview.test_another_councils_map_is_offered_only_where_it_covers'),
+  ('site/data/bus-map-directory.json', '"Rushcliffe"', '"Rushcliff"',
+   'test_build_site.SiteReview.test_another_councils_map_is_offered_only_where_it_covers'),
+  ('site/assets/search.js', 'return by[0].concat(by[1], by[2], by[3]);', 'return by[3].concat(by[1], by[2], by[0]);',
+   'test_build_site.SiteReview.test_the_search_puts_the_town_itself_first'),
+  ('site/assets/search.js', '(a.charAt(i) === b.charAt(i + 1) &&', '(false &&',
+   'test_build_site.SiteReview.test_the_search_forgives_one_slip_and_says_how_many_it_left_out'),
+  ('site/assets/search.js', 'if (q.length < 5) return [];', '',
+   'test_build_site.SiteReview.test_the_search_forgives_one_slip_and_says_how_many_it_left_out'),
+  ('site/assets/search.js', 'if (postcode(typed))', 'if (false)',
+   'test_build_site.SiteReview.test_the_search_finds_a_place_on_a_towns_maps_and_knows_a_postcode'),
+  ('site/build_site.py', '    order = sorted(towns, key=lambda t:', '    towns = [t for t in towns if t["drawn"]]\n    order = sorted(towns, key=lambda t:',
+   'test_build_site.SiteReview.test_the_search_finds_a_place_on_a_towns_maps_and_knows_a_postcode'),
+  ('site/build_site.py', '{find_script("")}\n<script src="assets/townmap.js">', '<script src="towns/index.js"></script>{find_script("")}\n<script src="assets/townmap.js">',
+   'test_build_site.SiteReview.test_the_town_index_is_not_in_the_page'),
+  ('site/build_site.py', 'whole = len(towns) <= AZ_ONE_PAGE', 'whole = True',
+   'test_build_site.SiteReview.test_the_a_to_z_has_a_page_a_letter'),
+  ('site/assets/townmap.js', '    if (!(e.ctrlKey || e.metaKey || armed)) return;\n    if (!e.ctrlKey && !e.metaKey && e.deltaY > 0 && vb[2] >= v0[2]) return;   // nothing left to zoom out of\n    e.preventDefault();', '    e.preventDefault();\n    if (!(e.ctrlKey || e.metaKey || armed)) return;',
+   'test_build_site.SiteReview.test_the_home_map_counts_both_kinds_and_leaves_the_wheel_to_the_page'),
+  ('site/assets/site.css', '--on-brand: #ffffff;\n    --tint: #eef0e8; --note: #fbecc9; --note-fg: #6b4700; color-scheme: light; }\n  header.site nav, .mistake', '--on-brand: #ffffff;\n    --tint: #eef0e8; --note: #fbecc9; color-scheme: light; }\n  header.site nav, .mistake',
+   'test_build_site.SiteReview.test_paper_is_printed_in_the_light_colours_with_a_map_to_a_page'),
+  ('site/check_site_url.py', '    if cname and host != cname:', '    if False:',
+   'test_build_site.CheckSiteUrl.test_a_custom_domain_the_pages_are_not_built_for_stops_the_build'),
+  ('pipeline/tile_record.py', '            days, until = "", until or stops[route]', '            pass',
+   'test_tile_record.BusesOf.test_a_bus_whose_days_the_data_does_not_tell_says_until_when'),
+  ('pipeline/tile_record.py', '(DAYS.match(parts[0]) or UNTIL.match(parts[0]))', 'DAYS.match(parts[0])',
+   'test_tile_record.ServicesOf.test_until_a_date_stands_where_the_days_would'),
+  ('pipeline/fingerprint.py', 'if prev.get("kind") == "other":', 'if False:',
+   'test_fingerprint.test_a_build_that_stopped_is_tried_again'),
+  ('pipeline/plan_run.py', 'elif newer and age >= a.osm_min_age:', 'elif newer:',
+   'test_operator.MapIndex.test_a_request_refreshes_the_streets_only_when_they_are_a_week_old'),
+  ('pipeline/plan_run.py', 'r.update(inScope=False, deferred=True, waitsForOsm=True)', 'pass',
+   'test_operator.MapIndex.test_a_request_refreshes_the_streets_only_when_they_are_a_week_old'),
+  ('.github/workflows/tests.yml', 'uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0', 'uses: actions/setup-python@v7',
+   'test_operator.SupplyChain.test_every_action_is_pinned_to_a_commit_with_its_version'),
+  ('.github/workflows/tests.yml', '          persist-credentials: false\n', '          fetch-depth: 1\n',
+   'test_operator.SupplyChain.test_only_the_jobs_that_push_keep_the_checkouts_token'),
+  ('.github/workflows/build.yml', 'sha256sum --check --strict -', 'cat',
+   'test_operator.SupplyChain.test_the_ons_index_is_checked_against_its_hash'),
+  ('.github/workflows/build.yml', 'python -I busmaps/site/check_site_url.py', 'python -I busmaps/site/check_links.py',
+   'test_operator.SupplyChain.test_the_site_job_asks_pages_which_address_it_serves'),
+  ('site/build_site.py', 'id="tm-reset"', 'disabled id="tm-reset"',
+   'test_build_site.SiteReview.test_the_home_map_counts_both_kinds_and_leaves_the_wheel_to_the_page'),
 ]
-bad = 0
-for f, old, new, test in BREAKS:
-    if os.path.exists(WORK):
-        shutil.rmtree(WORK)
-    for d in ("site", "pipeline", "tests", "towns", ".github", "worker"):
-        shutil.copytree(os.path.join(SRC, d), os.path.join(WORK, d), ignore=shutil.ignore_patterns("__pycache__"))
-    p = os.path.join(WORK, f)
-    text = open(p, encoding="utf-8").read()
-    n = text.count(old)
-    if n != 1 and test != "node:CONTROL":
-        print(f"BREAK NOT APPLIED ({n} matches): {f}: {old!r}"); bad += 1; continue
-    open(p, "w", encoding="utf-8", newline="\n").write(text.replace(old, new))
-    if test.startswith("node:"):
-        # The Worker's tests run under Node's own runner; TAP's closing counts say what ran.
-        name = test[5:]
-        pattern = [] if name == "CONTROL" else ["--test-name-pattern=^" + re.sub(r"[.*+?^${}()|[\]\\/]", lambda m: "\\" + m.group(0), name) + "$"]
-        r = subprocess.run(["node", "--test", "--test-reporter=tap", *pattern, "worker/report.test.mjs"], cwd=WORK,
-                           capture_output=True, text=True, encoding="utf-8")
-        count = lambda k: int((re.search(rf"^# {k} (\d+)$", r.stdout, re.M) or [0, "0"])[1])
-        if name == "CONTROL":
-            ok = r.returncode == 0 and count("fail") == 0 and count("pass") > 0
-            print(("NODE CONTROL GREEN (good)" if ok else "NODE CONTROL NOT GREEN (bad)") + f" pass {count('pass')}"); bad += 0 if ok else 1; continue
-        verdict = "RED (good)" if r.returncode and count("fail") == 1 and count("pass") == 0 else "NOT A CLEAN RED (bad)"
-        bad += 0 if verdict.startswith("RED") else 1
-        print(f"{verdict:18} {name[:60]}  <- {f}: {old.strip()[:50]!r}")
-        continue
-    r = subprocess.run([sys.executable, "-I", "-m", "unittest", "discover", "-s", "tests", *([] if test == "CONTROL" else ["-k", test.split(".")[-1]])], cwd=WORK,
-                       capture_output=True, text=True)
-    if test == "CONTROL":
-        ok = r.returncode == 0 and r.stderr.rstrip().endswith("OK")
-        print(("CONTROL GREEN (good)" if ok else "CONTROL NOT GREEN (bad)") + " " + r.stderr.strip().splitlines()[-1]); bad += 0 if ok else 1; continue
-    ran = "Ran 1 test" in r.stderr
-    verdict = "RED (good)" if r.returncode and ran and "FAILED (failures=1)" in r.stderr else "NOT A CLEAN RED (bad)"
-    bad += 0 if verdict.startswith("RED") else 1
-    last = [l for l in r.stderr.splitlines() if l.startswith(("AssertionError", "FAILED", "OK"))]
-    print(f"{verdict:18} {test.split('.')[-1]}  <- {f}: {old.strip()[:50]!r}  | {last[0][:110] if last else ''}")
-shutil.rmtree(os.path.dirname(WORK), ignore_errors=True)
-print("all breaks went red" if not bad else f"{bad} PROBLEMS")
-sys.exit(1 if bad else 0)
+
+
+def attempt(brk):
+    """(a line to print, whether it is as it should be) for one break, in a copy of its own."""
+    f, old, new, test = brk
+    home = tempfile.mkdtemp(prefix="busmaps-prove-red-")
+    work = os.path.join(home, "copy")
+    try:
+        for d in ("site", "pipeline", "tests", "towns", ".github", "worker"):
+            shutil.copytree(os.path.join(SRC, d), os.path.join(work, d), ignore=shutil.ignore_patterns("__pycache__"))
+        p = os.path.join(work, f)
+        with open(p, encoding="utf-8") as fh:
+            text = fh.read()
+        n = text.count(old)
+        if n != 1 and test != "node:CONTROL":
+            return f"BREAK NOT APPLIED ({n} matches): {f}: {old!r}", False
+        with open(p, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text.replace(old, new))
+        if test.startswith("node:"):
+            # The Worker's tests run under Node's own runner; TAP's closing counts say what ran.
+            name = test[5:]
+            pattern = [] if name == "CONTROL" else ["--test-name-pattern=^" + re.sub(r"[.*+?^${}()|[\]\\/]", lambda m: "\\" + m.group(0), name) + "$"]
+            r = subprocess.run(["node", "--test", "--test-reporter=tap", *pattern, "worker/report.test.mjs"], cwd=work,
+                               capture_output=True, text=True, encoding="utf-8")
+            count = lambda k: int((re.search(rf"^# {k} (\d+)$", r.stdout, re.M) or [0, "0"])[1])
+            if name == "CONTROL":
+                ok = r.returncode == 0 and count("fail") == 0 and count("pass") > 0
+                return ("NODE CONTROL GREEN (good)" if ok else "NODE CONTROL NOT GREEN (bad)") + f" pass {count('pass')}", ok
+            ok = bool(r.returncode) and count("fail") == 1 and count("pass") == 0
+            return f"{'RED (good)' if ok else 'NOT A CLEAN RED (bad)':18} {name[:60]}  <- {f}: {old.strip()[:50]!r}", ok
+        r = subprocess.run([sys.executable, "-I", "-m", "unittest", "discover", "-s", "tests", *([] if test == "CONTROL" else ["-k", test.split(".")[-1]])],
+                           cwd=work, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if test == "CONTROL":
+            ok = r.returncode == 0 and r.stderr.rstrip().endswith("OK")
+            return ("CONTROL GREEN (good)" if ok else "CONTROL NOT GREEN (bad)") + " " + r.stderr.strip().splitlines()[-1], ok
+        ok = bool(r.returncode) and "Ran 1 test" in r.stderr and "FAILED (failures=1)" in r.stderr
+        last = [l for l in r.stderr.splitlines() if l.startswith(("AssertionError", "FAILED", "OK"))]
+        return (f"{'RED (good)' if ok else 'NOT A CLEAN RED (bad)':18} {test.split('.')[-1]}  <- {f}: {old.strip()[:50]!r}"
+                f"  | {last[0][:110] if last else ''}"), ok
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
+
+
+def main():
+    sys.stdout.reconfigure(errors="backslashreplace")      # a failing test may print what this console cannot
+    # Each break has its own copy and its own process, so several run at once; one at a time, the 200 took
+    # over ten minutes. Half the machine's processors, so it does not take the computer over.
+    words = sys.argv[1] if len(sys.argv) > 1 else ""
+    chosen = [b for b in BREAKS if words in b[3] or "CONTROL" in b[3]]
+    bad = 0
+    with concurrent.futures.ThreadPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
+        for line, ok in pool.map(attempt, chosen):
+            bad += not ok
+            print(line, flush=True)
+    print("all breaks went red" if not bad else f"{bad} PROBLEMS")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

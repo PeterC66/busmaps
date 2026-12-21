@@ -52,7 +52,7 @@ The named town keeps the sheet of any group it is in, but only once its own shee
 
 ## Which towns have a fault
 
-A town with no map has a fault, the reason its page gives under *Why there is no map of <town> yet*: `T6` (names or lines in the wrong places), `RED` (too many routes share its streets), `census` (a route could not be traced; a route ending inside 28 days is named), `sanity`, `colours` (more routes than the palette has colours), `centre`, `other`, `withdrawn` (in `state/suppressed.json`), and `held` (drawn, but the change gate held the new map). [`pipeline/faults.py`](pipeline/faults.py) lists them, grouped by fault, from the committed `state/`, in the town pages' own words. Pull `main` first, because every build run commits a new `state/`. From the repository's root, with no placeholders:
+A town with no map has a fault, the reason its page gives in its first paragraph: `T6` (names or lines in the wrong places), `RED` (too many routes share its streets), `census` (a route could not be traced; a route ending inside 28 days is named), `sanity`, `colours` (more routes than the palette has colours), `centre`, `other`, `withdrawn` (in `state/suppressed.json`), and `held` (drawn, but the change gate held the new map). [`pipeline/faults.py`](pipeline/faults.py) lists them, grouped by fault, from the committed `state/`, in the town pages' own words. Pull `main` first, because every build run commits a new `state/`. From the repository's root, with no placeholders:
 
 ```
 python -I pipeline/faults.py

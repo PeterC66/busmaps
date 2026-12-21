@@ -3,10 +3,10 @@
 #
 #   prepare  the national inputs, once: the BODS feed, the NaPTAN register, the ONS index, the
 #            OpenStreetMap index (from the Actions cache, or built from Geofabrik's latest extract
-#            when the cached one is old or a rebuild request is newer), the twenty tiles, and the
+#            when the cached one is old, or a week old with a newer rebuild request), the twenty tiles, and the
 #            plan (scope, rebuild requests). The large inputs go to the cache for the tile jobs.
 #   tile     one job per tile, all at once: cut the tile's slice of the feed, fingerprint every
-#            town, rebuild the towns a trigger names with engine ec0ce28 (engine 1.2.14: engine-1.2's
+#            town, rebuild the towns a trigger names with engine fcef40e (engine 1.2.15: engine-1.2's
 #            house style, claude-skills #452), classify, gate against the published outcomes,
 #            print each published town's sheets to PDF and check them against its JPG (C12), and
 #            hand on a record and the PDFs and previews of every town the gate publishes.
@@ -26,6 +26,10 @@
 # Plan C12 (agreed 2 December 2026): the pages on GitHub Pages, the sheets in one R2 bucket. Until
 # the store's secrets and variables exist, the upload is skipped and says so, and no town's
 # published outcome moves. How to run it, the triggers, the schedule and the store: pipeline/README.md.
+#
+# Every action is pinned to a commit, with its version in the comment, because a tag can be moved to
+# other code (review S-07); Dependabot (.github/dependabot.yml) proposes the next version. Only the two
+# jobs that push keep the checkout's token on disk (S-06).
 name: Build the catalogue
 
 on:
@@ -72,12 +76,16 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ENGINE_SHA: ec0ce285f15aaf9a3be53e9e4f261469260aced3   # engine 1.2.14 (claude-skills #464): 1.2.13, plus parallel lanes kept in their order at junctions where nothing forces a swap and exit badge rows read in the order of the lanes beneath them, two refusals (cut-off, a route the centre reaches only the long way round by road; end-caption, a "to X" caption at an end its X-bound journeys do not leave by), a point label kept inside the map frame, and a public sheet saying it is independent of any council, operator or the DfT, linking openstreetmap.org/copyright, with a footer one line taller (plan item 21). Was engine 1.2.13 (b94b2a7, #463) until 19 December 2026: 1.2.12, plus a new route's colour chosen by its smallest CIEDE2000 from the routes beside it across normal vision and simulated deuteranopia, protanopia and tritanopia, and #111 badge text on the orange, red and teal (site-readiness review A-04, A-06); the register keeps every live town's colours. Was engine 1.2.12 (d1baf06, #462) until 18 December 2026: 1.2.11, plus a minor route the bus data lists only until a date inside 28 days left off the sheet and named in its note instead of refusing the town, the busiest route here and any making half its trips or more still refusing (plan item 15), and build-meta.json written into the build folder (#461). Was engine 1.2.11 (9394862, #460) until 18 December 2026: 1.2.10, plus a Services subtitle too long for its column wrapped onto more lines instead of running off the sheet (Ramsey's 301), and a merged variant's days said once per group. Was engine 1.2.10 (cec3722, #458) until 18 December 2026: 1.2.9, plus routes sharing a road drawn as one parallel ribbon in their own colours, and the outside sheet's badges kept on their own spoke. Was engine 1.2.9 (2c5d5e4, #457) until 18 December 2026: 1.2.8, plus the complexity gate counting only what the sheet's frame shows, and the outside sheet drawn with and without spokeSpread and the better kept. Was engine 1.2.8 (7a42848, #456) until 18 December 2026: 1.2.7, plus a town centred where its buses meet and its sheet rooted on the stop chosen. Was engine 1.2.7 (a6547ad, #455) until 17 December 2026: 1.2.5, plus the "Also serving" note under the Key (1.2.6, #454), the missing destinations, and dial-a-rides named instead of drawn. Was engine 1.2.5 (10c11b5, #453) until 17 December 2026: 1.2.4, plus a town found by its name without punctuation, and towns/centres-by-hand.csv read by --centres. Was engine 1.2.4 (14c984a, #452) until 17 December 2026: engine-1.2.2, plus a canal drawn solid (1.2.3, #450) and the S1 record saying where each bus goes and the places it reaches before any refusal, so a town that is not drawn can list them. Was engine-1.2.2 (d5198d8, #449) until 16 December 2026
+  ENGINE_SHA: fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4   # engine 1.2.15 (claude-skills #466): 1.2.14, plus a weekday a timetable declares, which a feed shorter than a week could not test, kept, and "until <date>" printed for a bus filed only as dates within a week (plan item 8, SC-09). Was engine 1.2.14 (ec0ce28, #464) until 21 December 2026: 1.2.13, plus parallel lanes kept in their order at junctions where nothing forces a swap and exit badge rows read in the order of the lanes beneath them, two refusals (cut-off, a route the centre reaches only the long way round by road; end-caption, a "to X" caption at an end its X-bound journeys do not leave by), a point label kept inside the map frame, and a public sheet saying it is independent of any council, operator or the DfT, linking openstreetmap.org/copyright, with a footer one line taller (plan item 21). Was engine 1.2.13 (b94b2a7, #463) until 19 December 2026: 1.2.12, plus a new route's colour chosen by its smallest CIEDE2000 from the routes beside it across normal vision and simulated deuteranopia, protanopia and tritanopia, and #111 badge text on the orange, red and teal (site-readiness review A-04, A-06); the register keeps every live town's colours. Was engine 1.2.12 (d1baf06, #462) until 18 December 2026: 1.2.11, plus a minor route the bus data lists only until a date inside 28 days left off the sheet and named in its note instead of refusing the town, the busiest route here and any making half its trips or more still refusing (plan item 15), and build-meta.json written into the build folder (#461). Was engine 1.2.11 (9394862, #460) until 18 December 2026: 1.2.10, plus a Services subtitle too long for its column wrapped onto more lines instead of running off the sheet (Ramsey's 301), and a merged variant's days said once per group. Was engine 1.2.10 (cec3722, #458) until 18 December 2026: 1.2.9, plus routes sharing a road drawn as one parallel ribbon in their own colours, and the outside sheet's badges kept on their own spoke. Was engine 1.2.9 (2c5d5e4, #457) until 18 December 2026: 1.2.8, plus the complexity gate counting only what the sheet's frame shows, and the outside sheet drawn with and without spokeSpread and the better kept. Was engine 1.2.8 (7a42848, #456) until 18 December 2026: 1.2.7, plus a town centred where its buses meet and its sheet rooted on the stop chosen. Was engine 1.2.7 (a6547ad, #455) until 17 December 2026: 1.2.5, plus the "Also serving" note under the Key (1.2.6, #454), the missing destinations, and dial-a-rides named instead of drawn. Was engine 1.2.5 (10c11b5, #453) until 17 December 2026: 1.2.4, plus a town found by its name without punctuation, and towns/centres-by-hand.csv read by --centres. Was engine 1.2.4 (14c984a, #452) until 17 December 2026: engine-1.2.2, plus a canal drawn solid (1.2.3, #450) and the S1 record saying where each bus goes and the places it reaches before any refusal, so a town that is not drawn can list them. Was engine-1.2.2 (d5198d8, #449) until 16 December 2026
   TOWNS_CSV: towns/town-count_2026-11-27.csv
   K: "20"
   OSM_MAX_AGE_DAYS: "28"
+  OSM_MIN_AGE_DAYS: "7"      # a rebuild request refreshes the streets only when they are this old (review S-11)
   OSM_URL: https://download.geofabrik.de/europe/united-kingdom/england-latest.osm.pbf
   IPN_URL: https://www.arcgis.com/sharing/rest/content/items/208d9884575647c29f0dd5a1184e711a/data
+  # The 2024 index as read on 27 November 2026 (review S-08). It is one edition and does not change, so
+  # another file at that address stops the run; a new edition is a new hash, committed with its reason.
+  IPN_SHA256: e6e6793669e0062481967fbb8e762cf73612f84db0f7ad53f83d44b8e11342c0
   BODS_URL: https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/
   # A scheduled run has no inputs: it builds the repository variable SCHEDULE_SCOPE, or the twelve
   # "built" towns while that is unset, so a schedule cannot start the whole catalogue before stage D.
@@ -108,17 +116,19 @@ jobs:
       osm_extract: ${{ steps.osm.outputs.extract }}
       osm_key: ${{ steps.osm.outputs.key }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: busmaps
+          persist-credentials: false
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           repository: PeterC66/claude-skills
           ref: ${{ env.ENGINE_SHA }}
           path: skills
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.13"
 
@@ -141,14 +151,14 @@ jobs:
           F=(); [ "$FORCE" = true ] && F=(--force)
           python -I busmaps/pipeline/plan_run.py --towns "busmaps/$TOWNS_CSV" --tiles "$W/tiles" --scope "$SCOPE" \
             --issues "$W/requests.json" --osm-caches "$W/osm-caches.json" --engine "$ENGINE_SHA" \
-            --engine-dir skills/make-bus-leaflet --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --out "$W/plan.json" "${F[@]}" \
+            --engine-dir skills/make-bus-leaflet --today "$(date -u +%F)" --osm-max-age "$OSM_MAX_AGE_DAYS" --osm-min-age "$OSM_MIN_AGE_DAYS" --out "$W/plan.json" "${F[@]}" \
             --cache-refs "$GITHUB_REF refs/heads/$DEFAULT_BRANCH" --suppressed busmaps/state/suppressed.json \
             --release "$RELEASE" --actor "$ACTOR" --releasers "$RELEASERS"
 
       - name: The OpenStreetMap index, is the cached one there?
         id: osmlook
         if: steps.plan.outputs.osm_refresh == 'false'
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
         with:
           path: ~/w/osm/${{ steps.plan.outputs.osm_extract }}.osm.sqlite
           key: ${{ steps.plan.outputs.osm_key }}
@@ -180,7 +190,7 @@ jobs:
 
       - name: Keep the index for the next run
         if: steps.osmbuild.outcome == 'success'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
         with:
           path: ~/w/osm/${{ steps.osmbuild.outputs.extract }}.osm.sqlite
           key: ${{ steps.osmbuild.outputs.key }}
@@ -222,16 +232,18 @@ jobs:
           rm -rf naproot
           curl -sSL --fail -o ons/ipn.zip "$IPN_URL"
           (cd ons && unzip -o -q ipn.zip && rm ipn.zip && sha256sum IPN_GB_2024.csv)
+          (cd ons && echo "$IPN_SHA256  IPN_GB_2024.csv" | sha256sum --check --strict -) \
+            || { echo "::error::the ONS index is not the file this run was written for (IPN_SHA256)"; exit 1; }
           df -h "$HOME/w"
 
       - name: Hand the inputs to the tiles
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
         with:
           path: ~/w/in
           key: inputs-${{ github.run_id }}
 
       - name: Hand the plan to the publish job
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
           name: plan
           path: |
@@ -253,21 +265,23 @@ jobs:
     env:
       TILE: ${{ matrix.tile }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: busmaps
+          persist-credentials: false
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           repository: PeterC66/claude-skills
           ref: ${{ env.ENGINE_SHA }}
           path: skills
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
         with:
           node-version: 24
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.13"
 
@@ -280,14 +294,14 @@ jobs:
           google-chrome --version; pdftoppm -v 2>&1 | head -1
 
       - name: The inputs
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
         with:
           path: ~/w/in
           key: ${{ needs.prepare.outputs.inputs_key }}
           fail-on-cache-miss: true
 
       - name: The OpenStreetMap index
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
         with:
           path: ~/w/osm/${{ needs.prepare.outputs.osm_extract }}.osm.sqlite
           key: ${{ needs.prepare.outputs.osm_key }}
@@ -373,7 +387,7 @@ jobs:
           [ -d "$W/build/logs" ] && tar -czf "$W/out/logs.tgz" -C "$W/build" logs
           df -h "$HOME/w"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
           name: tile-${{ matrix.tile }}
           path: ~/w/out
@@ -381,7 +395,7 @@ jobs:
 
       # The PDFs and previews of the towns the gate publishes, handed to the publish job, which
       # uploads them to the store (C12); kept 90 days, so a run's sheets can be read after it.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
           name: sheets-${{ matrix.tile }}
           path: ~/w/sheets
@@ -406,33 +420,35 @@ jobs:
       # uploading. Folding the same records onto a state that already holds them changes nothing, since
       # each town's entry is overwritten from its record. A branch run is always dry and commits nothing,
       # so it keeps its own commit and tests its own code.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: busmaps
           ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
           fetch-depth: 0
+          persist-credentials: true    # this job pushes state/ to main with them
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           repository: PeterC66/claude-skills
           ref: ${{ env.ENGINE_SHA }}
           path: skills
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.13"
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
         with:
           name: plan
           path: ~/w/plan
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
         with:
           pattern: tile-*
           path: ~/w/records
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
         with:
           pattern: sheets-*
           path: ~/w/sheets
@@ -493,7 +509,7 @@ jobs:
           done
           exit 1
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         if: always()
         with:
           name: state
@@ -536,18 +552,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: busmaps
           ref: main
+          persist-credentials: false
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           repository: PeterC66/claude-skills
           ref: ${{ env.ENGINE_SHA }}
           path: skills
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.13"
 
@@ -568,6 +586,7 @@ jobs:
       # changes when SITE_URL does.
       - name: Build the pages
         env:
+          GH_TOKEN: ${{ github.token }}
           SHEETS_URL: ${{ vars.SHEETS_URL }}
           SITE_URL: ${{ vars.SITE_URL }}
           REPORT_URL: ${{ vars.REPORT_URL }}
@@ -575,13 +594,17 @@ jobs:
         run: |
           [ -f busmaps/state/fingerprints.json ] || { echo "no state/ on main yet, so no pages to build"; exit 1; }
           SITE_URL="${SITE_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          # Review M-02: once Pages has the custom domain, SITE_URL must name it, or every page would go on
+          # asking not to be indexed and naming github.io as its home.
+          gh api "repos/$GITHUB_REPOSITORY/pages" > pages.json || echo '{}' > pages.json
+          python -I busmaps/site/check_site_url.py --site-url "$SITE_URL" --pages pages.json
           LINKS=(); [ -f links.json ] && LINKS=(--links links.json)
           python -I busmaps/site/build_site.py --state busmaps/state --towns "busmaps/$TOWNS_CSV" \
             --engine skills/make-bus-leaflet/assets --out site-out --sheets-url "$SHEETS_URL" --site-url "$SITE_URL" \
             --report-url "$REPORT_URL" --analytics-token "$CF_ANALYTICS_TOKEN" "${LINKS[@]}"
           du -sh site-out; find site-out -type f | wc -l
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf   # v5.0.1
         with:
           path: site-out
 
@@ -592,7 +615,7 @@ jobs:
       # retry cannot help the other failure, a second github-pages artifact left by re-running this
       # job in the same run: RUNBOOK.md, "The pages failed to deploy", says how to clear that.
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346   # v5.0.1
         continue-on-error: true
 
       - name: Wait before the deploy retry
@@ -603,7 +626,7 @@ jobs:
 
       - id: deploy_retry
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346   # v5.0.1
 
   # Review O-04: every run on main leaves a commit, however it ended, because GitHub disables a
   # public repository's schedules after sixty days without activity. If the publish job committed
@@ -616,11 +639,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           path: busmaps
           ref: main
           fetch-depth: 0
+          persist-credentials: true    # this job pushes state/ to main with them
 
       - name: Record the failure, if the state was not committed
         env:

@@ -14,6 +14,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -22,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIX = os.path.join(ROOT, "tests", "fixtures", "site")
 sys.path.insert(0, os.path.join(ROOT, "site"))
 import build_site  # noqa: E402
+import check_site_url  # noqa: E402
 
 GITHUB_IO = "https://peterc66.github.io/busmaps/"
 BUSMAPS = "https://busmaps.uk/"
@@ -46,8 +48,8 @@ TOKEN = "0123456789abcdef0123456789abcdef"
 BEACON = "static.cloudflareinsights.com/beacon.min.js"
 
 
-def build(out, site_url, *extra, token=None):
-    argv = [*extra, "--state", os.path.join(FIX, "state"), "--towns", os.path.join(FIX, "towns.csv"),
+def build(out, site_url, *extra, token=None, state=None):
+    argv = [*extra, "--state", state or os.path.join(FIX, "state"), "--towns", os.path.join(FIX, "towns.csv"),
             "--engine", os.path.join(FIX, "engine"), "--out", out,
             "--sheets-url", "https://sheets.example.invalid/", "--site-url", site_url]
     if token is not None:
@@ -67,8 +69,22 @@ def files(out):
     return got
 
 
-def pages(out):
-    return {p: b.decode("utf-8") for p, b in files(out).items() if p.endswith(".html")}
+def pages(out, moved=False):
+    """The site's pages; with `moved`, the old addresses' instead, which send the reader on (P-01, P-02)."""
+    got = {p: b.decode("utf-8") for p, b in files(out).items() if p.endswith(".html")}
+    return {p: t for p, t in got.items() if ('http-equiv="refresh"' in t) == moved}
+
+
+def node(js):
+    """What `js` prints, run by Node: the page's own search code (site/assets/search.js) is tested as it is served."""
+    try:
+        r = subprocess.run(["node", "-e", "const BM=require(process.argv[1]);process.stdout.write(JSON.stringify(" + js + "))",
+                            os.path.join(ROOT, "site", "assets", "search.js")], capture_output=True, encoding="utf-8", timeout=60)
+    except FileNotFoundError:
+        raise AssertionError("node is not on the PATH, and this test needs it to run the page's own search code") from None
+    if r.returncode:
+        raise AssertionError(r.stderr)
+    return json.loads(r.stdout)
 
 
 def json_ld(text):
@@ -104,13 +120,90 @@ class BuildSite(unittest.TestCase):
                 self.assertIn(p, got)
 
     def test_github_io_every_page_is_noindex(self):
-        got = pages(self.gh)
+        got = {**pages(self.gh), **pages(self.gh, moved=True)}
         self.assertGreaterEqual(len(got), 9)
         self.assertEqual(sorted(p for p, t in got.items() if NOINDEX not in t), [])
 
     def test_busmaps_uk_only_404_is_noindex(self):
         got = pages(self.uk)
         self.assertEqual(sorted(p for p, t in got.items() if NOINDEX in t), ["404.html"])
+        self.assertEqual([p for p, t in pages(self.uk, moved=True).items() if "noindex" in t], [])
+
+    def test_a_page_with_neither_a_map_nor_buses_is_noindex_follow_and_off_the_sitemap(self):
+        """M-03: in the fixture both towns without a map were built before their buses were recorded."""
+        got, thin = pages(self.uk), ["beaconsfield/index.html", "wootton-bedford/index.html"]
+        self.assertEqual(sorted(p for p, t in got.items() if '<meta name="robots" content="noindex, follow">' in t), thin)
+        listed = files(self.uk)["sitemap.xml"].decode("utf-8")
+        for t in ("beaconsfield", "wootton-bedford"):
+            self.assertNotIn(BUSMAPS + t + "/", listed)
+            self.assertIn(BUSMAPS + t + "/", files(self.uk)["towns.json"].decode("utf-8"))
+            self.assertIn(t + "/index.html", got["towns/index.html"])
+        self.assertIn(BUSMAPS + "chatteris/", listed)
+        for gh in thin:
+            self.assertIn(NOINDEX, pages(self.gh)[gh])
+        st = {"kind": "RED", "buses": [{"route": "1", "operator": "A", "days": "Daily"}]}
+        self.assertFalse(build_site.thin({"drawn": False, "state": st}))
+        self.assertTrue(build_site.thin({"drawn": False, "state": dict(st, kind="other")}))      # not listed for that kind
+
+    def test_every_old_address_sends_the_reader_on(self):
+        """P-01, P-02: the sheets printed before this site say /m/<name>, and one QR code /m/<name>/services."""
+        old = pages(self.uk, moved=True)
+        with open(os.path.join(ROOT, "site", "data", "old-addresses.json"), encoding="utf-8") as fh:
+            listed = json.load(fh)
+        self.assertEqual(len(old), 2 * len(listed["maps"]) + len(listed["pages"]))
+        for slug in ("st-ives", "ramsey", "st-neots-east", "the-shelfords", "ely-co-op"):
+            self.assertIn(f"m/{slug}/index.html", old)
+        def to(p):
+            t = old[p]
+            url = re.search(r'http-equiv="refresh" content="0; url=([^"]*)"', t).group(1)
+            self.assertIn(f'<a href="{url}">', t, p)             # for a browser that does not follow it
+            self.assertIn(f'<link rel="canonical" href="{url.split("#")[0]}">', t, p)
+            return url
+        self.assertEqual(to("m/chatteris/index.html"), BUSMAPS + "chatteris/")
+        self.assertEqual(to("m/chatteris/services/index.html"), BUSMAPS + "chatteris/#services")
+        self.assertIn('id="services"', pages(self.uk)["chatteris/index.html"])
+        self.assertEqual(to("m/beaconsfield-waitrose/index.html"), BUSMAPS + "beaconsfield/")
+        self.assertEqual(to("m/beaconsfield/services/index.html"), BUSMAPS + "beaconsfield/")    # no list on that page
+        self.assertEqual(to("m/march/index.html"), BUSMAPS + "towns/")       # no page yet
+        self.assertEqual(to("faq.html"), BUSMAPS + "about/")
+        real = pages(self.uk)
+        for p in old:
+            path, _, frag = to(p)[len(BUSMAPS):].partition("#")
+            self.assertIn(path + "index.html", real, p)
+            if frag:
+                self.assertIn(f'id="{frag}"', real[path + "index.html"], p)
+
+    def test_the_old_addresses_name_towns_in_the_town_list(self):
+        import csv
+        with open(os.path.join(ROOT, "site", "data", "old-addresses.json"), encoding="utf-8") as fh:
+            named = set(json.load(fh)["maps"].values())
+        with open(os.path.join(ROOT, "towns", "town-count_2026-11-27.csv"), encoding="utf-8", newline="") as fh:
+            self.assertEqual(sorted(named - {r["name"] for r in csv.DictReader(fh)}), [])
+
+    def test_no_town_may_take_an_address_of_the_site_itself(self):
+        src = os.path.join(self.tmp.name, "taken")
+        shutil.copytree(os.path.join(FIX, "state"), os.path.join(src, "state"))
+        p = os.path.join(src, "state", "fingerprints.json")
+        with open(p, encoding="utf-8") as fh:
+            st = json.load(fh)
+        st["towns"]["Maps"] = st["towns"]["Beaconsfield"]
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(st, fh)
+        self.assertNotEqual(build(os.path.join(src, "out"), BUSMAPS, state=os.path.join(src, "state")), 0)
+
+    def test_the_data_files_carry_their_schema_and_llms_txt_states_it(self):
+        """U-09: an unversioned shape cannot be changed without breaking whoever reads it."""
+        got = files(self.uk)
+        docs = {p: json.loads(got[p].decode("utf-8")) for p in ("chatteris/services.json", "towns.json")}
+        self.assertEqual([d.get("schema") for d in docs.values()], [1, 1])
+        said = got["llms.txt"].decode("utf-8")
+        self.assertIn("schema 1", said)
+        for d in docs.values():
+            for k in [*d, *(d.get("services") or d["towns"])[0]]:
+                if k != "about":
+                    self.assertIn(f"`{k}`", said)
+        self.assertIn("`days` is a display string", said)
+        self.assertIn("`days` is a display string", docs["chatteris/services.json"]["about"])
 
     def test_landmarks_download_is_odbl(self):
         text = pages(self.uk)["chatteris/index.html"]
@@ -354,9 +447,49 @@ class SiteReview(unittest.TestCase):
             self.assertNotIn("will appear here", words, p)
             self.assertNotIn("draw cleanly", words, p)
             self.assertNotIn("found a fault in the map", words, p)
-            first_list, why = text.find('<ul class="links">'), text.find("Why there is no map of ")
-            self.assertTrue(0 < first_list < why, p)
-            self.assertIn("https://bustimes.org/search?q=", text[first_list:why], p)
+            self.assertNotIn("We may find", words, p)                     # said once, on About (SC-07)
+            self.assertNotIn("Last updated", words, p)
+            lead, looked, links, wrong = (text.find(x) for x in ('<p class="lead">', "The program last looked on 4 December 2026.",
+                                                                 '<ul class="links">', "Found something wrong?"))
+            self.assertTrue(0 < lead < looked < links < wrong, p)
+            self.assertIn("https://bustimes.org/search?q=", text[links:wrong], p)
+        self.assertIn("I hope to find ways to draw more of these towns in future", plain(self.p["about/index.html"]))
+
+    def test_each_reason_is_a_sentence_in_the_first_paragraph(self):
+        for kind, why in build_site.NOT_DRAWN.items():
+            self.assertRegex(why, r"^[A-Z].*\.$", kind)
+            text = build_site.refused_page({"name": "Beaconsfield", "slug": "b", "ltas": [], "at": None, "state": {"kind": kind}},
+                                           build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
+            lead = html.unescape(re.search(r'<p class="lead">(.*?)</p>', text).group(1))
+            self.assertTrue(lead.endswith(" " + why), kind)
+            for bad in ("did not finish", "a person to look", "needs a person", "waiting for"):
+                self.assertNotIn(bad, lead, kind)
+
+    def test_a_page_without_a_map_names_the_maps_near_it_and_the_maps_it_is_on(self):
+        """SC-06: Fordham is on Soham's maps and eight miles from others, and its page said neither."""
+        def town(name, at, drawn=True, **st):
+            return {"name": name, "slug": name.lower(), "at": at, "drawn": drawn, "ltas": [], "state": st}
+        soham = town("Soham", (52.334, 0.337), published={"places": [{"routes": ["12"], "places": ["Fordham", "Newmarket"]}]})
+        ely, march = town("Ely", (52.399, 0.262)), town("March", (52.551, 0.088))
+        far = town("Colne", (51.9, 0.9), published={"places": [{"routes": ["1"], "places": ["Fordham"]}]})     # another Fordham
+        fordham = town("Fordham", (52.309, 0.391), drawn=False, kind="RED")
+        towns = [soham, ely, march, far, fordham]
+        build_site.point_nearby(towns, build_site.reverse_places(towns))
+        text = build_site.refused_page(fordham, build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
+        near = re.search(r'<p class="near">(.*?)</p>', text).group(1)
+        self.assertEqual(plain(near).replace(" ,", ",").split(), "Fordham is on the Soham maps. Other BusMaps.uk maps nearby: Ely (8 miles).".split())
+        self.assertIn('href="../soham/index.html"', near)
+        self.assertLess(text.index('<p class="near">'), text.index('<ul class="links">'))
+
+    def test_a_long_places_table_is_folded_on_a_page_without_a_map(self):
+        def page_of(n):
+            return build_site.refused_page(
+                {"name": "A", "slug": "a", "ltas": [], "at": None, "state": {
+                    "kind": "RED", "buses": [{"route": "1", "operator": "O", "days": "Daily"}],
+                    "busPlaces": [{"routes": ["1"], "places": [f"P{i}" for i in range(n)]}]}},
+                build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
+        self.assertIn(f"<summary>Show all {build_site.FOLD_PLACES + 1} places</summary>", page_of(build_site.FOLD_PLACES + 1))
+        self.assertNotIn("<summary>", page_of(build_site.FOLD_PLACES))
 
     def test_a_no_map_page_lists_the_buses_we_know_of(self):
         buses = [{"route": "102", "operator": "Carousel Buses", "days": "Daily"},
@@ -370,13 +503,14 @@ class SiteReview(unittest.TestCase):
         title = '<h2 id="services">Bus services</h2>'
         for kind in ("RED", "census", "T6", "sanity", "colours", "S5"):
             text = page_of(kind, buses=buses)
-            links, at, why = text.find('<ul class="links">'), text.find(title), text.find("Why there is no map of ")
-            self.assertTrue(0 < links < at < why, kind)
+            why, links, at = text.find('<p class="lead">'), text.find('<ul class="links">'), text.find(title)
+            self.assertTrue(0 < why < links < at, kind)
             self.assertNotIn("did not finish", text, kind)
             self.assertIn("<h1>Buses in Beaconsfield</h1>", text, kind)
-            self.assertIn(", but its buses are listed below. For other maps and times, see:", text, kind)
+            self.assertIn("Its buses are listed below. ", text, kind)
+            self.assertIn("For other maps and times, see:", text, kind)
             self.assertIn('content="The buses of Beaconsfield, with the days each one runs and who runs it."', text, kind)
-            words = plain(text[at:why])
+            words = plain(text[at:])
             self.assertEqual(re.findall(r'<span class="num">([^<]*)</span>', text), ["31", "102", "631"], kind)
             self.assertRegex(words, r"Mon to Fri \(not at weekends\)\s+a few journeys a week · in the bus data until 18 December 2026")
             self.assertEqual(words.count("a few journeys a week"), 1)
@@ -392,7 +526,7 @@ class SiteReview(unittest.TestCase):
             self.assertNotIn(title, text, kind)
             self.assertIn('<ul class="links">', text, kind)
             self.assertIn("<h1>Where to find buses in Beaconsfield</h1>", text, kind)      # links only
-            self.assertIn(" These show its buses:</p>", text, kind)
+            self.assertIn("<p>These show its buses:</p>", text, kind)
         self.assertNotIn(title, page_of("RED"))      # not rebuilt since the list was first recorded
 
     def test_a_no_map_page_says_where_each_bus_goes_and_the_places_reached(self):
@@ -412,45 +546,79 @@ class SiteReview(unittest.TestCase):
                                            build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y")
         for kind in ("RED", "census", "T6", "S5"):
             text = page_of(kind)
-            services, reach, why = (text.find(x) for x in ('<h2 id="services">', '<h2 id="places">', "Why there is no map of "))
-            self.assertTrue(0 < services < reach < why, kind)
+            why, services, reach = (text.find(x) for x in ('<p class="lead">', '<h2 id="services">', '<h2 id="places">'))
+            self.assertTrue(0 < why < services < reach, kind)
             self.assertIn("<h1>Buses in Aby and Bby</h1>", text)
-            self.assertIn(", but its buses and the places they reach are listed below. For other maps and times, see:", text)
+            self.assertIn("Its buses and the places they reach are listed below. ", text)
             self.assertIn('content="The buses of Aby and Bby: where each one goes, the days it runs and the places you can reach."', text)
             self.assertIn("<td>Cambridge – Aby and Bby – Sawston</td>", text)
             self.assertIn("<td>Saffron Walden</td>", text)            # the town's own name is left off the front
             self.assertIn("<td>See the operator</td>", text)          # a loop, whose ends could not be told
             self.assertIn("For its times, its operator", plain(text))
-            rows = re.findall(r"<tr>.*?</tr>", text[reach:why])[1:]
+            rows = re.findall(r"<tr>.*?</tr>", text[reach:])[1:]
             self.assertEqual([re.sub(r"\s+", " ", plain(r)).strip() for r in rows],
                              ["Nineby 9", "Saffron Walden a few journeys a week 132", "Sawston 7 132"])
         for kind in ("centre", "other", "withdrawn"):
             self.assertNotIn('<h2 id="places">', page_of(kind), kind)
 
     def test_a_no_map_page_says_not_yet_except_where_a_map_exists_or_did(self):
-        """Peter, 16 December 2026: "not yet", and a hope for the future, on a town never mapped; and the
-        same report line as a town with maps."""
+        """Peter, 16 December 2026: "not yet" on a town never mapped; and the same report line as a town with
+        maps. That a map may come one day is said on About, not on every page (SC-07)."""
         def page_of(kind, **st):
             return plain(build_site.refused_page(
                 {"name": "Beaconsfield", "slug": "beaconsfield", "ltas": [], "at": None,
                  "state": {"kind": kind, "checkedAt": "2026-12-16", **st}},
                 build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y"))
-        hope = "We may find a way to draw a suitable map in future."
         for kind in ("RED", "census", "T6", "sanity", "colours", "centre", "other"):
             words = page_of(kind)
             self.assertIn("There is not yet a BusMaps.uk map of Beaconsfield.", words, kind)
-            self.assertIn("Why there is no map of Beaconsfield yet", words, kind)
-            self.assertIn(hope, words, kind)
         for kind in ("S5", "withdrawn"):
             words = page_of(kind)
             self.assertIn("There is no BusMaps.uk map of Beaconsfield at the moment.", words, kind)
             self.assertNotIn("not yet", words, kind)
-            self.assertNotIn(hope, words, kind)
         ending = page_of("census", datedEnd=["631 (Carousel Buses) ends 20261218"])
         self.assertIn("The bus data lists route 631 (Carousel Buses) only until 18 December 2026, so a map drawn now", ending)
         self.assertIn("We try again when the bus data changes.", ending)
-        self.assertNotIn(hope, ending)
         self.assertRegex(ending, r"Found something wrong\?\s+Report a mistake\s+or email\s+info@busmaps\.uk\s*\.")
+
+    def test_a_held_rebuild_says_why_in_plain_words(self):
+        """U-04: the page printed the gate's own words, brackets and all."""
+        because = build_site.held_because
+        self.assertEqual(because({"why": "routes fell from 9 to 3 (lost 12, 14)", "kind": "S5"}),
+                         "the new ones had only 3 bus routes, where these have 9")
+        self.assertEqual(because({"why": "the PDF check of external.pdf: 2 pages", "kind": "S5"}), "the file for printing did not match the map")
+        self.assertIn("colours of buses you may already know", because({"why": "colours changed without an edit: 5", "kind": "S5"}))
+        self.assertIn("so many bus routes", because({"why": "newly stops RED", "kind": "RED"}))
+        self.assertEqual(because({"why": "something new"}), "they differed a lot from these")
+        for path, st in (("leyburn/index.html", None),):
+            note = plain(re.search(r'<p class="note">(.*?)</p>', self.p[path]).group(1))
+            self.assertRegex(note, r"^The program tried to redraw these maps on \d+ \w+ 2026, but .*A person has not looked at this, so these are still the maps from before\.")
+
+    def test_days_a_reader_can_check(self):
+        """SC-09: six days with a gap name the day that is missing; a bus whose days the data does not tell says until when."""
+        self.assertEqual(build_site.days_text("Mon, Tue, Wed, Fri, Sat, Sun"), "Every day except Thursday")
+        self.assertEqual(build_site.days_text("Mon-Sat"), "Mon to Sat (no Sunday)")
+        self.assertEqual(build_site.days_text("until 18 December 2026"), "In the bus data until 18 December 2026")
+
+    def test_another_councils_map_is_offered_only_where_it_covers(self):
+        """SC-08: Derby and Leicester were given Nottinghamshire's map, whose label did not say so."""
+        auth = build_site.Authorities(os.path.join(ROOT, "site", "data"))
+        em, yk = "East Midlands Combined Authority", "York and North Yorkshire Combined Authority"
+        def other(lta, districts=None):
+            return [re.sub("<[^>]+>", "", i) for i in build_site.authority_items(auth, [lta], districts) if "bus map" in i and lta not in i]
+        self.assertEqual(other(em, ["Derby"]), [])
+        self.assertEqual(other(em, ["Nottingham"]), [])
+        self.assertEqual(len(other(em, ["Mansfield"])), 1)
+        self.assertTrue(other(em, ["Mansfield"])[0].endswith(": Nottinghamshire bus map"))
+        self.assertEqual(other(yk, ["North Yorkshire"]), [])
+        self.assertEqual(len(other(yk, ["York"])), 1)
+        self.assertEqual(len(other(em)), 1)                           # the directory page lists them all
+        import csv
+        with open(os.path.join(ROOT, "towns", "town-count_2026-11-27.csv"), encoding="utf-8", newline="") as fh:
+            known = {d for r in csv.DictReader(fh) for d in r["district"].split(" / ")}
+        for row in auth.rows.values():
+            for o in row.get("alsoPublished") or []:
+                self.assertTrue(o["districts"] and set(o["districts"]) <= known, o)
 
     def test_a_route_left_off_as_ending_is_named_under_the_services_in_the_sheets_words(self):
         """Engine 1.2.12 (plan item 15): what the data says, never that the bus is withdrawn, one
@@ -547,24 +715,108 @@ class SiteReview(unittest.TestCase):
 
     # (4) A town not found
     def test_the_search_ignores_apostrophes_and_reads_saint_as_st(self):
-        home = self.p["index.html"]
-        norm = re.search(r"function norm\(s\)\{.*?\}\}?", home).group(0)
         cases = [["Kings Lynn", "King's Lynn"], ["Bishops Stortford", "Bishop’s Stortford"],
                  ["Saint Neots", "St Neots"], ["st. ives", "St Ives"]]
-        js = norm + ";process.stdout.write(JSON.stringify(" + json.dumps(cases) + ".map(function(c){return norm(c[0])===norm(c[1])})))"
-        import subprocess
-        try:
-            r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
-        except FileNotFoundError:
-            self.fail("node is not on the PATH, and this test needs it to run the page's own search code")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(json.loads(r.stdout), [True] * len(cases))
+        self.assertEqual(node(json.dumps(cases) + ".map(c=>BM.norm(c[0])===BM.norm(c[1]))"), [True] * len(cases))
+
+    TOWNS = ("[['Northampton','n',0,0,0],['Norwich','w',1,0,0],['Goole','g',0,0,0,'East Riding of Yorkshire'],['York','y',0,0,0],"
+             "['Yorkley','l',0,0,0],['Weston-super-Mare','s',0,0,0],['Soham','h',1,0,0],['Newport','p',0,0,0,'Isle of Wight']]")
+
+    def names(self, typed, places="null", most=20):
+        a = node(f"BM.answer({json.dumps(typed)},{self.TOWNS},{places},{most})")
+        return [t[0] for t in a["towns"]], [t[0] for t in a["maybe"]], [p[0] for p in a["places"]], a
+
+    def test_the_search_puts_the_town_itself_first(self):
+        """SC-01: "York" was eighth of eight, behind towns whose district is East Riding of Yorkshire."""
+        self.assertEqual(self.names("york")[0], ["York", "Yorkley", "Goole"])
+        self.assertEqual(self.names("newport isle of")[0], ["Newport"])
+
+    def test_the_search_forgives_one_slip_and_says_how_many_it_left_out(self):
+        for typed in ("Nothampton", "northamtpon", "norhtampton"):
+            self.assertEqual(self.names(typed)[1], ["Northampton"], typed)
+        self.assertEqual(self.names("westonsupermare")[1], ["Weston-super-Mare"])
+        self.assertEqual(self.names("yrok")[1], [])                  # four letters are too few to guess from
+        got = self.names("nor", most=1)
+        self.assertEqual((got[0], got[3]["total"]), (["Northampton"], 2))
+
+    def test_the_search_finds_a_place_on_a_towns_maps_and_knows_a_postcode(self):
+        """SC-02: a place with no page of its own, named on a town's maps, was "No town called"."""
+        self.assertEqual(self.names("ford", "[['Fordham',[6],[]]]")[2], ["Fordham"])
+        self.assertEqual(self.names("fo", "[['Fordham',[6],[]]]")[2], [])
+        for typed in ("PE27 5AB", "pe27", "cb7 4"):
+            self.assertTrue(self.names(typed)[3]["postcode"], typed)
+        self.assertFalse(self.names("York")[3]["postcode"])
+        js = files(self.out)["towns/places.js"].decode("utf-8")
+        got = {r[0]: r for r in json.loads(js[js.index("=") + 1:].rstrip().rstrip(";"))}
+        self.assertIn("Manea", got)
+        index = files(self.out)["towns/index.js"].decode("utf-8")
+        rows = json.loads(index[index.index("=") + 1:].rstrip().rstrip(";"))
+        self.assertEqual(rows[got["Manea"][1][0]][:3], ["Chatteris", "chatteris", 1])
+        self.assertIn(["Wootton", "wootton-bedford", 0, 52.096, -0.529, "Bedford"], rows)
+        self.assertNotIn("Leyburn", got)                              # a town with a page is its own answer
+
+    def test_the_town_index_is_not_in_the_page(self):
+        """E-04: at 3,384 towns it was 191 kB, sent before anything else on the page."""
+        home = self.p["index.html"]
+        self.assertNotIn("leyburn", home)
+        self.assertNotIn("towns/index.js", home)            # search.js adds it when a reader uses it
+        for p in ("index.html", "towns/index.html", "towns/b/index.html"):
+            t = self.p[p]
+            self.assertLess(t.index('id="q"'), t.index("assets/search.js"), p)
+            self.assertIn("assets/search.js", t, p)
 
     def test_a_town_not_found_states_the_rule_and_where_else_to_look(self):
-        home = html.unescape(self.p["index.html"])
-        self.assertNotIn("has been checked yet", home)
-        for want in ("at least two regular bus routes", "towns/index.html", "directory/index.html", "mailto:info@busmaps.uk"):
-            self.assertIn(want, home[home.index('li.className="none"'):])
+        for p, up in (("index.html", ""), ("towns/b/index.html", "../../")):
+            text = html.unescape(self.p[p])
+            self.assertNotIn("has been checked yet", text)
+            none = re.search(r'<template id="nohit">(.*?)</template>', text, re.S).group(1)
+            for want in ("at least two regular bus routes", f'"{up}towns/index.html"', f'"{up}directory/index.html"', "mailto:info@busmaps.uk"):
+                self.assertIn(want, none, p)
+
+    # SC-05
+    def test_the_a_to_z_has_a_page_a_letter(self):
+        b = self.p["towns/b/index.html"]
+        self.assertIn('<a href="../../beaconsfield/index.html">Beaconsfield</a>', b)
+        self.assertNotIn("chatteris", b)
+        self.assertIn('aria-current="page">B</a>', b)
+        self.assertIn(BUSMAPS + "towns/b/", files(self.out)["sitemap.xml"].decode("utf-8"))
+        one = self.p["towns/index.html"]
+        self.assertIn('<a href="../towns/c/index.html">C</a>', one)
+        self.assertIn("Wootton, Bedford</a>", self.p["towns/w/index.html"])
+        many = [{"name": f"{c}town{i}", "slug": f"{c}{i}".lower(), "drawn": i % 2 == 0} for c in "ABC" for i in range(60)]
+        got = build_site.az_pages(many)
+        self.assertEqual(sorted(got), ["towns/", "towns/a/", "towns/b/", "towns/c/"])
+        self.assertNotIn("Atown1<", got["towns/"])                    # past AZ_ONE_PAGE the first page is the letters
+        self.assertEqual(got["towns/a/"].count('<li class="no">'), 30)     # what "Towns with maps only" hides
+        self.assertIn("Atown1<", got["towns/a/"])
+
+    # SC-03, SC-04: the map script's own guards, read from its text; the browser check is in site/README.md
+    def test_the_home_map_counts_both_kinds_and_leaves_the_wheel_to_the_page(self):
+        home = plain(self.p["index.html"])
+        self.assertRegex(home, r"2 with maps\s+2 without")
+        g = self.p["index.html"]
+        self.assertLess(g.index('id="tm-yes"'), g.index('id="tm-no"'))          # drawn last, so on top
+        self.assertNotRegex(g, r"<button[^>]* disabled")       # townmap.js sets aria-disabled and would never clear it
+        with open(os.path.join(ROOT, "site", "assets", "townmap.js"), encoding="utf-8") as fh:
+            js = fh.read()
+        wheel = js[js.index('addEventListener("wheel"'):]
+        self.assertLess(wheel.index("if (!(e.ctrlKey || e.metaKey || armed)) return;"), wheel.index("e.preventDefault()"))
+        self.assertNotRegex(js, r"\.disabled\s*=")                           # A-10: a disabled button drops the keyboard's place
+
+    def test_paper_is_printed_in_the_light_colours_with_a_map_to_a_page(self):
+        """SC-17: in dark mode Chrome printed light grey words on white paper."""
+        light = re.search(r":root \{(.*?)\}", self.css, re.S).group(1)
+        want = dict(re.findall(r"(--[\w-]+):\s*([^;]+);", light))
+        at = self.css.index("@media print {")
+        self.assertGreater(at, self.css.index("@media (prefers-color-scheme: dark)"))
+        printed = self.css[at:]
+        got = dict(re.findall(r"(--[\w-]+):\s*([^;]+);", printed[:printed.index("color-scheme: light")]))
+        dark = self.css[self.css.index("@media (prefers-color-scheme: dark)"):]
+        changed = set(re.findall(r"(--[\w-]+):", dark[:dark.index("}")]))
+        self.assertTrue(changed <= set(got), changed - set(got))
+        self.assertEqual(got, {**{k: want[k] for k in got}, "--bg": "#ffffff"})     # paper, not cream
+        self.assertIn("figure.external { break-before: page;", printed)
+        self.assertIn("Print-quality A4 PDFs are at busmaps.uk/chatteris", plain(self.p["chatteris/index.html"]))
 
     def test_a_town_name_from_the_feed_takes_its_apostrophe(self):
         svc = section(self.p["chatteris/index.html"], "svc")
@@ -807,10 +1059,13 @@ class StoryPage(unittest.TestCase):
         self.assertIn("Tell us what you think, until 1 March 2027", section(p["index.html"], "ask"))
         town = section(p["chatteris/index.html"], "ask")
         self.assertIn(html.escape(self.FORM + "?entry.42=Chatteris"), town)
-        none = section(p["beaconsfield/index.html"], "ask")       # a town without a map has the panel too
+        c = p["chatteris/index.html"]
+        self.assertLess(c.index("Report a mistake"), c.index('class="ask"'))     # after the reader's own business (SC-10)
+        none = section(p["beaconsfield/index.html"], "ask")       # a town without a map has one line
         self.assertIn(html.escape(self.FORM + "?entry.42=Beaconsfield"), none)
         self.assertIn("how it works for you", none)
         self.assertNotIn("how the maps work", none)
+        self.assertNotIn("landmark", none.lower())
         self.assertIn("Until 1 March 2027", self.story("open"))
         self.assertIn("Bigger print on the key", self.story("open"))
 
@@ -835,6 +1090,21 @@ class StoryPage(unittest.TestCase):
         self.assertEqual(build_site.feedback_state({"formUrl": "x", "opens": "2027-01-01", "closes": "2027-03-01"}, "2026-12-04"), "")
         self.assertEqual(build_site.feedback_state({"formUrl": "x", "opens": "2026-12-04", "closes": "2026-12-04"}, "2026-12-04"), "open")
         self.assertEqual(build_site.feedback_state({"formUrl": "x", "opens": "2026-12-01", "closes": "2026-12-03"}, "2026-12-04"), "closed")
+
+
+class CheckSiteUrl(unittest.TestCase):
+    """site/check_site_url.py (M-02): a site on its own domain, still built as github.io's, is stopped."""
+    def test_a_custom_domain_the_pages_are_not_built_for_stops_the_build(self):
+        v = check_site_url.verdict
+        self.assertEqual(v(GITHUB_IO, {"cname": None})[0], 0)
+        code, said = v(GITHUB_IO, {"cname": "busmaps.uk"})
+        self.assertEqual(code, 1)
+        self.assertIn("https://busmaps.uk/", said)
+        self.assertEqual(v(BUSMAPS, {"cname": "busmaps.uk"})[0], 0)
+        self.assertEqual(v("https://www.busmaps.uk/", {"cname": "busmaps.uk"})[0], 1)
+        for site, pages_ in ((BUSMAPS, {"cname": None}), (GITHUB_IO, {})):
+            code, said = v(site, pages_)
+            self.assertEqual((code, said[:11]), (0, "::warning::"))
 
 
 class CheckLinks(unittest.TestCase):

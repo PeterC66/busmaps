@@ -152,6 +152,9 @@ DAYS = re.compile(r"^(?:daily|every day|weekdays|schooldays|school days|(?:mon|t
                   r"(?:\s*[-–&,/ ]\s*(?:mon|tue|wed|thu|fri|sat|sun)\w*)*\b", re.I)
 
 
+UNTIL = re.compile(r"^until \d{1,2} [A-Z][a-z]+ \d{4}$")
+
+
 def services_of(s4):
     """The town's services as its sheet's Services panel prints them (plan C18), from the routes.json
     the S4 folder drew from, so the town page's list can never differ from the sheet: per route in
@@ -171,7 +174,8 @@ def services_of(s4):
     for x in order:
         d = desc.get(x) or []
         parts = [p.strip() for p in str(d[1] if len(d) > 1 else "").split("·") if p.strip()]
-        days = parts.pop(0) if parts and DAYS.match(parts[0]) else ""
+        # "until 18 December 2026" stands where the days would (engine 1.2.15): the data does not tell them.
+        days = parts.pop(0) if parts and (DAYS.match(parts[0]) or UNTIL.match(parts[0])) else ""
         # A hand map's panel repeats the number ("31  Beaconsfield – High Wycombe") and names the
         # operator short ("Carousel"); the page has columns for both.
         where = re.sub(r"^" + re.escape(x) + r"\s+", "", str(d[0]) if d else "")
@@ -199,11 +203,17 @@ def buses_of(root, town, log=""):
         return None
     feed = load_json(os.path.join(os.path.dirname(runs[-1]), "gtfs-services.json"), {}) or {}
     journeys = {str(s.get("route")): s.get("journeysPerWeek") for s in feed.get("services") or []}
+    # Engine 1.2.15 (SC-09): a bus filed only as dates, which end within the week, has no days to tell.
+    # The feed's one Friday was printed "Fri only"; its last date is the fact, so that is what is kept.
+    stops = {str(s.get("route")): "-".join((s["daysUntil"][:4], s["daysUntil"][4:6], s["daysUntil"][6:]))
+             for s in feed.get("services") or [] if s.get("daysUntil")}
     left_off = {str(s.get("route")): s for s in doc.get("notOnLeaflet") or []}
     goes = (load_json(os.path.join(os.path.dirname(runs[-1]), "destinations.json"), {}) or {}).get("where") or {}
     out = {}
 
     def add(route, operator, days, week, until=None):
+        if route in stops:
+            days, until = "", until or stops[route]
         row = {"route": route, "operator": operator or "", "days": days or ""}
         if isinstance(week, (int, float)) and week <= FEW_A_WEEK:
             row["few"] = True

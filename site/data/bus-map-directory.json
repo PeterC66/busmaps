@@ -286,6 +286,16 @@
         {
           "publisher": "Nottinghamshire County Council",
           "covers": "Nottinghamshire",
+          "districts": [
+            "Ashfield",
+            "Bassetlaw",
+            "Broxtowe",
+            "Gedling",
+            "Mansfield",
+            "Newark and Sherwood",
+            "Rushcliffe"
+          ],
+          "label": "Nottinghamshire bus map",
           "what": "Nottinghamshire County Bus Network map, a PDF on the county's travel-maps page — a constituent council of the combined authority draws it",
           "url": "https://www.nottinghamshire.gov.uk/transport/public-transport/travel-maps",
           "checked": "2026-09-26"
@@ -942,6 +952,10 @@
         {
           "publisher": "Essex County Council (Travel Essex)",
           "covers": "Southend",
+          "districts": [
+            "Southend-on-Sea"
+          ],
+          "label": "Southend bus and train map",
           "what": "Southend bus and train map, on the Travel Essex maps page — the neighbouring authority draws it",
           "url": "https://www.travelessex.co.uk/about-timetables-maps/bus-train-maps",
           "checked": "2026-09-11"
@@ -1382,6 +1396,10 @@
         {
           "publisher": "City of York Council",
           "covers": "York",
+          "districts": [
+            "York"
+          ],
+          "label": "York bus map",
           "what": "York Bus Route Map — a leaflet, a bus-shelter poster and a PDF, cartography by Pindar Creative",
           "url": "https://www.itravelyork.info/bus-route-timetables/york-bus-route-map",
           "checked": "2026-09-11"

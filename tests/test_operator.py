@@ -418,6 +418,22 @@ class MapIndex(unittest.TestCase):
         self.assertTrue(self.osm(self.key(), today="2027-01-09")["refresh"])      # 28 days
         self.assertTrue(self.osm("osm-index-england-261212-" + "e" * 40)["refresh"])
 
+    def test_a_request_refreshes_the_streets_only_when_they_are_a_week_old(self):
+        """S-11: anyone can ask for a rebuild, and each ask cost an hour's refresh of England's streets. A
+        request that waits is deferred, not dropped, so it is not closed against streets older than it."""
+        write(os.path.join(self.tmp.name, "issues.json"), [
+            {"number": 7, "title": "Rebuild: Alpha", "body": "### Town\n\nAlpha\n", "createdAt": "2026-12-15T10:00:00Z",
+             "labels": [{"name": "rebuild"}]}])
+        if True:
+            young = self.osm(self.key(), today="2026-12-16")
+            asked = read(self.out)["requests"]
+            self.assertFalse(young["refresh"], young["why"])
+            self.assertIn("#7", young["why"])
+            self.assertEqual([(r["number"], r["inScope"], r.get("deferred"), r.get("waitsForOsm")) for r in asked], [(7, False, True, True)])
+            old = self.osm(self.key(), today="2026-12-19")
+            self.assertTrue(old["refresh"])
+            self.assertEqual([(r["number"], r["inScope"]) for r in read(self.out)["requests"]], [(7, True)])
+
     def test_an_engine_with_no_pinned_library_stops_the_run(self):
         self.engine_files(pin="")
         with self.assertRaises(ValueError):
@@ -606,11 +622,43 @@ class SuppressedPage(unittest.TestCase):
             with open(os.path.join(out, "leyburn", "index.html"), encoding="utf-8") as fh:
                 other = fh.read()
         self.assertNotIn("sheets.example.invalid/chatteris", page)
-        self.assertIn("withdrawn while a reported mistake is checked", page)
+        self.assertIn("Its maps are off the site while a reported mistake is looked at.", page)
         self.assertIn("sheets.example.invalid/leyburn", other)
 
 
 # ---------------------------------------------------------------- build.yml (E-01, O-01, O-03, O-04, O-05)
+
+class SupplyChain(unittest.TestCase):
+    """S-06 to S-08: what the workflows run, and what they leave on disk, read from their text."""
+    def setUp(self):
+        self.y = {}
+        for f in ("build.yml", "tests.yml"):
+            with open(os.path.join(ROOT, ".github", "workflows", f), encoding="utf-8") as fh:
+                self.y[f] = fh.read()
+
+    def test_every_action_is_pinned_to_a_commit_with_its_version(self):
+        for f, text in self.y.items():
+            uses = re.findall(r"uses: (.*)", text)
+            self.assertTrue(uses, f)
+            for u in uses:
+                self.assertRegex(u, r"^[\w-]+/[\w/-]+@[0-9a-f]{40}   # v\d+\.\d+\.\d+$", f)
+
+    def test_only_the_jobs_that_push_keep_the_checkouts_token(self):
+        for f, text in self.y.items():
+            jobs = re.split(r"(?m)^  (?=[a-z]+:\n)", text[text.index("\njobs:"):])
+            kept = [j.split(":")[0] for j in jobs for b in j.split("uses: actions/checkout@")[1:]
+                    if "persist-credentials: false" not in b.split("\n      - ")[0]]
+            self.assertEqual(kept, ["publish", "record"] if f == "build.yml" else [], f)
+
+    def test_the_ons_index_is_checked_against_its_hash(self):
+        self.assertRegex(self.y["build.yml"], r"IPN_SHA256: [0-9a-f]{64}\n")
+        self.assertIn('echo "$IPN_SHA256  IPN_GB_2024.csv" | sha256sum --check --strict -', self.y["build.yml"])
+
+    def test_the_site_job_asks_pages_which_address_it_serves(self):
+        site = self.y["build.yml"][self.y["build.yml"].index("\n  site:"):]
+        self.assertIn("check_site_url.py", site)
+        self.assertLess(site.index("check_site_url.py"), site.index("site/build_site.py"))
+
 
 class Workflow(unittest.TestCase):
     """The workflow cannot run here, so what it must say is read from its text: no YAML parser in the

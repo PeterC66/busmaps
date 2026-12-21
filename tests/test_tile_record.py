@@ -157,6 +157,16 @@ LOST_LOG = """services census: 5 route(s) call within 1.0 km of 51.6,-0.6; 2 liv
 LOST_LOG += LOST_LOG
 
 
+class ServicesOf(unittest.TestCase):
+    def test_until_a_date_stands_where_the_days_would(self):
+        """Engine 1.2.15 prints it for a bus whose days the data does not tell (SC-09)."""
+        with tempfile.TemporaryDirectory() as root:
+            write(os.path.join(root, "routes.json"), {"internalDesc": {
+                "40": ["High Wycombe – Thame", "until 18 December 2026 · via Stokenchurch"], "1": ["A – B", "Mon-Sat · until late"]}})
+            got = {s["route"]: (s["days"], s["notes"]) for s in tile_record.services_of(root)}
+        self.assertEqual(got, {"40": ("until 18 December 2026", ["via Stokenchurch"]), "1": ("Mon-Sat", ["until late"])})
+
+
 class BusesOf(unittest.TestCase):
     def s1(self, root, town, run="2026-12-15_0610", services=None, not_on=(), feed=()):
         d = os.path.join(root, "Areas", town, "S1-services", run)
@@ -202,6 +212,14 @@ class BusesOf(unittest.TestCase):
         self.assertEqual(got["631"], {"route": "631", "operator": "Carousel Buses", "days": "Mon-Fri", "few": True,
                                       "until": "2026-12-18"})
         self.assertEqual(got["7"], {"route": "7", "operator": "Coaches (Bucks) Ltd", "days": ""})
+
+    def test_a_bus_whose_days_the_data_does_not_tell_says_until_when(self):
+        """SC-09: the data held route 40 for one Friday, and the page said "Fri only"."""
+        with tempfile.TemporaryDirectory() as root:
+            self.s1(root, "Beaconsfield", feed=[{"route": "102", "journeysPerWeek": 40, "daysUntil": "20261218"}])
+            got = {b["route"]: b for b in tile_record.buses_of(root, "Beaconsfield")}
+        self.assertEqual(got["102"], {"route": "102", "operator": "Carousel Buses", "days": "", "until": "2026-12-18"})
+        self.assertNotIn("until", got["BS1"])
 
     def test_a_dial_a_ride_left_off_the_sheet_is_listed_as_one_to_book(self):
         with tempfile.TemporaryDirectory() as root:

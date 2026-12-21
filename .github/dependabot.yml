@@ -1,0 +1,12 @@
+# Dependabot proposes a new version of each pinned action (review S-07) as a pull request, once a month
+# and all in one, with the version in the comment beside its commit. Nothing merges by itself: read the
+# release notes, see the Tests run green on the branch, then merge.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

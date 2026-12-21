@@ -49,6 +49,8 @@ THE TRIGGERS, read for every town in the tile that is in the run's scope:
              or that date has passed since the build, so the note comes off
   engine     the engine commit differs from the one that drew the town: a new engine owes
              every map a rebuild, or the old one would stand until it is ninety days old
+  unfinished the last build stopped before it finished (kind `other`), so its page says it is tried
+             again at the next run, and it is
   force      the run was started with force
   released   a person released the town the gate held (the plan's `releases`, review O-01)
   lifted     the town was suppressed and no longer is (review O-05), so it is drawn again
@@ -175,6 +177,8 @@ def reasons_of(prev, now, engine, today, age_days, feed_version):
         why.append("unmerged")
     if ending_due(prev, today, feed_version):
         why.append("endingSoon")
+    if prev.get("kind") == "other":
+        why.append("unfinished")
     return why
 
 

@@ -23,7 +23,11 @@ them nor answers them, and they wait, open, for the next. Anyone can ask without
 THE EXTRACT. The OpenStreetMap index is kept in the Actions cache, keyed by extract and builder,
 because Geofabrik served the 1.7 GB extract at 0.6 MB/s to a runner (47 minutes). It is refreshed
 when the newest cached index by this builder is --osm-max-age days old or older, or when a matched
-request is newer than the extract, since a request usually follows a fix in OpenStreetMap. An
+request is newer than the extract, since a request usually follows a fix in OpenStreetMap, and the
+extract is at least --osm-min-age days old. Anyone can ask, and a refresh costs an hour, so a request
+newer than a younger extract waits (`waitsForOsm`, deferred): rebuilding it on streets from before the
+fix would close it saying nothing had changed. Runs are on Tuesdays and Fridays, so at seven days it
+waits one run at most (review S-11). An
 extract is named england-YYMMDD from its own replication timestamp. Only an index saved on a ref
 this run can restore from counts (--cache-refs): GitHub scopes a cache to the branch that saved
 it, and the first run on main listed the C3 proof's index, saved on its branch, then missed it.
@@ -48,7 +52,7 @@ Run from any folder; every <...> is a path or value you choose, and there are no
 
     python -I plan_run.py --towns <town list.csv> --tiles <tiles folder> --scope <scope>
            --issues <issues.json> --osm-caches <caches.json> --engine <engine commit>
-           --engine-dir <make-bus-leaflet folder> --today <YYYY-MM-DD> --out <plan.json> [--force] [--osm-max-age 28] [--min-routes 2]
+           --engine-dir <make-bus-leaflet folder> --today <YYYY-MM-DD> --out <plan.json> [--force] [--osm-max-age 28] [--osm-min-age 7] [--min-routes 2]
            [--cache-refs "<ref> <ref>"] [--suppressed <suppressed.json>] [--max-requests 25]
            [--release "<town>=<why>; ..." --actor <login> --releasers "<login> <login>"]
 
@@ -142,6 +146,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--osm-max-age", type=int, default=28)
+    ap.add_argument("--osm-min-age", type=int, default=7)
     ap.add_argument("--min-routes", type=int, default=2)
     ap.add_argument("--max-requests", type=int, default=25)
     ap.add_argument("--cache-refs", default="")
@@ -229,13 +234,19 @@ def main(argv=None):
     if mine:
         yymmdd, extract, key = mine[0]
         made = dt.date(2000 + int(yymmdd[:2]), int(yymmdd[2:4]), int(yymmdd[4:]))
-        newer = [r["number"] for r in requests if r["inScope"] and (r.get("createdAt") or "")[:10] > str(made)]
-        if (today - made).days >= a.osm_max_age:
-            why = f"{extract} is {(today - made).days} days old (refresh at {a.osm_max_age})"
-        elif newer:
-            why = f"rebuild requests {', '.join('#' + str(n) for n in newer)} are newer than {extract}"
+        newer = [r for r in requests if r["inScope"] and (r.get("createdAt") or "")[:10] > str(made)]
+        asked_by = ", ".join(f"#{r['number']}" for r in newer)
+        age = (today - made).days
+        if age >= a.osm_max_age:
+            why = f"{extract} is {age} days old (refresh at {a.osm_max_age})"
+        elif newer and age >= a.osm_min_age:
+            why = f"rebuild requests {asked_by} are newer than {extract}"
         else:
-            refresh, why = False, f"{extract} is {(today - made).days} days old"
+            refresh, why = False, f"{extract} is {age} days old"
+            if newer:
+                why += f"; rebuild requests {asked_by} are newer and wait until it is {a.osm_min_age}"
+                for r in newer:
+                    r.update(inScope=False, deferred=True, waitsForOsm=True)
     plan = {"today": str(today), "scope": "all" if scope == names else sorted(scope), "force": a.force,
             "engine": a.engine, "tiles": tiles, "requests": requests, "releases": releases,
             "suppressed": sorted(suppressed),
@@ -245,8 +256,8 @@ def main(argv=None):
         json.dump(plan, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     print(f"scope {len(scope)} towns in {len(tiles)} tiles; {len(requests)} open rebuild requests "
-          f"({sum(r['inScope'] for r in requests)} in scope, {sum(bool(r.get('deferred')) for r in requests)} deferred "
-          f"past {a.max_requests} towns); {len(releases)} released, {len(suppressed)} "
+          f"({sum(r['inScope'] for r in requests)} in scope, {sum(bool(r.get('deferred')) for r in requests)} deferred: "
+          f"past {a.max_requests} towns, or waiting for newer streets); {len(releases)} released, {len(suppressed)} "
           f"suppressed; OpenStreetMap: "
           f"{'refresh' if refresh else 'reuse'} ({why})")
     gh = os.environ.get("GITHUB_OUTPUT")

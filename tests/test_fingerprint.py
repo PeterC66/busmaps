@@ -115,6 +115,20 @@ class Fingerprint(unittest.TestCase):
         self.assertEqual(sel["Alpha"]["fingerprint"], first["Alpha"]["fingerprint"])
         self.assertEqual(rebuild, [])
 
+    def test_a_build_that_stopped_is_tried_again(self):
+        """Its page says so (build_site.NOT_DRAWN["other"]); every other kind waits for a change."""
+        db = make_slice(os.path.join(self.dir, "slice"), ROUTES)
+        first, _ = self.run_fp(db, os.path.join(self.dir, "none.json"), os.path.join(self.dir, "o1"))
+        state = self.built_state(first)
+        with open(state, encoding="utf-8") as fh:
+            st = json.load(fh)
+        st["towns"]["Alpha"]["kind"], st["towns"]["Beta"]["kind"] = "other", "RED"
+        with open(state, "w", encoding="utf-8") as fh:
+            json.dump(st, fh)
+        sel, rebuild = self.run_fp(db, state, os.path.join(self.dir, "o2"))
+        self.assertEqual(sel["Alpha"]["reasons"], ["unfinished"])
+        self.assertEqual(rebuild, ["Alpha"])
+
     def test_changed_town_is_rebuilt_and_its_neighbour_is_not(self):
         folder = os.path.join(self.dir, "slice")
         first, _ = self.run_fp(make_slice(folder, ROUTES), os.path.join(self.dir, "none.json"),

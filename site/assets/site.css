@@ -97,10 +97,19 @@ ul.links li { margin-bottom: 4px; }
 .hits { list-style: none; padding: 0; margin: 8px 0 16px; max-width: 420px; }
 .hits li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .nomap { color: var(--muted); font-size: 14px; }
+.printonly { display: none; }
+/* A long places table on a page without a map, folded with its count (SC-06). */
+details.fold > summary { cursor: pointer; font-weight: 700; min-height: 44px; line-height: 44px; }
+details.fold > summary::marker { color: var(--brand); }
 .letters { display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 700; }
 .letters a { display: inline-block; min-width: 28px; padding: 6px 0; }
 ul.az { columns: 3 220px; column-gap: 24px; padding-left: 0; list-style: none; }
 ul.az li { break-inside: avoid; margin-bottom: 6px; }
+.mapsonly ul.az li.no { display: none; }
+.only label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.only label[hidden] { display: none; }
+.only input { width: 20px; height: 20px; accent-color: var(--brand); }
+.letters a[aria-current] { color: var(--fg); text-decoration: none; border-bottom: 3px solid var(--accent); }
 .dir { columns: 2 380px; column-gap: 40px; }
 .lta { break-inside: avoid; padding-bottom: 4px; }
 .lta h2 { margin-top: 18px; }
@@ -118,27 +127,29 @@ figure.sample figcaption { display: block; font-size: 15px; color: var(--muted);
 @media (max-width: 860px) { .home { grid-template-columns: minmax(0, 1fr); } }
 .find .btn { display: flex; margin: 10px 0 0; font: inherit; font-weight: 700; cursor: pointer; }
 .find .btn[hidden] { display: none; }
-.find .btn[disabled] { opacity: .7; cursor: progress; }
+.find .btn[aria-disabled="true"] { opacity: .7; cursor: progress; }
 /* The England map as a shallow band under the search and the sample, not a screen of its own on a phone. */
 .townmap { position: relative; margin: 28px 0 0; }
 .townmap svg { width: 100%; height: clamp(220px, 38vw, 340px); display: block; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .townmap svg.zoomed { touch-action: none; cursor: grab; }
 .townmap .land { fill: var(--tint); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .townmap .coast { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.townmap .dot.no { fill: var(--muted); opacity: .5; }
+/* A town with maps is a dot and one without a hollow ring on top of it, 5:1 on the land (SC-03, A-13). */
 .townmap .dot.yes { fill: var(--brand); }
+.townmap .dot.no { fill: var(--tint); stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.townmap .dot.no circle { vector-effect: non-scaling-stroke; }
 .townmap .ring { fill: none; stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .townmap .me { fill: var(--accent); stroke: var(--fg); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.townmap .tip { position: absolute; left: 0; top: 0; max-width: 80%; background: var(--fg); color: var(--bg); padding: 4px 10px; border-radius: 4px; font-size: 15px; text-decoration: none; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.townmap .tip.pinned { pointer-events: auto; text-decoration: underline; }
+.townmap .tip { position: absolute; left: 0; top: 0; max-width: 80%; background: var(--fg); color: var(--bg); padding: 4px 10px; border-radius: 4px; font-size: 15px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.townmap .tip.pinned, .townmap .tip:hover { text-decoration: underline; }
 .tm-zoom { position: absolute; top: 0; right: 0; display: flex; gap: 4px; }
 .tm-zoom button { font: inherit; font-size: 15px; font-weight: 700; min-width: 40px; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: #1e2925; cursor: pointer; }
-.tm-zoom button:disabled { color: var(--muted); cursor: default; }
+.tm-zoom button[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .townmap figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: flex-start; font-size: 15px; }
 .townmap figcaption .small { flex-basis: 100%; margin: 0; }
 .key { display: inline-block; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .key.yes { width: 10px; height: 10px; background: var(--brand); }
-.key.no { width: 7px; height: 7px; background: var(--muted); opacity: .55; }
+.key.no { width: 10px; height: 10px; border: 1.5px solid var(--muted); background: var(--tint); }
 
 /* The services list (C18): the sheet's Services panel as a table, each number in its sheet colour with
    white or ink chosen by contrast (build_site.py ink_on). On a phone each row stacks. */
@@ -159,6 +170,8 @@ table.places .num { margin: 0 4px 4px 0; }
   body { font-size: 17px; }
   .wrap { padding-inline: 14px; }
   h1 { margin-top: 2px; }
+  /* England is taller than it is wide, and a phone has the height (SC-03) */
+  .townmap svg { height: min(115vw, 75vh); }
   /* both maps and their buttons first, then the tables (plan item 14, change 6; design review R7) */
   .maps { display: flex; flex-direction: column; }
   .sheets { display: contents; }
@@ -178,7 +191,21 @@ table.places .num { margin: 0 4px 4px 0; }
   table.services th { grid-row: span 3; }
   table.services td.op { font-size: 15px; color: var(--muted); }
 }
+/* Paper is white whatever the screen is: a reader in dark mode was given light grey words on it (SC-17),
+   so the light colours are set again here, after the dark ones. A town page prints one map to a page, and
+   says where the print-quality files are. */
 @media print {
-  header.site nav, .mistake, details.how, figcaption, footer { display: none; }
-  body { background: #fff; }
+  :root { --bg: #ffffff; --sheet: #ffffff; --fg: #1e2925; --muted: #5c6b64; --line: #dfd8c9; --brand: #24594a; --on-brand: #ffffff;
+    --tint: #eef0e8; --note: #fbecc9; --note-fg: #6b4700; color-scheme: light; }
+  header.site nav, .mistake, .ask, .crumb, .find, .letters, .only, .printing, details.how, figcaption, footer { display: none; }
+  .printonly { display: block; }
+  .maps, .sheets { display: block; }
+  figure { break-inside: avoid; }
+  figure.external { break-before: page; margin-top: 0; }
+  tr { break-inside: avoid; }
+  .num { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media print and (prefers-color-scheme: dark) {
+  /* the white logo, already loaded, turned dark: Chrome prints before it can fetch the other file */
+  .logo img { filter: invert(1) hue-rotate(180deg); }
 }
