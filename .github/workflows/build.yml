@@ -413,6 +413,10 @@ jobs:
       contents: write
       issues: write
       actions: write
+    # Review S-10: the store's two secrets belong to the environment sheet-store, which only main may use,
+    # so a dispatch from another branch cannot read them. A branch run is always dry and uploads nothing,
+    # so it names no environment (an empty name is none); naming it there would refuse the whole job.
+    environment: ${{ github.ref == 'refs/heads/main' && 'sheet-store' || '' }}
     steps:
       # Review C-06: on main, the state as it stands, not the commit the run started on. "Re-run failed
       # jobs" keeps a run's original commit, so a re-run's publish would fold onto the state from before

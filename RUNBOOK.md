@@ -126,7 +126,7 @@ The store keeps no earlier sheets, and the 90-day `sheets-*` artifacts of each r
 
 The token in use, read in Cloudflare on 14 December 2026: *Object Read & Write*, limited to the bucket `R2_BUCKET` names, with no expiry. Rotate it if it may have leaked, or at handover.
 
-In Cloudflare: *R2 → Manage R2 API tokens*, create a token with *Object Read & Write* on the bucket only, and note its expiry. Here: replace the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` under *Settings → Secrets and variables → Actions*. Then delete the old token in Cloudflare. The next run's upload reads every object back, which proves the new token. An expired token shows as every town failing to upload; the old sheets stay up meanwhile.
+In Cloudflare: *R2 → Manage R2 API tokens*, create a token with *Object Read & Write* on the bucket only, and note its expiry. Here: replace the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` under *Settings → Environments → sheet-store*, the environment only `main` may use (review S-10). A repository secret of the same name, under *Settings → Secrets and variables → Actions*, is read only when the environment has none, and any branch can read it, so once a run has uploaded with the environment's pair, delete the repository's. Then delete the old token in Cloudflare. The next run's upload reads every object back, which proves the new token. An expired token shows as every town failing to upload; the old sheets stay up meanwhile.
 
 ## Spam through the report form
 
