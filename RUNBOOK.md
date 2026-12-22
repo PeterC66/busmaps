@@ -52,7 +52,7 @@ The named town keeps the sheet of any group it is in, but only once its own shee
 
 ## Which towns have a fault
 
-A town with no map has a fault, the reason its page gives in its first paragraph: `T6` (names or lines in the wrong places), `RED` (too many routes share its streets), `census` (a route could not be traced; a route ending inside 28 days is named), `sanity`, `colours` (more routes than the palette has colours), `centre`, `other`, `withdrawn` (in `state/suppressed.json`), and `held` (drawn, but the change gate held the new map). [`pipeline/faults.py`](pipeline/faults.py) lists them, grouped by fault, from the committed `state/`, in the town pages' own words. Pull `main` first, because every build run commits a new `state/`. From the repository's root, with no placeholders:
+A town with no map has a fault, the reason its page gives in its first paragraph: `T6` (names or lines in the wrong places), `RED` (too many routes share its streets), `census` (a route could not be traced; a route ending inside 28 days is named), `sanity`, `colours` (more routes than the palette has colours), `numbers` (one route number is two different buses), `services` (no bus left to draw), `roadbox` (a route's next stop is too far away), `centre`, `other`, `withdrawn` (in `state/suppressed.json`), and `held` (drawn, but the change gate held the new map). [`pipeline/faults.py`](pipeline/faults.py) lists them, grouped by fault, from the committed `state/`, in the town pages' own words. Pull `main` first, because every build run commits a new `state/`. From the repository's root, with no placeholders:
 
 ```
 python -I pipeline/faults.py
@@ -67,7 +67,7 @@ GitHub emails you when a build run opens an issue titled *Rebuild held: &lt;town
 | The reason says | What it usually is | What to do |
 |---|---|---|
 | `not drawn, refused by the colour register: <n> lines to draw and 12 colours in the palette` | More lines than the palette's twelve colours. A sheet never repeats a colour (decided 3 December 2026), so the town is held by design | Nothing. It stays held until the engine can draw it, and the issue is its record. A release does not help, because nothing was drawn |
-| `routes fell from <n> to <m> (lost ...)` | A partial bus feed, or services really withdrawn | Check the lost routes with the operator or Traveline. If the loss is real, release the town (next section) with that link. If not, do nothing: the next rebuild that passes the gate replaces it and closes the issue |
+| `routes fell from <n> to <m> (lost ...)`, or `<n> of its <m> routes are gone (lost ...; new ...)` | A partial bus feed, or services really withdrawn | Check the lost routes with the operator or Traveline. If the loss is real, release the town (next section) with that link. If not, do nothing: the next rebuild that passes the gate replaces it and closes the issue |
 | `newly stops RED`, `not drawn, refused by` any other check, `not drawn, the build failed`, or `no longer drawn (...)` | A fault in the data or the engine, not a change in the buses | Ask a Claude session to diagnose it, with the prompt below |
 | `colours changed without an edit to the colour register` | An engine fault, unless you meant to recolour | If you meant it, edit `state/colours.json` and commit; otherwise ask a session |
 | `the PDF check failed` | The build machine changed (Chrome or its fonts) | Ask a session |

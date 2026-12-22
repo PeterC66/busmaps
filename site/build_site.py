@@ -173,6 +173,10 @@ NOT_DRAWN = {
     "sanity": "The program's own checks found a fault in the map it drew, so it was not published.",
     "centre": "The program could not tell where the town centre is from the data it uses.",
     "colours": "More bus routes serve it than a map has colours to tell apart.",
+    # engine 1.2.16: three refusals it means, which were "other" until then
+    "numbers": "Two different buses that serve it have the same number, and a map would show them as one.",
+    "services": "The bus data lists no bus that serves it for long enough to put on a map.",
+    "roadbox": "One of its buses goes so far without stopping that the program could not fit its road on a map.",
     # true because fingerprint.py rebuilds a town whose last build stopped (`unfinished`)
     "other": "The program stopped before it finished this map. It tries again at its next run.",
     # drawn, but held before it was ever published (the change gate, or C12's check of the PDF)
@@ -189,6 +193,9 @@ HELD = {
     "sanity": "its own checks found a fault in the new map",
     "centre": "it could not tell where the town centre is from the data it uses",
     "colours": "more bus routes now serve the town than a map has colours to tell apart",
+    "numbers": "two different buses that serve the town now have the same number",
+    "services": "the bus data no longer lists a bus that serves the town",
+    "roadbox": "one of the town's buses now goes too far without stopping to fit on a map",
     "other": "it stopped before it finished",
 }
 
@@ -197,7 +204,9 @@ RESERVED = ("about", "assets", "directory", "m", "maps", "o", "privacy", "towns"
 # The kinds whose page gives links only, never the list of buses (Peter, 16 December 2026): the build
 # stopped before it had the right list (centre), or did not finish (other, and any kind not above);
 # or a person has taken the maps down (withdrawn). A first map held for a person (S5) gives the list.
-LINKS_ONLY = ("centre", "other", "withdrawn")
+# "numbers" too: the list is grouped by number, so it would say what the map was refused for saying,
+# that Lynx's 46 at Wisbech goes to March; and "services" has no bus to list.
+LINKS_ONLY = ("centre", "other", "withdrawn", "numbers", "services")
 # SC-06: the maps a town without one is pointed to, the nearest three within a bus ride, and how far
 # apart two towns can be and still mean the same place when a map names one of them.
 NEAR_MILES, NEAR_MOST, SAME_PLACE_MILES = 15, 3, 25
@@ -641,6 +650,9 @@ def held_because(st):
     m = re.match(r"routes fell from (\d+) to (\d+)", why)
     if m:
         return f"the new ones had only {m.group(2)} bus route{'s' if m.group(2) != '1' else ''}, where these have {m.group(1)}"
+    m = re.match(r"(\d+) of its (\d+) routes are gone", why)      # engine 1.2.16: which routes, not how many
+    if m:
+        return f"{m.group(1)} of the {m.group(2)} bus routes on these were not on the new ones"
     if why.startswith("colours changed"):
         return "they would have changed the colours of buses you may already know"
     return HELD.get(st.get("kind"), "they differed a lot from these")

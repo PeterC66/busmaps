@@ -523,7 +523,7 @@ class SiteReview(unittest.TestCase):
         text = page_of("RED", buses=buses + [{"route": "4S", "operator": "TransportConnect", "days": "Mon-Fri", "book": True}])
         self.assertEqual(plain(text).count("book before you travel"), 1)          # a dial-a-ride (engine 1.2.7)
         self.assertRegex(plain(text), r"Mon to Fri \(not at weekends\)\s+book before you travel")
-        for kind in ("centre", "other", "withdrawn", "a kind not yet known"):
+        for kind in ("centre", "other", "withdrawn", "numbers", "services", "a kind not yet known"):
             text = page_of(kind, buses=buses)
             self.assertNotIn(title, text, kind)
             self.assertIn('<ul class="links">', text, kind)
@@ -571,7 +571,10 @@ class SiteReview(unittest.TestCase):
                 {"name": "Beaconsfield", "slug": "beaconsfield", "ltas": [], "at": None,
                  "state": {"kind": kind, "checkedAt": "2026-12-16", **st}},
                 build_site.Authorities(os.path.join(ROOT, "site", "data")), "x/y"))
-        for kind in ("RED", "census", "T6", "sanity", "colours", "centre", "other"):
+        for kind in ("numbers", "services", "roadbox"):          # engine 1.2.16: a refusal, not a stopped build
+            self.assertNotIn("The program stopped", page_of(kind), kind)
+            self.assertIn(kind, build_site.HELD)
+        for kind in ("RED", "census", "T6", "sanity", "colours", "centre", "other", "numbers", "services", "roadbox"):
             words = page_of(kind)
             self.assertIn("There is not yet a BusMaps.uk map of Beaconsfield.", words, kind)
         for kind in ("S5", "withdrawn"):
@@ -588,6 +591,8 @@ class SiteReview(unittest.TestCase):
         because = build_site.held_because
         self.assertEqual(because({"why": "routes fell from 9 to 3 (lost 12, 14)", "kind": "S5"}),
                          "the new ones had only 3 bus routes, where these have 9")
+        self.assertEqual(because({"why": "4 of its 5 routes are gone (lost 1, 2, 3, 4; new 6, 7, 8, 9)", "kind": "S5"}),
+                         "4 of the 5 bus routes on these were not on the new ones")
         self.assertEqual(because({"why": "the PDF check of external.pdf: 2 pages", "kind": "S5"}), "the file for printing did not match the map")
         self.assertIn("colours of buses you may already know", because({"why": "colours changed without an edit: 5", "kind": "S5"}))
         self.assertIn("so many bus routes", because({"why": "newly stops RED", "kind": "RED"}))

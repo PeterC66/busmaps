@@ -418,7 +418,7 @@ BREAKS = [
    'test_tile_record.BusesOf.test_pack_carries_the_buses_unless_the_map_drew_and_was_not_held'),
   ('pipeline/tile_record.py', 'o.get("kind") != "S5" or g.get("decision") == "hold"', 'o.get("kind") != "S5"',
    'test_tile_record.BusesOf.test_pack_carries_the_buses_unless_the_map_drew_and_was_not_held'),
-  ('site/build_site.py', 'LINKS_ONLY = ("centre", "other", "withdrawn")', 'LINKS_ONLY = ("centre", "other", "S5", "withdrawn")',
+  ('site/build_site.py', 'LINKS_ONLY = ("centre", "other", "withdrawn", "numbers", "services")', 'LINKS_ONLY = ("centre", "other", "S5", "withdrawn", "numbers", "services")',
    'test_build_site.SiteReview.test_a_no_map_page_lists_the_buses_we_know_of'),
   ('pipeline/publish.py', 'st[k] = rec[k]\n            else:\n                st.pop(k, None)', 'pass',
    'test_publish.Publish.test_the_buses_of_a_town_without_a_map_follow_its_last_build'),
