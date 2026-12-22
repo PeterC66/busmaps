@@ -1,18 +1,18 @@
 {
- "at": "2026-12-22T15:29:40+00:00",
+ "at": "2026-12-22T17:40:23+00:00",
  "dryRun": false,
  "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
  "feedCheck": {
   "accepted": false,
   "baseline": {
    "operators": 625,
-   "routes": 14791,
-   "trips": 2790423
+   "routes": 14790,
+   "trips": 2858853
   },
   "falls": {
    "operators": 0.0,
-   "routes": 0.0001,
-   "trips": -0.0245
+   "routes": 0.0,
+   "trips": 0.0
   },
   "maxFall": 0.2,
   "verdict": "passed"
@@ -24,10 +24,7 @@
  },
  "feedVersion": "20261222_043805",
  "force": false,
- "gate": {
-  "none": 1,
-  "publish": 5
- },
+ "gate": {},
  "issues": {},
  "keepersHeld": [],
  "massHold": false,
@@ -39,27 +36,21 @@
   "why": "england-261215 is 7 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/51093511494",
- "scope": "12 towns",
- "selected": {
-  "services": 6
- },
- "suppressed": [],
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/51123233377",
+ "scope": "1 towns",
+ "selected": {},
+ "suppressed": [
+  "Wisbech"
+ ],
  "tilesNotReported": [],
- "tilesPlanned": 4,
+ "tilesPlanned": 1,
  "today": "2026-12-22",
- "townsChecked": 12,
+ "townsChecked": 1,
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
   "status": "done",
-  "uploaded": [
-   "Chatteris",
-   "Huntingdon",
-   "Ramsey",
-   "St Neots",
-   "Wisbech"
-  ],
+  "uploaded": [],
   "why": null
  }
 }

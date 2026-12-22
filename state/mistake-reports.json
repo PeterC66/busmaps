@@ -3,10 +3,10 @@
  "countedOn": "2026-12-22",
  "months": {
   "2026-12": {
-   "bus": 1,
-   "place": 1,
-   "engine": 1,
-   "other": 1
+   "bus": 0,
+   "place": 0,
+   "engine": 0,
+   "other": 0
   }
  }
 }
