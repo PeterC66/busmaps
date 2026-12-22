@@ -1,28 +1,28 @@
 {
- "at": "2026-12-18T14:36:50+00:00",
+ "at": "2026-12-22T06:00:23+00:00",
  "dryRun": false,
- "engine": "9394862933fbea0bc329e5402b609141c88c5e69",
+ "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
  "feedCheck": {
   "accepted": false,
   "baseline": {
    "operators": 607,
-   "routes": 14977,
-   "trips": 2869721
+   "routes": 14954,
+   "trips": 2961735
   },
   "falls": {
-   "operators": 0.0,
-   "routes": 0.0015,
-   "trips": -0.0321
+   "operators": -0.0297,
+   "routes": 0.0109,
+   "trips": 0.0578
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
-  "operators": 607,
-  "routes": 14954,
-  "trips": 2961735
+  "operators": 625,
+  "routes": 14791,
+  "trips": 2790423
  },
- "feedVersion": "20261218_045000",
+ "feedVersion": "20261221_043316",
  "force": false,
  "gate": {
   "none": 2,
@@ -36,19 +36,19 @@
   "extract": "england-261215",
   "key": "osm-index-england-261215-b93fd741bb030b1ba",
   "refresh": false,
-  "why": "england-261215 is 3 days old"
+  "why": "england-261215 is 7 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/50314753879",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/50983875330",
  "scope": "12 towns",
  "selected": {
   "engine": 12,
-  "services": 11
+  "services": 12
  },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-18",
+ "today": "2026-12-22",
  "townsChecked": 12,
  "upload": {
   "bucket": "busmapsuk01",
