@@ -143,7 +143,7 @@ INDEPENDENT = "BusMaps.uk is independent. It is not made, checked or endorsed by
 ANALYTICS = ""
 TOKEN = re.compile(r"^[0-9A-Za-z]{16,64}$")
 # The privacy page's date: change it whenever privacy_page() says something new.
-PRIVACY_CHANGED = "2026-12-05"
+PRIVACY_CHANGED = "2026-12-22"
 
 # Town names as a reader should see them, set by main() from the town list. SHARED holds the bare
 # names more than one listed place carries, so those are shown with their district (review M-05: 321
@@ -153,6 +153,7 @@ PRIVACY_CHANGED = "2026-12-05"
 SHARED, DISTRICT, APOS, APOS_RE = set(), {}, {}, None
 # The council link check (plan item 14, change 2): check_links.py's result, read with --links.
 LINKS = {}
+BORDER = {}      # data/border-towns.json, read by main(): border_note()
 # The most of our towns the council directory lists in a line under one council; more become a count
 # that opens to the list (Peter, 13 December 2026: a county's line would be unwieldy across England).
 OURS_INLINE = 6
@@ -507,6 +508,13 @@ def ask_url(repo, kind, name, sheet=None):
     return issue_url(repo, "mistake.yml", f"Mistake: {name}", town=name, **extra)
 
 
+# Who can put a mistake right (plan item 25, agreed by Peter on 22 December 2026): no reader can correct
+# "the bus company's published data", so the pages say whom to tell.
+PUT_RIGHT = ("If a bus is wrong, tell the bus company or the council; my maps redraw themselves from the bus companies' "
+             "data. If a landmark is missing or wrong, anyone can correct it in "
+             '<a href="https://www.openstreetmap.org/">OpenStreetMap</a>.')
+
+
 def where_it_goes():
     """One sentence on where a report goes, true of whichever door the buttons open."""
     if REPORT:
@@ -695,6 +703,16 @@ def embed_html(t, files, hsb):
 <script>document.querySelectorAll("button.copy").forEach(function(b){{var t=b.previousElementSibling;b.hidden=!navigator.clipboard;b.addEventListener("click",function(){{navigator.clipboard.writeText(t.value).then(function(){{b.textContent="Copied"}},function(){{t.select();b.textContent="Selected: now copy it"}})}})}})</script>"""
 
 
+def border_note(name, where):
+    """The note on a town whose streets may stop at the Welsh or Scottish border, because the street data is
+    England's alone (review C-07, plan item 25); the towns are listed by hand in data/border-towns.json."""
+    for country, adjective in (("Wales", "Welsh"), ("Scotland", "Scottish")):
+        if name in BORDER.get(country, []):
+            return (f'<p class="missing">{E(where)} is close to the {adjective} border. The street data I use covers '
+                    f'England only, so the maps may show no streets in {country}.</p>\n')
+    return ""
+
+
 def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
     name, b, hb = t["name"], bare(t["name"]), shown(t["name"])
     sizes = sizes or {}
@@ -781,12 +799,12 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
 {f'<section class="svc">{services_html(b, svcs)}{ending_html(pub.get("endingSoon"))}</section>' if svcs else ending_html(pub.get("endingSoon"))}
 {f'<section class="reach">{places_html(b, reach, svcs)}</section>' if reach else ""}</div>
 <p class="missing">Not shown: school, community and pre-booked buses missing from the open data. <a href="{E(bustimes(name))}">bustimes.org</a> may list them.</p>
-<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
+{border_note(name, b)}<p class="mistake">Found something wrong? <a href="{E(report)}">Report a mistake</a> or email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>.</p>
 {ask}<details class="how"><summary>How these maps are made</summary>
 <p>A program drew both maps on {drawn} from the Bus Open Data Service and OpenStreetMap, and nobody checks them before they go up. You can print, share and change them under <a href="{LICENCE}">CC BY 4.0</a>, saying they came from BusMaps.uk.</p>
 {seen}
 <h3>Fixing a mistake</h3>
-<p>{E(where_it_goes())} Most mistakes have to be fixed at the source: a bus by the company that runs it, in the Bus Open Data Service, a landmark by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the bus data changes.</p>
+<p>{E(where_it_goes())} {PUT_RIGHT}</p>
 <p><a class="btn ghost" href="{E(rebuild)}">Corrected a landmark in OpenStreetMap? Ask for these maps to be redrawn</a>{email_too}</p>
 <p>The program runs twice a week. It redraws both maps from the latest data, and closes your request with a note saying whether anything changed.</p>
 <h3>Which landmarks are drawn</h3>
@@ -1496,7 +1514,7 @@ def reports_section(repo):
     keeps nothing about the reader, what is written is published on GitHub, and Turnstile runs on those
     two pages, in words read against Cloudflare's Turnstile Privacy Addendum (last updated 18 June 2025)
     on 5 December 2026."""
-    private = """To tell me something privately, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>: I use what you send only to answer you and to put the map right."""
+    private = """If a report contains personal details, yours or anyone else's, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a> with its link and I will delete the whole report. Someone may already have copied it, because reports are public. To tell me something privately, email <a href="mailto:info@busmaps.uk">info@busmaps.uk</a>: I use what you send only to answer you and to put the map right."""
     if not REPORT:
         return f"""<h2 id="reports">Reporting a mistake</h2>
 <p>The <em>Report a mistake</em> and <em>Rebuild this map</em> buttons open an issue on <a href="https://github.com/{E(repo)}">GitHub</a>, which needs a GitHub account and can be read by anyone. Please put nothing personal in it. {private}</p>"""
@@ -1537,7 +1555,14 @@ def robots():
     return f"User-agent: *\nAllow: /\n\nSitemap: {absolute('sitemap.xml')}\n"
 
 
-def towns_index(towns):
+def council_pages(auth, ltas):
+    """Each of a town's councils with its bus information page, for the report Worker's answer about a bus
+    (plan item 25). A page the link check found dead is left out."""
+    pages = [(l, auth.rows[l].get("landingPage")) for l in ltas]
+    return [{"name": l, "page": p} for l, p in pages if p and p not in (LINKS.get("dead") or {})]
+
+
+def towns_index(towns, auth):
     """towns.json: every town checked, for a program or an agent: its page, whether it has maps,
     where it is, and its services file when it has one."""
     out = []
@@ -1546,7 +1571,8 @@ def towns_index(towns):
         has = t["drawn"] and bool(pub.get("services"))
         out.append({"name": t["name"], "page": absolute(t["slug"] + "/"), "maps": t["drawn"],
                     "lat": t["at"][0] if t["at"] else None, "lon": t["at"][1] if t["at"] else None,
-                    "council": t["ltas"][0] if t["ltas"] else None,
+                    "council": t["ltas"][0] if t["ltas"] else None, "councils": council_pages(auth, t["ltas"]),
+                    "busList": has or (not t["drawn"] and lists_buses(t)),
                     "drawnOn": pub.get("drawnOn") if t["drawn"] else None,
                     "services": absolute(t["slug"] + "/services.json") if has else None})
     return {"schema": SCHEMA, "about": "Every town in England the BusMaps.uk build has tried, and where its page is.",
@@ -1579,7 +1605,7 @@ def llms_txt(towns):
 
 `schema` is the version of a file's shape: it changes only when a field is renamed, removed or given another meaning, so ignore fields you do not know.
 
-- towns.json: `schema`, `about`, `licence`, `attribution`, `sourceLicence`, and `towns`, a list of `name`, `page`, `maps` (true or false), `lat`, `lon`, `council`, `drawnOn` (YYYY-MM-DD, null without maps) and `services` (the address of its services.json, or null)
+- towns.json: `schema`, `about`, `licence`, `attribution`, `sourceLicence`, and `towns`, a list of `name`, `page`, `maps` (true or false), `lat`, `lon`, `council`, `councils` (each council of the town, with `name` and `page`, its bus information page), `busList` (whether the page has a table of buses), `drawnOn` (YYYY-MM-DD, null without maps) and `services` (the address of its services.json, or null)
 - <town>/services.json: `schema`, `town`, `page`, `drawnOn`, `about`, `licence`, `attribution`, `sourceLicence`, and `services`, a list of `route`, `operator`, `where`, `days`, `notes` (a list), `colour` (its colour on the map) and `places` (in order outward from the town; absent for a map drawn before places were recorded)
 - `days` is a display string, such as "Mon-Sat", "Daily" or "until 18 December 2026", not a code to parse
 
@@ -1655,7 +1681,7 @@ def feedback_panel(fb, town=None, drawn=True):
 <h2>Tell me what you think, until {long_date(fb["closes"])}</h2>
 <p>This site is new, and I'd like to know how the maps work for you: what helps, what gets in the way, what is missing. I can only make changes that the program can apply to every town in the same way; I can't change one town's map by hand.</p>
 <p><a class="btn" href="{E(url)}">Give feedback</a></p>
-<p class="small">I read everything, but I can't reply to everyone or promise that anything will change. Wrong buses are put right in the bus company's published data, and missing or wrong landmarks by correcting OpenStreetMap.</p>
+<p class="small">I read everything, but I can't reply to everyone or promise that anything will change. {PUT_RIGHT}</p>
 </section>
 """
 
@@ -1724,7 +1750,7 @@ def write(path, text):
 
 
 def main(argv=None):
-    global SITE, REPORT, ANALYTICS, LINKS
+    global SITE, REPORT, ANALYTICS, LINKS, BORDER
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--state", required=True)
     ap.add_argument("--towns", required=True)
@@ -1773,6 +1799,7 @@ def main(argv=None):
             print(f"--links {a.links!r} is not readable JSON ({e}); the links are shown unchecked", file=sys.stderr)
         if not LINKS:
             print(f"--links {a.links!r} gave no result; the links are shown unchecked", file=sys.stderr)
+    BORDER = load_json(os.path.join(a.data, "border-towns.json"), {}) or {}
     outline = load_json(os.path.join(a.data, "england-outline.json"))
     try:
         public_page = import_public_page(a.engine)
@@ -1874,7 +1901,7 @@ def main(argv=None):
     write(os.path.join(a.out, "sitemap.xml"), sitemap(towns, last, privacy_date(fb, fstate)))
     write(os.path.join(a.out, "robots.txt"), robots())
     write(os.path.join(a.out, "llms.txt"), llms_txt(towns))
-    write(os.path.join(a.out, "towns.json"), dumps(towns_index(towns)))
+    write(os.path.join(a.out, "towns.json"), dumps(towns_index(towns, auth)))
     for path, to in old_addresses(load_json(os.path.join(a.data, "old-addresses.json"), {}) or {}, by_name).items():
         write(os.path.join(a.out, *path.split("/")), moved_page(to))
     drawn = sum(1 for t in towns if t["drawn"])

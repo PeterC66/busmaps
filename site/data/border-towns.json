@@ -1,0 +1,5 @@
+{
+ "_comment": "The towns of the town list, with two or more regular routes within 1 km, whose centre is within about 3 km of England's border with Wales or Scotland. Their maps may show no streets on the far side, because the street data covers England only, and their pages say so. Measured on 22 December 2026 against the district boundaries in OpenStreetMap, and in Shropshire, which that file lacked, against england-outline.json. Spelt as in the town list.",
+ "Wales": ["Beachley", "Berry Hill", "Chester", "Chirk Bank", "Kington", "Mollington (Cheshire West and Chester)", "Pontrilas", "Rhoswiel", "Saughall", "St Martins", "Tilstock", "Tutshill and Sedbury", "Whitchurch (Shropshire)"],
+ "Scotland": ["Berwick-upon-Tweed"]
+}

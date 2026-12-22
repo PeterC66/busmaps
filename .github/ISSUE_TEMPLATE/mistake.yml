@@ -7,11 +7,22 @@ body:
   - type: markdown
     attributes:
       value: |
-        These maps are drawn automatically from open data, so most mistakes are fixed at the source: the bus operator corrects a bus in the Bus Open Data Service, and anyone can correct a place in [OpenStreetMap](https://www.openstreetmap.org/). The map is redrawn by itself when the bus data changes. Tell us what is wrong and we will say where it comes from.
+        A program draws these maps from open data. If a bus is wrong, tell the bus company or the council; my maps redraw themselves from the bus companies' data. If a landmark is missing or wrong, anyone can correct it in [OpenStreetMap](https://www.openstreetmap.org/). I read reports when I can, but I don't answer each one, and I close each after 60 days. A report is public, so please leave out anything personal.
   - type: input
     id: town
     attributes:
       label: Town
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is the mistake about?
+      options:
+        - "A bus: its number, route, days or stops"
+        - "A place, landmark or street"
+        - "The drawing: something overlaps, is hard to read or is in the wrong position"
+        - "The web page, or something else"
     validations:
       required: true
   - type: dropdown

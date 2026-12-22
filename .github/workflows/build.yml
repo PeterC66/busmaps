@@ -499,6 +499,21 @@ jobs:
             --plan "$HOME/w/plan/plan.json" --held "$HOME/w/held.json" --run-url "$RUN_URL" \
             --uploaded busmaps/uploaded.json --towns "busmaps/$TOWNS_CSV" "${D[@]}"
 
+      # Plan item 25: label the mistake reports by kind, close those sixty days old, and count them into
+      # state/mistake-reports.json. A failure is a warning: it must not hold back the maps or the pages.
+      - name: Look after the mistake reports
+        if: always()
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=(); [ "$DRY_RUN" = true ] && D=(--dry-run)
+          gh issue list --repo "$GITHUB_REPOSITORY" --label mistake --state all --limit 5000 \
+            --json number,title,body,labels,state,createdAt > "$HOME/w/mistakes.json" \
+            && python -I busmaps/pipeline/mistakes.py --issues "$HOME/w/mistakes.json" --state busmaps/state \
+              --repo "$GITHUB_REPOSITORY" "${D[@]}" \
+            || echo "::warning::the mistake reports were not all looked after; see this step's log"
+
       - name: Commit state/ to main
         if: always() && env.DRY_RUN != 'true' && hashFiles('busmaps/commit-message.txt') != ''
         run: |

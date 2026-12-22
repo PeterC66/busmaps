@@ -8,12 +8,18 @@
 //   GET  /rebuild?town=<name>                 a confirm page with the bot check
 //   POST /rebuild                             opens the request, or says why not
 //   GET  /mistake?town=<name>&sheet=<part>    the report form with the bot check
-//   POST /mistake                             opens the report, or says why not
+//   POST /mistake                             opens the report and answers it, or says why not
+//
+// The answer (plan item 25, agreed 22 December 2026): the form asks what a mistake is about (KINDS), and
+// the Worker answers by that at once, twice in the same words: as the first comment on the issue, and on
+// the page the reader sees, because a reader with no GitHub account is never told of a comment. The kind
+// is also a label, which pipeline/mistakes.py counts by month; it closes a report after 60 days.
 //
 // What stops abuse: Cloudflare Turnstile on every POST; the town must be in the site's towns.json;
 // one open rebuild request per town; at most MAX_OPEN_REBUILDS open rebuild requests in all; at most
 // MAX_MISTAKES_PER_DAY reports opened in 24 hours; a report's text is length-limited and published
-// inside a code fence, so it cannot mention anyone, embed an image or render as markdown. The build
+// inside a code fence, so it cannot mention anyone, embed an image or render as markdown; words holding
+// an email address or a phone number are not published at all (personal()). The build
 // honours at most --max-requests towns' requests per run (plan_run.py), whatever this lets through.
 // Nothing about the reader is stored or sent on: no IP address, no browser details, no email.
 //
@@ -46,7 +52,16 @@ export const SHEETS = [
   "Both",
   "The web page",
 ];
-const TEXT_MIN = 10, TEXT_MAX = 2000, NOTE_MAX = 500;
+// What a mistake is about: the label its issue gets, and the words of the form. .github/ISSUE_TEMPLATE/
+// mistake.yml offers the same words and pipeline/mistakes.py reads them back; tests/test_mistakes.py
+// holds the three together.
+export const KINDS = [
+  { label: "bus", text: "A bus: its number, route, days or stops" },
+  { label: "place", text: "A place, landmark or street" },
+  { label: "engine", text: "The drawing: something overlaps, is hard to read or is in the wrong position" },
+  { label: "other", text: "The web page, or something else" },
+];
+const TEXT_MIN = 10, TEXT_MAX = 2000, NOTE_MAX = 500, BUS_MAX = 20;
 const EMAIL = "info@busmaps.uk";
 const GH = "https://api.github.com";
 const UA = "busmaps-report-worker";
@@ -112,7 +127,7 @@ export async function handle(request, env, deps) {
     return form ? postRebuild(env, deps, town, form) : html(200, `Rebuild the maps for ${town.name}?`, rebuildForm(env, town), {}, env.TURNSTILE_SITEKEY);
   }
   const sheet = SHEETS.includes(url.searchParams.get("sheet")) ? url.searchParams.get("sheet") : "";
-  return form ? postMistake(env, deps, town, form) : html(200, `Report a mistake: ${town.name}`, mistakeForm(env, town, sheet), {}, env.TURNSTILE_SITEKEY);
+  return form ? postMistake(env, deps, town, form, url.origin) : html(200, `Report a mistake: ${town.name}`, mistakeForm(env, town, sheet), {}, env.TURNSTILE_SITEKEY);
 }
 
 async function readForm(request) {
@@ -128,6 +143,9 @@ async function readForm(request) {
 async function postRebuild(env, deps, town, form) {
   if (!(await humanCheck(env, deps, form))) return notHuman(env, town, "rebuild");
   const note = clean(form.get("what") || "").slice(0, NOTE_MAX);
+  if (personal(note)) {
+    return html(400, `Rebuild the maps for ${town.name}?`, notSent("request") + rebuildForm(env, town, note), {}, env.TURNSTILE_SITEKEY);
+  }
   const gh = await github(env, deps);
   const open = await listIssues(gh, env, deps, { labels: "rebuild", state: "open" }, 5);
   const title = `Rebuild: ${town.name}`.toLowerCase();
@@ -146,22 +164,28 @@ async function postRebuild(env, deps, town, form) {
     "",
     note ? fence(note) : "_No response_",
     "",
-    "The next scheduled run redraws the map from the latest data and closes this issue saying whether anything changed.",
+    "A run on a Tuesday or a Friday, usually the next, redraws the map from the latest data and closes this issue saying whether anything changed.",
   ].join("\n");
   const issue = await createIssue(gh, env, deps, { title: `Rebuild: ${town.name}`, labels: ["rebuild"], body });
-  return html(200, "Thank you: rebuild requested", `<p>${E(town.name)} will be redrawn from the latest bus data and OpenStreetMap at the next scheduled run (Tuesdays and Fridays). If nothing in either has changed, the maps come out the same.</p><p>Changes to OpenStreetMap can take a few days to reach the copy the build uses. When the run is done, the date line on the town's page says when the maps were drawn.</p>${follow(issue)}${back(town)}`);
+  return html(200, "Thank you: rebuild requested", `<p>The maps of ${E(town.name)} will be redrawn from the latest bus data and OpenStreetMap, usually at the next run. Runs are on Tuesdays and Fridays. If my copy of OpenStreetMap is less than a week old, your request waits for a newer one, which can take a run or two longer.</p><p>If nothing in either has changed, the maps come out the same. When the run is done, the date line on the town's page says when the maps were drawn.</p>${follow(issue)}${back(town)}`);
 }
 
-async function postMistake(env, deps, town, form) {
+async function postMistake(env, deps, town, form, origin) {
   if (!(await humanCheck(env, deps, form))) return notHuman(env, town, "mistake");
   const sheet = form.get("sheet") || "";
+  const kind = KINDS.find((k) => k.label === form.get("kind"));
+  const bus = clean(form.get("bus") || "").slice(0, BUS_MAX);
   const text = clean(form.get("what") || "");
-  if (!SHEETS.includes(sheet) || text.length < TEXT_MIN || text.length > TEXT_MAX) {
-    const why = !SHEETS.includes(sheet) ? "Please say where the mistake is." :
+  const again = (why) => html(400, `Report a mistake: ${town.name}`,
+    why + mistakeForm(env, town, SHEETS.includes(sheet) ? sheet : "", text, kind ? kind.label : "", bus), {}, env.TURNSTILE_SITEKEY);
+  if (!kind || !SHEETS.includes(sheet) || text.length < TEXT_MIN || text.length > TEXT_MAX) {
+    const why = !kind ? "Please say what the mistake is about." :
+      !SHEETS.includes(sheet) ? "Please say where the mistake is." :
       text.length < TEXT_MIN ? "Please say a little more about what is wrong." :
       `Please keep it under ${TEXT_MAX} characters; this was ${text.length}.`;
-    return html(400, `Report a mistake: ${town.name}`, `<p class="err">${E(why)}</p>` + mistakeForm(env, town, SHEETS.includes(sheet) ? sheet : "", text), {}, env.TURNSTILE_SITEKEY);
+    return again(`<p class="err">${E(why)}</p>`);
   }
+  if (personal(text) || personal(bus)) return again(notSent("report"));
   const gh = await github(env, deps);
   const day = deps.now() - 24 * 3600 * 1000;
   const recent = (await listIssues(gh, env, deps, { labels: "mistake", state: "all", sort: "created", direction: "desc" }, 1))
@@ -173,33 +197,108 @@ async function postMistake(env, deps, town, form) {
     `Reported through the *Report a mistake* form on ${town.page}, without a GitHub account.`,
     "",
     "### Town", "", town.name, "",
+    "### What is the mistake about?", "", kind.text, "",
     "### Where is the mistake?", "", sheet, "",
+    ...(kind.label === "bus" && bus ? ["### Which bus?", "", fence(bus), ""] : []),
     "### What is wrong, and what should it be?", "", fence(text),
   ].join("\n");
-  const issue = await createIssue(gh, env, deps, { title: `Mistake: ${town.name}`, labels: ["mistake"], body });
-  return html(200, "Thank you: mistake reported", `<p>Your report about ${E(town.name)} has been published for whoever looks after the maps. Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a landmark by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. The map redraws itself when the data changes.</p>${follow(issue)}${back(town)}`);
+  const answer = reply(kind.label, town, kind.label === "bus" ? await whoRuns(deps, town, bus) : null, origin);
+  const issue = await createIssue(gh, env, deps, { title: `Mistake: ${town.name}`, labels: ["mistake", kind.label], body });
+  try {
+    await call(deps, "POST", `/repos/${env.GITHUB_REPO}/issues/${issue.number}/comments`, gh, { body: asMarkdown(answer) });
+  } catch {
+    // The report is in and the reader is about to read the same answer, so a refused comment is not an error page.
+  }
+  return html(200, "Thank you: mistake reported", `<p>Your report about ${E(town.name)} has been published.</p>
+${asHtml(answer)}
+<p class="small">The report is public at <a href="${E(issue.html_url)}">${E(issue.html_url)}</a>. You do not need an account to read it. If a report contains personal details, yours or anyone else's, email <a href="mailto:${EMAIL}">${EMAIL}</a> with its link and I will delete the whole report. Someone may already have copied it, because reports are public.</p>${back(town)}`);
 }
+
+// ---- the answer to a report ------------------------------------------------------------------------
+
+// An answer is a list of paragraphs, each a list of strings and { text, href } links, so that the comment
+// and the page say the same words. Nothing the reader wrote is ever in it: a bus is named as the town's
+// own list spells it. Text agreed by Peter on 22 December 2026.
+export function reply(kind, town, runs, origin) {
+  const at = Number.isFinite(town.lat) && Number.isFinite(town.lon) ? `#map=17/${town.lat}/${town.lon}` : "";
+  const mail = { text: EMAIL, href: `mailto:${EMAIL}` };
+  const said = {
+    bus: () => {
+      const first = runs ? `The ${runs.route} is run by ${listed(runs.operators)}. ` :
+        town.busList ? "The table on the town's page names the company that runs each bus. " : "";
+      const pages = (town.councils || []).flatMap((c, i) => [`${i ? ", and " : ""}${owned(c.name)} bus page is `, { text: c.page, href: c.page }]);
+      return [`${first}My maps are drawn from the data bus companies publish, so I can't correct a bus myself. Please tell the bus company or the council`,
+        ...(pages.length ? [": ", ...pages] : []), ". When the company corrects its data, the map redraws itself."];
+    },
+    place: () => ["Places and streets come from OpenStreetMap, which anyone can correct. You can leave a note there without an account: ",
+      { text: `open the map at ${town.name}`, href: `https://www.openstreetmap.org/note/new${at}` },
+      ", move the marker to the right spot and say what is wrong. If you have an account, you can ",
+      { text: "edit the map", href: `https://www.openstreetmap.org/edit${at}` }, " yourself. Once it is corrected, ",
+      { text: "ask for the maps to be redrawn", href: `${origin}/rebuild?town=${encodeURIComponent(town.name).replace(/[()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`)}` },
+      town.maps === false ? "." : ". If it is already right there, my map may have left it off, because it only has room for some landmarks."],
+    engine: () => ["This is a fault in the program that draws the maps. I don't correct one map by hand, so this one may stay as it is for now. Your report is counted, and the counts help me choose what to fix next. I can't promise when. If the map could send someone to the wrong place, please also email ",
+      mail, ", because I can take a map down."],
+    other: () => ["Thank you. I will look at this when I can, but I can't promise a change. If it is urgent, email ", mail, "."],
+  };
+  return [["This is an automatic reply. I read reports when I can, but I don't answer each one."], said[kind]()];
+}
+
+const owned = (name) => name + (name.endsWith("s") ? "'" : "'s");
+const listed = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+const asMarkdown = (paras) => paras.map((p) => p.map((x) => typeof x === "string" ? x : `[${x.text}](${x.href})`).join("")).join("\n\n");
+const asHtml = (paras) => paras.map((p) => `<p>${p.map((x) => typeof x === "string" ? E(x) : `<a href="${E(x.href)}">${E(x.text)}</a>`).join("")}</p>`).join("\n");
+
+// Who runs the bus the reader named, from the town's own services.json; null when there is no such bus or
+// the file cannot be read, and the answer then points at the page's table instead.
+async function whoRuns(deps, town, bus) {
+  const key = (v) => String(v).toUpperCase().replace(/^\s*(?:(?:BUS|ROUTE|SERVICE|NUMBER|NO\.?)\s+)+/, "").replace(/\s+/g, "");
+  if (!town.services || !key(bus)) return null;
+  try {
+    const r = await deps.fetch(town.services, { headers: { "user-agent": UA } });
+    if (!r.ok) return null;
+    const mine = ((await r.json()).services || []).filter((s) => key(s.route) === key(bus) && s.operator);
+    if (!mine.length) return null;
+    return { route: mine[0].route, operators: [...new Set(mine.flatMap((s) => s.operator.split(" / ")))] };
+  } catch {
+    return null;
+  }
+}
+
+// An email address, or a UK phone number: ten or eleven digits from 0, or +44 and the rest, however spaced.
+// Reports are public and an edit on GitHub keeps the old words, so these are stopped before they are sent.
+export function personal(text) {
+  return /[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(text) ||
+    /(?<![\w+]|\d\.)(?:(?:\+|00)44[\s().-]*(?:0[\s().-]*)?\d(?:[\s().-]*\d){8,9}|\(?0(?!\.)(?:[\s().-]*\d){9,10})(?![\s().-]*\d|\w)/.test(text);
+}
+
+const notSent = (what) => `<p class="err">Your ${what} has not been sent, because it seems to contain an email address or phone number and ${what}s are public. Please take it out and send again, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
 
 // ---- the pages -----------------------------------------------------------------------------------
 
-function rebuildForm(env, town) {
+function rebuildForm(env, town, note = "") {
   return `<p>Fixed a landmark in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, or know the bus data has changed? Ask for the maps of <b>${E(town.name)}</b> to be redrawn from the latest data. Runs are on Tuesdays and Fridays.</p>
 <form method="post" action="rebuild">
 <input type="hidden" name="town" value="${E(town.name)}">
 <label for="what">What did you fix? <span class="small">(optional)</span></label>
-<textarea id="what" name="what" rows="3" maxlength="${NOTE_MAX}"></textarea>
+<textarea id="what" name="what" rows="3" maxlength="${NOTE_MAX}">${E(note)}</textarea>
 ${published()}
 <div class="cf-turnstile" data-sitekey="${E(env.TURNSTILE_SITEKEY)}"></div>
 <p class="act"><button type="submit">Ask for a rebuild</button> ${cancel(town)}</p>
 </form>`;
 }
 
-function mistakeForm(env, town, sheet, text = "") {
+function mistakeForm(env, town, sheet, text = "", kind = "", bus = "") {
   const opts = [`<option value=""${sheet ? "" : " selected"} disabled>Choose one</option>`]
     .concat(SHEETS.map((s) => `<option${s === sheet ? " selected" : ""}>${E(s)}</option>`)).join("");
-  return `<p>Most mistakes are fixed at the source: a bus by its operator in the Bus Open Data Service, a landmark by anyone in <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. Tell us what is wrong on the maps of <b>${E(town.name)}</b> and we will say where it comes from.</p>
+  const kinds = KINDS.map((k) => `<label class="pick"><input type="radio" name="kind" value="${k.label}" required${k.label === kind ? " checked" : ""}><span>${E(k.text)}</span></label>`).join("\n");
+  return `<p>Tell me what is wrong on the maps of <b>${E(town.name)}</b>. The next page says who can put it right.</p>
 <form method="post" action="mistake">
 <input type="hidden" name="town" value="${E(town.name)}">
+<fieldset><legend>What is the mistake about?</legend>
+${kinds}
+</fieldset>
+<label for="bus">Which bus? <span class="small">(optional)</span></label>
+<input id="bus" name="bus" type="text" maxlength="${BUS_MAX}" autocomplete="off" value="${E(bus)}">
 <label for="sheet">Where is the mistake?</label>
 <select id="sheet" name="sheet" required>${opts}</select>
 <label for="what">What is wrong, and what should it be?</label>
@@ -225,8 +324,10 @@ const back = (town) => `<p><a href="${E(town.page)}">Back to the maps of ${E(tow
 const cancel = (town) => `<a class="cancel" href="${E(town.page)}">Cancel</a>`;
 
 const STYLE = `body{font:17px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
-h1{font-size:1.5rem;line-height:1.25}label{display:block;font-weight:600;margin:1rem 0 .3rem}
-textarea,select{width:100%;font:inherit;padding:.4rem;border:1px solid #767676;border-radius:4px;box-sizing:border-box}
+h1{font-size:1.5rem;line-height:1.25}fieldset{border:0;margin:1rem 0 0;padding:0}legend{font-weight:600;padding:0;margin-bottom:.3rem}
+label.pick{display:flex;gap:.6rem;font-weight:400;margin:0;padding:.35rem 0}.pick input{flex:none;width:1.1rem;height:1.1rem;margin:.2rem 0 0}a{overflow-wrap:anywhere}
+label{display:block;font-weight:600;margin:1rem 0 .3rem}
+textarea,select,#bus{width:100%;font:inherit;padding:.4rem;border:1px solid #767676;border-radius:4px;box-sizing:border-box}#bus{width:8rem}
 button{font:inherit;font-weight:600;padding:.55rem 1.1rem;border:0;border-radius:4px;background:#1b5e20;color:#fff;cursor:pointer}
 .small{font-size:.9rem;color:#444}.err{color:#b00020;font-weight:600}.cf-turnstile{margin-top:1rem}a{color:#1b5e20}
 .act{display:flex;gap:.75rem;align-items:center}.cancel{font-weight:600;padding:.5rem 1.05rem;border:1px solid #1b5e20;border-radius:4px;text-decoration:none}`;
@@ -293,7 +394,7 @@ async function townIndex(env, deps) {
   const doc = await r.json();
   const map = new Map();
   for (const t of doc.towns || []) {
-    if (t && typeof t.name === "string" && typeof t.page === "string") map.set(t.name.toLowerCase(), { name: t.name, page: t.page });
+    if (t && typeof t.name === "string" && typeof t.page === "string") map.set(t.name.toLowerCase(), t);
   }
   if (!map.size) throw new Error("towns.json lists no towns");
   townsMemo = { at: deps.now(), site, map };

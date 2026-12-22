@@ -8,6 +8,7 @@ give the same bytes. The statements and licence addresses are written out here, 
 change to the builder cannot quietly change what the test expects.
 """
 import contextlib
+import csv
 import html
 import io
 import json
@@ -18,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIX = os.path.join(ROOT, "tests", "fixtures", "site")
@@ -729,6 +731,39 @@ class SiteReview(unittest.TestCase):
         self.assertIn('loading="lazy"', re.search(r'<figure class="sample">(.*?)</figure>', home, re.S).group(1))
         pictures = home[home.index('<div class="pictures">'):]
         self.assertLess(pictures.index('id="tm"'), pictures.index("</div>\n</div>"))   # the map in the sample's column
+
+    # Plan item 25: what a reader is told about a mistake, and what the report Worker reads in towns.json
+    def test_a_reader_is_told_whom_to_tell_and_how_a_report_is_removed(self):
+        for p in ("index.html", "chatteris/index.html"):
+            self.assertNotIn("published data, and missing", self.p[p])
+        how = self.p["chatteris/index.html"].split("<h3>Fixing a mistake</h3>")[1]
+        self.assertIn("If a bus is wrong, tell the bus company or the council; my maps redraw themselves from the bus companies' data.", how)
+        self.assertIn("with its link and I will delete the whole report.", self.p["privacy/index.html"])
+        self.assertIn("tell the bus company or the council", build_site.feedback_panel({"formUrl": "https://f.invalid/", "closes": "2027-03-31"}))
+
+    def test_towns_json_gives_each_council_its_live_bus_page(self):
+        class Auth:
+            rows = {"A": {"landingPage": "https://a.invalid/"}, "B": {"landingPage": "https://b.invalid/"}}
+        with mock.patch.object(build_site, "LINKS", {"dead": {"https://b.invalid/": 404}}):
+            self.assertEqual(build_site.council_pages(Auth(), ["A", "B"]), [{"name": "A", "page": "https://a.invalid/"}])
+        towns = {t["name"]: t for t in json.loads(files(self.out)["towns.json"])["towns"]}
+        self.assertEqual([c["name"] for c in towns["Chatteris"]["councils"]], ["Cambridgeshire and Peterborough Combined Authority"])
+        self.assertTrue(towns["Chatteris"]["councils"][0]["page"].startswith("https://"))
+        for name, t in towns.items():
+            page = self.p[t["page"].split("/")[-2] + "/index.html"]
+            self.assertEqual(t["busList"], '<section class="svc">' in page or 'class="svc' in page, name)
+
+    def test_a_town_by_the_border_says_the_streets_stop_there(self):
+        with open(os.path.join(ROOT, "site", "data", "border-towns.json"), encoding="utf-8") as fh:
+            border = json.load(fh)
+        with open(os.path.join(ROOT, "towns", "town-count_2026-11-27.csv"), encoding="utf-8") as fh:
+            listed = {r["name"] for r in csv.DictReader(fh)}
+        self.assertEqual([n for c in ("Wales", "Scotland") for n in border[c] if n not in listed], [])
+        with mock.patch.object(build_site, "BORDER", border):
+            self.assertIn("Chester is close to the Welsh border. The street data I use covers England only, so the maps may "
+                          "show no streets in Wales.", build_site.border_note("Chester", "Chester"))
+            self.assertIn("the Scottish border", build_site.border_note("Berwick-upon-Tweed", "Berwick-upon-Tweed"))
+            self.assertEqual(build_site.border_note("Chatteris", "Chatteris"), "")
 
     def test_the_site_speaks_as_one_person_in_plain_words(self):
         """SC-12, SC-14. The story's "What those maps taught us" is Peter's own sentence, of him and the people he

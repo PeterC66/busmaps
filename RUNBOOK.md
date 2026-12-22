@@ -130,7 +130,16 @@ In Cloudflare: *R2 → Manage R2 API tokens*, create a token with *Object Read &
 
 ## Spam through the report form
 
-The report Worker ([`worker/README.md`](worker/README.md)) lets anyone open a `rebuild` or `mistake` issue without a GitHub account, behind Cloudflare Turnstile and its own caps: one open request per town, 50 open requests in all, 20 reports a day. If junk gets through anyway, close the issues (as *not planned*); a junk rebuild request costs only Actions time, because an unchanged town rebuilds to the same bytes and a run takes at most 25 asked-for towns. To stop the forms at once, delete the Worker's secret `TURNSTILE_SECRET` in Cloudflare (*Workers & Pages*, `busmaps-report`, *Settings*, *Variables and secrets*): every form page then says it is not working and gives the email address. To send the buttons back to GitHub's issue forms, delete the repository variable `REPORT_URL` and run **site_only**. A report that names or describes a private person: edit the issue to remove it, or delete the issue (*Delete issue* at the foot of its sidebar, which needs admin).
+The report Worker ([`worker/README.md`](worker/README.md)) lets anyone open a `rebuild` or `mistake` issue without a GitHub account, behind Cloudflare Turnstile and its own caps: one open request per town, 50 open requests in all, 20 reports a day. If junk gets through anyway, close the issues (as *not planned*); a junk rebuild request costs only Actions time, because an unchanged town rebuilds to the same bytes and a run takes at most 25 asked-for towns. To stop the forms at once, delete the Worker's secret `TURNSTILE_SECRET` in Cloudflare (*Workers & Pages*, `busmaps-report`, *Settings*, *Variables and secrets*): every form page then says it is not working and gives the email address. To send the buttons back to GitHub's issue forms, delete the repository variable `REPORT_URL` and run **site_only**.
+
+## Personal details in a report
+
+The site promises that a whole report is deleted when somebody writes to info@busmaps.uk with its link. The form already refuses an email address or a phone number, so this is for a name, a home address or a child's school.
+
+1. **Delete the issue**: open it, and use *Delete issue* at the foot of its sidebar. Only the account that owns the repository can. **Do not edit it instead**: anyone can read an issue's earlier words in its edit history.
+2. Answer the email. Say that the report is gone from GitHub, and that a copy somebody took earlier is out of reach.
+
+If the owner cannot be reached, a person with write access can edit the words out and then, from the issue's *edited* menu, open the earlier version and choose *Delete revision from history*. GitHub's documentation says this of comments; it has not yet been tried here on an issue's first post, so try it on a test issue before relying on it.
 
 ## Move the nameservers and the mail
 

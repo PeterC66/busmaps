@@ -1,10 +1,10 @@
 # Contributing
 
-Thank you for helping. Most mistakes on a map are not fixed here: a wrong bus is corrected by its operator in the Bus Open Data Service, and a wrong street, river or landmark is corrected by anyone in [OpenStreetMap](https://www.openstreetmap.org/). The town's map is redrawn by itself when the bus data changes, or when somebody asks for a rebuild after fixing OpenStreetMap.
+Thank you for helping. Most mistakes on a map are not fixed here: if a bus is wrong, tell the bus company or the council; my maps redraw themselves from the bus companies' data. If a street, river or landmark is missing or wrong, anyone can correct it in [OpenStreetMap](https://www.openstreetmap.org/). The town's map is redrawn by itself when the bus data changes, or when somebody asks for a rebuild after fixing OpenStreetMap.
 
 ## Reporting a mistake, or asking for a rebuild
 
-Use the two buttons on the town's page. What you write there is published as an issue in this repository, which anyone can read, so leave out your own personal details and anyone else's. To say something privately, email info@busmaps.uk instead.
+Use the two buttons on the town's page. What you write there is published as an issue in this repository, which anyone can read, so leave out your own personal details and anyone else's. A report is answered automatically by what it is about, and closed after 60 days. If one contains personal details, yours or anyone else's, email info@busmaps.uk with its link and I will delete the whole report. To say something privately, email that address instead.
 
 ## The terms a contribution is made under
 
