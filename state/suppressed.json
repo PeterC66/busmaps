@@ -1,3 +1,4 @@
 {
- "_about": "Towns whose sheets a person has taken down: \"<town as in the town list>\": {\"why\": \"...\", \"since\": \"YYYY-MM-DD\"}. Edited by hand, never by a run. A listed town is not rebuilt, uploaded or shown; delete its entry to lift it. See RUNBOOK.md, \"A bad map is live\"."
+ "_about": "Towns whose sheets a person has taken down: \"<town as in the town list>\": {\"why\": \"...\", \"since\": \"YYYY-MM-DD\"}. Edited by hand, never by a run. A listed town is not rebuilt, uploaded or shown; delete its entry to lift it. See RUNBOOK.md, \"A bad map is live\".",
+ "Wisbech": {"why": "draws two different buses numbered 46 as one: Lynx's 46 to King's Lynn is shown as going to March with Stagecoach East's 46", "since": "2026-12-22"}
 }
