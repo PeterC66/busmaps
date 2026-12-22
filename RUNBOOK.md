@@ -139,7 +139,7 @@ The site promises that a whole report is deleted when somebody writes to info@bu
 1. **Delete the issue**: open it, and use *Delete issue* at the foot of its sidebar. Only the account that owns the repository can. **Do not edit it instead**: anyone can read an issue's earlier words in its edit history.
 2. Answer the email. Say that the report is gone from GitHub, and that a copy somebody took earlier is out of reach.
 
-If the owner cannot be reached, a person with write access can edit the words out and then, from the issue's *edited* menu, open the earlier version and choose *Delete revision from history*. GitHub's documentation says this of comments; it has not yet been tried here on an issue's first post, so try it on a test issue before relying on it.
+If the owner cannot be reached, a person with write access can edit the words out and then, from the issue's *edited* menu, open the earlier version and choose *Delete revision from history*. GitHub's documentation says this of comments; Peter tried it here on an issue's first post on 22 December 2026 and it worked. He did it as the owner, so a person with write access only should try it once on a test issue before relying on it.
 
 ## Move the nameservers and the mail
 
