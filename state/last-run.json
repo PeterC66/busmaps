@@ -1,7 +1,7 @@
 {
- "at": "2026-12-22T20:28:10+00:00",
+ "at": "2026-12-22T23:34:50+00:00",
  "dryRun": false,
- "engine": "be9c373dd71fc6b2042ec14f5f790508e995d21b",
+ "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
  "feedCheck": {
   "accepted": false,
   "baseline": {
@@ -39,11 +39,10 @@
   "why": "england-261215 is 7 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/51159241086",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/51196466339",
  "scope": "12 towns",
  "selected": {
-  "engine": 12,
-  "lifted": 1
+  "engine": 12
  },
  "suppressed": [],
  "tilesNotReported": [],
