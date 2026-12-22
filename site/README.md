@@ -6,7 +6,7 @@
 
 | Page | Address | What is on it |
 |---|---|---|
-| Home | `index.html` | What the maps are, a search over every town checked, *Towns near me*, a map of England with a dot for every town checked, how many have maps, the date of the last check |
+| Home | `index.html` | What the maps are, who runs the site and that no person checks a map, a search over every town checked, *Towns near me* (the nearest five, and the nearest with a map when fewer than three of them have one), a map of England with a dot for every town checked, how many have maps, the date of the last check |
 | A town with maps | `<slug>/index.html` | The map first: a one-line warning that a computer drew it on the dated day, the two A4 sheets with their PDF downloads and sizes, the bus services as the sheet's Services panel lists them (since C18), the places you can reach by bus, one row a place with the buses whose spokes on the external sheet name it (since C19; the external sheet's text alternative, review A-03), what the maps do not show with a bustimes.org link, and *Report a mistake*. The rest — how the maps are made, the licence, *Fixed a place in OpenStreetMap? Rebuild this map* and the landmark rule with `landmarks.json` linked as data — is folded under *How these maps are made* (C18's shorter page) |
 | A town's services | `<slug>/services.json` | The same list as data (C18): per route its number, colour, operator, where it goes, days and notes, and since C19 `places`, the places its line on the external sheet names in order outward, the last being where it ends, with what the file is and its licence (CC BY 4.0). Only for a town whose state carries `published.services`; `places` only where it also carries `published.places`, so a town published before C19 claims nothing rather than an empty list |
 | Page not found | `404.html` | What GitHub Pages serves for any missing address, at any depth, so every link in it is absolute; marked `noindex` |
@@ -92,9 +92,9 @@ Both were agreed with Peter on 3 December 2026 and are recorded in the plan *Eve
 | `formUrl` | The address of the feedback form (a Google Form on Peter's own account). Empty means no feedback anywhere on the site |
 | `townField` | Optional: the form's pre-fill key for its town question, such as `entry.1234567`, so a town page's button fills in the town |
 | `opens`, `closes` | The window, as `YYYY-MM-DD`, both days included |
-| `heard` | What people said and what happened to it: a list of `{"theme": "<plain words, no names>", "outcome": "<one of already, source, program, unattended, noted>"}`, shown on the story page as *What you told us* |
+| `heard` | What people said and what happened to it: a list of `{"theme": "<plain words, no names>", "outcome": "<one of already, source, program, unattended, noted>"}`, shown on the story page as *What you told me* |
 
-While the window is open, the home page and every town page, with or without a map, carry a *Tell us what you think, until <closes>* panel, and the story page a *Feedback* section. After it closes, the panels go and the story page says the period has ended, keeping *What you told us*. Whether the window is open is judged on the date of the last build run in `state/last-run.json`, never the clock, so the site stays a function of its inputs: the panel appears at the first scheduled build on or after `opens` and goes at the first one after `closes`. Closing the form itself, in Google Forms, is a separate step for Peter on the closing day.
+While the window is open, the home page and every town page, with or without a map, carry a *Tell me what you think, until <closes>* panel, and the story page a *Feedback* section. After it closes, the panels go and the story page says the period has ended, keeping *What you told me*. Whether the window is open is judged on the date of the last build run in `state/last-run.json`, never the clock, so the site stays a function of its inputs: the panel appears at the first scheduled build on or after `opens` and goes at the first one after `closes`. Closing the form itself, in Google Forms, is a separate step for Peter on the closing day.
 
 ## Running it
 
@@ -142,6 +142,14 @@ On 28 towns built with engine `f1721c6` from feed `20261127_042338`: the four en
 ## What to look at in a browser
 
 The tests read the scripts and pages as text and run the search in Node; they cannot see these, so after a change to `townmap.js`, `search.js` or `site.css` look at each on a phone width and a desktop one: the dots drawn, the wheel scrolling the page over the map, *All of England* after a zoom, the town's name staying under the pointer, the search from the keyboard alone, and a town page printed with the browser in dark mode (white paper, the logo there, one map to a page). On 21 December 2026 *All of England* had stopped working with every test green, and only the browser showed it; that one now has a test.
+
+## The words, and what a screen reader hears
+
+**The site speaks as one person** ("I", never "we"), because one volunteer runs it, and says *council* and *bus company* where the data says local transport authority and operator (the site critique's SC-12 and SC-14, 22 December 2026). A test reads every page for both. The story page's "What those maps taught us" is Peter's own sentence and stays.
+
+**A search result list is not a live region.** `BM.sayer()` in [`assets/search.js`](assets/search.js) puts one line, "7 towns found.", into a hidden `role="status"` paragraph 0.7 seconds after the typing stops, where the whole list used to be read out after every letter (SC-18). The services table has its roles written out, because on a phone `site.css` lays its rows out as a grid. No real screen reader has been tried yet.
+
+**The home page's sample sheet is `loading="lazy"`** (SC-19), so a browser puts it behind the words. On a phone it sits just under the first screen, near enough that Chrome still fetches it.
 
 ## Not done here
 

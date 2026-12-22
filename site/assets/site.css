@@ -34,7 +34,7 @@ nav a:hover { text-decoration: underline; }
 .council a { color: var(--muted); }
 .crumb a { color: var(--muted); }
 h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
-main > h1:first-child { margin-top: 24px; }
+main > h1:first-child, .home h1 { margin-top: 24px; }
 h2 { font-size: 19px; margin: 32px 0 8px; }
 h3 { font-size: 17px; margin: 22px 0 4px; }
 p { max-width: 72ch; }
@@ -119,18 +119,21 @@ details.ours > p { margin-top: 0; }
 footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 footer a { color: var(--muted); }
 
-/* The home page: the words on the left and the map of towns on the right; stacked on a phone. */
-.home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 8px 48px; align-items: start; }
+/* The home page: the words, then the feedback panel while it is open, on the left; one real sheet and the
+   map of towns on the right (SC-20). Stacked in that order on a phone, the panel last. */
+.home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-rows: auto 1fr; gap: 8px 48px; align-items: start; }
+.pictures { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
 /* One real sheet beside the lead (plan item 14, change 3; design review D3, unanimous). */
 figure.sample { margin: 24px 0 0; }
 figure.sample figcaption { display: block; font-size: 15px; color: var(--muted); }
-@media (max-width: 860px) { .home { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .home { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .pictures { grid-column: 1; grid-row: auto; } }
 .find .btn { display: flex; margin: 10px 0 0; font: inherit; font-weight: 700; cursor: pointer; }
 .find .btn[hidden] { display: none; }
 .find .btn[aria-disabled="true"] { opacity: .7; cursor: progress; }
-/* The England map as a shallow band under the search and the sample, not a screen of its own on a phone. */
-.townmap { position: relative; margin: 28px 0 0; }
-.townmap svg { width: 100%; height: clamp(220px, 38vw, 340px); display: block; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+/* The England map is as wide as a column and no wider: across the page it was three-quarters empty, with its
+   buttons 400 px from it (SC-20). England is taller than it is wide (SC-03). */
+.townmap { position: relative; margin: 28px 0 0; max-width: 560px; }
+.townmap svg { width: 100%; height: min(115vw, 75vh, 600px); display: block; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .townmap svg.zoomed { touch-action: none; cursor: grab; }
 .townmap .land { fill: var(--tint); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .townmap .coast { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -170,8 +173,6 @@ table.places .num { margin: 0 4px 4px 0; }
   body { font-size: 17px; }
   .wrap { padding-inline: 14px; }
   h1 { margin-top: 2px; }
-  /* England is taller than it is wide, and a phone has the height (SC-03) */
-  .townmap svg { height: min(115vw, 75vh); }
   /* both maps and their buttons first, then the tables (plan item 14, change 6; design review R7) */
   .maps { display: flex; flex-direction: column; }
   .sheets { display: contents; }

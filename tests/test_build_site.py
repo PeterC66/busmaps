@@ -551,10 +551,10 @@ class SiteReview(unittest.TestCase):
             self.assertIn("<h1>Buses in Aby and Bby</h1>", text)
             self.assertIn("Its buses and the places they reach are listed below. ", text)
             self.assertIn('content="The buses of Aby and Bby: where each one goes, the days it runs and the places you can reach."', text)
-            self.assertIn("<td>Cambridge – Aby and Bby – Sawston</td>", text)
-            self.assertIn("<td>Saffron Walden</td>", text)            # the town's own name is left off the front
-            self.assertIn("<td>See the operator</td>", text)          # a loop, whose ends could not be told
-            self.assertIn("For its times, its operator", plain(text))
+            self.assertIn('<td role="cell">Cambridge – Aby and Bby – Sawston</td>', text)
+            self.assertIn('<td role="cell">Saffron Walden</td>', text)            # the town's own name is left off the front
+            self.assertIn('<td role="cell">See the bus company</td>', text)          # a loop, whose ends could not be told
+            self.assertIn("For its times, the bus company", plain(text))
             rows = re.findall(r"<tr>.*?</tr>", text[reach:])[1:]
             self.assertEqual([re.sub(r"\s+", " ", plain(r)).strip() for r in rows],
                              ["Nineby 9", "Saffron Walden a few journeys a week 132", "Sawston 7 132"])
@@ -578,7 +578,7 @@ class SiteReview(unittest.TestCase):
             self.assertNotIn("not yet", words, kind)
         ending = page_of("census", datedEnd=["631 (Carousel Buses) ends 20261218"])
         self.assertIn("The bus data lists route 631 (Carousel Buses) only until 18 December 2026, so a map drawn now", ending)
-        self.assertIn("We try again when the bus data changes.", ending)
+        self.assertIn("The program tries again when the bus data changes.", ending)
         self.assertRegex(ending, r"Found something wrong\?\s+Report a mistake\s+or email\s+info@busmaps\.uk\s*\.")
 
     def test_a_held_rebuild_says_why_in_plain_words(self):
@@ -688,7 +688,7 @@ class SiteReview(unittest.TestCase):
 
     def test_the_directory_leads_with_where_to_look_and_says_start_typing(self):
         words = plain(self.p["directory/index.html"])
-        self.assertIn("Where a town has no map of ours, its council's website is the next place to look. Here is what", words)
+        self.assertIn("Where a town has no map here, its council's website is the next place to look. Here is what", words)
         self.assertIn("Start typing your town to find its council", words)
 
     def test_a_council_with_many_of_our_towns_shows_a_count_that_opens(self):
@@ -704,7 +704,7 @@ class SiteReview(unittest.TestCase):
         many = re.search(r'<section class="lta" id="many">(.*?)</section>', d, re.S).group(1)
         self.assertNotIn("<details", few)
         self.assertEqual(few.count('index.html">F'), n)
-        self.assertIn(f"<summary>Our maps here: {n + 1} towns</summary>", many)
+        self.assertIn(f"<summary>BusMaps.uk maps here: {n + 1} towns</summary>", many)
         self.assertEqual(many.count('index.html">M'), n + 1)    # every town still linked, inside the fold
         self.assertNotIn("Undrawn", many)
 
@@ -717,6 +717,71 @@ class SiteReview(unittest.TestCase):
         self.assertIn("buses within Chatteris", plain(fig.group(1)))
         self.assertIn("Maps are ready for 2 towns so far, of the 4 with a page.", plain(home))
         self.assertLess(home.index('<figure class="sample">'), home.index('<figure id="tm"'))
+
+    # SC-11 to SC-14, SC-19, SC-20
+    def test_the_home_page_says_who_runs_it_and_how_far_to_rely_on_it(self):
+        home = self.p["index.html"]
+        words = " ".join(plain(home).split())
+        self.assertIn("Run by one volunteer. A program draws every map from published bus data and no person checks it, "
+                      "so check before you travel. About this site", words)
+        self.assertIn("for each town the program can draw", words)        # about four towns in ten
+        self.assertLess(home.index('class="who"'), home.index('id="q"'))
+        self.assertIn('loading="lazy"', re.search(r'<figure class="sample">(.*?)</figure>', home, re.S).group(1))
+        pictures = home[home.index('<div class="pictures">'):]
+        self.assertLess(pictures.index('id="tm"'), pictures.index("</div>\n</div>"))   # the map in the sample's column
+
+    def test_the_site_speaks_as_one_person_in_plain_words(self):
+        """SC-12, SC-14. The story's "What those maps taught us" is Peter's own sentence, of him and the people he
+        worked with, so that page is read for "we" alone."""
+        for p, text in self.p.items():
+            words = html.unescape(plain(re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.S)))
+            self.assertIsNone(re.search(r"\b([Ww]e|[Ww]e'\w+|[Oo]urs?)\b(?! local town)", words), p)
+            for jargon in ("ocal transport authorit", "next scheduled run", "every bus in the open data"):
+                self.assertNotIn(jargon, words, p)
+        warn = re.search(r'<p class="warn">(.*?)</p>', self.p["chatteris/index.html"]).group(1)
+        self.assertIn("Check times on bustimes.org or with the bus company before you travel.", plain(warn).replace("  ", " "))
+        self.assertIn('href="https://bustimes.org/search?q=Chatteris"', warn)
+
+    # SC-18
+    def test_a_screen_reader_hears_a_count_after_a_pause_not_the_whole_list(self):
+        for p in ("index.html", "towns/index.html", "towns/b/index.html", "directory/index.html"):
+            self.assertNotIn("aria-live", self.p[p], p)
+            self.assertNotIn("aria-describedby", self.p[p], p)
+            self.assertIn('class="vh" role="status"></p>', self.p[p], p)
+        def said(typed):
+            return node(f"BM.said(BM.answer({json.dumps(typed)},{self.TOWNS},[['Fordham',[6],[]]],20))")
+        self.assertEqual(said("york"), "3 towns found.")
+        self.assertEqual(said("soham"), "1 town found.")
+        self.assertEqual(said("fordham"), "1 place found on or near the maps.")
+        self.assertEqual(said("Nothampton"), "No town found. 1 similar name listed.")
+        self.assertEqual(said("zzzzzz"), "No town found.")
+        self.assertIn("not its postcode", said("PE27 5AB"))
+        # only the last of a burst of typing is put in the status line
+        self.assertEqual(node("(()=>{const e={},real=setTimeout;let last=null;globalThis.setTimeout=f=>{last=f;return 1};"
+                              "globalThis.clearTimeout=()=>{last=null};const s=BM.sayer(e);s('one');s('two');"
+                              "const before=e.textContent;last();globalThis.setTimeout=real;return [before,e.textContent]})()"),
+                         ["", "two"])
+
+    def test_the_services_table_keeps_its_roles_on_a_phone(self):
+        svc = section(self.p["chatteris/index.html"], "svc")
+        for tag, role in (("table", "table"), ("thead", "rowgroup"), ("tbody", "rowgroup"), ("tr", "row"), ("td", "cell")):
+            opened = re.findall(rf"<{tag}\b[^>]*>", svc)
+            self.assertTrue(opened, tag)
+            self.assertTrue(all(o.count(f'role="{role}"') == 1 for o in opened), tag)
+        self.assertTrue(all('role="rowheader"' in o or 'role="columnheader"' in o for o in re.findall(r"<th\b[^>]*>", svc)))
+
+    # SC-16
+    def test_towns_near_me_names_a_town_with_a_map_when_few_of_the_five_have_one(self):
+        def near(drawn, step=0.05):
+            P = [{"n": f"T{i}", "d": int(i in drawn), "lat": 52 + i * step, "lon": 0} for i in range(9)]
+            g = node(f"(()=>{{const g=BM.nearby({json.dumps(P)},52,0);return [g.five.map(o=>o.p.n),g.more&&g.more.p.n]}})()")
+            self.assertEqual(g[0], ["T0", "T1", "T2", "T3", "T4"])
+            return g[1]
+        self.assertEqual(near({6, 7}), "T6")
+        self.assertEqual(near({0, 1, 6}), "T6")
+        self.assertIsNone(near({0, 1, 2, 6}))                 # three of the five is enough
+        self.assertIsNone(near({6}, step=0.2))               # 83 miles off is not near
+        self.assertIsNone(near(set()))
 
     # (4) A town not found
     def test_the_search_ignores_apostrophes_and_reads_saint_as_st(self):
@@ -833,7 +898,7 @@ class SiteReview(unittest.TestCase):
         text = self.p["chatteris/index.html"]
         crumb = re.search(r'<p class="crumb">(.*?)</p>', text).group(1)
         self.assertEqual(plain(crumb).split(), ["All", "towns", "›", "Chatteris"])
-        self.assertIn('<p class="council">Local transport authority: <a href="../directory/index.html#cambridgeshire-and-'
+        self.assertIn('<p class="council">Council: <a href="../directory/index.html#cambridgeshire-and-'
                       'peterborough-combined-authority">', text)
         self.assertNotIn("text-overflow", re.search(r"\.crumb \{[^}]*\}", self.css).group(0))
 
@@ -852,9 +917,9 @@ class SiteReview(unittest.TestCase):
     # (7) Times and the table
     def test_the_services_table_is_sorted_says_not_times_and_links_each_operator(self):
         svc = section(self.p["chatteris/index.html"], "svc")
-        self.assertEqual(re.findall(r'<th scope="row"><span class="num"[^>]*>([^<]*)</span>', svc), ["302", "T7"])
+        self.assertEqual(re.findall(r'<th role="rowheader" scope="row"><span class="num"[^>]*>([^<]*)</span>', svc), ["302", "T7"])
         self.assertIn("<caption>Bus services and operating days, not departure times</caption>", svc)
-        self.assertEqual(svc.count("<td>Mon to Sat (no Sunday)</td>"), 2)
+        self.assertEqual(svc.count('<td role="cell">Mon to Sat (no Sunday)</td>'), 2)
         self.assertIn('<a href="https://bustimes.org/search?q=Dews+Coaches">Dews Coaches', svc)
         self.assertEqual([build_site.days_text(d) for d in ("Mon-Fri", "Thu", "Mon & Fri", "Daily", "Sat-Sun", "Schooldays")],
                          ["Mon to Fri (not at weekends)", "Thu only", "Mon and Fri only", "Every day", "Sat to Sun only",
@@ -878,7 +943,7 @@ class SiteReview(unittest.TestCase):
         self.assertIn("background: var(--brand)", dl)
 
     def test_the_email_stands_beside_the_rebuild_button_until_the_worker_is_set(self):
-        how = re.search(r'Rebuild this map</a>(.*?)</p>', self.p["chatteris/index.html"]).group(1)
+        how = re.search(r'Ask for these maps to be redrawn</a>(.*?)</p>', self.p["chatteris/index.html"]).group(1)
         self.assertIn("mailto:info@busmaps.uk", how)
 
     # (9) Wording
@@ -1061,7 +1126,7 @@ class StoryPage(unittest.TestCase):
 
     def test_an_open_window_puts_the_panel_on_the_home_and_town_pages_with_the_town_filled_in(self):
         p = self.dirs["open"]
-        self.assertIn("Tell us what you think, until 1 March 2027", section(p["index.html"], "ask"))
+        self.assertIn("Tell me what you think, until 1 March 2027", section(p["index.html"], "ask"))
         town = section(p["chatteris/index.html"], "ask")
         self.assertIn(html.escape(self.FORM + "?entry.42=Chatteris"), town)
         c = p["chatteris/index.html"]

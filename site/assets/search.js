@@ -81,6 +81,42 @@ var BM = (function () {
     return out;
   }
 
+  // What a screen reader is told once the typing stops, in place of the whole list after every letter (SC-18).
+  function said(a) {
+    function n(k, one, many) { return k + " " + (k === 1 ? one : many); }
+    if (a.postcode) return "Type the name of your town, not its postcode.";
+    var out = [];
+    if (a.total) out.push(n(a.total, "town", "towns") + " found.");
+    if (a.places.length) out.push(n(a.places.length, "place", "places") + " found on or near the maps.");
+    if (!out.length) out.push("No town found.");
+    if (a.maybe.length) out.push(n(a.maybe.length, "similar name", "similar names") + " listed.");
+    return out.join(" ");
+  }
+  // say(text) into a role="status" element, after a pause so that only the last of a burst is read out.
+  function sayer(el) {
+    var timer;
+    return function (text) {
+      if (!el) return;
+      clearTimeout(timer);
+      el.textContent = "";
+      if (text) timer = setTimeout(function () { el.textContent = text; }, 700);
+    };
+  }
+
+  // The five towns nearest a point, and `more`: the nearest with a map that is not one of them, when
+  // fewer than three of the five have one and it is within 40 miles (SC-16). `mi` is miles.
+  function nearby(P, la, lo) {
+    var R = 3958.8, rad = Math.PI / 180;
+    var by = P.map(function (p) {
+      var dl = (p.lat - la) * rad, dn = (p.lon - lo) * rad;
+      var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(la * rad) * Math.cos(p.lat * rad) * Math.sin(dn / 2) * Math.sin(dn / 2);
+      return { p: p, mi: 2 * R * Math.asin(Math.sqrt(h)) };
+    }).sort(function (a, b) { return a.mi - b.mi; });
+    var five = by.slice(0, 5), mapped = five.filter(function (o) { return o.p.d; }).length, more = null;
+    if (mapped < 3) more = by.slice(5).filter(function (o) { return o.p.d && o.mi <= 40; })[0] || null;
+    return { five: five, mapped: mapped, more: more };
+  }
+
   var waiting = {};
   function script(name, file, then) {
     if (window[name]) { then(window[name]); return; }
@@ -104,9 +140,10 @@ var BM = (function () {
     var s = document.createElement("span"); s.className = "nomap"; s.textContent = " " + text; li.appendChild(s);
   }
 
-  // The search box: q the input, h the list under it, none the <template> of what to say when nothing fits.
-  function box(q, h, none) {
-    var T = null, P = null, max = 20;
+  // The search box: q the input, h the list under it, none the <template> of what to say when nothing fits,
+  // found the hidden line that tells a screen reader how many there are.
+  function box(q, h, none, found) {
+    var T = null, P = null, max = 20, say = sayer(found);
     function row(cls) { var li = document.createElement("li"); if (cls) li.className = cls; h.appendChild(li); return li; }
     function townRow(t) { var li = row(); li.appendChild(link(t)); if (!t[2]) note(li, "no map yet"); }
     function placeRow(p) {
@@ -119,9 +156,10 @@ var BM = (function () {
       if (on.length > 3) li.appendChild(document.createTextNode(" and " + (on.length - 3) + " more"));
     }
     function draw() {
-      h.textContent = "";
+      h.textContent = ""; say("");
       if (!T || norm(q.value).length < 2) return;
       var a = answer(q.value, T, P, max);
+      say(said(a));
       if (a.postcode) { row("none").textContent = "Type the name of your town, not its postcode."; return; }
       if (!a.towns.length && !a.maybe.length && !a.places.length) {
         var li = row("none");
@@ -149,6 +187,7 @@ var BM = (function () {
   }
 
   return { up: up, norm: norm, shown: shown, rank: rank, find: find, near: near, answer: answer,
+           said: said, sayer: sayer, nearby: nearby,
            load: load, loadPlaces: loadPlaces, link: link, note: note, box: box };
 })();
 if (typeof module !== "undefined") module.exports = BM;

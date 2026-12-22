@@ -190,6 +190,7 @@
 
   // Towns near me: the browser's own location, used here and sent nowhere.
   var near = document.getElementById("near"), hits = document.getElementById("hits");
+  var say = BM.sayer(document.getElementById("found"));
   if (near && navigator.geolocation) {
     near.hidden = false;
     // aria-disabled, never disabled, which would drop the keyboard's place on the page (review A-10); a
@@ -203,26 +204,31 @@
       busy(true);
       navigator.geolocation.getCurrentPosition(function (pos) { BM.load(function (T) {
         dots(T); busy(false);
-        var la = pos.coords.latitude, lo = pos.coords.longitude, R = 3958.8, rad = Math.PI / 180;
-        var by = P.map(function (p) {
-          var dl = (p.lat - la) * rad, dn = (p.lon - lo) * rad;
-          var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(la * rad) * Math.cos(p.lat * rad) * Math.sin(dn / 2) * Math.sin(dn / 2);
-          return { p: p, mi: 2 * R * Math.asin(Math.sqrt(h)) };
-        }).sort(function (a, b) { return a.mi - b.mi; }).slice(0, 5);
+        var la = pos.coords.latitude, lo = pos.coords.longitude, got = BM.nearby(P, la, lo), by = got.five;
         hits.innerHTML = "";
-        by.forEach(function (o) {
+        function row(o, before) {
           var li = document.createElement("li"), a = document.createElement("a");
+          if (before) li.appendChild(document.createTextNode(before));
           a.href = o.p.s + "/index.html"; a.textContent = o.p.n; li.appendChild(a);
           var s = document.createElement("span"); s.className = "nomap";
           s.textContent = " " + (o.mi < 1 ? "under a mile" : Math.round(o.mi) + (Math.round(o.mi) === 1 ? " mile" : " miles")) + (o.p.d ? "" : ", no map yet");
           li.appendChild(s); hits.appendChild(li);
-        });
+        }
+        by.forEach(function (o) { row(o); });
+        // Five towns with no map between them helped nobody (SC-16).
+        if (got.more) { row(got.more, (got.mapped ? "Next nearest" : "Nearest") + " with a map: "); by = by.concat(got.more); }
+        if (by.length && by[0].mi <= 40) {
+          var see = document.createElement("li"), to = document.createElement("a");
+          to.href = "#tm"; to.textContent = "See them on the map"; see.appendChild(to); hits.appendChild(see);
+        }
+        say(by.length + (by.length === 1 ? " town" : " towns") + " near you listed.");
         if (by.length && by[0].mi > 40) {
+          say("These maps cover England only, and none of these towns is close to you.");
           var li = document.createElement("li"); li.className = "nomap";
           li.textContent = "These maps cover England only, and none of these towns is close to you.";
           hits.appendChild(li);
         }
-        // Frame you and the five on the map.
+        // Frame you and the towns listed on the map.
         var mx = px(lo), my = py(la), xs = [mx], ys = [my];
         by.forEach(function (o) { xs.push(o.p.x); ys.push(o.p.y); });
         me.setAttribute("cx", mx); me.setAttribute("cy", my); me.style.display = "";
@@ -238,7 +244,7 @@
         var li = document.createElement("li");
         li.textContent = err.code === 1 ? "Your browser did not share your location. Search by name instead."
           : "Your location could not be found. Search by name instead.";
-        hits.appendChild(li);
+        hits.appendChild(li); say(li.textContent);
       }, { maximumAge: 600000, timeout: 15000 });
     });
   }
