@@ -738,6 +738,9 @@ class SiteReview(unittest.TestCase):
             self.assertIsNone(re.search(r"\b([Ww]e|[Ww]e'\w+|[Oo]urs?)\b(?! local town)", words), p)
             for jargon in ("ocal transport authorit", "next scheduled run", "every bus in the open data"):
                 self.assertNotIn(jargon, words, p)
+        # some sentences are on no page these towns make, so the generator's own text is read too
+        with open(os.path.join(ROOT, "site", "build_site.py"), encoding="utf-8") as fh:
+            self.assertEqual(re.findall(r"\b[Ww]e (?:know|could|can|can't|try|read|are|asked|ever)\b|\b[Ww]e'\w+", fh.read()), [])
         warn = re.search(r'<p class="warn">(.*?)</p>', self.p["chatteris/index.html"]).group(1)
         self.assertIn("Check times on bustimes.org or with the bus company before you travel.", plain(warn).replace("  ", " "))
         self.assertIn('href="https://bustimes.org/search?q=Chatteris"', warn)
