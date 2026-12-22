@@ -1,32 +1,32 @@
 {
- "at": "2026-12-22T06:00:23+00:00",
+ "at": "2026-12-22T15:29:40+00:00",
  "dryRun": false,
  "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
  "feedCheck": {
   "accepted": false,
   "baseline": {
-   "operators": 607,
-   "routes": 14954,
-   "trips": 2961735
+   "operators": 625,
+   "routes": 14791,
+   "trips": 2790423
   },
   "falls": {
-   "operators": -0.0297,
-   "routes": 0.0109,
-   "trips": 0.0578
+   "operators": 0.0,
+   "routes": 0.0001,
+   "trips": -0.0245
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
   "operators": 625,
-  "routes": 14791,
-  "trips": 2790423
+  "routes": 14790,
+  "trips": 2858853
  },
- "feedVersion": "20261221_043316",
+ "feedVersion": "20261222_043805",
  "force": false,
  "gate": {
-  "none": 2,
-  "publish": 10
+  "none": 1,
+  "publish": 5
  },
  "issues": {},
  "keepersHeld": [],
@@ -39,11 +39,10 @@
   "why": "england-261215 is 7 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/50983875330",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/51093511494",
  "scope": "12 towns",
  "selected": {
-  "engine": 12,
-  "services": 12
+  "services": 6
  },
  "suppressed": [],
  "tilesNotReported": [],
@@ -56,14 +55,9 @@
   "status": "done",
   "uploaded": [
    "Chatteris",
-   "Great Shelford and Stapleford",
    "Huntingdon",
-   "March",
    "Ramsey",
-   "Soham",
-   "St Ives (Huntingdonshire)",
    "St Neots",
-   "Whittlesey",
    "Wisbech"
   ],
   "why": null

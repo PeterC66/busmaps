@@ -334,7 +334,7 @@
   "Chatteris": {
    "builtAt": "2026-12-22",
    "builtEngine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-   "builtFeed": "20261221_043316",
+   "builtFeed": "20261222_043805",
    "centre": [
     52.45488,
     0.04729
@@ -349,21 +349,21 @@
     "T7",
     "ZIP2"
    ],
-   "fingerprint": "3057b07e62b7f5b0f59b69f73b48d03028138ef772f5531432b35ff4c9bdf3ad",
+   "fingerprint": "9de6f70db11d11a7d33d82d0ea2fc6eec049d614e645b31b264fca2a6737635e",
    "kind": "S5",
    "ownStops": 28,
    "published": {
     "drawnOn": "2026-12-22",
     "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-    "feed": "20261221_043316",
+    "feed": "20261222_043805",
     "files": {
      "external-1200.jpg": 100542,
      "external.jpg": 258117,
      "external.pdf": 130365,
-     "internal-1200.jpg": 129081,
-     "internal.jpg": 349083,
-     "internal.pdf": 405753,
-     "landmarks.json": 3336
+     "internal-1200.jpg": 129416,
+     "internal.jpg": 349572,
+     "internal.pdf": 408765,
+     "landmarks.json": 3289
     },
     "places": [
      {
@@ -497,8 +497,7 @@
     "0500FCHAT034"
    ],
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "Dews Coaches|302",
@@ -700,7 +699,7 @@
   "High Wycombe": {
    "builtAt": "2026-12-22",
    "builtEngine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-   "builtFeed": "20261221_043316",
+   "builtFeed": "20261222_043805",
    "busPlaces": [
     {
      "places": [
@@ -823,7 +822,6 @@
      "places": [
       "Hazlemere",
       "Widmer End",
-      "Heath End",
       "Great Kingshill",
       "Great Missenden",
       "Amersham"
@@ -896,7 +894,6 @@
      "places": [
       "West Wycombe",
       "Saunderton Lee",
-      "Loosley Row",
       "Monks Risborough",
       "Little Kimble",
       "Aylesbury"
@@ -920,9 +917,7 @@
     {
      "places": [
       "Hughenden Valley",
-      "Walters Ash",
       "Lacey Green",
-      "Loosley Row",
       "Monks Risborough",
       "Little Kimble",
       "Aylesbury"
@@ -960,21 +955,6 @@
      ],
      "routes": [
       "34A"
-     ]
-    },
-    {
-     "places": [
-      "Hazlemere",
-      "Widmer End",
-      "Heath End",
-      "Great Kingshill",
-      "Hughenden Valley",
-      "Walters Ash",
-      "Lacey Green",
-      "Loosley Row"
-     ],
-     "routes": [
-      "814"
      ]
     },
     {
@@ -1187,9 +1167,10 @@
     },
     {
      "days": "Daily",
+     "few": true,
      "operator": "Redline",
      "route": "814",
-     "where": "High Wycombe – Loosley Row"
+     "where": "Loosley Row – High Wycombe"
     },
     {
      "days": "Daily",
@@ -1218,11 +1199,10 @@
    "checkedAt": "2026-12-22",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "3c5580bcc9bd8f228ede590b216adc557ffde9b31893df3a4afdf4c9d69238fc",
+   "fingerprint": "08db80c64f2d53622bfeb1b32d977860e2ffa94d1cd751e147586b55ed878b21",
    "kind": "RED",
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "First Berkshire & The Thames Valley|M40",
@@ -1248,10 +1228,10 @@
   "Huntingdon": {
    "builtAt": "2026-12-22",
    "builtEngine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-   "builtFeed": "20261221_043316",
+   "builtFeed": "20261222_043805",
    "centre": [
-    52.32884,
-    -0.18428
+    52.3289,
+    -0.18412
    ],
    "changeComing": null,
    "checkedAt": "2026-12-22",
@@ -1271,21 +1251,21 @@
     "X2",
     "X3"
    ],
-   "fingerprint": "79fc4580a7f9dc355185e0c830b1255e946387da1b70daee7ccce43b7f759d3e",
+   "fingerprint": "1590d8319c5140bc066d17e58698a7c9745945fc18d08f42fa70f8b6c24d4963",
    "kind": "S5",
    "ownStops": 46,
    "published": {
     "drawnOn": "2026-12-22",
     "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-    "feed": "20261221_043316",
+    "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 130396,
-     "external.jpg": 328253,
-     "external.pdf": 160596,
-     "internal-1200.jpg": 199002,
-     "internal.jpg": 540659,
-     "internal.pdf": 628117,
-     "landmarks.json": 15175
+     "external-1200.jpg": 130399,
+     "external.jpg": 328281,
+     "external.pdf": 160603,
+     "internal-1200.jpg": 200042,
+     "internal.jpg": 544690,
+     "internal.pdf": 624333,
+     "landmarks.json": 15205
     },
     "places": [
      {
@@ -1541,14 +1521,12 @@
     "0500HHUNT088",
     "0500HHUNT090",
     "0500HHUNT096",
-    "0500HHUNT099",
     "0500HHUNT100",
     "0500HHUNT113",
     "0500HHUNT114"
    ],
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "Dews Coaches|303",
@@ -1780,7 +1758,7 @@
   "Ramsey": {
    "builtAt": "2026-12-22",
    "builtEngine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-   "builtFeed": "20261221_043316",
+   "builtFeed": "20261222_043805",
    "centre": [
     52.45031,
     -0.10797
@@ -1796,21 +1774,21 @@
     "32",
     "X31"
    ],
-   "fingerprint": "c57a89c3ca5864143f69e5b8b5984291dba5ffd7d66e5109991610de6d0c97c5",
+   "fingerprint": "79d491b7c91d1b8a9f09ab119338de45698c21c7aa2eca6235273f6ffe74a207",
    "kind": "S5",
    "ownStops": 18,
    "published": {
     "drawnOn": "2026-12-22",
     "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-    "feed": "20261221_043316",
+    "feed": "20261222_043805",
     "files": {
      "external-1200.jpg": 96925,
      "external.jpg": 246826,
      "external.pdf": 120647,
-     "internal-1200.jpg": 123501,
-     "internal.jpg": 332190,
-     "internal.pdf": 399942,
-     "landmarks.json": 5132
+     "internal-1200.jpg": 122001,
+     "internal.jpg": 328926,
+     "internal.pdf": 393086,
+     "landmarks.json": 5085
     },
     "places": [
      {
@@ -1940,8 +1918,7 @@
     "0500HRAMS047"
    ],
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "Dews Coaches|301",
@@ -2430,7 +2407,7 @@
   "St Neots": {
    "builtAt": "2026-12-22",
    "builtEngine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-   "builtFeed": "20261221_043316",
+   "builtFeed": "20261222_043805",
    "centre": [
     52.2253,
     -0.25828
@@ -2449,21 +2426,21 @@
     "905",
     "C2"
    ],
-   "fingerprint": "3987c10fca8a4ac843404f500fb37c736416e11a7da5b408f5d49762ec7a258a",
+   "fingerprint": "7868390292af7453f01a2f36c966dd73d104a4c187d380f53d5c9cee25a5f8d2",
    "kind": "S5",
    "ownStops": 43,
    "published": {
     "drawnOn": "2026-12-22",
     "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-    "feed": "20261221_043316",
+    "feed": "20261222_043805",
     "files": {
      "external-1200.jpg": 103156,
      "external.jpg": 264490,
      "external.pdf": 133554,
-     "internal-1200.jpg": 178945,
-     "internal.jpg": 486858,
-     "internal.pdf": 599610,
-     "landmarks.json": 9161
+     "internal-1200.jpg": 179905,
+     "internal.jpg": 490469,
+     "internal.pdf": 606048,
+     "landmarks.json": 9114
     },
     "places": [
      {
@@ -2665,8 +2642,7 @@
     "0500HSTNS114"
    ],
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "Dews Coaches|150",
@@ -2805,12 +2781,12 @@
   "Wisbech": {
    "builtAt": "2026-12-22",
    "builtEngine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-   "builtFeed": "20261221_043316",
+   "builtFeed": "20261222_043805",
    "centre": [
     52.66479,
     0.16139
    ],
-   "changeComing": "2026-12-29",
+   "changeComing": null,
    "checkedAt": "2026-12-22",
    "datedEnd": null,
    "decision": "publish",
@@ -2828,20 +2804,20 @@
     "T7",
     "X46"
    ],
-   "fingerprint": "e36b8005c7dcd201091c663baf5c435c0eda552c9cf27739a6a90f8586c7bd43",
+   "fingerprint": "67bb4fdf3a332f3861da0ea06ddda78b8ba7e2cab8145eda1cc0a48a10b50882",
    "kind": "S5",
    "ownStops": 98,
    "published": {
     "drawnOn": "2026-12-22",
     "engine": "fcef40e3b8d7b79c1e9f42b7e87f3c4d622529d4",
-    "feed": "20261221_043316",
+    "feed": "20261222_043805",
     "files": {
      "external-1200.jpg": 134843,
      "external.jpg": 341501,
      "external.pdf": 165455,
-     "internal-1200.jpg": 190009,
-     "internal.jpg": 515646,
-     "internal.pdf": 581651,
+     "internal-1200.jpg": 189520,
+     "internal.jpg": 514658,
+     "internal.pdf": 582154,
      "landmarks.json": 12113
     },
     "places": [
@@ -3125,8 +3101,7 @@
     "0500FWISH059"
    ],
    "reasons": [
-    "services",
-    "engine"
+    "services"
    ],
    "routes": [
     "First Norfolk & Suffolk|A",

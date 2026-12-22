@@ -68,10 +68,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 7,
+  "secs": 11,
   "sheets": {
    "external.svg": "335c96a79b02fe8240bb2e654429e76fee40f4300612f4f58356a1c74e882037",
-   "internal.svg": "21dd099280311dbe6a79b644e5218c9b3a1c146669d59196d8859addd5a80302"
+   "internal.svg": "f2ffd715c2f7bea017639caf60b94565a3ab5e7bff56187a91bd26e8bc3f7a01"
   },
   "t6": [
    "PASS"
@@ -186,7 +186,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 16,
+  "secs": 12,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -240,10 +240,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 20,
+  "secs": 15,
   "sheets": {
-   "external.svg": "55f379dca954be5a511792b3605d84894ca2c26f5dfe093cc565b147bd45ee7a",
-   "internal.svg": "9a1cfae9a335111985a6566f93cacbce6de3f110ca08404cfb3501bc6f5832e5"
+   "external.svg": "dea3fad0a27c26ac57d81cf9d498465c5f5787ead567642ac6f05e93c79effdc",
+   "internal.svg": "89e342bc441cc0a2f74527a6274743dcc15261fc973ef1e1929fb26223cafd56"
   },
   "t6": [
    "PASS"
@@ -326,10 +326,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 14,
   "sheets": {
    "external.svg": "fa49b0deb910f1fc85f8e4072d149a590ab325b59255a1b6dd774a76953d13c5",
-   "internal.svg": "dfeb2bf7a49ae38f649bda9a5096e41667e95a23cb28b52d166d63f9b4b774cf"
+   "internal.svg": "d1e64be1cb41f02d0d7d1f1df394537dcd612b872efd9003163140a853edbb6b"
   },
   "t6": [
    "PASS"
@@ -463,10 +463,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 21,
+  "secs": 16,
   "sheets": {
    "external.svg": "d902c225384c9b65e2488e4899e9a7e2ff978826ce3ab0c0d61a0408727f33ad",
-   "internal.svg": "44ac028a345bc4c9dec857633b15161bba98809665f555d1ea626aff2a488588"
+   "internal.svg": "8b9c838e6e117449f4c3b2aec0985cd44e13c2e12b7950d70482b1477627cb9b"
   },
   "t6": [
    "PASS"
@@ -555,10 +555,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 19,
   "sheets": {
    "external.svg": "b28dee6d7fa36f854b9fdbaee07bc8407114d2dc33450894dffaaf532fd8ddf3",
-   "internal.svg": "fbec8b18abe76f0a18a823dee5cb81486839fde55f6612c154e98b608f52b233"
+   "internal.svg": "c2958646849d255b43d1b9a514aac7445f03a79bee78699421df75f2e06ddce2"
   },
   "t6": [
    "PASS"
