@@ -2,8 +2,8 @@
  "_about": "Per town: what its map was last built from, and the fingerprint that decides the next rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
  "towns": {
   "Beaconsfield": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "busPlaces": [
     {
@@ -308,7 +308,7 @@
     -0.65046
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "6df80e06f32781c52ff6500b70cc2ffd49ac3eee9dabaedcf95d346c3400c3ca",
@@ -331,15 +331,15 @@
    "why": "no sheets before or now (colours)"
   },
   "Chatteris": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.45488,
     0.04729
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -352,16 +352,16 @@
    "kind": "S5",
    "ownStops": 28,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 100533,
-     "external.jpg": 258093,
+     "external-1200.jpg": 100549,
+     "external.jpg": 258124,
      "external.pdf": 130366,
-     "internal-1200.jpg": 129406,
-     "internal.jpg": 349548,
-     "internal.pdf": 408766,
+     "internal-1200.jpg": 129422,
+     "internal.jpg": 349579,
+     "internal.pdf": 408936,
      "landmarks.json": 3289
     },
     "places": [
@@ -508,15 +508,15 @@
    "why": "redrawn, 4 routes before and 4 now"
   },
   "Great Shelford and Stapleford": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.15028,
     0.13935
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -529,16 +529,16 @@
    "kind": "S5",
    "ownStops": 41,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 112651,
-     "external.jpg": 289628,
-     "external.pdf": 122010,
-     "internal-1200.jpg": 151652,
-     "internal.jpg": 406300,
-     "internal.pdf": 464368,
+     "external-1200.jpg": 112670,
+     "external.jpg": 289687,
+     "external.pdf": 122012,
+     "internal-1200.jpg": 151662,
+     "internal.jpg": 406320,
+     "internal.pdf": 463915,
      "landmarks.json": 3940
     },
     "places": [
@@ -695,8 +695,8 @@
    "why": "redrawn, 4 routes before and 4 now"
   },
   "High Wycombe": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "busPlaces": [
     {
@@ -1194,7 +1194,7 @@
     -0.75622
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "08db80c64f2d53622bfeb1b32d977860e2ffa94d1cd751e147586b55ed878b21",
@@ -1224,15 +1224,15 @@
    "why": "no sheets before or now (RED)"
   },
   "Huntingdon": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.3289,
     -0.18412
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1253,16 +1253,16 @@
    "kind": "S5",
    "ownStops": 46,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 130396,
-     "external.jpg": 328268,
-     "external.pdf": 160604,
-     "internal-1200.jpg": 206305,
-     "internal.jpg": 563461,
-     "internal.pdf": 626590,
+     "external-1200.jpg": 130411,
+     "external.jpg": 328300,
+     "external.pdf": 160603,
+     "internal-1200.jpg": 206318,
+     "internal.jpg": 563487,
+     "internal.pdf": 626689,
      "landmarks.json": 15218
     },
     "places": [
@@ -1543,15 +1543,15 @@
    "why": "redrawn, 12 routes before and 12 now"
   },
   "March": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.54757,
     0.09578
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1566,16 +1566,16 @@
    "kind": "S5",
    "ownStops": 82,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 106345,
-     "external.jpg": 269982,
-     "external.pdf": 122533,
-     "internal-1200.jpg": 151133,
-     "internal.jpg": 407720,
-     "internal.pdf": 455780,
+     "external-1200.jpg": 106361,
+     "external.jpg": 270022,
+     "external.pdf": 122698,
+     "internal-1200.jpg": 151154,
+     "internal.jpg": 407779,
+     "internal.pdf": 455875,
      "landmarks.json": 5659
     },
     "places": [
@@ -1753,15 +1753,15 @@
    "why": "redrawn, 6 routes before and 6 now"
   },
   "Ramsey": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.45031,
     -0.10797
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1775,16 +1775,16 @@
    "kind": "S5",
    "ownStops": 18,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 96921,
-     "external.jpg": 246799,
-     "external.pdf": 120726,
-     "internal-1200.jpg": 121995,
-     "internal.jpg": 328889,
-     "internal.pdf": 393166,
+     "external-1200.jpg": 96927,
+     "external.jpg": 246829,
+     "external.pdf": 120821,
+     "internal-1200.jpg": 122017,
+     "internal.jpg": 328923,
+     "internal.pdf": 393273,
      "landmarks.json": 5085
     },
     "places": [
@@ -1930,15 +1930,15 @@
    "why": "redrawn, 5 routes before and 5 now"
   },
   "Soham": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.33541,
     0.33738
    ],
-   "changeComing": "2026-12-29",
-   "checkedAt": "2026-12-22",
+   "changeComing": "2026-12-30",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1952,16 +1952,16 @@
    "kind": "S5",
    "ownStops": 26,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 99265,
-     "external.jpg": 254338,
-     "external.pdf": 105879,
-     "internal-1200.jpg": 136226,
-     "internal.jpg": 363527,
-     "internal.pdf": 434798,
+     "external-1200.jpg": 99276,
+     "external.jpg": 254386,
+     "external.pdf": 106045,
+     "internal-1200.jpg": 136212,
+     "internal.jpg": 363610,
+     "internal.pdf": 434319,
      "landmarks.json": 2810
     },
     "places": [
@@ -2105,15 +2105,15 @@
    "why": "redrawn, 5 routes before and 5 now"
   },
   "St Ives (Huntingdonshire)": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.32292,
     -0.07074
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -2132,16 +2132,16 @@
    "kind": "S5",
    "ownStops": 80,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 124688,
-     "external.jpg": 313988,
-     "external.pdf": 152801,
-     "internal-1200.jpg": 180789,
-     "internal.jpg": 498400,
-     "internal.pdf": 531616,
+     "external-1200.jpg": 124699,
+     "external.jpg": 314038,
+     "external.pdf": 152802,
+     "internal-1200.jpg": 180795,
+     "internal.jpg": 498445,
+     "internal.pdf": 531715,
      "landmarks.json": 6060
     },
     "places": [
@@ -2400,15 +2400,15 @@
    "why": "redrawn, 10 routes before and 10 now"
   },
   "St Neots": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.2253,
     -0.25828
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -2425,16 +2425,16 @@
    "kind": "S5",
    "ownStops": 43,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 103143,
-     "external.jpg": 264446,
-     "external.pdf": 133554,
-     "internal-1200.jpg": 183838,
-     "internal.jpg": 502761,
-     "internal.pdf": 606587,
+     "external-1200.jpg": 103154,
+     "external.jpg": 264505,
+     "external.pdf": 133706,
+     "internal-1200.jpg": 183844,
+     "internal.jpg": 502687,
+     "internal.pdf": 606133,
      "landmarks.json": 9114
     },
     "places": [
@@ -2652,15 +2652,15 @@
    "why": "redrawn, 8 routes before and 8 now"
   },
   "Whittlesey": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "centre": [
     52.55771,
     -0.12331
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -2672,16 +2672,16 @@
    "kind": "S5",
    "ownStops": 35,
    "published": {
-    "drawnOn": "2026-12-22",
-    "engine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+    "drawnOn": "2026-12-23",
+    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
     "feed": "20261222_043805",
     "files": {
-     "external-1200.jpg": 84006,
-     "external.jpg": 214152,
-     "external.pdf": 81393,
-     "internal-1200.jpg": 129077,
-     "internal.jpg": 345609,
-     "internal.pdf": 414463,
+     "external-1200.jpg": 84013,
+     "external.jpg": 214187,
+     "external.pdf": 81487,
+     "internal-1200.jpg": 129084,
+     "internal.jpg": 345621,
+     "internal.pdf": 414562,
      "landmarks.json": 3892
     },
     "places": [
@@ -2773,8 +2773,8 @@
    "why": "redrawn, 3 routes before and 3 now"
   },
   "Wisbech": {
-   "builtAt": "2026-12-22",
-   "builtEngine": "95114f99ce7de4deb13eff40dd987dd162ffd8eb",
+   "builtAt": "2026-12-23",
+   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
    "builtFeed": "20261222_043805",
    "busPlaces": [
     {
@@ -3023,7 +3023,7 @@
     0.16139
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "none",
    "fingerprint": "67bb4fdf3a332f3861da0ea06ddda78b8ba7e2cab8145eda1cc0a48a10b50882",

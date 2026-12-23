@@ -1,6 +1,6 @@
 {
  "_about": "Mistake reports by the month they were opened (UTC) and by kind, open or closed. The month of `countedOn` is not over. Written by pipeline/mistakes.py on every run; see pipeline/README.md.",
- "countedOn": "2026-12-22",
+ "countedOn": "2026-12-23",
  "months": {
   "2026-12": {
    "bus": 0,
