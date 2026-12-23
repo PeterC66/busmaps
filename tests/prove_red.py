@@ -105,6 +105,17 @@ BREAKS = [
   # The operator's guards (site readiness review E-01, O-01, O-03, O-04, O-05; tests/test_operator.py)
   ('pipeline/upload_sheets.py', 'extra = ["--content-disposition", disp] if disp else []', 'extra = []',
    'test_operator.Upload.test_a_pdf_downloads_under_its_own_name'),
+  # Every published build has new sheet addresses (23 December 2026).
+  ('pipeline/upload_sheets.py', 'hashlib.sha256(fh.read()).hexdigest()', 'len(fh.read())',
+   'test_operator.Upload.test_the_version_follows_the_bytes_even_at_the_same_size'),
+  ('pipeline/publish.py', 'if uploaded[name].get("version"):', 'if False:',
+   'test_operator.OperatorPublish.test_the_uploaded_version_is_kept_with_the_sheets_it_names'),
+  ('site/build_site.py', 'token = pub.get("version")', 'token = None',
+   'test_build_site.SheetVersion.test_a_second_build_on_one_day_has_new_addresses'),
+  ('site/build_site.py', 'v = sheet_version(pub, pub.get("drawnOn"))', 'v = "?v=" + pub["drawnOn"]',
+   'test_build_site.SheetVersion.test_a_second_build_on_one_day_has_new_addresses'),
+  ('site/build_site.py', 'for k in ("drawnOn", "feed", "engine", "files")}', 'for k in ("drawnOn",)}',
+   'test_build_site.SheetVersion.test_sheets_published_before_the_version_was_kept_still_tell_two_builds_apart'),
   ('pipeline/upload_sheets.py', 'max_workers=a.workers', 'max_workers=1',
    'test_operator.Upload.test_towns_go_up_side_by_side'),
   ('pipeline/upload_sheets.py', 'if deadline is not None and time.monotonic() >= deadline:', 'if False:',

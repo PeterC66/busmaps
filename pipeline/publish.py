@@ -290,6 +290,9 @@ def main(argv=None):
             # --uploaded nothing is known, and none is offered.
             if uploaded is not None and name in uploaded:
                 st["published"]["files"] = dict(sorted((uploaded[name].get("files") or {}).items()))
+                # The hash of those files, which every link to them carries (build_site.py sheet_version).
+                if uploaded[name].get("version"):
+                    st["published"]["version"] = uploaded[name]["version"]
         elif (g["decision"] == "unchanged" and st.get("published")
               and any(rec.get(k) is not None and k not in st["published"] for k in ("services", "places"))):
             # sheets published before C18 carry no services, and before C19 no places; an unchanged

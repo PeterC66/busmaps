@@ -18,8 +18,9 @@ every object answered a HEAD with the size that was sent, and publish.py moves o
 
 each PDF also with Content-Disposition "attachment; filename=busmaps-<slug>-<file>", because a browser
 ignores a link's download attribute when the file is on another address, as the sheets are; each
-object with Cache-Control "public, max-age=86400"; the page adds ?v=<drawnOn> to its links, so a
-redraw is never hidden behind a cached copy. <slug> is the address the sheet's own footer prints,
+object with Cache-Control "public, max-age=86400"; the page adds ?v=<drawnOn>-<version> to its
+links, where `version` is a hash of the bytes sent, so a redraw is never hidden behind a cached copy,
+a second one on the same day included. <slug> is the address the sheet's own footer prints,
 from the engine's public_page(), imported and never copied, as site/build_site.py does.
 
 THE CREDENTIALS come from the environment, never an argument: AWS_ACCESS_KEY_ID and
@@ -54,7 +55,7 @@ placeholders:
                    named as in the town list, at any depth (tile_record.py pack's layout)
   <engine assets>  the engine's make-bus-leaflet/assets, for public_page()
   <uploaded.json>  written: {"_upload": {status, why, bucket, failed, deferred, withdrawn, ...},
-                   "<town>": {slug, files}, ...}
+                   "<town>": {slug, files, version}, ...}
   <R2 account id>  makes the endpoint https://<R2 account id>.r2.cloudflarestorage.com
   <bucket>         the bucket's name
   --skip           upload and withdraw nothing, and record this reason (a dry run)
@@ -70,6 +71,7 @@ towns that failed or a withdrawal that failed, 2 bad arguments. A town that fail
 sheets and its old published outcome.
 """
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -156,6 +158,15 @@ def put_and_read_back(awscli, endpoint, bucket, path, key, ctype):
             continue
         return ""
     return why
+
+
+def version_of(d, files):
+    """Twelve hex digits that change when any byte of the town's published files does."""
+    h = hashlib.sha256()
+    for f in sorted(files):
+        with open(os.path.join(d, f), "rb") as fh:
+            h.update(f"{f}:{hashlib.sha256(fh.read()).hexdigest()}\n".encode())
+    return h.hexdigest()[:12]
 
 
 def upload_town(awscli, endpoint, bucket, d, slug):
@@ -289,12 +300,13 @@ def main(argv=None):
                 record()
             return
         files, err = upload_town(awscli, endpoint, a.bucket, towns[name], slugs[name])
+        version = "" if err else version_of(towns[name], files)
         with lock:
             if err:
                 failed[name] = err
                 print(f"FAILED {name} ({slugs[name]}): {err}", file=sys.stderr)
             else:
-                out[name] = {"slug": slugs[name], "files": files}
+                out[name] = {"slug": slugs[name], "files": files, "version": version}
                 print(f"uploaded {name} -> {slugs[name]}/ ({sum(files.values()):,} bytes, {len(files)} files, read back)")
             record()
 

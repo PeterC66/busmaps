@@ -720,7 +720,7 @@ class SiteReview(unittest.TestCase):
         home = self.p["index.html"]
         fig = re.search(r'<figure class="sample">(.*?)</figure>', home, re.S)
         self.assertIsNotNone(fig, "no sample sheet on the home page")
-        self.assertIn('src="https://sheets.example.invalid/chatteris/internal.jpg?v=2026-12-04"', fig.group(1))
+        self.assertRegex(fig.group(1), r'src="https://sheets\.example\.invalid/chatteris/internal\.jpg\?v=2026-12-04-[0-9a-f]{12}"')
         self.assertIn("buses within Chatteris", plain(fig.group(1)))
         self.assertIn("Maps are ready for 2 towns so far, of the 4 with a page.", plain(home))
         self.assertLess(home.index('<figure class="sample">'), home.index('<figure id="tm"'))
@@ -1047,6 +1047,45 @@ class SiteReview(unittest.TestCase):
             head = re.search(r'<a class="logo"[^>]*>(.*?)</a>', t, re.S).group(1)
             self.assertEqual(len(re.findall(r"<img\b", head)), 1, p)
             self.assertIn('media="(prefers-color-scheme: dark)"', head, p)
+
+
+class SheetVersion(unittest.TestCase):
+    """The ?v= on every link to a sheet. It was the date drawn alone, so on 23 December 2026 a town built
+    twice in one day kept its address and Cloudflare served the first build's files for up to a day."""
+
+    def links(self, **published):
+        """The distinct ?v= values on the town page and on the home page, with Chatteris's `published` changed."""
+        with tempfile.TemporaryDirectory() as tmp:
+            state = os.path.join(tmp, "state")
+            shutil.copytree(os.path.join(FIX, "state"), state)
+            p = os.path.join(state, "fingerprints.json")
+            with open(p, encoding="utf-8") as fh:
+                doc = json.load(fh)
+            doc["towns"]["Chatteris"]["published"].update(published)
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(doc, fh, ensure_ascii=False)
+            out = os.path.join(tmp, "site")
+            self.assertEqual(build(out, BUSMAPS, state=state), 0)
+            got = pages(out)
+        find = lambda t: set(re.findall(r"/chatteris/[a-z0-9-]+\.(?:jpg|pdf)\?v=([^\" ]+)", t))  # noqa: E731
+        town, home = find(got["chatteris/index.html"]), find(got["index.html"])
+        self.assertEqual(len(town), 1)
+        self.assertEqual(home, town)          # one copy in the cache, whichever page the reader came by
+        return town.pop()
+
+    def test_a_second_build_on_one_day_has_new_addresses(self):
+        first, second = self.links(version="aaaaaaaaaaaa"), self.links(version="bbbbbbbbbbbb")
+        self.assertNotEqual(first, second)
+        self.assertEqual(first, self.links(version="aaaaaaaaaaaa"))    # and a page rebuilt alone keeps them
+
+    def test_sheets_published_before_the_version_was_kept_still_tell_two_builds_apart(self):
+        first = self.links()
+        self.assertNotEqual(first, self.links(engine="0" * 40))
+        self.assertNotEqual(first, self.links(feed="20261128_042338"))
+        self.assertNotEqual(first, self.links(files={"internal.jpg": 1, "external.jpg": 2, "internal.pdf": 3,
+                                                     "external.pdf": 4}))
+        # words filled in later describe the same sheets, so they must not move the address
+        self.assertEqual(first, self.links(places=[]))
 
 
 class Embed(unittest.TestCase):

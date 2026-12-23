@@ -59,8 +59,8 @@ since landmarks.json is not read. With --sheets, for a look on the laptop, it is
 out as tile_record.py pack leaves it (<town name>/internal.pdf, external.pdf, internal.jpg,
 external.jpg, landmarks.json), and the files are copied beside each page. A folder of the older
 kind, with the 300 dpi JPGs and no PDF, still works and offers the JPG. Every link to a sheet ends
-?v=<the date it was drawn>, so a cache that kept the old file is bypassed when a town is redrawn
-under the same name.
+?v=<the date it was drawn>-<the version of the published files> (sheet_version), so a cache that kept
+the old file is bypassed when a town is redrawn under the same name, twice in one day included.
 
 Every link is relative, so the output works from disk and on any host. The output is a function
 of the inputs only (no clock), so two runs on the same state give the same bytes.
@@ -85,6 +85,7 @@ Exit 0 written, 1 written with towns that have no sheets to show (listed), 2 bad
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import html
 import json
 import math
@@ -756,7 +757,7 @@ def town_page(t, auth, repo, files, lm, up="../", sizes=None, ask=""):
     svcs = pub.get("services")
     reach = place_rows(b, pub.get("places"), svcs)
     figs = ""
-    v = "?" + urllib.parse.urlencode({"v": drawn_iso or ""})
+    v = sheet_version(pub, drawn_iso)
     purpose = {"internal": f"For getting about in {sb}: the streets each bus uses.",
                "external": "For trips out: where each bus goes, and the places on the way."}
     for side, cap in SHEETS:
@@ -1222,6 +1223,19 @@ def search_files(towns, places, routes):
     return js_file("TOWNS", rows), js_file("PLACES", found)
 
 
+def sheet_version(pub, drawn):
+    """The ?v= of every link to a town's sheets. The files keep fixed names and Cloudflare keeps each
+    address for a day, so the address must change with every published build. The date alone did not: on
+    23 December 2026 a second build in one day was hidden behind the first. `version` is
+    upload_sheets.py's hash of the published files; sheets published before it was kept (23 December
+    2026) are told apart by their feed, engine and file sizes, which publish.py records with them."""
+    token = pub.get("version")
+    if not token and pub:
+        known = {k: pub.get(k) for k in ("drawnOn", "feed", "engine", "files")}
+        token = hashlib.sha256(json.dumps(known, sort_keys=True).encode()).hexdigest()[:12]
+    return "?" + urllib.parse.urlencode({"v": "-".join(x for x in (drawn, token) if x)})
+
+
 def sample_town(towns):
     """The town whose map the home page shows (plan item 14, change 3; design review D3, unanimous):
     a town with its own sheets, not held, with the most services, then A to Z, so it follows the
@@ -1236,7 +1250,7 @@ def sample_html(t):
     if not t:
         return ""
     pub = t["state"].get("published") or {}
-    v = "?" + urllib.parse.urlencode({"v": pub.get("drawnOn") or ""})
+    v = sheet_version(pub, pub.get("drawnOn"))
     def at(f):
         u = t["files"][f]
         return (u if re.match(r"^https?://", u) else f'{t["slug"]}/{u}') + v

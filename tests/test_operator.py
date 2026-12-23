@@ -89,6 +89,14 @@ class OperatorPublish(unittest.TestCase):
         self.assertEqual(self.run_publish("--uploaded", up), 1)
         self.assertEqual(self.read("published-outcomes.json")["Pubton"], {"kind": "S5", "sheets": {"internal.svg": "x-S5"}})
 
+    def test_the_uploaded_version_is_kept_with_the_sheets_it_names(self):
+        up = self.uploaded({"_upload": {"status": "done", "deferred": [], "failed": {}},
+                            "Pubton": {"slug": "pubton", "files": {"internal.pdf": 9}, "version": "0123456789ab"}})
+        self.assertEqual(self.run_publish("--uploaded", up), 0)
+        towns = self.read("fingerprints.json")["towns"]
+        self.assertEqual(towns["Pubton"]["published"].get("version"), "0123456789ab")
+        self.assertNotIn("version", towns["Holdby"]["published"])      # held: its old sheets are still up
+
     def test_released_town_is_recorded_and_its_held_issue_closed(self):
         recs = read(os.path.join(self.records, "record-tile-01", "record.json"))
         why = "the 4 was withdrawn on 30 November, https://example.invalid/notice"
@@ -225,6 +233,20 @@ class Upload(unittest.TestCase):
         self.assertEqual(doc["_upload"]["status"], "done")
         self.assertEqual(sorted(k for k in doc if not k.startswith("_")), list(self.TOWNS))
         self.assertEqual(len(fake.bucket), 12)
+
+    def test_the_version_follows_the_bytes_even_at_the_same_size(self):
+        """What the pages put after ?v= (site/build_site.py sheet_version)."""
+        def versions():
+            self.assertEqual(self.run_upload(FakeAws()), 0)
+            return {t: read(self.out)[t].get("version") for t in self.TOWNS}
+        first = versions()
+        self.assertRegex(first["Alpha"] or "", r"^[0-9a-f]{12}$")
+        self.assertEqual(versions(), first)
+        with open(os.path.join(self.sheets, "sheets-tile-01", "Alpha", "external.jpg"), "r+b") as fh:
+            fh.write(b"X")                                             # one byte changed, the size kept
+        second = versions()
+        self.assertNotEqual(second["Alpha"], first["Alpha"])
+        self.assertEqual(second["Beta"], first["Beta"])
 
     def test_a_pdf_downloads_under_its_own_name(self):
         fake = FakeAws()
