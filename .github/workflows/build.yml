@@ -515,6 +515,18 @@ jobs:
               --repo "$GITHUB_REPOSITORY" "${D[@]}" \
             || echo "::warning::the mistake reports were not all looked after; see this step's log"
 
+      # Plan item 14: read each council's bus pages and compare their links to maps with the last reading's,
+      # into state/council-pages.json, which the pages are built from (site/check_links.py says how). It
+      # calls no paid service. It writes its file whole or not at all, and a failure is a warning: it must
+      # not hold back the maps or the pages, and the councils keep the dates they had.
+      - name: Read the council pages
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          python -I busmaps/site/check_links.py --data busmaps/site/data --pages busmaps/state/council-pages.json \
+            || echo "::warning::the council pages were not read; see this step's log"
+
       - name: Commit state/ to main
         if: always() && env.DRY_RUN != 'true' && hashFiles('busmaps/commit-message.txt') != ''
         run: |

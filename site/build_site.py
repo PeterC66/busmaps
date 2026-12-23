@@ -71,7 +71,8 @@ Run from any folder; every <...> is a path you choose, and there are no other pl
            --out <site folder> [--sheets <sheets folder> | --sheets-url <url>]
            [--repo PeterC66/busmaps] [--links <link check>]
 
-  <state folder>   state/ in a checkout of this repository
+  <state folder>   state/ in a checkout of this repository; its council-pages.json, if there, is what
+                   check_links.py --pages last found on the councils' pages (plan item 14)
   <towns csv>      towns/town-count_2026-11-27.csv, the town list the build runs on
   <engine assets>  the make-bus-leaflet/assets folder of the engine the build ran, for public_page()
   <site folder>    receives the site; emptied first only of what this script writes
@@ -154,6 +155,9 @@ PRIVACY_CHANGED = "2026-12-22"
 SHARED, DISTRICT, APOS, APOS_RE = set(), {}, {}, None
 # The council link check (plan item 14, change 2): check_links.py's result, read with --links.
 LINKS = {}
+# The council page watch (plan item 14): state/council-pages.json, which check_links.py --pages writes in
+# every build run and explains at its top.
+PAGES = {}
 BORDER = {}      # data/border-towns.json, read by main(): border_note()
 # The most of our towns the council directory lists in a line under one council; more become a count
 # that opens to the list (Peter, 13 December 2026: a county's line would be unwieldy across England).
@@ -545,14 +549,41 @@ def operator_html(op):
                       for o in names)
 
 
+def council_read(auth, lta):
+    """(the day a council's pages were last read, its entry in the page watch or {}). An entry made before
+    a person read the council again says nothing of the row they wrote, so it is left out."""
+    row = auth.rows[lta]
+    e = (PAGES.get("councils") or {}).get(lta) or {}
+    if e.get("surveyed") != row.get("checked"):
+        e = {}
+    return e.get("readOn") or row.get("checked"), e
+
+
+def council_note(auth, lta):
+    """What the directory says under a council whose pages have changed since they were last read, or
+    could not be read; nothing for the rest, whose date is the page's one date line."""
+    on, e = council_read(auth, lta)
+    if not on:
+        return ""
+    if e.get("changedOn"):
+        return (f'<p class="note">What this council&rsquo;s bus pages link to has changed since they were last read on '
+                f'{long_date(on)}, so look there for any map it has now.</p>')
+    if e.get("unread"):
+        return (f'<p class="small">Last read on {long_date(on)}: the program could not open '
+                f'{"its page" if len(e["unread"]) == 1 else "its pages"} on {long_date(PAGES["looked"])}.</p>')
+    return ""
+
+
 def authority_items(auth, ltas, districts=None):
     """The authority's own pages, from the directory, as <li>s: one per address, its labels joined
     where the directory gives one page twice (plan item 14, change 2; 37 of the 76 rows do), and a
     page the link check found dead replaced by its site's home page. A map another council publishes
     (`alsoPublished`) covers only its own `districts`, so a town's page passes the town's and is given
     it only there (SC-08: Derby was offered Nottinghamshire's map); the directory page passes none and
-    lists them all."""
+    lists them all. Where a council's pages have changed since they were last read, its pages are still
+    linked but no longer said to have the map that was there (plan item 14)."""
     out = {}                           # address -> (publisher, [what it is]); insertion order kept
+    moved = set()                      # addresses whose map may no longer be there
     for lta in ltas:
         r = auth.rows[lta]
         nm, tm = r.get("networkMap", {}), r.get("townMaps", {})
@@ -566,13 +597,17 @@ def authority_items(auth, ltas, districts=None):
                 found.append((o["url"], o.get("publisher") or lta, o.get("label") or "bus map"))
         if r.get("landingPage") and r["landingPage"] not in [f[0] for f in found]:
             found.append((r["landingPage"], lta, "bus information"))
+        changed = council_read(auth, lta)[1].get("changedOn")
         for url, who, what in found:
             if url in (LINKS.get("dead") or {}):
                 url, what = home_of(url), "website (the bus page it had has gone)"
+            elif changed and what != "bus information":
+                moved.add(url)
             whats = out.setdefault(url, (who, []))[1]
             if what not in whats:
                 whats.append(what)
-    return [f'<li><a href="{E(u)}">{E(who)}: {E(" and ".join(whats))}</a></li>' for u, (who, whats) in out.items()]
+    say = lambda u, whats: f'page that had its {" and ".join(whats)} when last read' if u in moved else " and ".join(whats)
+    return [f'<li><a href="{E(u)}">{E(who)}: {E(say(u, whats))}</a></li>' for u, (who, whats) in out.items()]
 
 
 def authority_maps(auth, ltas, up):
@@ -1403,12 +1438,21 @@ def directory_page(auth, towns):
         else:
             mine = f'<details class="ours small"><summary>BusMaps.uk maps here: {len(drawn)} towns</summary><p>{links}</p></details>'
         letters.setdefault(lta[:1].upper(), anchor(lta))
-        rows += f'<section class="lta" id="{anchor(lta)}"><h2>{E(lta)}</h2>{authority_maps(auth, [lta], "../")}{mine}</section>'
-    # One date line for the page, in place of the same date under every entry (plan item 14, change 2):
-    # the survey is a person's, so it is "checked"; the link test is the program's.
-    surveyed = sorted({r.get("checked") for r in auth.rows.values() if r.get("checked")})
-    when = (f"Each council&rsquo;s pages were checked by hand on {long_date(surveyed[0])}"
-            + (f" (the last on {long_date(surveyed[-1])})" if len(surveyed) > 1 else "") + "." if surveyed else "")
+        rows += f'<section class="lta" id="{anchor(lta)}"><h2>{E(lta)}</h2>{authority_maps(auth, [lta], "../")}{council_note(auth, lta)}{mine}</section>'
+    # One date line for the page, in place of the same date under every entry (plan item 14, change 2).
+    # A person read the pages once and the program reads them every build, for links to maps alone, so the
+    # line says which was which; a council the program could not vouch for has its own date (council_note).
+    surveyed = sorted({r["checked"] for r in auth.rows.values() if r.get("checked")})
+    read = sorted({council_read(auth, l)[0] for l in auth.rows if council_read(auth, l)[0]})
+    if not read:
+        when = ""
+    elif read[-1] <= surveyed[-1]:
+        when = (f"Each council&rsquo;s pages were last read on {long_date(read[0])}"
+                + (f" (the last of them on {long_date(read[-1])})" if len(read) > 1 else "") + ".")
+    else:
+        when = (f"The councils&rsquo; pages were last read on {long_date(read[-1])}, by a program that looks only for links to "
+                f"maps that have come or gone. They were first read, for the maps each council publishes, on {long_date(surveyed[0])}. Where the links have "
+                f"changed, or the program could not open a page, the council&rsquo;s entry says so, with the date it was last read.")
     if LINKS.get("checked"):
         when += (f" Every link was last tested by the program on {long_date(LINKS['checked'])}; where a page has gone, "
                  f"the council&rsquo;s home page is linked instead.")
@@ -1776,7 +1820,7 @@ def write(path, text):
 
 
 def main(argv=None):
-    global SITE, REPORT, ANALYTICS, LINKS, BORDER
+    global SITE, REPORT, ANALYTICS, LINKS, PAGES, BORDER
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--state", required=True)
     ap.add_argument("--towns", required=True)
@@ -1825,6 +1869,12 @@ def main(argv=None):
             print(f"--links {a.links!r} is not readable JSON ({e}); the links are shown unchecked", file=sys.stderr)
         if not LINKS:
             print(f"--links {a.links!r} gave no result; the links are shown unchecked", file=sys.stderr)
+    # The council page watch is the same kind of nicety: without it, each council has its survey's date.
+    try:
+        PAGES = load_json(os.path.join(a.state, "council-pages.json"), {}) or {}
+    except ValueError as e:
+        PAGES = {}
+        print(f"council-pages.json is not readable JSON ({e}); the councils are shown as surveyed", file=sys.stderr)
     BORDER = load_json(os.path.join(a.data, "border-towns.json"), {}) or {}
     outline = load_json(os.path.join(a.data, "england-outline.json"))
     try:

@@ -1,0 +1,27 @@
+{
+ "_comment": "Written by site/check_links.py --pages in every build run; its docstring says what each field means.",
+ "looked": "2026-12-23",
+ "councils": {
+  "Oxfordshire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "changedOn": "2026-12-23",
+   "mapGone": true,
+   "pages": {}
+  },
+  "Slough Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "changedOn": "2026-12-23",
+   "mapGone": true,
+   "pages": {}
+  },
+  "Thurrock Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "changedOn": "2026-12-23",
+   "mapGone": true,
+   "pages": {}
+  }
+ }
+}

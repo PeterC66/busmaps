@@ -674,7 +674,8 @@ class SiteReview(unittest.TestCase):
         d = self.p["directory/index.html"]
         words = plain(d)
         self.assertNotIn("Links checked on", words)
-        self.assertEqual(words.count("checked by hand on"), 1)
+        self.assertNotIn("checked by hand", words)
+        self.assertEqual(words.count("Each council\u2019s pages were last read on 11 September 2026 (the last of them on 28 September 2026)."), 1)
         self.assertIn("last tested by the program on 8 December 2026", words)
         self.assertNotIn("tested by the program", plain(self.u["directory/index.html"]))
         letters = re.search(r'<p class="letters"[^>]*>(.*?)</p>', d).group(1)
@@ -1308,6 +1309,141 @@ class CheckLinks(unittest.TestCase):
         self.assertEqual(got["dead"], {base + "/gone": "404"})
         self.assertEqual(got["kept"], {base + "/robots-no": "403"})
         self.assertEqual(got["ok"], 2)
+
+
+class CouncilWatch(unittest.TestCase):
+    """The council page watch (plan item 14): check_links.py --pages, and what the directory says of it."""
+    PAGE = "https://x.gov.uk/buses"
+    ROW = {"lta": "X Council", "networkMap": {"url": PAGE, "status": "yes"}, "townMaps": {}, "landingPage": PAGE, "checked": "2026-09-11"}
+
+    def setUp(self):
+        import check_links
+        self.cl = check_links
+
+    def html(self, *links):
+        plain_links = "".join(f'<a href="/p{i}">Page {i}</a>' for i in range(6))
+        return plain_links + "".join(f'<a href="{h}">{w}</a>' for h, w in links)
+
+    def run_watch(self, before, today, *readings, row=None, survey=None):
+        """One build's watch of X Council, its page answering each of `readings` in turn, the last for ever:
+        a list of links, or a str, why it could not be read."""
+        left = list(readings)
+
+        def read(url, timeout):
+            r = left.pop(0) if len(left) > 1 else left[0]
+            if isinstance(r, str):
+                return None, r
+            every, maps = self.cl.links_of(self.html(*r), url)
+            return {"links": every, "maps": maps}, None
+        return self.cl.watch({"rows": [row or self.ROW]}, before, today, read=read, survey=survey)
+
+    OLD = [("/files/map-2025.pdf", "Bus map")]
+    NEW = [("/files/map-2026.pdf", "Bus map")]
+
+    def test_a_council_whose_map_link_changed_is_changed_until_it_is_read_again(self):
+        x = lambda s: s["councils"]["X Council"]
+        one = self.run_watch({}, "2026-12-23", self.OLD)
+        self.assertEqual((x(one)["readOn"], x(one).get("changedOn")), ("2026-12-23", None))
+        two = self.run_watch(one, "2026-12-26", self.OLD)
+        self.assertEqual((x(two)["readOn"], x(two).get("changedOn")), ("2026-12-26", None))
+        three = self.run_watch(two, "2026-12-30", self.NEW)
+        self.assertEqual((x(three)["readOn"], x(three).get("changedOn"), x(three).get("changedPages")), ("2026-12-26", "2026-12-30", [self.PAGE]))
+        four = self.run_watch(three, "2027-01-02", self.NEW)            # the next build does not make it the new normal
+        self.assertEqual((x(four)["readOn"], x(four).get("changedOn")), ("2026-12-26", "2026-12-30"))
+        refused = self.run_watch(four, "2027-01-03", "403")             # nor does a refusal
+        self.assertEqual((x(refused)["readOn"], x(refused).get("changedOn")), ("2026-12-26", "2026-12-30"))
+        back = self.run_watch(four, "2027-01-06", self.OLD)
+        self.assertEqual((x(back)["readOn"], x(back).get("changedOn")), ("2027-01-06", None))
+        person = self.run_watch(four, "2027-01-06", self.NEW, row={**self.ROW, "checked": "2027-01-05"})
+        self.assertEqual((x(person)["readOn"], x(person).get("changedOn")), ("2027-01-06", None))
+
+    def test_a_page_that_refuses_a_robot_keeps_its_date(self):
+        one = self.run_watch({}, "2026-12-23", self.OLD)
+        got = self.run_watch(one, "2026-12-26", "403")["councils"]["X Council"]
+        self.assertEqual((got["readOn"], got["unread"], got.get("changedOn")), ("2026-12-23", {self.PAGE: "403"}, None))
+        self.assertEqual(got["pages"], one["councils"]["X Council"]["pages"])
+        never = self.run_watch({}, "2026-12-23", "403")["councils"]["X Council"]
+        self.assertEqual(never["readOn"], "2026-09-11")
+
+    def test_two_readings_that_disagree_are_no_reading(self):
+        one = self.run_watch({}, "2026-12-23", self.OLD)
+        got = self.run_watch(one, "2026-12-26", self.NEW, self.OLD)["councils"]["X Council"]
+        self.assertEqual((got["readOn"], got.get("changedOn")), ("2026-12-23", None))
+        self.assertIn("differ from one reading", got["unread"][self.PAGE])
+
+    def test_a_map_the_survey_recorded_and_the_page_has_dropped(self):
+        survey = {"rows": [{"lta": "X Council", "sources": [self.PAGE, "https://www.x.gov.uk/files/map-2025.pdf"]}]}
+        x = lambda *a, **k: self.run_watch(*a, **k)["councils"]["X Council"]
+        self.assertNotIn("mapGone", x({}, "2026-12-23", self.OLD, survey=survey))
+        self.assertNotIn("mapGone", x({}, "2026-12-23", "403", survey=survey))
+        got = x({}, "2026-12-23", self.NEW, survey=survey)
+        self.assertEqual((got["readOn"], got["changedOn"], got["mapGone"]), ("2026-09-11", "2026-12-23", True))
+        later = x({"councils": {"X Council": got}}, "2026-12-26", self.NEW)
+        self.assertEqual((later["readOn"], later["changedOn"], later["mapGone"]), ("2026-09-11", "2026-12-23", True))
+
+    def test_what_counts_as_a_map_link_and_how_two_are_compared(self):
+        text = """<a href="/a.PDF?v=3">Leaflet</a> <a href="http://www.y.org/network-map/">See it</a> <a href="/n">Bus <b>maps</b></a>
+            <a href="/i"><img alt="Route map" src="i.png"></a> <a href="/sitemap">Site map</a> <a href="/t">Times</a>
+            <a href="mailto:map@x.gov.uk">map</a> <a href="http://[bad">map</a>"""
+        every, maps = self.cl.links_of(text, "https://www.x.gov.uk/buses")
+        self.assertEqual(maps, ["x.gov.uk/a.PDF", "x.gov.uk/i", "x.gov.uk/n", "y.org/network-map"])
+        self.assertEqual(len(every), 6)
+
+    def test_reading_a_page_over_http(self):
+        import http.server
+        import threading
+        bodies = {"/good": self.html(*self.OLD), "/wall": "<p>Request unsuccessful. Incapsula incident</p>"}
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                b = bodies.get(self.path, "").encode()
+                self.send_response(200 if b else 403)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(b)))
+                self.end_headers()
+                self.wfile.write(b)
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            good, wall, no = (self.cl.read_page(base + p, 10) for p in ("/good", "/wall", "/no"))
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        self.assertEqual(good[0]["maps"], ["127.0.0.1/files/map-2025.pdf"])
+        self.assertEqual(wall, (None, "answered, but with a page of almost no links"))
+        self.assertEqual(no, (None, "403"))
+
+    def test_the_directory_says_which_councils_have_changed_and_when_each_was_last_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = os.path.join(tmp, "state")
+            shutil.copytree(os.path.join(FIX, "state"), state)
+            rows = build_site.Authorities(os.path.join(ROOT, "site", "data")).rows
+            councils = {l: {"surveyed": r["checked"], "readOn": "2026-12-23", "pages": {}} for l, r in rows.items()}
+            councils["Slough Borough Council"].update(readOn="2026-09-11", changedOn="2026-12-20")
+            councils["Hampshire County Council"].update(readOn="2026-12-19", unread={"https://h/": "403"})
+            councils["Bedford Borough Council"].update(surveyed="2026-01-01", changedOn="2026-02-02")      # read by a person since
+            with open(os.path.join(state, "council-pages.json"), "w", encoding="utf-8") as fh:
+                json.dump({"looked": "2026-12-23", "councils": councils}, fh)
+            out = os.path.join(tmp, "site")
+            self.assertEqual(build(out, BUSMAPS, state=state), 0)
+            d = pages(out)["directory/index.html"]
+        sec = lambda slug: re.search(rf'<section class="lta" id="{slug}">(.*?)</section>', d, re.S).group(1)
+        words = plain(d)
+        self.assertIn("pages were last read on 23 December 2026, by a program that looks only for links to maps", words)
+        self.assertNotIn("checked by hand", words)
+        slough = sec("slough-borough-council")
+        self.assertIn("has changed since they were last read on 11 September 2026", plain(slough))
+        self.assertIn("Slough Borough Council: page that had its bus network map when last read</a>", slough)
+        self.assertNotIn("Slough Borough Council: bus network map", slough)
+        self.assertIn('<a href="https://www.slough.gov.uk/buses">Slough Borough Council: bus information</a>', slough)
+        self.assertIn("Last read on 19 December 2026: the program could not open its page on 23 December 2026.", plain(sec("hampshire-county-council")))
+        self.assertIn("Bedford Borough Council: bus network map and town bus maps</a>", sec("bedford-borough-council"))
+        self.assertEqual(words.count("has changed since they were last read"), 1)
+        self.assertEqual(words.count("the program could not open its page"), 1)
 
 
 if __name__ == "__main__":

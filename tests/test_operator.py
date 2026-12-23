@@ -717,6 +717,16 @@ class Workflow(unittest.TestCase):
         self.assertIn('"${LINKS[@]}"', body)
         self.assertLess(self.jobs["site"].index("- name: Test the council links"), self.jobs["site"].index("- name: Build the pages"))
 
+    def test_the_council_pages_are_read_before_the_state_is_committed_and_never_stop_it(self):
+        """Plan item 14: every build run reads them, into the state/ it then commits and the pages are built from."""
+        step = self.step("publish", "Read the council pages")
+        self.assertIn("if: always()", step)
+        self.assertIn("continue-on-error: true", step)
+        self.assertIn("busmaps/site/check_links.py --data busmaps/site/data --pages busmaps/state/council-pages.json", step)
+        self.assertNotIn("secrets.", step)
+        self.assertLess(self.jobs["publish"].index("- name: Read the council pages"),
+                        self.jobs["publish"].index("- name: Commit state/ to main"))
+
     def test_publish_has_room_and_always_folds(self):
         self.assertRegex(self.jobs["publish"], r"\n    timeout-minutes: 120\n")
         up = self.step("publish", "Upload the new sheets")
