@@ -10,7 +10,7 @@ A reader must not need a GitHub account to tell us a map is wrong or to ask for 
 
 ## What a reader sees
 
-On a town page, *Report a mistake* opens a short form on the Worker: what the mistake is about, which bus (optional), where it is, what is wrong, and Send. *Rebuild this map* opens a page saying when the next run is, with an optional "what did you fix?" box and one button. Each page carries Cloudflare Turnstile, which checks that a person sent it, usually without asking them anything. The answer page says what happens next and links the public issue, which anyone can read without an account.
+On a town page, *Report a mistake* opens a short form on the Worker: what the mistake is about, which bus (optional), where it is, what is wrong, and Send. *Rebuild this map* opens a page saying when the next run is, with an optional "what did you fix?" box and one button. Each page carries Cloudflare Turnstile, which checks that a person sent it, usually without asking them anything. The answer page says what happens next and links the public issue, which anyone can read without an account. If GitHub is not answering, nothing is sent and the form comes back with the reader's words still in it and the email address to send them to instead.
 
 The town pages send the buttons here only when the repository variable `REPORT_URL` is set. Unset, they open GitHub's issue forms as before, so the site works the same whether or not the Worker exists.
 

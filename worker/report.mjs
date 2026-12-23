@@ -146,6 +146,15 @@ async function postRebuild(env, deps, town, form) {
   if (personal(note)) {
     return html(400, `Rebuild the maps for ${town.name}?`, notSent("request") + rebuildForm(env, town, note), {}, env.TURNSTILE_SITEKEY);
   }
+  try {
+    return await openRebuild(env, deps, town, note);
+  } catch (e) {
+    console.error(e.message);      // the call and GitHub's status, never the reader's words
+    return html(502, `Rebuild the maps for ${town.name}?`, gitHubDown("request") + rebuildForm(env, town, note), {}, env.TURNSTILE_SITEKEY);
+  }
+}
+
+async function openRebuild(env, deps, town, note) {
   const gh = await github(env, deps);
   const open = await listIssues(gh, env, deps, { labels: "rebuild", state: "open" }, 5);
   const title = `Rebuild: ${town.name}`.toLowerCase();
@@ -176,7 +185,7 @@ async function postMistake(env, deps, town, form, origin) {
   const kind = KINDS.find((k) => k.label === form.get("kind"));
   const bus = clean(form.get("bus") || "").slice(0, BUS_MAX);
   const text = clean(form.get("what") || "");
-  const again = (why) => html(400, `Report a mistake: ${town.name}`,
+  const again = (why, status = 400) => html(status, `Report a mistake: ${town.name}`,
     why + mistakeForm(env, town, SHEETS.includes(sheet) ? sheet : "", text, kind ? kind.label : "", bus), {}, env.TURNSTILE_SITEKEY);
   if (!kind || !SHEETS.includes(sheet) || text.length < TEXT_MIN || text.length > TEXT_MAX) {
     const why = !kind ? "Please say what the mistake is about." :
@@ -186,6 +195,15 @@ async function postMistake(env, deps, town, form, origin) {
     return again(`<p class="err">${E(why)}</p>`);
   }
   if (personal(text) || personal(bus)) return again(notSent("report"));
+  try {
+    return await openMistake(env, deps, town, { sheet, kind, bus, text }, origin);
+  } catch (e) {
+    console.error(e.message);      // the call and GitHub's status, never the reader's words
+    return again(gitHubDown("report"), 502);
+  }
+}
+
+async function openMistake(env, deps, town, { sheet, kind, bus, text }, origin) {
   const gh = await github(env, deps);
   const day = deps.now() - 24 * 3600 * 1000;
   const recent = (await listIssues(gh, env, deps, { labels: "mistake", state: "all", sort: "created", direction: "desc" }, 1))
@@ -272,6 +290,9 @@ export function personal(text) {
 }
 
 const notSent = (what) => `<p class="err">Your ${what} has not been sent, because it seems to contain an email address or phone number and ${what}s are public. Please take it out and send again, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
+
+// GitHub did not take it: the form comes back with the reader's words still in it, to send again or to email.
+const gitHubDown = (what) => `<p class="err">Your ${what} has not been sent, because GitHub, where ${what}s are kept, is not answering. What you wrote is still below. Please send it again later, or copy it into an email to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
 
 // ---- the pages -----------------------------------------------------------------------------------
 

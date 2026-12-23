@@ -19,7 +19,8 @@ Peter on 4 December 2026, is buses-data's `Development Docs/near-copies-rule_202
                unchanged in this run (the record), held (the sheets published before), or drawn in
                an earlier run and not rebuilt now (the state). A town refused, stopped RED or
                suppressed has no sheet to be a copy of, so it never merges, and its neighbour
-               publishes as itself.
+               publishes as itself. One drawn but left without printed sheets (unprinted()) is an
+               unfinished build, so its state stands, as for a town not rebuilt.
   ONLY SHEETS THAT ARE UP CAN BE KEPT. A town whose own sheets are not in the store -- it showed a
                keeper's until now -- cannot keep a group in this run, even when it ranks first (a
                person named it, or its keeper dropped out). It stays on the kept near-copy it shares
@@ -33,6 +34,10 @@ Peter on 4 December 2026, is buses-data's `Development Docs/near-copies-rule_202
 The same answer is reached twice in a build run, from the same inputs, so the two never differ:
 this script, run before the upload, removes each merged town's sheets from the sheets folder so
 they are never uploaded; publish.py then calls plan() itself and folds the groups into the state.
+Both run on what the gate decided, before anyone knows which uploads will succeed, so publish.py
+then calls keepers_up(), which UNDOES a merge whose keeper has no sheets in the store: it was
+neither published before nor uploaded in this run. It never makes a new one, because the sheets of
+every town left unmerged here have already gone up (codebase review of 22 December 2026, BM-04).
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
@@ -98,6 +103,14 @@ def entries(path):
     return {k: v for k, v in (load_json(path, {}) or {}).items() if not k.startswith("_")}
 
 
+def unprinted(rec):
+    """Whether the tile drew this town but has no printed sheets for it (tile_record.py pack's `none`
+    for a kind of S5). The change gate gives `none` only to a town that did not draw, so this is
+    always a build that broke part way, never an answer about the town."""
+    return bool(rec.get("built") and (rec.get("gate") or {}).get("decision") == "none"
+                and (rec.get("outcome") or {}).get("kind") == "S5")
+
+
 def candidates(fps, records, suppressed):
     """Every town whose own sheets are drawn after this run: name -> routes, stops, own, centre."""
     out = {}
@@ -106,7 +119,7 @@ def candidates(fps, records, suppressed):
             continue
         rec, st = records.get(name) or {}, fps.get(name) or {}
         src = None
-        if rec.get("built"):
+        if rec.get("built") and not unprinted(rec):
             decision, kind = rec["gate"]["decision"], (rec.get("outcome") or {}).get("kind")
             if decision in ("publish", "unchanged") and kind == "S5":
                 # a publish uploads new sheets; an unchanged rebuild keeps the ones already up, if any
@@ -188,6 +201,30 @@ def plan(fps, records, suppressed, built, named):
     # last run's keepers rank next after a person's choice, so each keeps its sheet until a person says
     into = group(cands, edges, [set(named), before, built])
     return into, [{"keeper": k, "wouldKeep": fresh[k]["keeper"]} for k in swapped if k not in into]
+
+
+def keepers_up(into, fps, records, suppressed, uploaded):
+    """plan()'s merges once the upload is known: ({merges that stand}, {town: the keeper it lost}).
+    A merge stands when its keeper's own sheets are in the store. Failing that, a town that already
+    showed another near-copy's sheets, still up, goes on showing them; and any other is unmerged."""
+    cands = candidates(fps, records, suppressed)
+    edges = edges_of(cands)
+
+    def up(k):
+        return k in uploaded or (k in cands and bool((fps.get(k) or {}).get("published")))
+
+    stand = {n: v for n, v in into.items() if up(v["keeper"])}
+    merged, undone = set(stand), {}
+    for name, v in into.items():
+        if name in merged:
+            continue
+        old = ((fps.get(name) or {}).get("nearCopy") or {}).get("keeper")
+        shared = {q: s for s, q in edges.get(name, ())}
+        if old in shared and old not in merged and up(old):
+            stand[name] = {"keeper": old, "sharedStops": shared[old]}
+        else:
+            undone[name] = v["keeper"]
+    return stand, undone
 
 
 def main(argv=None):

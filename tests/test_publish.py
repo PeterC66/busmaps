@@ -183,6 +183,54 @@ class Publish(unittest.TestCase):
         self.assertEqual(fps["Pubton"]["fingerprint"], "old")
         self.assertEqual(self.read("last-run.json")["upload"]["notLive"], ["Pubton"])
 
+    def edit_record(self, **towns):
+        p = os.path.join(self.records, "record-tile-01", "record.json")
+        with open(p, encoding="utf-8") as fh:
+            recs = json.load(fh)
+        for name, change in towns.items():
+            recs[name].update(change)
+        self.write(p, recs)
+
+    def test_a_drawn_town_with_no_sheets_is_unfinished_and_red(self):
+        """tile_record.py's "drawn, but no printed sheets" (decision none, kind S5), whatever broke the
+        print step: nothing about the town moves, so the next run builds it again (review BM-01)."""
+        self.edit_record(Pubton=record("none", "S5", "redrawn; no printed sheets to publish (print_sheets.py)"))
+        rc = self.run_publish()
+        fps, pub = self.read("fingerprints.json")["towns"], self.read("published-outcomes.json")
+        self.assertEqual(pub["Pubton"], self.old_outcomes["Pubton"])
+        self.assertEqual(fps["Pubton"], dict(town_state("S5"), changeComing=None))
+        self.assertNotIn("Pubton", self.read("colours.json"))
+        self.assertEqual(self.read("last-run.json")["gate"].get("notFinished"), 1)
+        self.assertEqual(rc, 1)
+
+    def test_a_town_due_a_rebuild_it_did_not_get_is_not_called_checked(self):
+        """checkedAt is what the page's "had not changed, so nothing needed redrawing" is read from, so it
+        moves only when that is true (review BM-02)."""
+        up = os.path.join(self.tmp.name, "uploaded.json")
+        self.write(up, {"_upload": {"status": "done", "deferred": ["Pubton"]}})      # not uploaded
+        self.edit_record(Holdby={"built": False}, Noneham={"built": False, "reasons": []})
+        self.run_publish("--uploaded", up)
+        fps = self.read("fingerprints.json")["towns"]
+        self.assertNotIn("checkedAt", fps["Pubton"])       # due, drawn, not live
+        self.assertNotIn("checkedAt", fps["Holdby"])       # due, and its tile did not finish it
+        self.assertEqual(fps["Noneham"]["checkedAt"], TODAY)     # looked at, and nothing was due
+
+    def test_a_failed_withdrawal_is_red(self):
+        """A map a person took down that is still at its public address (review BM-03)."""
+        up = os.path.join(self.tmp.name, "uploaded.json")
+        doc = {"_upload": {"status": "done", "withdrawFailed": {}}, "Pubton": {"files": {}}}
+        self.write(up, doc)
+        self.assertEqual(self.run_publish("--uploaded", up), 0)
+        doc["_upload"]["withdrawFailed"] = {"Badton": "move failed: refused"}
+        self.write(up, doc)
+        self.assertEqual(self.run_publish("--uploaded", up), 1)
+        self.assertEqual(self.read("last-run.json")["upload"]["withdrawFailed"], {"Badton": "move failed: refused"})
+
+    def test_a_missing_upload_record_is_red_even_with_nothing_to_publish(self):
+        """The upload step died before writing anything, so no withdrawal was read back either."""
+        self.edit_record(Pubton=record("unchanged", "S5", "the same sheets"))
+        self.assertEqual(self.run_publish("--uploaded", os.path.join(self.tmp.name, "absent.json")), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -24,8 +24,8 @@ a second one on the same day included. <slug> is the address the sheet's own foo
 from the engine's public_page(), imported and never copied, as site/build_site.py does.
 
 THE CREDENTIALS come from the environment, never an argument: AWS_ACCESS_KEY_ID and
-AWS_SECRET_ACCESS_KEY (the workflow maps the repository secrets R2_ACCESS_KEY_ID and
-R2_SECRET_ACCESS_KEY onto them). When either is unset, or --account or --bucket is empty, or --skip
+AWS_SECRET_ACCESS_KEY (the workflow maps the secrets R2_ACCESS_KEY_ID and
+R2_SECRET_ACCESS_KEY of the environment sheet-store onto them). When either is unset, or --account or --bucket is empty, or --skip
 gives a reason, nothing is uploaded and uploaded.json says why: that is not a failure, and
 publish.py then moves no town's published outcome, because none is live.
 

@@ -100,6 +100,7 @@ class Base(unittest.TestCase):
         self.held = os.path.join(d, "held.json")
         write(self.held, [])
         write(os.path.join(self.state, "fingerprints.json"), {"towns": {}})
+        self.failed, self.deferred = (), ()        # towns whose upload does not finish, or is not started
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -114,8 +115,10 @@ class Base(unittest.TestCase):
 
     def uploaded(self):
         """What upload_sheets.py would write after the near-copies step: every folder left."""
-        up = {"_upload": {"status": "ok"}}
+        up = {"_upload": {"status": "ok", "deferred": list(self.deferred)}}
         for name in (os.listdir(self.sheets) if os.path.isdir(self.sheets) else []):
+            if name in (*self.failed, *self.deferred):
+                continue
             up[name] = {"files": {"internal.jpg": 1}}
         p = os.path.join(self.d, "uploaded.json")
         write(p, up)
@@ -271,6 +274,65 @@ class TheRuleCarriedOut(Base):
         self.assertNotIn("nearCopy", st)
         self.assertEqual(st.get("unmerged"), TODAY)
         self.assertEqual(fingerprint.reasons_of(st, "same", ENGINE, dt_today(), 90, FEED), ["unmerged"])
+
+    def south_nutfield_live(self, **more):
+        """South Nutfield's own sheets are up; Nutfield is new, and would be the keeper."""
+        write(os.path.join(self.state, "fingerprints.json"), {"towns": {
+            "South Nutfield": {"kind": "S5", "published": {"drawnOn": "2026-12-04"}, "fingerprint": "old",
+                               "drawnRoutes": NUTFIELD_ROUTES, "reachStops": SOUTH_NUTFIELD, "ownStops": 6}, **more}})
+        write(os.path.join(self.state, "published-outcomes.json"), {"South Nutfield": {"kind": "S5", "sheets": {}}})
+
+    def test_a_town_keeps_its_live_map_when_the_keepers_sheets_did_not_go_up(self):
+        """Review BM-04: a `publish` decision is not a sheet in the store."""
+        self.south_nutfield_live()
+        self.tile(**{"Nutfield": record(NUTFIELD_ROUTES, NUTFIELD, 12, [51.2395, -0.1272])})
+        self.failed = ("Nutfield",)
+        self.assertEqual(self.run_build(), 1)
+        st = self.fps()["South Nutfield"]
+        self.assertNotIn("nearCopy", st)
+        self.assertEqual(st.get("published"), {"drawnOn": "2026-12-04"})
+        self.assertIn("South Nutfield", self.published())
+        self.assertEqual(read(os.path.join(self.state, "last-run.json"))["nearCopies"], {})
+
+    def test_a_town_redrawn_beside_a_deferred_keeper_keeps_its_old_sheets_and_is_rebuilt(self):
+        """Its own new sheets were left out of the upload for the keeper's sake, so they are not live
+        either: nothing of the rebuild is recorded, it is marked, and a deferral is still not red."""
+        self.south_nutfield_live()
+        self.tile(**{"Nutfield": record(NUTFIELD_ROUTES, NUTFIELD, 12, [51.2395, -0.1272]),
+                     "South Nutfield": record(NUTFIELD_ROUTES, SOUTH_NUTFIELD, 6, [51.2325, -0.1395])})
+        self.deferred = ("Nutfield",)
+        self.assertEqual(self.run_build(), 0)
+        st = self.fps()["South Nutfield"]
+        self.assertNotIn("nearCopy", st)
+        self.assertEqual(st.get("published"), {"drawnOn": "2026-12-04"})
+        self.assertEqual(st["fingerprint"], "old")
+        self.assertEqual(st.get("unmerged"), TODAY)
+
+    def test_a_town_stays_on_its_old_keeper_when_the_new_ones_sheets_did_not_go_up(self):
+        """Bury showed South Nutfield's sheets; a person names Nutfield keeper, whose upload fails. South
+        Nutfield's are still up, so Bury goes on showing them rather than no map at all."""
+        write(os.path.join(self.state, "keepers.json"), {"Nutfield": {"why": "a test", "since": TODAY}})
+        self.south_nutfield_live(Bury={"kind": "S5", "drawnRoutes": NUTFIELD_ROUTES, "reachStops": SOUTH_NUTFIELD,
+                                       "ownStops": 1, "nearCopy": {"keeper": "South Nutfield", "sharedStops": 20,
+                                                                   "since": "2026-12-04"}})
+        self.tile(**{"Nutfield": record(NUTFIELD_ROUTES, NUTFIELD, 12, [51.2395, -0.1272])})
+        self.failed = ("Nutfield",)
+        self.assertEqual(self.run_build(), 1)
+        fps = self.fps()
+        self.assertIn("published", fps["South Nutfield"])
+        self.assertEqual(fps["Bury"].get("nearCopy"), {"keeper": "South Nutfield", "sharedStops": 20, "since": "2026-12-04"})
+        self.assertNotIn("unmerged", fps["Bury"])
+
+    def test_a_keeper_whose_printed_sheets_are_missing_still_keeps_its_group(self):
+        """Drawn but not printed (decision none, kind S5) is an unfinished build, not a refusal: the
+        keeper's old sheets are up, so the town that shows them goes on doing so."""
+        self.south_nutfield_live(Nutfield={"kind": "S5", "drawnRoutes": NUTFIELD_ROUTES, "reachStops": NUTFIELD,
+                                           "ownStops": 1, "nearCopy": {"keeper": "South Nutfield", "since": "2026-12-04"}})
+        self.tile(**{"South Nutfield": record(NUTFIELD_ROUTES, SOUTH_NUTFIELD, 6, [51.2325, -0.1395], decision="none")})
+        self.run_build()
+        fps = self.fps()
+        self.assertIn("published", fps["South Nutfield"])
+        self.assertEqual((fps["Nutfield"].get("nearCopy") or {}).get("keeper"), "South Nutfield")
 
 
 def dt_today():

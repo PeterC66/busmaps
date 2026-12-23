@@ -28,7 +28,7 @@ const TOWNS = { towns: [
 ] };
 
 // A fake of everything the Worker fetches. `issues` is GitHub's list; `created` what it was sent.
-function fakes({ issues = [], human = true, towns = TOWNS, comments = 201 } = {}) {
+function fakes({ issues = [], human = true, towns = TOWNS, comments = 201, down = "" } = {}) {
   const seen = { created: [], comments: [], calls: [], auth: [] };
   const fetch = async (url, init = {}) => {
     const u = new URL(url);
@@ -42,6 +42,11 @@ function fakes({ issues = [], human = true, towns = TOWNS, comments = 201 } = {}
       return json({ success: human });
     }
     seen.auth.push(init.headers.authorization);
+    // GitHub failing at one call: "refuses" with a 503, or "drops" the connection.
+    if (down && `${init.method || "GET"} ${u.pathname}`.startsWith(down.call)) {
+      if (down.how === "drops") throw new TypeError("connection lost");
+      return json({ message: "Unavailable" }, 503);
+    }
     if (u.pathname === "/repos/PeterC66/busmaps/installation") return json({ id: 99 });
     if (u.pathname === "/app/installations/99/access_tokens") return json({ token: "ghs_test", expires_at: new Date(NOW + 3600000).toISOString() }, 201);
     if (u.pathname === "/repos/PeterC66/busmaps/issues" && init.method === "POST") {
@@ -243,6 +248,29 @@ test("a comment GitHub refuses does not lose the report or the reader's answer",
   assert.equal(status, 200);
   assert.equal(f.seen.created.length, 1);
   assert.match(text, /tell the bus company or the council/);
+});
+
+test("when GitHub is down the reader gets the email address and their own words back", async () => {
+  const quiet = console.error;
+  console.error = () => {};
+  try {
+    for (const how of ["refuses", "drops"]) {
+      for (const call of ["GET /repos/PeterC66/busmaps/installation", "GET /repos/PeterC66/busmaps/issues", "POST /repos/PeterC66/busmaps/issues"]) {
+        const f = fakes({ down: { call, how } });
+        const m = await run(post("/mistake", { town: "Chatteris", sheet: "Both", kind: "bus", bus: "302", what: "The 302 no longer calls at <Tesco>." }), f);
+        assert.equal(m.status, 502, `${call} ${how}`);
+        assert.match(m.text, /has not been sent/);
+        assert.match(m.text, /mailto:info@busmaps\.uk/);
+        assert.match(m.text, />The 302 no longer calls at &lt;Tesco&gt;\.<\/textarea>/);
+        assert.match(m.text, /value="302"/);
+        const r = await run(post("/rebuild", { town: "Chatteris", what: "Added the new Tesco" }), f);
+        assert.equal(r.status, 502, `${call} ${how}`);
+        assert.match(r.text, /mailto:info@busmaps\.uk/);
+        assert.match(r.text, />Added the new Tesco<\/textarea>/);
+        assert.equal(f.seen.created.length, 0);
+      }
+    }
+  } finally { console.error = quiet; }
 });
 
 test("an email address or a phone number is not published, and the words are kept to edit", async () => {

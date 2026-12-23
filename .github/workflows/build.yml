@@ -364,7 +364,8 @@ jobs:
       # Plan C12: a town publishes a vector PDF pair and a 2400-pixel preview pair, never the 300 dpi
       # JPG. Chrome prints each sheet, and each PDF is checked against the build's own JPG (one A4
       # page, Arial or Liberation Sans only, no garbled text, the pixels drawn back); a town that
-      # fails is held in gate.json, like a gate hold. Exit 1 is a hold; 3 is a broken step.
+      # fails is held in gate.json, like a gate hold. Exit 10 is a hold; anything else but 0 is a broken
+      # step and fails the tile, 1 included, which is how Python exits when a script crashes.
       - name: Print the sheets to PDF, and check each against its JPG
         if: steps.select.outputs.rebuild != '0'
         run: |
@@ -372,7 +373,7 @@ jobs:
           python -I "$GITHUB_WORKSPACE/busmaps/pipeline/print_sheets.py" --root "$HOME/w/build" --chrome "$(command -v google-chrome)"
           rc=$?
           set -e
-          [ "$rc" -le 1 ] || exit "$rc"
+          [ "$rc" -eq 0 ] || [ "$rc" -eq 10 ] || exit "$rc"
 
       # Plan C10: each drawn town's record carries the stops within reach of its centre, read from
       # the tile's slice, and its own locality's stop count, which the near-copy rule compares.

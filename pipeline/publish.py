@@ -12,7 +12,10 @@ THE STATE, in <state folder>:
   fingerprints.json        per town: the fingerprint and routes it was last built from, the date,
                            feed and engine of that build, its centre, its outcome and the gate's
                            decision, the route a census refusal was for when that route ends
-                           inside 28 days, and the latest changeComing and checkedAt; and
+                           inside 28 days, the latest changeComing, and checkedAt, the last run
+                           that rebuilt the town or found nothing to rebuild it for (never one that
+                           owed it a rebuild and did not deliver, because its page reads the date
+                           as "nothing needed redrawing"); and
                            `published`, the date the published sheets were drawn and their feed
                            and engine, which only a `publish` decision moves (the town page's
                            dated line, site/build_site.py), and since C18 `services`, the sheet's
@@ -49,8 +52,13 @@ NOT LIVE, with --uploaded (plan C12). A town the gate publishes whose sheets are
 a dry run -- is folded as if its tile had not finished it: its fingerprint, build and outcome are
 NOT recorded, so every trigger that chose it fires again at the next run; its published outcome and
 dated line stay as they were; and its rebuild request stays open. A failed upload makes the run
-red; a skipped one does not, and says why. Without --uploaded every publish decision is taken as
+red; a skipped one does not, and says why. So does a WITHDRAWAL that failed (`withdrawFailed`): a
+map a person took down is still at its public address. Without --uploaded every publish decision is taken as
 live, as before C12.
+
+DRAWN BUT NOT PRINTED (near_copies.py unprinted()). A town whose record says it drew and yet has no
+sheets is folded as unfinished in the same way, and the run is red, whatever broke: recording it as
+built would make every later rebuild "unchanged", and its sheets would never go up.
 
 Run from any folder; every <...> is a path you choose, and there are no other placeholders:
 
@@ -103,7 +111,9 @@ page. A drawn town's state keeps what the rule compares, `drawnRoutes`, `reachSt
 rebuilt in this run is marked `unmerged`, which fingerprint.py turns into a rebuild, so it gets
 its own sheets at the next run; the mark goes when that rebuild is folded. So is a merged town the
 rule would now make keeper but whose own sheets are not up (`ownSheetsNeeded`): it stays merged
-until its rebuild has put them up. A keeper change the
+until its rebuild has put them up. A merge whose keeper's sheets turn out not to be in the store is
+undone (keepers_up()): the town keeps the sheets it had, and if it was redrawn in this run it is
+marked `unmerged` too, since its own new sheets were left out of the upload. A keeper change the
 rule would make is held (near_copies.py): the old keeper stands, and one issue titled "Keeper held:
 <town> - ..." with the label `held` says so, closed once no change is held for that town.
 
@@ -111,8 +121,9 @@ THE FEED COUNTS (review O-03). The plan's `feedCounts`, which feed_check.py meas
 become the baseline in last-run.json that the next run's feed is compared with; a plan without
 them keeps the previous baseline.
 
-Exit 0 written, 1 written but a planned tile left no record, an upload failed or was cut short, a
-mass hold was opened, or an issue action failed (the run shows red, and the state is still
+Exit 0 written, 1 written but a planned tile left no record, a drawn town had no printed sheets, an
+upload failed, was cut short or left no record, a withdrawal failed, a mass hold was opened, or an
+issue action failed (the run shows red, and the state is still
 committed), 2 bad arguments.
 """
 import argparse
@@ -185,6 +196,7 @@ def main(argv=None):
     if a.uploaded:
         uploaded = load_json(a.uploaded) or {"_upload": {"status": "failed", "why": f"{a.uploaded} was not written"}}
     upload = (uploaded or {}).get("_upload") or {}
+    withdraw_failed = upload.get("withdrawFailed") or {}
     plan = load_json(a.plan)
     if not isinstance(plan, dict):
         print(f"--plan {a.plan!r} is not plan_run.py's output", file=sys.stderr)
@@ -216,14 +228,23 @@ def main(argv=None):
     # Near-copies (C10): from the state as committed and the records, as near_copies.py before the upload.
     into, keepers_held = near_copies.plan(fps, records, suppressed, near_copies.hand_built(a.towns),
                                           near_copies.entries(os.path.join(a.state, "keepers.json")))
+    # A keeper is only a keeper with its sheets in the store, which only the upload settles (BM-04).
+    undone = {}
+    if uploaded is not None:
+        into, undone = near_copies.keepers_up(into, fps, records, suppressed, uploaded)
     extract = plan["osm"].get("extract") or ((inputs or {}).get("osm") or {}).get("osmBase") or "unknown"
 
-    reasons, tally, results, not_live = Counter(), Counter(), {}, []
+    reasons, tally, results, not_live, unprinted = Counter(), Counter(), {}, [], []
+    # Not live, and not a fault: past the upload's deadline, or left out for a keeper that was.
+    waits = deferred | {n for n, keeper in undone.items() if keeper in deferred}
     for name, rec in records.items():
         reasons.update(rec["reasons"])
         st = fps.get(name)
         if name in suppressed:
             # never rebuilt while suppressed (fingerprint.py); a record from before is not folded
+            rec = dict(rec, built=False)
+        if near_copies.unprinted(rec):
+            unprinted.append(name)
             rec = dict(rec, built=False)
         if (uploaded is not None and rec.get("built") and rec["gate"]["decision"] == "publish"
                 and name not in uploaded and name not in into):
@@ -232,9 +253,11 @@ def main(argv=None):
             rec = dict(rec, built=False)
         if not rec.get("built"):
             if st is not None:
-                st.update(changeComing=rec["changeComing"], checkedAt=rec["checkedAt"])
+                st["changeComing"] = rec["changeComing"]
+                if not rec["reasons"]:
+                    st["checkedAt"] = rec["checkedAt"]      # looked at, and nothing was due (BM-02)
             if rec["reasons"]:
-                tally[("deferred" if name in deferred else "notLive") if name in not_live else "notFinished"] += 1
+                tally[("deferred" if name in waits else "notLive") if name in not_live else "notFinished"] += 1
             continue
         g, o = rec["gate"], rec["outcome"]
         st = fps.setdefault(name, {})
@@ -320,6 +343,8 @@ def main(argv=None):
             del st["nearCopy"]
             if name not in suppressed and (results.get(name) or {}).get("gate", {}).get("decision") != "publish":
                 st["unmerged"] = plan["today"]      # fingerprint.py rebuilds it for its own sheets
+        elif name in undone and name in not_live:
+            st["unmerged"] = plan["today"]          # redrawn, but its sheets were left out for the keeper's
 
     # Suppressed by a person (O-05): no sheets, whatever any rebuild said.
     for name, entry in sorted(suppressed.items()):
@@ -425,7 +450,9 @@ def main(argv=None):
             "gate": dict(sorted(tally.items())),
             "upload": None if uploaded is None else {
                 "status": upload.get("status"), "why": upload.get("why"), "bucket": upload.get("bucket"),
-                "uploaded": sorted(n for n in uploaded if not n.startswith("_")), "notLive": sorted(not_live)},
+                "uploaded": sorted(n for n in uploaded if not n.startswith("_")), "notLive": sorted(not_live),
+                "withdrawFailed": withdraw_failed},
+            "unprinted": sorted(unprinted),
             "issues": Counter(f"{x['do']}{'' if x.get('done', a.dry_run) else ' FAILED'}" for x in actions),
             "massHold": mass,
             "released": {n: r["gate"]["released"] for n, r in sorted(results.items())
@@ -452,12 +479,17 @@ def main(argv=None):
                                                     f", {failed} failed")]
     # A failed upload is red; a skipped one (no store yet, or a dry run) is said, not red.
     cut_short = upload.get("status") == "partial"
-    upload_failed = cut_short or (any(n not in deferred for n in not_live) and upload.get("status") != "skipped")
+    no_record = upload.get("status") == "failed"        # the step died, so no withdrawal was read back either
+    upload_failed = cut_short or no_record or (any(n not in waits for n in not_live) and upload.get("status") != "skipped")
     if uploaded is not None:
         lines.append(f"- sheets: {len(uploaded) - 1} towns uploaded and read back"
                      + (f"; NOT LIVE, so folded as unfinished: {', '.join(sorted(not_live))}" if not_live else "")
                      + (f" (upload skipped: {upload.get('why')})" if upload.get("status") == "skipped" else "")
                      + (f"; {len(deferred)} deferred to the next run by the upload's deadline" if deferred else ""))
+    if unprinted:
+        lines.append(f"- DRAWN BUT NOT PRINTED, so folded as unfinished: {', '.join(sorted(unprinted))}")
+    if withdraw_failed:
+        lines.append(f"- WITHDRAWAL FAILED, so still at their public address: {', '.join(sorted(withdraw_failed))}")
     if mass:
         lines.append(f"- MASS HOLD: {tally['hold']} towns held, one issue opened for them all")
     if into:
@@ -478,11 +510,21 @@ def main(argv=None):
     if cut_short:
         print("::error::the upload was cut short (uploaded.json is still \"partial\"): the towns it lists are live, "
               "the rest are folded as unfinished and tried again next run", file=sys.stderr)
+    elif no_record and not not_live:
+        print(f"::error::the upload step left no record ({upload.get('why')}), so nothing it should have done, a "
+              "withdrawal included, is known to have happened", file=sys.stderr)
     elif upload_failed:
-        print(f"::error::new sheets of {', '.join(sorted(n for n in not_live if n not in deferred))} are not live ({upload.get('why') or 'upload failed'}"
+        print(f"::error::new sheets of {', '.join(sorted(n for n in not_live if n not in waits))} are not live ({upload.get('why') or 'upload failed'}"
               f"{': ' + '; '.join(f'{k}: {v}' for k, v in (upload.get('failed') or {}).items()) if upload.get('failed') else ''}"
               "): their old sheets and outcomes stay, and the next run tries again", file=sys.stderr)
-    return 1 if failed or missing or upload_failed or mass else 0
+    if unprinted:
+        print(f"::error::{', '.join(sorted(unprinted))} drew but left no printed sheets: a fault in the print step, not "
+              "in the towns. Their old sheets stay, and the next run builds them again", file=sys.stderr)
+    if withdraw_failed:
+        print("::error::a suppressed town's sheets are still at their public address, because the withdrawal failed ("
+              + "; ".join(f"{k}: {v}" for k, v in sorted(withdraw_failed.items()))
+              + "); the next run tries again (RUNBOOK.md, \"The job is red\")", file=sys.stderr)
+    return 1 if failed or missing or upload_failed or unprinted or withdraw_failed or mass else 0
 
 
 if __name__ == "__main__":

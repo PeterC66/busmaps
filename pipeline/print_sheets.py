@@ -15,7 +15,8 @@ nothing else checks. So each PDF is checked here, and the town is held if any ch
            Arial substitutes); anything else means Chrome drew the text in a different face
   text     the PDF's text holds no "â€" or "Â": the first attempt on 2 December printed
            "Waterlooville â€" Portsmouth" from a page that did not declare UTF-8, while its pixels
-           differed from the JPG by under 2 levels in 255, so only the text can see that fault
+           differed from the JPG by under 2 levels in 255, so only the text can see that fault; and there is some,
+           because text that could not be read cannot be judged
   pixels   the PDF drawn back at 150 dpi against the JPG reduced to the same size: the mean
            difference over the sheet, and the worst 1 cm square, are both under a limit (below),
            so a sheet printed from the wrong SVG, or with a part missing, is caught
@@ -52,9 +53,10 @@ no other placeholders:
 It writes, per town the gate publishes, <build root>/print/<town>/internal.pdf, external.pdf,
 internal.jpg and external.jpg (the 2400-pixel previews), and <build root>/print.json, the
 measurements of every sheet. It needs pdfinfo, pdffonts, pdftotext and pdftoppm (poppler) and
-Pillow. Exit 0 every town printed and passed (or none to print), 1 one or more held, 2 bad
+Pillow. Exit 0 every town printed and passed (or none to print), 10 one or more held, 2 bad
 arguments, 3 a tool is missing or Chrome printed nothing for any sheet, which is a broken step and
-not a held town.
+not a held town. A hold is 10 and never 1, because Python exits 1 for any uncaught exception, and
+build.yml once read a crash here as a hold (codebase review of 22 December 2026, BM-01).
 """
 import argparse
 import glob
@@ -74,6 +76,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from tile_record import dump_json, load_json, newest_s4, town_name  # noqa: E402
 
+HELD = 10                      # the exit code for a hold, which build.yml accepts; never 1, a crash's
 SIDES = ("internal", "external")
 PREVIEW_W, PREVIEW_Q = 2400, 82
 PHONE_W = 1200                 # the second preview, <side>-1200.jpg, which a phone's page loads (C18)
@@ -123,10 +126,13 @@ def print_pdf(chrome, html_path, pdf_path, profile):
         os.remove(pdf_path)
     # --no-sandbox: Ubuntu 24.04 runners refuse Chrome's sandbox its user namespace, and the page is
     # our own SVG. A profile of its own, so a Chrome the user has open on the laptop is not touched.
-    p = run([chrome, "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
-             "--no-first-run", "--no-pdf-header-footer", "--print-to-pdf-no-header",
-             f"--print-to-pdf={pdf_path}", "file:///" + html_path.replace(os.sep, "/").lstrip("/")],
-            timeout=120)
+    try:
+        p = run([chrome, "--headless", "--disable-gpu", "--no-sandbox", f"--user-data-dir={profile}",
+                 "--no-first-run", "--no-pdf-header-footer", "--print-to-pdf-no-header",
+                 f"--print-to-pdf={pdf_path}", "file:///" + html_path.replace(os.sep, "/").lstrip("/")],
+                timeout=120)
+    except subprocess.TimeoutExpired:
+        return False, "it had not finished after 120 seconds"      # this sheet's fault, not the tile's
     return os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 0, (p.stderr or "").strip()[-300:]
 
 
@@ -153,7 +159,8 @@ def pdf_fonts(pdf):
 
 
 def pdf_text(pdf):
-    return run(["pdftotext", "-enc", "UTF-8", pdf, "-"]).stdout
+    p = run(["pdftotext", "-enc", "UTF-8", pdf, "-"])
+    return p.stdout if p.returncode == 0 else ""       # part of a sheet's text is not its text
 
 
 def pixel_diff(pdf, jpg, tmp):
@@ -205,6 +212,8 @@ def check(pdf, jpg, tmp):
         faults.append(f"fonts other than Arial or Liberation Sans, or not embedded: {', '.join(bad)}")
     text = pdf_text(pdf)
     m["textChars"] = len(text)
+    if not text.strip():
+        faults.append("no text could be read from it, so its words cannot be checked")
     hits = [g for g in GARBLED if g in text]
     if hits:
         at = text.find(hits[0])
@@ -317,7 +326,7 @@ def main(argv=None):
         dump_json(gate, gate_path)
     print(f"{len(todo)} towns printed, {len(todo) - len(held)} passed, {len(held)} held"
           + (f" (break: {a.fault})" if a.fault else ""))
-    return 1 if held else 0
+    return HELD if held else 0
 
 
 if __name__ == "__main__":

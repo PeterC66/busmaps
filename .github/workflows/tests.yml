@@ -2,7 +2,7 @@
 # publish.py's decisions, tile_record.landmarks_licensed(), and the operator guards of the site
 # readiness review (tests/test_operator.py: upload, release, feed check, mass hold, failure record,
 # suppression, the rebuild-request cap, and build.yml's own text), and the report Worker in worker/.
-# Python's standard library only (unittest) and Node's own test runner,
+# Python's standard library (unittest), Pillow for tests/test_print_sheets.py, and Node's own test runner,
 # no network beyond the checkout, and no engine checkout: tests/fixtures/site/engine holds a copy
 # of the one engine function the site imports. How to run them on the laptop: README.md, "Tests".
 name: Tests
@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.13"
+      # The version build.yml installs, for the PDF check's pixel comparison (tests/test_print_sheets.py).
+      - name: Pillow
+        run: pip install pillow==12.2.0
       - name: Run the tests
         run: python -I -m unittest discover -s tests -v
       # worker/report.mjs, the report Worker, under Node's own test runner: no packages, no network.
