@@ -3,8 +3,8 @@
  "towns": {
   "Beaconsfield": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "busPlaces": [
     {
      "places": [
@@ -191,15 +191,6 @@
     },
     {
      "places": [
-      "Tylers Green",
-      "High Wycombe"
-     ],
-     "routes": [
-      "RGS02A"
-     ]
-    },
-    {
-     "places": [
       "Penn",
       "High Wycombe"
      ],
@@ -292,13 +283,6 @@
      "days": "Mon-Fri",
      "few": true,
      "operator": "Thomas Murphy",
-     "route": "RGS02A",
-     "where": "Beaconsfield – High Wycombe"
-    },
-    {
-     "days": "Mon-Fri",
-     "few": true,
-     "operator": "Thomas Murphy",
      "route": "RGS02C",
      "where": "Beaconsfield – High Wycombe"
     }
@@ -311,9 +295,10 @@
    "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "6df80e06f32781c52ff6500b70cc2ffd49ac3eee9dabaedcf95d346c3400c3ca",
+   "fingerprint": "6382f0afc0c991c3f9a5ebd277dcb2e621cf6a9f2530f4af02cf369adb4bc8e3",
    "kind": "colours",
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
@@ -324,7 +309,6 @@
     "Thomas Murphy|662",
     "Thomas Murphy|808",
     "Thomas Murphy|BHS01",
-    "Thomas Murphy|RGS02A",
     "Thomas Murphy|RGS02B",
     "Thomas Murphy|RGS02C"
    ],
@@ -332,8 +316,8 @@
   },
   "Chatteris": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.45488,
     0.04729
@@ -353,15 +337,15 @@
    "ownStops": 28,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
-     "external-1200.jpg": 100549,
-     "external.jpg": 258124,
-     "external.pdf": 130366,
-     "internal-1200.jpg": 129422,
-     "internal.jpg": 349579,
-     "internal.pdf": 408936,
+     "external-1200.jpg": 100552,
+     "external.jpg": 258130,
+     "external.pdf": 130515,
+     "internal-1200.jpg": 129082,
+     "internal.jpg": 348921,
+     "internal.pdf": 409198,
      "landmarks.json": 3289
     },
     "places": [
@@ -509,8 +493,8 @@
   },
   "Great Shelford and Stapleford": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.15028,
     0.13935
@@ -525,20 +509,20 @@
     "7",
     "T3"
    ],
-   "fingerprint": "e1182871f6428bc19204a929356da5aea7b7b55eaea47deff7b2b8cdedeb533d",
+   "fingerprint": "82e7ff59730eb4e04091a42dba70c933ae995a982c918742302478b6f012c085",
    "kind": "S5",
    "ownStops": 41,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
-     "external-1200.jpg": 112670,
-     "external.jpg": 289687,
-     "external.pdf": 122012,
-     "internal-1200.jpg": 151662,
-     "internal.jpg": 406320,
-     "internal.pdf": 463915,
+     "external-1200.jpg": 112671,
+     "external.jpg": 289671,
+     "external.pdf": 122268,
+     "internal-1200.jpg": 151779,
+     "internal.jpg": 406368,
+     "internal.pdf": 464164,
      "landmarks.json": 3940
     },
     "places": [
@@ -616,8 +600,8 @@
       "colour": "#CCBB44",
       "days": "Mon-Sat",
       "notes": [
-       "via Harston & Melbourn",
-       "ends mid-afternoon"
+       "via Harston",
+       "morning and evening only"
       ],
       "operator": "A2B Bus and Coach",
       "route": "17",
@@ -683,6 +667,7 @@
     "0500SSTAP017"
    ],
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
@@ -696,8 +681,8 @@
   },
   "High Wycombe": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "busPlaces": [
     {
      "places": [
@@ -1085,6 +1070,7 @@
     },
     {
      "days": "Daily",
+     "few": true,
      "operator": "Carousel Buses",
      "route": "32A",
      "where": "High Wycombe Town Service"
@@ -1147,6 +1133,7 @@
     },
     {
      "days": "Mon-Fri",
+     "few": true,
      "operator": "Carousel Buses",
      "route": "38",
      "where": "High Wycombe Town Service"
@@ -1197,9 +1184,10 @@
    "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "08db80c64f2d53622bfeb1b32d977860e2ffa94d1cd751e147586b55ed878b21",
+   "fingerprint": "5c908a8e26ca00eeca881f1116a60daa08bbd6f9e610e115750a52b1b2ef8e4c",
    "kind": "RED",
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
@@ -1217,7 +1205,6 @@
     "Redline|814",
     "Thames Valley Buses|20",
     "Thomas Murphy|RGS01",
-    "Thomas Murphy|RGS02A",
     "Thomas Murphy|RGS02B",
     "Thomas Murphy|RGS02C"
    ],
@@ -1225,8 +1212,8 @@
   },
   "Huntingdon": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.3289,
     -0.18412
@@ -1249,20 +1236,20 @@
     "X2",
     "X3"
    ],
-   "fingerprint": "1590d8319c5140bc066d17e58698a7c9745945fc18d08f42fa70f8b6c24d4963",
+   "fingerprint": "f6dc3100b3387d55249022a4327ccebc4caaee793ac38aa1555b44506e9c6bd9",
    "kind": "S5",
    "ownStops": 46,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
-     "external-1200.jpg": 130411,
-     "external.jpg": 328300,
+     "external-1200.jpg": 130412,
+     "external.jpg": 328301,
      "external.pdf": 160603,
-     "internal-1200.jpg": 206318,
-     "internal.jpg": 563487,
-     "internal.pdf": 626689,
+     "internal-1200.jpg": 205795,
+     "internal.jpg": 562261,
+     "internal.pdf": 638162,
      "landmarks.json": 15218
     },
     "places": [
@@ -1524,6 +1511,7 @@
     "0500HHUNT114"
    ],
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
@@ -1544,13 +1532,13 @@
   },
   "March": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.54757,
     0.09578
    ],
-   "changeComing": null,
+   "changeComing": "2026-12-30",
    "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "publish",
@@ -1562,21 +1550,21 @@
     "X32",
     "ZIP2"
    ],
-   "fingerprint": "e9ff4be9e70e5b1a04dae250409efbe15b0d18f117007ff52c1d6e82cdaf1f6e",
+   "fingerprint": "ab90a1ee0747dd3f49ff7129caea39fce7c4c843c4abd19c7ca514adc1c01ea1",
    "kind": "S5",
    "ownStops": 82,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
-     "external-1200.jpg": 106361,
-     "external.jpg": 270022,
-     "external.pdf": 122698,
-     "internal-1200.jpg": 151154,
-     "internal.jpg": 407779,
-     "internal.pdf": 455875,
-     "landmarks.json": 5659
+     "external-1200.jpg": 106364,
+     "external.jpg": 270002,
+     "external.pdf": 122686,
+     "internal-1200.jpg": 147555,
+     "internal.jpg": 393624,
+     "internal.pdf": 444917,
+     "landmarks.json": 5800
     },
     "places": [
      {
@@ -1669,9 +1657,7 @@
      {
       "colour": "#CCBB44",
       "days": "Mon-Sat",
-      "notes": [
-       "gaps of over two hours"
-      ],
+      "notes": [],
       "operator": "Stagecoach East",
       "route": "46",
       "textOn": "#111",
@@ -1740,6 +1726,7 @@
     "0500FMARC097"
    ],
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
@@ -1754,8 +1741,8 @@
   },
   "Ramsey": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.45031,
     -0.10797
@@ -1776,15 +1763,15 @@
    "ownStops": 18,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
-     "external-1200.jpg": 96927,
-     "external.jpg": 246829,
-     "external.pdf": 120821,
-     "internal-1200.jpg": 122017,
-     "internal.jpg": 328923,
-     "internal.pdf": 393273,
+     "external-1200.jpg": 96924,
+     "external.jpg": 246815,
+     "external.pdf": 120800,
+     "internal-1200.jpg": 121974,
+     "internal.jpg": 328826,
+     "internal.pdf": 392847,
      "landmarks.json": 5085
     },
     "places": [
@@ -1931,8 +1918,8 @@
   },
   "Soham": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.33541,
     0.33738
@@ -1953,15 +1940,15 @@
    "ownStops": 26,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
      "external-1200.jpg": 99276,
-     "external.jpg": 254386,
-     "external.pdf": 106045,
+     "external.jpg": 254362,
+     "external.pdf": 106040,
      "internal-1200.jpg": 136212,
-     "internal.jpg": 363610,
-     "internal.pdf": 434319,
+     "internal.jpg": 363588,
+     "internal.pdf": 434294,
      "landmarks.json": 2810
     },
     "places": [
@@ -2106,8 +2093,8 @@
   },
   "St Ives (Huntingdonshire)": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.32292,
     -0.07074
@@ -2133,15 +2120,15 @@
    "ownStops": 80,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
-     "external-1200.jpg": 124699,
-     "external.jpg": 314038,
-     "external.pdf": 152802,
-     "internal-1200.jpg": 180795,
-     "internal.jpg": 498445,
-     "internal.pdf": 531715,
+     "external-1200.jpg": 124689,
+     "external.jpg": 314025,
+     "external.pdf": 152940,
+     "internal-1200.jpg": 180491,
+     "internal.jpg": 498286,
+     "internal.pdf": 535242,
      "landmarks.json": 6060
     },
     "places": [
@@ -2401,8 +2388,8 @@
   },
   "St Neots": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.2253,
     -0.25828
@@ -2421,20 +2408,20 @@
     "905",
     "C2"
    ],
-   "fingerprint": "7868390292af7453f01a2f36c966dd73d104a4c187d380f53d5c9cee25a5f8d2",
+   "fingerprint": "a54c9d6240e826e3d9982dfd8505181274a503e36fd8c73e6d729b121dc22b4f",
    "kind": "S5",
    "ownStops": 43,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
      "external-1200.jpg": 103154,
-     "external.jpg": 264505,
-     "external.pdf": 133706,
-     "internal-1200.jpg": 183844,
-     "internal.jpg": 502687,
-     "internal.pdf": 606133,
+     "external.jpg": 264503,
+     "external.pdf": 133554,
+     "internal-1200.jpg": 183025,
+     "internal.jpg": 499310,
+     "internal.pdf": 596971,
      "landmarks.json": 9114
     },
     "places": [
@@ -2637,6 +2624,7 @@
     "0500HSTNS114"
    ],
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
@@ -2653,8 +2641,8 @@
   },
   "Whittlesey": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "centre": [
     52.55771,
     -0.12331
@@ -2673,15 +2661,15 @@
    "ownStops": 35,
    "published": {
     "drawnOn": "2026-12-23",
-    "engine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-    "feed": "20261222_043805",
+    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+    "feed": "20261223_045048",
     "files": {
-     "external-1200.jpg": 84013,
-     "external.jpg": 214187,
-     "external.pdf": 81487,
-     "internal-1200.jpg": 129084,
-     "internal.jpg": 345621,
-     "internal.pdf": 414562,
+     "external-1200.jpg": 84014,
+     "external.jpg": 214195,
+     "external.pdf": 81464,
+     "internal-1200.jpg": 130017,
+     "internal.jpg": 345935,
+     "internal.pdf": 413947,
      "landmarks.json": 3892
     },
     "places": [
@@ -2774,8 +2762,8 @@
   },
   "Wisbech": {
    "builtAt": "2026-12-23",
-   "builtEngine": "214c7e92f8d9844f60ce7c185a2093e0aef7c613",
-   "builtFeed": "20261222_043805",
+   "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
+   "builtFeed": "20261223_045048",
    "busPlaces": [
     {
      "places": [
@@ -3022,13 +3010,14 @@
     52.66479,
     0.16139
    ],
-   "changeComing": null,
+   "changeComing": "2026-12-30",
    "checkedAt": "2026-12-23",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "67bb4fdf3a332f3861da0ea06ddda78b8ba7e2cab8145eda1cc0a48a10b50882",
+   "fingerprint": "ed5f3cb459d543fdd8a0ef8c08eebbdb666e4367cfc1db1a829cadb31fe1dbc9",
    "kind": "numbers",
    "reasons": [
+    "services",
     "engine"
    ],
    "routes": [
