@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 sys.path.insert(0, os.path.join(ROOT, "site"))
 import build_site  # noqa: E402
 import feed_check  # noqa: E402
+import feed_endings  # noqa: E402
 import plan_run  # noqa: E402
 import publish  # noqa: E402
 import record_failure  # noqa: E402
@@ -159,8 +160,10 @@ class OperatorPublish(unittest.TestCase):
         self.assertEqual(self.read("last-run.json")["feedCounts"], {"operators": 1, "routes": 2, "trips": 3})
         plan = read(self.plan)
         plan["feedCounts"] = {"operators": 5, "routes": 6, "trips": 7}
+        plan["feedEndings"] = {"asOf": "2026-12-01", "share": 0.02}
         write(self.plan, plan)
         self.assertEqual(self.run_publish(), 0)
+        self.assertEqual(self.read("last-run.json")["feedEndings"], {"asOf": "2026-12-01", "share": 0.02})
         self.assertEqual(self.read("last-run.json")["feedCounts"], {"operators": 5, "routes": 6, "trips": 7})
 
 
@@ -590,6 +593,67 @@ class FeedCheck(unittest.TestCase):
         self.assertEqual(self.check(p), 1)
 
 
+# ---------------------------------------------------------------- feed_endings.py (buses-data plan, item 7)
+
+HORIZON_FIX = """
+def horizon_of(ends, valid_to):
+    near = sum(1 for e in ends if abs(int(e) - int(valid_to)) <= 14)
+    return len(ends) >= 3 and near / len(ends) > 0.5, 0, len(ends)
+"""
+
+
+class FeedEndings(unittest.TestCase):
+    """As of 1 December 2026. Big Co: 1 ends on the 20th and 2 to 4 run on. Horizon Co: all three end
+    on the 20th. Gone Co's 9 ended in November. Big Co's 2 has a second route_id that ends sooner."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        t = self.tmp.name
+        self.plan, self.last = os.path.join(t, "plan.json"), os.path.join(t, "last-run.json")
+        write(self.plan, {"today": "2026-12-01", "scope": "all"})
+        os.makedirs(os.path.join(t, "engine", "assets"))
+        with open(os.path.join(t, "engine", "assets", "publication_horizon.py"), "w", encoding="utf-8") as fh:
+            fh.write(HORIZON_FIX)
+        rows = [("b1", "B", "1", "dec"), ("b2", "B", "2x", "far"), ("b2b", "B", "2X", "dec"), ("b3", "B", "3", "far"),
+                ("b4", "B", "4", "added"), ("h1", "H", "1", "dec"), ("h2", "H", "2", "dec"), ("h3", "H", "3", "dec"),
+                ("g9", "G", "9", "nov")]
+        self.zip = os.path.join(t, "all_gtfs.zip")
+        with zipfile.ZipFile(self.zip, "w") as z:
+            z.writestr("agency.txt", "agency_id,agency_name\nB,Big Co\nH,Horizon Co\nG,Gone Co\n")
+            z.writestr("routes.txt", "route_id,agency_id,route_short_name\n" + "".join(f"{i},{o},{n}\n" for i, o, n, _ in rows))
+            z.writestr("trips.txt", "route_id,service_id,trip_id\n" + "".join(f"{i},{s},t{i}\n" for i, _, _, s in rows))
+            z.writestr("calendar.txt", "service_id,start_date,end_date\ndec,20260901,20261220\nfar,20260901,20270827\n"
+                                       "added,20260901,20261210\nnov,20260901,20261115\n")
+            z.writestr("calendar_dates.txt", "service_id,date,exception_type\nadded,20270301,1\ndec,20270401,2\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_it(self, zipf=None, *extra):
+        return quiet(feed_endings.main, ["--zip", zipf or self.zip, "--engine-dir", os.path.join(self.tmp.name, "engine"),
+                                         "--plan", self.plan, "--last", self.last, *extra])
+
+    def test_only_an_ending_off_the_horizon_is_dropped(self):
+        self.assertEqual(self.run_it(), 0)
+        plan = read(self.plan)
+        self.assertEqual(plan["feedEndings"], {"asOf": "2026-12-01", "days": 28, "routes": 7, "ending": 4,
+                                               "dropped": 1, "share": 0.1429, "before": None})
+        self.assertEqual(plan["scope"], "all")
+
+    def test_an_end_beyond_28_days_is_not_ending(self):
+        self.run_it(None, "--today", "2026-11-21")
+        self.assertEqual(read(self.plan)["feedEndings"]["ending"], 0)
+
+    def test_the_run_before_is_carried_for_the_trend(self):
+        write(self.last, {"feedEndings": {"asOf": "2026-11-27", "share": 0.02, "routes": 9}})
+        self.run_it()
+        self.assertEqual(read(self.plan)["feedEndings"]["before"], {"asOf": "2026-11-27", "share": 0.02})
+
+    def test_a_feed_it_cannot_read_never_stops_the_build(self):
+        self.assertEqual(self.run_it(self.plan), 0)
+        self.assertEqual(read(self.plan), {"today": "2026-12-01", "scope": "all"})
+
+
 # ---------------------------------------------------------------- record_failure.py (O-04)
 
 class RecordFailure(unittest.TestCase):
@@ -749,6 +813,7 @@ class Workflow(unittest.TestCase):
         self.assertIn("set -o pipefail", feed)
         self.assertIn("feed_check.py", feed)
         self.assertIn("ACCEPT: ${{ inputs.accept_feed", feed)
+        self.assertRegex(feed, r'feed_endings\.py" --zip all_gtfs\.zip (.*\n){2}.*last-run\.json" \|\| echo')
 
     def test_every_run_on_main_leaves_a_commit(self):
         rec = self.jobs["record"]

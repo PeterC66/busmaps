@@ -461,7 +461,8 @@ def main(argv=None):
             "nearCopies": {n: v["keeper"] for n, v in sorted(into.items())},
             "keepersHeld": keepers_held,
             "feedCounts": plan.get("feedCounts") or old_last.get("feedCounts"),
-            "feedCheck": plan.get("feedCheck")}
+            "feedCheck": plan.get("feedCheck"),
+            "feedEndings": plan.get("feedEndings")}
     dump_json(last, os.path.join(a.state, "last-run.json"))
     side = os.path.dirname(os.path.abspath(a.state))
     dump_json(actions, os.path.join(side, "actions.json"))

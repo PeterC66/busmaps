@@ -220,6 +220,10 @@ jobs:
           A=(); [ "$ACCEPT" = true ] && A=(--accept)
           python -I "$GITHUB_WORKSPACE/busmaps/pipeline/feed_check.py" --zip all_gtfs.zip \
             --last "$GITHUB_WORKSPACE/busmaps/state/last-run.json" --plan plan.json "${A[@]}"
+          # How many routes are about to run out: a figure to read, and never a reason to stop.
+          python -I "$GITHUB_WORKSPACE/busmaps/pipeline/feed_endings.py" --zip all_gtfs.zip \
+            --engine-dir "$GITHUB_WORKSPACE/skills/make-bus-leaflet" --plan plan.json \
+            --last "$GITHUB_WORKSPACE/busmaps/state/last-run.json" || echo "::warning::feed_endings.py did not run"
           unzip -p all_gtfs.zip feed_info.txt | tee bods_feed_info.txt
 
       - name: The NaPTAN register and the ONS index
