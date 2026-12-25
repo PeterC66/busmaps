@@ -484,10 +484,11 @@ def page(title, body, depth, description="", path=None, image=None, graph=None, 
 <link rel="stylesheet" href="{up}assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main content</a>
 <div class="wrap">
 <header class="site"><a class="logo" href="{up}index.html"><picture><source srcset="{up}assets/busmaps-logo-white.svg" media="(prefers-color-scheme: dark)"><img src="{up}assets/busmaps-logo-colour.svg" alt="BusMaps.uk" width="187" height="40"></picture></a>
 <nav><a href="{up}towns/index.html">All towns</a><a href="{up}directory/index.html">Council bus maps</a><a href="{up}about/index.html">About</a></nav></header>
-<main>
+<main id="main">
 {body}
 </main>
 <footer>Maps © BusMaps.uk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Bus data from the Bus Open Data Service and the national register of bus stops, and place names from the Office for National Statistics, under the <a href="{OGL}">Open Government Licence v3.0</a>. Streets and landmarks © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Open Database Licence. <a href="{up}about/index.html#sources">Sources and licences.</a> <a href="{up}about/index.html#england">England only.</a> <a href="{up}privacy/index.html">Privacy.</a> {INDEPENDENT}</footer>
@@ -1595,10 +1596,13 @@ def reports_section(repo):
 
 def not_found_page():
     """404.html, which GitHub Pages serves for any missing address at any depth, so every link in it
-    is absolute (up=SITE) and it asks not to be indexed."""
+    is absolute (up=SITE) and it asks not to be indexed. It holds the search box itself (SC-27), and does
+    not guess a town from the address: a wrong guess would send the reader to another town's buses."""
     body = f"""<h1>There is no page at this address</h1>
 <p class="lead">If you typed it from a map's footer, check the spelling. Otherwise, find the town by name.</p>
-<p><a href="{E(SITE)}">Search for a town</a> · <a href="{E(absolute('towns/'))}">All towns, A to Z</a> · <a href="{E(absolute('directory/'))}">Council bus maps</a></p>"""
+{find_html(E(SITE))}
+<p><a href="{E(absolute('towns/'))}">All towns, A to Z</a> · <a href="{E(absolute('directory/'))}">Council bus maps</a></p>
+{find_script(E(SITE))}"""
     return page("Page not found | BusMaps.uk", body, 0, up=SITE, noindex=True)
 
 

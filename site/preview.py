@@ -86,6 +86,22 @@ def version_source(ref, tmp):
     return tmp, {"ref": ref, "sha": sha, "uncommitted": False, "subject": git("log", "-1", "--format=%s", sha)}
 
 
+def here_404(out):
+    """404.html links everything from the site's own address, because it is served at any depth; opened
+    from disk it would take its styles and its search from the live site, so point it at this version."""
+    path = os.path.join(out, "404.html")
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    logo = re.search(r'<a class="logo" href="([^"]*)index\.html"', text)
+    if logo and logo.group(1):
+        text = re.sub(r'((?:href|src|srcset|action)=")' + re.escape(logo.group(1)) + r'([^"]*)',
+                      lambda m: m.group(1) + "./" + m.group(2) + ("index.html" if m.group(2)[-1:] in ("", "/") else ""), text)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+
+
 def write_index(root):
     rows = []
     for d in sorted(os.listdir(root)):
@@ -196,6 +212,7 @@ def main(argv=None):
             shutil.rmtree(out, ignore_errors=True)
             write_index(a.root)
             return 2
+        here_404(out)
         engine = git("rev-parse", "--short=7", "HEAD", cwd=a.engine)
         meta.update({"label": a.label, "built": now.isoformat(), "inputs": inputs,
                      "from": os.path.basename(os.path.dirname(os.path.abspath(a.state))),

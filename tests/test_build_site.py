@@ -26,6 +26,7 @@ FIX = os.path.join(ROOT, "tests", "fixtures", "site")
 sys.path.insert(0, os.path.join(ROOT, "site"))
 import build_site  # noqa: E402
 import check_site_url  # noqa: E402
+import preview  # noqa: E402
 
 GITHUB_IO = "https://peterc66.github.io/busmaps/"
 BUSMAPS = "https://busmaps.uk/"
@@ -916,6 +917,67 @@ class SiteReview(unittest.TestCase):
         wheel = js[js.index('addEventListener("wheel"'):]
         self.assertLess(wheel.index("if (!(e.ctrlKey || e.metaKey || armed)) return;"), wheel.index("e.preventDefault()"))
         self.assertNotRegex(js, r"\.disabled\s*=")                           # A-10: a disabled button drops the keyboard's place
+
+    # The critique's (c) rows, 25 December 2026
+    def rule(self, selector):
+        """The declarations of the one rule in site.css that starts a line with exactly this selector."""
+        got = re.findall(r"^" + re.escape(selector) + r" \{([^}]*)\}", self.css, re.M)
+        self.assertEqual(len(got), 1, selector)
+        return dict(d.strip().split(": ", 1) for d in got[0].split(";") if ": " in d)
+
+    def test_the_nav_the_letters_the_hits_and_the_map_buttons_are_a_finger_wide(self):
+        """SC-23: 44 px each way. A hit is a 25.5 px line with its padding, 45.5 px."""
+        for sel in ("nav a", ".letters a"):
+            r = self.rule(sel)
+            self.assertEqual((r["min-width"], r["min-height"], r["display"]), ("44px", "44px", "inline-flex"), sel)
+        r = self.rule(".tm-zoom button")
+        self.assertEqual((r["min-width"], r["height"]), ("44px", "44px"))
+        r = self.rule("#hits li:not(.place, .none) > a")
+        self.assertEqual((r["min-width"], r["display"]), ("44px", "inline-block"))
+        self.assertGreaterEqual(17 * 1.5 + 2 * int(r["padding"].split("px")[0]), 44)
+
+    def test_every_page_starts_with_a_link_past_the_header(self):
+        """SC-24."""
+        for p, t in self.p.items():
+            body = t[t.index("<body>"):]
+            self.assertEqual(re.search(r"<a [^>]*>", body).group(0), '<a class="skip" href="#main">', p)
+            self.assertEqual(t.count(' id="main"'), 1, p)
+            self.assertLess(body.index("</header>"), body.index('<main id="main">'), p)
+        self.assertIn("top", self.rule(".skip:focus"))
+        self.assertNotIn("display: none", self.css[self.css.index(".skip {"):self.css.index(".skip:focus")])
+
+    def test_no_line_of_words_is_wider_than_66_characters(self):
+        """SC-25: 72ch was about 93 characters a line."""
+        self.assertIn("--measure: 66ch;", self.css)
+        self.assertEqual([w for w in re.findall(r"max-width: (\d+)ch", self.css) if int(w) > 66], [])
+        for sel in ("p", ".printing", ".ask", "details.how"):
+            self.assertEqual(self.rule(sel)["max-width"], "var(--measure)", sel)
+
+    def test_the_404_page_holds_the_search_and_works_at_any_depth(self):
+        """SC-27: GitHub Pages serves it for any missing address, so nothing in it may be relative."""
+        t = self.p["404.html"]
+        self.assertLess(t.index('<input id="q"'), t.index(f'<script src="{BUSMAPS}assets/search.js">'))
+        self.assertIn('BM.box(document.getElementById("q")', t)
+        links = re.findall(r'(?:href|src|srcset|action)="([^"]*)"', t)
+        self.assertEqual([u for u in links if not re.match(r"https://|mailto:|#main$", u)], [])
+        self.assertNotIn("location", t)                        # no guess at a town from the address
+
+    def test_a_preview_of_the_404_page_uses_its_own_version(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "404.html"), "w", encoding="utf-8") as fh:
+                fh.write(self.p["404.html"])
+            preview.here_404(d)
+            with open(os.path.join(d, "404.html"), encoding="utf-8") as fh:
+                t = fh.read()
+        for want in ('href="./assets/site.css"', 'src="./assets/search.js"', 'href="./towns/index.html"', 'action="./towns/index.html"'):
+            self.assertIn(want, t)
+        self.assertNotRegex(t, r'(?:href|src|srcset|action)="' + re.escape(BUSMAPS))
+
+    def test_the_ink_is_written_once_a_colour_scheme(self):
+        """SC-29: three rules had it written out, where a change of colour would have missed them."""
+        rules = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
+        rules = re.sub(r":root \{.*?\}", "", rules, flags=re.S)
+        self.assertNotIn("1e2925", rules.lower())
 
     def test_paper_is_printed_in_the_light_colours_with_a_map_to_a_page(self):
         """SC-17: in dark mode Chrome printed light grey words on white paper."""
