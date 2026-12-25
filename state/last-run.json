@@ -1,18 +1,18 @@
 {
- "at": "2026-12-25T06:25:07+00:00",
+ "at": "2026-12-25T15:21:12+00:00",
  "dryRun": false,
  "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
  "feedCheck": {
   "accepted": false,
   "baseline": {
-   "operators": 630,
-   "routes": 14710,
-   "trips": 2902823
+   "operators": 628,
+   "routes": 14553,
+   "trips": 2670178
   },
   "falls": {
-   "operators": 0.0032,
-   "routes": 0.0107,
-   "trips": 0.0801
+   "operators": 0.0,
+   "routes": 0.0,
+   "trips": 0.0
   },
   "maxFall": 0.2,
   "verdict": "passed"
@@ -24,7 +24,10 @@
  },
  "feedEndings": {
   "asOf": "2026-12-25",
-  "before": null,
+  "before": {
+   "asOf": "2026-12-25",
+   "share": 0.0134
+  },
   "days": 28,
   "dropped": 174,
   "ending": 332,
@@ -33,11 +36,7 @@
  },
  "feedVersion": "20261225_042638",
  "force": false,
- "gate": {
-  "none": 3,
-  "publish": 6,
-  "unchanged": 1
- },
+ "gate": {},
  "issues": {},
  "keepersHeld": [],
  "massHold": false,
@@ -49,11 +48,9 @@
   "why": "england-261215 is 10 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/51734230105",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/51805055045",
  "scope": "12 towns",
- "selected": {
-  "services": 10
- },
+ "selected": {},
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
@@ -63,16 +60,9 @@
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
-  "status": "done",
-  "uploaded": [
-   "Chatteris",
-   "Great Shelford and Stapleford",
-   "Huntingdon",
-   "March",
-   "Ramsey",
-   "St Neots"
-  ],
-  "why": null,
+  "status": "skipped",
+  "uploaded": [],
+  "why": "no town has new sheets to publish",
   "withdrawFailed": {}
  }
 }
