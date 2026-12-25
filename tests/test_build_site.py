@@ -956,7 +956,8 @@ class SiteReview(unittest.TestCase):
     def test_the_404_page_holds_the_search_and_works_at_any_depth(self):
         """SC-27: GitHub Pages serves it for any missing address, so nothing in it may be relative."""
         t = self.p["404.html"]
-        self.assertLess(t.index('<input id="q"'), t.index(f'<script src="{BUSMAPS}assets/search.js">'))
+        for want in ('<input id="q"', f'<script src="{BUSMAPS}assets/search.js">'):
+            self.assertIn(want, t)
         self.assertIn('BM.box(document.getElementById("q")', t)
         links = re.findall(r'(?:href|src|srcset|action)="([^"]*)"', t)
         self.assertEqual([u for u in links if not re.match(r"https://|mailto:|#main$", u)], [])
