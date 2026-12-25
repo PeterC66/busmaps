@@ -1,27 +1,1258 @@
 {
  "_comment": "Written by site/check_links.py --pages in every build run; its docstring says what each field means.",
- "looked": "2026-12-23",
+ "looked": "2026-12-25",
  "councils": {
+  "Bedford Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.bedford.gov.uk/parking-roads-and-travel/public-transport/bus-timetables-and-maps": "answered, but with a page of almost no links"
+   },
+   "pages": {}
+  },
+  "Blackburn and Darwen Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.blackburn.gov.uk/transport-and-travel/bus-services": "timed out"
+   },
+   "pages": {
+    "https://bwdconnect.org.uk/travel-choices/bus/bus-network-map/": [
+     "bwdconnect.org.uk/travel-choices/bus/bus-network-map",
+     "bwdconnect.org.uk/wp-content/uploads/2026/04/bwd-bus-network-04-05-25.pdf"
+    ]
+   }
+  },
+  "Blackpool Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.blackpool.gov.uk/Residents/Parking-roads-and-transport/Transport/Public-transport/Public-transport.aspx": "timed out"
+   },
+   "pages": {}
+  },
+  "Bournemouth, Christchurch and Poole Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.bcpcouncil.gov.uk/roads-and-transport/travel-and-transport/buses/routes-and-operators": []
+   }
+  },
+  "Bracknell Forest Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.bracknell-forest.gov.uk/roads-parking-and-transport/travel-and-public-transport/buses": "answered, but with a page of almost no links"
+   },
+   "pages": {}
+  },
+  "Brighton and Hove City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.brighton-hove.gov.uk/travel-and-road-safety/travel-transport-and-road-safety/buses": []
+   }
+  },
+  "Buckinghamshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.buckinghamshire.gov.uk/parking-roads-and-transport/bus-passes-and-travel/check-bus-times/": "404"
+   },
+   "pages": {}
+  },
+  "Cambridgeshire and Peterborough Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://cambridgeshirepeterborough-ca.gov.uk/better-buses/": "503"
+   },
+   "pages": {
+    "https://transport.cambridgeshirepeterborough-ca.gov.uk/buses/": []
+   }
+  },
+  "Central Bedfordshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.centralbedfordshire.gov.uk/transport-roads-and-parking/public-transport/bus-timetables": [
+     "centralbedfordshire.gov.uk/transport-roads-and-parking/public-transport/bus-timetables/bus-maps"
+    ],
+    "https://www.centralbedfordshire.gov.uk/transport-roads-and-parking/public-transport/bus-timetables/bus-maps": [
+     "centralbedfordshire.gov.uk/transport-roads-and-parking/public-transport/bus-timetables/bus-maps",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/ETrdXRQ411dBoshZOQ1h8ssByMTzvprmbUBTeQVcdmYfYA",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EVWdT1qEroJJpQFMrERbhDUBO7TXuYF7tTMpmb1YIl_bWA",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EVoD1xlgDylDrOeG-5_pIloBNXnGKHuXgpMJnUzW5zwvVw",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EXsgD4nHzJlEu4iXGceIfYABotC5Br_7ZwaGCWf_qd5Q3A",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EZCZ_5FS1x5PuFxCoiTkxAcB3Sl0TlsVGxHH3oiX9HB2Xg",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EZKy2dihqUZCpZvSKa6GZokBd7G9tsBSxGtvaxFDh3LM2A",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EdUmgsQhrhxLhsRFjdjgHgUBcOT5LoE84WzsrD2-7SI9Xw",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EeN_uoMjDYtJr-W1OR8AYusBqoShQkl9VC4PpPSgrnhp8g",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EeZ_yNbNtKtHnaiAXp0Sm10BDrNn0-cw79ISxnAKTw4Kmw",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/EfRgfF0ovtpLqVAF213E5TEBADy0SzwJXLkTmSm1dlhJ4A",
+     "centralbedfordshirecouncil.sharepoint.com/:b:/s/Communications/cQohij6732fbSqdRoi-ihBnUEgUD_GleHXWKTGFayTF3AS0sJg"
+    ]
+   }
+  },
+  "Cheshire East Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.cheshireeast.gov.uk/public_transport/bus-and-rail-maps.aspx": "404"
+   },
+   "pages": {
+    "https://www.cheshireeast.gov.uk/public-transport/bus-service-timetables-and-journey-planning": [
+     "cheshireeast.gov.uk/pdf/public-transport/12-12a-13-map.pdf",
+     "cheshireeast.gov.uk/public-transport/bus-and-rail-maps",
+     "stagecoachbus.com/maps"
+    ]
+   }
+  },
+  "Cheshire West and Chester Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps": [
+     "cheshirewestandchester.gov.uk/asset-library/bus-service-opertors-grant-2023-24.pdf",
+     "cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps",
+     "cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps/bus-service-timetables",
+     "cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps/local-bus-network-maps-and-bus-service-information"
+    ],
+    "https://www.cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps/local-bus-network-maps-and-bus-service-information": [
+     "cheshirewestandchester.gov.uk/asset-library/cw-cbi-destination-finder-25-12-26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-cbi-stand-finder-25-12-26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-chester-area-map-25-12-26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-ellesmere-port-map-20.04.26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-eport-destination-finder-15-12-26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-eport-stand-finder-25-12-26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-neston-area-map-29.03.26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-northwich-destination-finder-13.04.26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-northwich-stand-finder-13.04.26.pdf",
+     "cheshirewestandchester.gov.uk/asset-library/cw-vale-royalarea-map-01.11.26.pdf",
+     "cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps",
+     "cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps/local-bus-network-maps-and-bus-service-information"
+    ]
+   }
+  },
+  "Cornwall Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.transportforcornwall.co.uk/services": "403"
+   },
+   "pages": {
+    "https://www.cornwall.gov.uk/transport-parking-and-streets/public-transport/cornwalls-transport-services/buses-in-cornwall/": []
+   }
+  },
+  "Cumberland Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.cumberland.gov.uk/parking-roads-and-transport/bus-services/buses": []
+   }
+  },
+  "Devon County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.traveldevon.info/bus/": [
+     "traveldevon.info/bus/interactive-bus-map",
+     "traveldevon.info/cycle/cycle-routes"
+    ],
+    "https://www.traveldevon.info/bus/interactive-bus-map/": [
+     "cartogold.co.uk/Devon/map.html",
+     "traveldevon.info/bus/interactive-bus-map",
+     "traveldevon.info/cycle/cycle-routes"
+    ]
+   }
+  },
+  "Dorset Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.dorsetcouncil.gov.uk/w/timetables-and-journey-plan": "403"
+   },
+   "pages": {}
+  },
+  "East Midlands Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.eastmidlands-cca.gov.uk/what-we-do/transport/": [
+     "democracy.eastmidlands-cca.gov.uk/documents/g155/Public reports pack 29th-Aug-2025 Constitution.pdf"
+    ],
+    "https://www.nottinghamshire.gov.uk/transport/public-transport/travel-maps": [
+     "nottinghamshire.gov.uk/media/109174/nottinghamshirecountybusmap.pdf",
+     "nottinghamshire.gov.uk/transport/public-transport/travel-maps"
+    ]
+   }
+  },
+  "East Riding of Yorkshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.eastriding.gov.uk/environment/public-transport-travel/bus-and-rail-service-information/local-bus-service-timetables/": "RemoteDisconnected"
+   },
+   "pages": {}
+  },
+  "East Sussex County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.eastsussex.gov.uk/roads-transport/public/buses": [
+     "eastsussex.gov.uk/roads-transport/public/journeyplan"
+    ],
+    "https://www.eastsussex.gov.uk/roads-transport/public/buses/routes/bus-network-maps": [
+     "eastsussex.gov.uk/media/0n0f3lwr/uckfield-spider-map-and-destinations.pdf",
+     "eastsussex.gov.uk/media/1f0goagc/eastbourne-cornfield-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/1g5cktmw/eastbourne-beacon-middle-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/2lxbsfef/eastbourne-gildredge-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/2y2prsaa/langney-bus-map.pdf",
+     "eastsussex.gov.uk/media/30vke0dj/eastbourne-beacon-middle-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/352l0bvo/hastings-priory-bus-map.pdf",
+     "eastsussex.gov.uk/media/4w2iwsdb/eastbourne-beacon-east-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/5bqcilet/eastbourne-terminus-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/bo0bljee/eastbourne-cornfield-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/c3xfj2q2/eastbourne-beacon-west-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/f1kjqhfz/bexhill-bus-map.pdf",
+     "eastsussex.gov.uk/media/fmgfjpux/hastings-priory-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/fv1hcdvj/eastbourne-beacon-west-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/lvipg3e5/eastbourne-gildredge-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/mfmdrhxp/eastbourne-bus-map.pdf",
+     "eastsussex.gov.uk/media/mn0d52ta/eastbourne-terminus-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/n3bfesq4/hastings-havelock-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/nfth1fpx/eastbourne-station-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/nnkfuu3i/hailsham-destinations.pdf",
+     "eastsussex.gov.uk/media/npxlxvnz/hastings-havelock-bus-map.pdf",
+     "eastsussex.gov.uk/media/o4fht4bi/eastbourne-station-destinations-a-l.pdf",
+     "eastsussex.gov.uk/media/oqsi0azj/bexhill-destinations.pdf",
+     "eastsussex.gov.uk/media/rk1fdq5f/hastings-havelock-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/tt0btli4/uckfield-bus-map.pdf",
+     "eastsussex.gov.uk/media/v22bcjzl/hailsham-bus-map.pdf",
+     "eastsussex.gov.uk/media/vtppfqyk/eastbourne-beacon-east-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/wqjfvb03/hastings-priory-destinations-m-z.pdf",
+     "eastsussex.gov.uk/media/z2dfx1pu/langney-destinations.pdf",
+     "eastsussex.gov.uk/roads-transport/public/journeyplan"
+    ],
+    "https://www.eastsussex.gov.uk/roads-transport/public/journeyplan": [
+     "cartogold.co.uk/EastSussex/map.html",
+     "eastsussex.gov.uk/roads-transport/public/journeyplan/bus-information-downloads"
+    ]
+   }
+  },
+  "Essex County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.essexhighways.org/getting_around/bus": [
+     "essexhighways.org/getting-around/public-rights-of-way/prow-interactive-map",
+     "essexhighways.org/getting-around/public-rights-of-way/the-definitive-map",
+     "essexhighways.org/interactive-maps-and-live-travel-information",
+     "essexhighways.org/interactive-maps-and-live-travel-information/future-roadworks-map",
+     "essexhighways.org/interactive-maps-and-live-travel-information/highways-information-map",
+     "essexhighways.org/interactive-maps-and-live-travel-information/highways-information-map/map-terms-and-conditions",
+     "essexhighways.org/interactive-maps-and-live-travel-information/highways-information-map/maps-faq",
+     "essexhighways.org/interactive-maps-and-live-travel-information/live-traffic-map",
+     "essexhighways.org/interactive-maps-and-live-travel-information/traffic-cameras-and-car-parks",
+     "essexhighways.org/interactive-maps-and-live-travel-information/traffic-cameras-and-car-parks/cctv"
+    ],
+    "https://www.travelessex.co.uk/about-timetables-maps/bus-train-maps": [
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/basildon-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/benfleet-map-1780482589.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/billericay-map-1786693848.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/braintree-map-1789547960.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/brentwood-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/brightlingsea-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/burnham-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/chelmsford-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/clacton-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/colchester-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/doddinghurst-map-1786694121.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/epping-map-1789548059.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/essex-county-map-1793800149.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/frinton-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/great-dunmow-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/halstead-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/harlow-map-1793800182.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/harwich-map-1789548140.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/loughton-map-1786694321.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/maldon-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/manningtree-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/ongar-map-1793800199.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/rayleigh-map-1786694392.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/saffron-walden-map-1722878286.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/south-essex-map-1793800217.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/south-woodham-ferrers-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/southend-central-bus-stops.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/southend-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/waltham-abbey-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/west-horndon-&-bulphan-map-1707317161.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/west-mersea-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/wickford-map-1786694515.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/witham-map-1789548274.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/beaulieu-park--where-to-catch-your-bus.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296-_wtcyb_basildon_319x738-august.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296-where-to-catch-your-bus_ecc2_clacton-v2-august.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296_where-to-catch-your-bus_ecc3_brentwood---august.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296_wtcyb_colchester_319x1040---august-2026.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/x-5-copies-ds26_9296_wtcyb_braintree_319x738.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/x-5-copies-ds26_9296_wtcyb_harlow_319x1040_v2.pdf",
+     "travelessex.co.uk/about-timetables-maps",
+     "travelessex.co.uk/about-timetables-maps/bus-timetable-changes",
+     "travelessex.co.uk/about-timetables-maps/bus-train-maps"
+    ]
+   }
+  },
+  "Gloucestershire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.gloucestershire.gov.uk/transport/county-bus-network-maps": [
+     "gloucestershire.gov.uk/transport-and-travel/bus-network-maps"
+    ]
+   }
+  },
+  "Greater Manchester Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://tfgm.com/public-transport/maps": [
+     "assets.ctfassets.net/nv7y93idf4jq/4Jwv2MpxuWmqB2jh9FxvCF/d95cf20c7bb5042d768ac9071b7f4a66/High_Frequency_bus_map_web.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/4wfoRoENuIR2atIyXUxvOy/2581c003c6aa937139a6176f38b31d81/030920_TfGM_Printed_Map_SideA.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/6MBIhZoZlblecBMqtSEv1X/e3cac8d270318a239774957a6625e4e4/Wayfarer_Rail_diagram_April_2022.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/6RYCa3mqR2ALepQjnOHsAK/5d34164fc89723f7fab99b5e32da1ec0/Wayfarer_map_2020__TPL_Spring_2020_.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/ZQmCs2Rs7Zf107n7SzCbT/aec5a32e92b38048b7c77080f365d74e/City_Centre_Jun_2026.pdf",
+     "images.ctfassets.net/nv7y93idf4jq/3tOYC1yqCVX9M1g5GFThVv/97838374be4a68d9ff1bf0420713caf4/Metrolink_Park_and_Ride_Jan_2026_v23.png",
+     "tfgm.com/cycling-district-maps",
+     "tfgm.com/maps",
+     "tfgm.com/public-transport/maps/greater-manchester-bus-boundary-map",
+     "tfgm.com/public-transport/network-maps-region",
+     "tfgm.com/public-transport/train/network-map",
+     "tfgm.com/public-transport/train/ticket-area-map",
+     "tfgm.com/public-transport/tram/geographical/network-map",
+     "tfgm.com/public-transport/tram/network-map",
+     "tfgm.pindarcreative.co.uk"
+    ],
+    "https://tfgm.com/public-transport/network-maps-region": [
+     "assets.ctfassets.net/nv7y93idf4jq/1jWn2CIMrX9Mcz3jfRvQth/d9d89717ef5054b4f3122138369e460c/BN_10_Tameside_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/1lcWG7dsE4UjpFOhK2jPNN/e6d754dc87644480b9b7d94e5d5cfd87/BN_2_Manchester_South_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/2ZrvmzdNIsRryuVDfTlK5Y/5ea97bc7a97018668e3b1f5875eaa03d/BN_6_Bolton_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/3iO3xL2ocGTYYKe8xaPVW2/eead084420a1840527b66613d5c4aafc/BN_11_Stockport_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/3jdhu61rfhXqNrKhs6ns0B/3dd96279422dced89ed4246e8ddee271/BN_1_Manchester_North_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/4DqOJo827675YDmYp1f2OO/5132038ec87d32317a58d7c90e9c6f72/BN_8_Rochdale_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/5FbKdprm1ZjiY3h8Pnv25O/093b01590b9297b2dc7d7d4b97b2ca11/BN_4_Wigan_South_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/5gkHi7dAvLB9vREA3TMBk1/a17760246a3fcab24289d0c23747ef25/BN_9_Oldham_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/6UrkLMsbvDHdXSb6re1oWF/da37706b03161910ebf22deaa3494949/BN_12_Trafford_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/6cPpukz0z8KEvlKoknBTA6/33eb2a98d2d0b1f895fed301695755d5/BN_5_Wigan_North_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/7x8GOEwJdJpdEgcmCaAGzs/5bb1fe82d64ffadb1661d2baf3367489/BN_3_Salford_map.pdf",
+     "assets.ctfassets.net/nv7y93idf4jq/PhBsU9Ismu2KSLdPmMMLZ/5ad77fe09876df43abcd398866faef42/BN_7_Bury_map.pdf",
+     "tfgm.com/public-transport/network-maps-region"
+    ]
+   }
+  },
+  "Hampshire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.hants.gov.uk/transport/publictransport/timetables": "403"
+   },
+   "pages": {}
+  },
+  "Herefordshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.herefordshire.gov.uk/travel-and-transport/public-transport/bus-services/": [
+     "herefordshire.gov.uk/media/1emd1b0y/enhanced-partnership-meeting-minutes-26-march-2026.pdf",
+     "herefordshire.gov.uk/media/4msj10tx/ross-on-wye_town_bus_map_-updated_april_2023.pdf",
+     "herefordshire.gov.uk/media/5ffbjfyp/enhanced-partnership-meeting-minutes-26-february-2025.pdf",
+     "herefordshire.gov.uk/media/5kelygpc/enhanced-partnership-meeting-minutes-8-january-2025.pdf",
+     "herefordshire.gov.uk/media/cbaflnkr/enhanced-partnership-meeting-minutes-26-february-2026.pdf",
+     "herefordshire.gov.uk/media/d3clldfd/ledbury_town_bus_map_-updated_march_2024.pdf",
+     "herefordshire.gov.uk/media/dxwffyki/leominster_town_bus_map_-updated_may_2022.pdf",
+     "herefordshire.gov.uk/media/e12he14i/bus_services_supported_by_cbssg_restart_funding.pdf",
+     "herefordshire.gov.uk/media/fsrhihry/enhanced-partnership-meeting-minutes-23-april-2025.pdf",
+     "herefordshire.gov.uk/media/fvsl1031/kington_town_bus_map_-updated_may_2022.pdf",
+     "herefordshire.gov.uk/media/hdkkw1kh/enhanced-partnership-meeting-minutes-20-march-2025.pdf",
+     "herefordshire.gov.uk/media/i5pazqhw/bsip-delivery-plan-25-26.pdf",
+     "herefordshire.gov.uk/media/jtbe32iw/herefordshire_enhanced_partnership_plan_and_scheme_for_buses.pdf",
+     "herefordshire.gov.uk/media/jx4izeye/schedule_b_-_herefordshire_enhanced_partnership_agreement_april_2022.pdf",
+     "herefordshire.gov.uk/media/k4wjf1ko/herefordshire_bus_service_improvement_plan_2024.pdf",
+     "herefordshire.gov.uk/media/l5vd5gj2/qualifying_local_services_-_herefordshire_enhanced_partnership_agreement_april_2022.pdf",
+     "herefordshire.gov.uk/media/lhnpz4m1/where_to_catch_your_bus_in_hereford_city_centre_-updated_march_2024.pdf",
+     "herefordshire.gov.uk/media/ln5fsdqp/enhanced-partnership-meeting-minutes-8-january-2026.pdf",
+     "herefordshire.gov.uk/media/m1mobakj/enhanced-partnership-meeting-minutes-16-july-2025.pdf",
+     "herefordshire.gov.uk/media/qoqnvipg/enhanced-partnership-meeting-minutes-23-october-2025.pdf",
+     "herefordshire.gov.uk/media/rweegzan/notice-in-regards-of-review-of-herefordshire-enhanced-partnership-plan-and-scheme-for-local-buses-2026.pdf",
+     "herefordshire.gov.uk/media/s0loedrt/hereford_city_bus_map_local_services_-updated_march_2024.pdf",
+     "herefordshire.gov.uk/media/s43kf13t/herefordshire_bus_passenger_charter.pdf",
+     "herefordshire.gov.uk/media/twtpeo2o/schedule_a_-_herefordshire_enhanced_partnership_agreement_april_2022.pdf",
+     "herefordshire.gov.uk/media/xnafh3q5/bromyard_town_bus_map_-updated_may_2022.pdf",
+     "herefordshire.gov.uk/travel-and-transport/public-transport/bus-services/bus-maps",
+     "herefordshire.gov.uk/travel-and-transport/public-transport/bus-services/citymapper"
+    ],
+    "https://www.herefordshire.gov.uk/travel-and-transport/public-transport/bus-services/bus-maps/": [
+     "herefordshire.gov.uk/media/3mpfzi1a/herefordshire_county_bus_map_-updated_march_2024.pdf",
+     "herefordshire.gov.uk/media/4msj10tx/ross-on-wye_town_bus_map_-updated_april_2023.pdf",
+     "herefordshire.gov.uk/media/d3clldfd/ledbury_town_bus_map_-updated_march_2024.pdf",
+     "herefordshire.gov.uk/media/dxwffyki/leominster_town_bus_map_-updated_may_2022.pdf",
+     "herefordshire.gov.uk/media/fvsl1031/kington_town_bus_map_-updated_may_2022.pdf",
+     "herefordshire.gov.uk/media/lhnpz4m1/where_to_catch_your_bus_in_hereford_city_centre_-updated_march_2024.pdf",
+     "herefordshire.gov.uk/media/s0loedrt/hereford_city_bus_map_local_services_-updated_march_2024.pdf",
+     "herefordshire.gov.uk/media/xnafh3q5/bromyard_town_bus_map_-updated_may_2022.pdf",
+     "herefordshire.gov.uk/travel-and-transport/public-transport/bus-services/bus-maps",
+     "herefordshire.gov.uk/travel-and-transport/public-transport/bus-services/citymapper"
+    ]
+   }
+  },
+  "Hertfordshire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.intalink.org.uk/services": "403"
+   },
+   "pages": {}
+  },
+  "Hull City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://travel.hull.gov.uk/buses": [
+     "travel.hull.gov.uk/downloads/download/9/hull-bus-network-map"
+    ],
+    "https://www.hull.gov.uk/downloads/download/259/hull-citywide-bus-map": [
+     "hull.gov.uk/downloads/download/259/hull-citywide-bus-map",
+     "hull.gov.uk/downloads/file/4114/hull-citywide-bus-map"
+    ]
+   }
+  },
+  "Isle of Wight Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.iow.gov.uk/article/2455/Public-transport": "403"
+   },
+   "pages": {}
+  },
+  "Kent County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.kentbusinfo.co.uk/": [],
+    "https://www.kentbusinfo.co.uk/search-for-a-timetable": []
+   }
+  },
+  "Lancashire County Council": {
+   "surveyed": "2026-09-28",
+   "readOn": "2026-09-28",
+   "unread": {
+    "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/": "403"
+   },
+   "pages": {
+    "https://lancasterbususers.com/local-bus-timetables/": [
+     "dalesbus.org/uploads/1/1/3/9/113919127/582.pdf",
+     "dalesbus.org/uploads/1/1/3/9/113919127/583.pdf",
+     "dalesbus.org/uploads/1/1/3/9/113919127/craven_connection.pdf",
+     "drive.google.com/file/d/14QQ4WFAk2l-LEABv39DpA0aaOKtPgupj/view",
+     "drive.google.com/file/d/1gUq0SqSD6UOrkPla8q-GKicOrmS-G7y7/view",
+     "lancasterbususers.com/LBUG/Timetable Library/Stagecoach CNL/Lakes Booklet/Lakes_by_Bus_Winter 2026.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lakes Connection/Winter26/Winter26_MAP.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lakes Connection/Winter26/Winter26__555.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lakes Connection/Winter26/Winter26__755.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 1 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 10 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 100 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 11 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 1224 42 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 2X 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 4 X4 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 40 41 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 49 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 5 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 51 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 55 0926 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 6 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 7 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/C&L 88 89 0626 WEB.pdf",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Cumbria/Lancaster/N1_0926.pdf"
+    ]
+   }
+  },
+  "Leicester City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.leicesterbuses.co.uk/timetables-maps": [
+     "leicesterbuses.co.uk/s/Leicester-Bus-MG-26-10-26.pdf",
+     "leicesterbuses.co.uk/timetables-maps",
+     "tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/Midlands/Nuneaton Timetables/October 2026/E148 TT 261026.pdf"
+    ]
+   }
+  },
+  "Leicestershire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.choosehowyoumove.co.uk/area-guides/": "404"
+   },
+   "pages": {
+    "https://www.choosehowyoumove.co.uk/public-transport/bus-routes-and-timetables/": [
+     "choosehowyoumove.co.uk/cycling/cycle-maps",
+     "choosehowyoumove.co.uk/walking/routes-and-maps",
+     "choosehowyoumove.co.uk/wp-content/uploads/2026/10/Leicestershire-Network-Bus-Map.pdf",
+     "choosehowyoumove.co.uk/wp-content/uploads/2026/11/LeicesterBusMG26-10-26.pdf"
+    ]
+   }
+  },
+  "Lincolnshire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://lincsbus.com/": [
+     "citymapper.com/lincolnshire",
+     "lincsbus.com/citymapper"
+    ]
+   }
+  },
+  "Liverpool City Region Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.merseytravel.gov.uk/customer-information/routes-and-maps/": [
+     "merseytravel.adidocdn.dev/Content/Bus/Route Maps/MerseyrailNetworkMap.pdf",
+     "merseytravel.adidocdn.dev/Content/Bus/Route Maps/Southport--WTCYB-1.pdf",
+     "merseytravel.adidocdn.dev/Content/Bus/Route Maps/Southport-and-Formby-Area-Network-Bus-Map.pdf",
+     "merseytravel.adidocdn.dev/Content/Bus/Route Maps/St-Helens-Area-Network-Bus-Map-Sep26.pdf",
+     "merseytravel.adidocdn.dev/Content/Bus/Route Maps/Zone-Map.pdf",
+     "merseytravel.adidocdn.dev/assets/uploads/Birkenhead_WTBYB_Poster_WEB.pdf",
+     "merseytravel.adidocdn.dev/assets/uploads/Liverpool_WTBYB_Poster_PRINT_Oct2026.pdf",
+     "merseytravel.adidocdn.dev/timetables/Bus/New Timetables/Wirral/Wirral_Area_Network_Poster-WEB-Oct2026.pdf",
+     "merseytravel.gov.uk/customer-information/rail-to-bus-interchange-information",
+     "merseytravel.gov.uk/timetables/routes-and-maps",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/about-merseytravel",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/careers",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/cookies",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/corporate-information",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/data-protection",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/doing-business-with-merseytravel",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/fair-processing-notices",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/freedom-of-information",
+     "merseytravel.gov.uk/timetables/routes-and-maps/about/modern-slavery-statement",
+     "merseytravel.gov.uk/timetables/routes-and-maps/accessibility",
+     "merseytravel.gov.uk/timetables/routes-and-maps/accessibility/accessible-travel",
+     "merseytravel.gov.uk/timetables/routes-and-maps/accessibility/disabled-persons-travel-pass",
+     "merseytravel.gov.uk/timetables/routes-and-maps/accessibility/mobility-permit-scheme",
+     "merseytravel.gov.uk/timetables/routes-and-maps/accessibility/sunflower-lanyard-scheme",
+     "merseytravel.gov.uk/timetables/routes-and-maps/accessibility/tunnel-tolls-(t-flow)-concession",
+     "merseytravel.gov.uk/timetables/routes-and-maps/accessibility/website-accessibility",
+     "merseytravel.gov.uk/timetables/routes-and-maps/active-travel",
+     "merseytravel.gov.uk/timetables/routes-and-maps/bus",
+     "merseytravel.gov.uk/timetables/routes-and-maps/customer-information/christmas-public-transport-information",
+     "merseytravel.gov.uk/timetables/routes-and-maps/ferry",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/concession-travel-passes",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/damaged-bus-stop-and-shelters",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/feedback-and-complaints",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/get-in-touch",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/local-authorities",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/local-travel-information",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/lost-property",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/merseytravel-centres",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/press-and-media",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/t-flow-and-mersey-tunnels",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/transport-operators",
+     "merseytravel.gov.uk/timetables/routes-and-maps/help-and-support/travelsafe",
+     "merseytravel.gov.uk/timetables/routes-and-maps/news",
+     "merseytravel.gov.uk/timetables/routes-and-maps/news/full-steam-ahead-on-mayors-plans-for-four-new-rail-stations-as-liverpool-city-region-drives-good-growth-in-every-postcode",
+     "merseytravel.gov.uk/timetables/routes-and-maps/news/high-reliability-and-positive-passenger-feedback-mark-strong-start-for-wirral’s-new-publicly-controlled-bus-services",
+     "merseytravel.gov.uk/timetables/routes-and-maps/news/mayor-announces-extra-night-buses-to-get-people-home-safely-during-christmas-party-season",
+     "merseytravel.gov.uk/timetables/routes-and-maps/news/ready-to-make-new-memories-royal-daffodil-sails-into-service",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/apprenticeships-(19-24)",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/over-60s",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/people-with-a-disability",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/term-time-collection",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/adult-single-fare",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/my-ticket",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/railpass-ticket",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/refunds-and-returns",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/saveaway-ticket-archived",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/solo-ticket",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/term-dates",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/term-time-tickets",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/terms-and-conditions",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/ticket-types/trio-ticket",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/tickets-and-metro-smart",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/what-ticket-is-right-for-me",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/where-to-buy",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/young-people-(5-18)",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tickets-and-pricing/your-smartcard",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/bus",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/bus-interchange-maps",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/rail",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/rail-to-bus-interchange-information",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/routes-and-maps",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/travelling-to/buses-serving-schools",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/travelling-to/buses-which-serve-hospitals",
+     "merseytravel.gov.uk/timetables/routes-and-maps/timetables/travelling-to/liverpool-john-lennon-airport",
+     "merseytravel.gov.uk/timetables/routes-and-maps/train",
+     "merseytravel.gov.uk/timetables/routes-and-maps/travel-updates",
+     "merseytravel.gov.uk/timetables/routes-and-maps/travel-updates/bus-changes",
+     "merseytravel.gov.uk/timetables/routes-and-maps/travel-updates/bus-service-wl",
+     "merseytravel.gov.uk/timetables/routes-and-maps/travel-updates/view-all-route-and-timetable-changes",
+     "merseytravel.gov.uk/timetables/routes-and-maps/travel-updates/view-all-travel-disruption",
+     "merseytravel.gov.uk/timetables/routes-and-maps/travel-updates/view-all-travel-updates",
+     "merseytravel.gov.uk/timetables/routes-and-maps/tunnels",
+     "merseytravel.gov.uk/timetables/routes-and-maps/ways-to-travel",
+     "merseytravel.s3.amazonaws.com/Content/Bus/Route Maps/Liverpool-Area-Network-Bus-Map.pdf"
+    ]
+   }
+  },
+  "Luton Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.luton.gov.uk/parking-streets-transport/travel-transport/buses-minibuses/buses/plan-bus-journey-bus-timetables": [
+     "luton.gov.uk/sites/default/files/2026-12/luton-and-dunstable-bus-map.pdf",
+     "luton.gov.uk/sites/default/files/2026-12/where-to-catch-your-bus-map.pdf"
+    ]
+   }
+  },
+  "Medway Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.medway.gov.uk/downloads/download/254/bus_timetables_and_maps": [
+     "medway.gov.uk/download/downloads/id/4093/isle_of_grain_and_hoo_peninsula_bus_network_map.pdf",
+     "medway.gov.uk/download/downloads/id/4094/medway_bus_and_rail_network_map.pdf",
+     "medway.gov.uk/download/downloads/id/4095/medway_bus_and_rail_guide_-_leaflet_for_printing.pdf",
+     "medway.gov.uk/download/downloads/id/8793/medway_summer_special_bus_map.pdf",
+     "medway.gov.uk/download/downloads/id/8970/medway_bus_map_frequency_guide.pdf",
+     "medway.gov.uk/downloads/download/254/bus_timetables_and_maps",
+     "medway.gov.uk/downloads/file/4093/isle_of_grain_and_hoo_peninsula_bus_network_map",
+     "medway.gov.uk/downloads/file/4094/medway_bus_and_rail_network_map",
+     "medway.gov.uk/downloads/file/8793/medway_summer_special_bus_map",
+     "medway.gov.uk/downloads/file/8970/medway_bus_map_frequency_guide"
+    ],
+    "https://www.medway.gov.uk/info/200161/travel/516/bus_timetables/1": [
+     "medway.gov.uk/info/200161/travel/516/bus_services/2"
+    ]
+   }
+  },
+  "Milton Keynes Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.milton-keynes.gov.uk/highways/bus-rail-and-taxis/bus-timetables-and-maps": "answered, but with a page of almost no links"
+   },
+   "pages": {}
+  },
+  "Norfolk County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.travelnorfolk.co.uk/bus-routes-and-timetables-2/": []
+   }
+  },
+  "North East Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.nexus.org.uk/bus": []
+   }
+  },
+  "North East Lincolnshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.arcgis.com/home/item.html?id=87f0e434284243f8925627fd218eebaf": "answered, but with a page of almost no links"
+   },
+   "pages": {
+    "https://www.nelincs.gov.uk/streets-travel-and-parking/bus-and-train-information/": [
+     "nelincs.gov.uk/assets/uploads/2020/09/Safe-Journey-Card.pdf"
+    ]
+   }
+  },
+  "North Lincolnshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.northlincs.gov.uk/roads-paths-and-transport/public-transport-and-amenities/bus-services-and-information/bus-service-maps/": "answered, but with a page of almost no links",
+    "https://www.northlincs.gov.uk/roads-paths-and-transport/public-transport-and-amenities/bus-services-and-information/bus-services/": "answered, but with a page of almost no links"
+   },
+   "pages": {}
+  },
+  "North Northamptonshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.northnorthants.gov.uk/buses-and-transport/bus-timetables": []
+   }
+  },
+  "North Somerset Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://n-somerset.gov.uk/my-services/parking-travel-roads/transport-travel/bus-travel/bus-services-timetables": [
+     "n-somerset.gov.uk/sites/default/files/2026-12/North Somerset bus guide.pdf"
+    ],
+    "https://travelwest.info/bus/network-maps-support-services/": [
+     "journeyplanner.travelwest.info/explore/public-transport",
+     "travelwest.info/app/uploads/2026/09/BANES-Local-TG-A5-09.26-1.1-Digital-2.pdf",
+     "travelwest.info/app/uploads/2026/09/Bath-City-Centre-TG-A4-09.2026-1.1-Digital-2.pdf",
+     "travelwest.info/app/uploads/2026/09/Bristol-City-Centre-TG-A4-09.2026-1.1-Digital.pdf",
+     "travelwest.info/app/uploads/2026/09/Keynsham-Local-TG-A5-09.26-1.1-Digital.pdf",
+     "travelwest.info/app/uploads/2026/09/Main-Network-Guide-A3-09.26-1.1-Digital.pdf",
+     "travelwest.info/app/uploads/2026/09/Park-and-Ride-Guide-A4-09.26-1.2-Digital-1.pdf",
+     "travelwest.info/app/uploads/2026/09/Yate-Local-TG-A5-09.26-1.0-Digital.pdf",
+     "travelwest.info/bus/network-maps"
+    ]
+   }
+  },
   "Oxfordshire County Council": {
    "surveyed": "2026-09-11",
    "readOn": "2026-09-11",
    "changedOn": "2026-12-23",
    "mapGone": true,
+   "unread": {
+    "https://www.oxfordshire.gov.uk/transport-and-travel/public-transport/bus-maps-and-timetables": "timed out"
+   },
+   "pages": {
+    "https://www.mybusoxfordshire.org.uk/discover-oxfordshires-bus-routes-with-our-maps": [
+     "cartogold.co.uk/oxfordshire/map.html",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e0f6e2765a7842a0b16dd_77415d8eff71e4f8f19fd4655525e87b_Oxfordshire Bus Map (with Termini).pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111a54b82ef8bdef8d1b_739f902b0c408b49cef269ecdd3fa90a_Henley-on-Thames Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111aae81eea0caf71813_cee5e029a09c3c68dc0d1266eb14eef2_Chipping Norton Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111b79f12f8a458b2b97_51cc7a7dab0b6dedc3b277ff994fcad7_Faringdon.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111bb400bc79ef6ef8ac_d7667b57e96780ed6e4f3ac7f44f4747_Bicester Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111c063dedfef8f426fd_57c7c1ae655e976df4af58c4f9702196_Wantage Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111c50e92f9777416c24_c24f44158e101b28c26855bf5225d008_Carterton Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111c890d1c3f4772bfcf_65ee9a287ba7c64417c9a37abd0f1871_Didcot Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111c96129af8ae28f6ea_27ad48b9689f47025f9d1e89b72b92e2_Abingdon Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111cbab8f6adec1f72ad_3b45018d1d15920e457bfd5f57e75fc0_Wallingford Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111cd552a899c4030b96_baac0629c9b71b879d32a357ac5266e7_Thame Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111cd6ac3a79269a3f0c_9a542d8d287a6beeb6f573fdb8f7fed4_Charlbury Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111ce7b124d653b6fbe4_e0727caf0ab9c42b4cdde4afbed3cdc7_Witney Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111d7a2c36db6470f80f_9ea08fc693a3fe9b170d5ca2cc32f1ce_Oxford City Area.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e111dd552a899c4030e00_045addf10564fdeb8039c0e4966e5b82_Banbury Map.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/681e1a7caaea6dc7c21fd087_bcce37981ae9892d3661215e319d0421_Oxfordshire Buses & Operator list.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/68236af704d87ad735de5be0_1bd57ee6191c99b289bc340ef3253623_Hospitals Diagram.pdf",
+     "cdn.prod.website-files.com/657f30a01ca2c616c3f6b28c/6abe0d983c361831f4c2682b_b5cd1b21699a2e0b78267f3defd00a00_JR Hospital - where to catch your bus map.pdf",
+     "experience.arcgis.com/experience/fce7371ebaa042a494db58318621da62",
+     "mybusoxfordshire.org.uk/discover-oxfordshires-bus-routes-with-our-maps"
+    ]
+   }
+  },
+  "Plymouth City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.plymouth.gov.uk/buses-plymouth": [
+     "plymouth.gov.uk/buses-plymouth",
+     "plymouth.gov.uk/sites/default/files/2026-08/Buses-in-Plymouth-leaflet-August-2026.pdf",
+     "plymouth.gov.uk/sites/default/files/2026-08/Plymouth-Network-Map-August-2026.pdf"
+    ]
+   }
+  },
+  "Portsmouth City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://travel.portsmouth.gov.uk/bsip-schemes/public-transport-map/": "RemoteDisconnected",
+    "https://travel.portsmouth.gov.uk/public-transport/": "RemoteDisconnected"
+   },
    "pages": {}
+  },
+  "Reading Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.reading.gov.uk/vehicles-roads-and-transport/buses-and-concessionary-travel/buses-in-reading/": []
+   }
+  },
+  "Royal Borough of Windsor and Maidenhead": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.rbwm.gov.uk/transport-and-streets/public-transport/bus-routes": "answered, but with a page of almost no links"
+   },
+   "pages": {}
+  },
+  "Rutland County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.rutland.gov.uk/rutland-buses": [
+     "rutland.gov.uk/rutland-buses/plan-your-journey"
+    ]
+   }
+  },
+  "Shropshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://next.shropshire.gov.uk/public-transport/travelling-by-bus/bus-services": [
+     "citymapper.com",
+     "next.shropshire.gov.uk/public-transport/citymapper",
+     "shropshire.maps.arcgis.com/apps/instant/filtergallery/index.html"
+    ]
+   }
   },
   "Slough Borough Council": {
    "surveyed": "2026-09-11",
    "readOn": "2026-09-11",
    "changedOn": "2026-12-23",
    "mapGone": true,
+   "pages": {
+    "https://www.slough.gov.uk/buses": [
+     "slough.gov.uk/downloads/download/964/where-to-catch-your-bus-in-slough-town-centre",
+     "tfl.gov.uk/maps_/tfl-go"
+    ],
+    "https://www.slough.gov.uk/downloads/download/964/slough-bus-map": [
+     "slough.gov.uk/downloads/download/964/slough-bus-map",
+     "slough.gov.uk/downloads/file/5923/slough-and-windsor-bus-routes-base-map"
+    ]
+   }
+  },
+  "Somerset Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://somerset.thinktravel.info/map": [
+     "somerset.thinktravel.info/map"
+    ],
+    "https://www.somerset.gov.uk/roads-travel-and-parking/": [
+     "somerset.gov.uk/news/digital-public-transport-map-unveiled",
+     "somerset.gov.uk/roads-travel-and-parking/apply-to-add-delete-or-upgrade-a-public-right-of-way",
+     "somerset.gov.uk/roads-travel-and-parking/gritting-map",
+     "somerset.gov.uk/roads-travel-and-parking/report-a-problem-with-a-public-right-of-way",
+     "somerset.gov.uk/roads-travel-and-parking/request-to-view-the-public-rights-of-way-definitive-map-and-statement",
+     "somerset.gov.uk/roads-travel-and-parking/rights-of-way-application-decisions",
+     "somerset.gov.uk/roads-travel-and-parking/somerset-highways-annual-works-map",
+     "somerset.gov.uk/roads-travel-and-parking/somerset-interactive-transport-map",
+     "somerset.gov.uk/roads-travel-and-parking/south-somerset-80-mile-cycleway",
+     "somerset.gov.uk/roads-travel-and-parking/walking-and-cycling-maps",
+     "somerset.gov.uk/roads-travel-and-parking/walks-and-trails-in-somerset"
+    ]
+   }
+  },
+  "South Yorkshire Mayoral Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.travelsouthyorkshire.com/en-gb/journeyplanning/public-transport-maps": "answered, but with a page of almost no links"
+   },
    "pages": {}
+  },
+  "Southampton City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.southampton.gov.uk/travel-transport/getting-around-southampton/getting-around/public-transport/": [
+     "southampton.gov.uk/media/deqdjct3/southampton-bsip-2024-final-approved.pdf",
+     "southampton.gov.uk/media/w14dabck/southampton-public-transport-map-september-2026-web.pdf"
+    ]
+   }
+  },
+  "Southend-on-Sea City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.southend.gov.uk/public-transport-southend-airport/bus-train-information": [
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/southend-map-1722878851.pdf"
+    ],
+    "https://www.travelessex.co.uk/about-timetables-maps/bus-train-maps": [
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/basildon-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/benfleet-map-1780482589.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/billericay-map-1786693848.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/braintree-map-1789547960.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/brentwood-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/brightlingsea-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/burnham-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/chelmsford-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/clacton-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/colchester-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/doddinghurst-map-1786694121.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/epping-map-1789548059.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/essex-county-map-1793800149.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/frinton-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/great-dunmow-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/halstead-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/harlow-map-1793800182.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/harwich-map-1789548140.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/loughton-map-1786694321.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/maldon-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/manningtree-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/ongar-map-1793800199.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/rayleigh-map-1786694392.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/saffron-walden-map-1722878286.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/south-essex-map-1793800217.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/south-woodham-ferrers-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/southend-central-bus-stops.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/southend-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/waltham-abbey-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/west-horndon-&-bulphan-map-1707317161.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/west-mersea-map.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/wickford-map-1786694515.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/witham-map-1789548274.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/beaulieu-park--where-to-catch-your-bus.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296-_wtcyb_basildon_319x738-august.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296-where-to-catch-your-bus_ecc2_clacton-v2-august.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296_where-to-catch-your-bus_ecc3_brentwood---august.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/ds26_9296_wtcyb_colchester_319x1040---august-2026.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/x-5-copies-ds26_9296_wtcyb_braintree_319x738.pdf",
+     "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/pages/wtcyb/x-5-copies-ds26_9296_wtcyb_harlow_319x1040_v2.pdf",
+     "travelessex.co.uk/about-timetables-maps",
+     "travelessex.co.uk/about-timetables-maps/bus-timetable-changes",
+     "travelessex.co.uk/about-timetables-maps/bus-train-maps"
+    ]
+   }
+  },
+  "Staffordshire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.staffordshire.gov.uk/Transport/Buses/Plan-your-journey/Plan.aspx": [],
+    "https://www.staffordshire.gov.uk/roads-parking-and-transport/public-transport-and-travel-passes/plan-your-journey/stafford-and-stone": [
+     "chaserider.co.uk/media/5690/stafford-september-2026-map.pdf",
+     "dgbus.co.uk/media/5693/stone-map-august-26.png",
+     "dgbus.co.uk/media/5770/249-250_2027-01-01.pdf",
+     "staffordshire.gov.uk/sites/default/files/2026-01/Stafford-TC-MasterMap-Bus-stops.pdf",
+     "staffordshire.gov.uk/sites/default/files/2026-01/Stone-TC-MasterMap-Bus-stops.pdf"
+    ]
+   }
+  },
+  "Stoke-on-Trent City Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.stoke.gov.uk/info/20048/travel": [
+     "cartogold.co.uk/stoke/map.html",
+     "stoke.gov.uk/download/downloads/id/3345/stoke-on-trent_and_newcastle_bus_map.pdf"
+    ]
+   }
+  },
+  "Suffolk County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.suffolkonboard.com/ways-to-travel/bus/": "RemoteDisconnected",
+    "https://www.suffolkonboard.com/ways-to-travel/bus/maps-fares-and-tickets/": "RemoteDisconnected"
+   },
+   "pages": {}
+  },
+  "Surrey County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.surreycc.gov.uk/roads-and-transport/buses-and-other-transport/bus-timetables": [
+     "surreycc.gov.uk/roads-and-transport/buses-and-other-transport/bus-timetables/maps-of-routes-and-stops"
+    ],
+    "https://www.surreycc.gov.uk/roads-and-transport/buses-and-other-transport/bus-timetables/maps-of-routes-and-stops": [
+     "southwesternrailway.com/plan-my-journey/our-network",
+     "surreycc.gov.uk/__data/assets/pdf_file/0003/10839/Reigate-Town-Centre-Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0011/10730/Godalming_Map_WEB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0012/10731/Guildford_Map_WEB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0012/10740/Caterham-bus-route-map-2022.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0012/10830/Dorking_WTB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0013/10741/Gatwick-bus-route-map-2022.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0013/10831/Epsom_WTB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0013/10840/Staines_WTB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0013/50521/Ashford_Sunbury-Map-WEB-Sept-17.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0014/10724/Byfleet-West_Byfleet_Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0014/10742/Oxted-Limpsfield-Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0014/10832/Esher_WTB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0014/10841/Walton-on-Thames_WTB_WEB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0015/10725/Woking_Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0015/10743/Reigate-Redhill-Merstham-Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0015/10833/Farnham-where-to-board-your-bus-map-2022.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0015/10842/Woking-WTBYB-WEB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0016/10726/Aldershot-Bus-Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0016/10735/Banstead-Bus-Map-March-2024.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0016/10834/Godalming_WTB_WEB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0016/10843/Surrey-county-map-of-bus-routes-2022.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0016/9322/Egham-Staines-Englefield_Green_Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0017/10727/Farnham-bus-route-map-2022.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0017/10736/Dorking-Bus-Map-September-2024.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0017/10835/Guildford_WTBYB_WEB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0017/9323/Stanwell-Heathrow-Bedfont_Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0018/10728/Camberley-Farnborough-Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0018/10737/E-and-E-Bus-Map-April-2024.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0018/10836/Hindhead-where-to-board-your-bus-map-2022.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0018/74061/Walton-on-Thames-Station-WTB-WEB-Sept-17.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0018/9324/Walton-on-Thames_Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0019/10729/Haslemere-Hindhead_Map_WEB-1.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0019/10738/Leatherhead-Bus-Map-2024.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0019/10828/Addlestone_WTB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0019/10837/Leatherhead_WTB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0019/532810/Guildford-WTBYB-web.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0019/9325/Chertsey-Addlestone-Weybridge_Map.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0020/10829/Camberley_WTB.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0020/10838/Redhill-where-to-board-your-bus-map-2022.pdf",
+     "surreycc.gov.uk/__data/assets/pdf_file/0020/9326/Cobham_Map.pdf",
+     "surreycc.gov.uk/roads-and-transport/buses-and-other-transport/bus-timetables/maps-of-routes-and-stops"
+    ]
+   }
+  },
+  "Swindon Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.swindon.gov.uk/info/20031/roads_parking_and_transport/496/public_transport/2": []
+   }
+  },
+  "Tees Valley Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://teesvalley-ca.gov.uk/travel/bus/": [
+     "teesvalley-ca.gov.uk/about/wp-content/uploads/sites/2/2023/07/STP-Main-Report-Design-Jan20-4.pdf",
+     "teesvalley-ca.gov.uk/business/wp-content/uploads/sites/3/2023/03/Net-Zero-strategy-Digital.pdf",
+     "teesvalley-ca.gov.uk/travel/wp-content/uploads/sites/5/2023/09/TVCA-Digital-Transport-Delivery-Plan-Final-Issue.pdf"
+    ]
+   }
+  },
+  "Telford and Wrekin Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.telford.gov.uk/roadworks-transport-and-streets/public-transport/bus-services-and-timetables/": [
+     "citymapper.com/news/2632/citymapper-telford-and-wrekins-official-journey-planning-app",
+     "telford.gov.uk/media/bnhjfnq4/102-timetable-1st-november.pdf",
+     "telford.gov.uk/media/cnfhnpu0/101-timetable-2nd-january-2027.pdf",
+     "telford.gov.uk/media/k3pjtaql/103-timetable-november-1st.pdf",
+     "telford.gov.uk/media/tlqbovb1/99a-99c-timetable-november-1st.pdf",
+     "telford.gov.uk/media/y00j10xk/100-timetable-1st-november.pdf",
+     "telford.gov.uk/media/zcwjlrqn/104-timetable-1st-november.pdf"
+    ]
+   }
   },
   "Thurrock Council": {
    "surveyed": "2026-09-11",
    "readOn": "2026-09-11",
    "changedOn": "2026-12-23",
    "mapGone": true,
+   "pages": {
+    "https://www.thurrock.gov.uk/bus-timetables/thurrock-bus-timetables": [
+     "firstbus.co.uk/sites/default/files/public/maps/100 Basildon - Lakeside valid from 20th April 2025.pdf",
+     "firstbus.co.uk/sites/default/files/public/maps/201 Basildon to Orsett valid from 22nd April 2025.pdf",
+     "nibsbuses.com/timetables"
+    ],
+    "https://www.thurrock.gov.uk/transport-map/transport-map-information": [
+     "thurrock.gov.uk/transport-map/planning-your-journey",
+     "thurrock.gov.uk/transport-map/transport-map-information",
+     "thurrock.statmap.co.uk/map/map.html"
+    ]
+   }
+  },
+  "Torbay Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.torbay.gov.uk/roads/travel/bus/": []
+   }
+  },
+  "Transport for London": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://tfl.gov.uk/maps/bus": "403",
+    "https://tfl.gov.uk/maps_/bus-spider-maps": "403"
+   },
    "pages": {}
+  },
+  "Warrington Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.warrington.gov.uk/bus-timetables": [
+     "warrington.gov.uk/sites/default/files/2023-10/31 31A 33 Honiton Way Shopper.pdf",
+     "warrington.gov.uk/sites/default/files/2023-10/B29 Collins Green - Gemini - Westbrook.pdf",
+     "warrington.gov.uk/sites/default/files/2024-10/Warrington public transport network map - October 2024.pdf",
+     "warrington.gov.uk/sites/default/files/2026-06/329 Warrington to St Helens via Burtonwood - April 2026.pdf"
+    ]
+   }
+  },
+  "Warwickshire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://warwickshire.pindarcreative.co.uk/": [
+     "warwickshire.pindarcreative.co.uk",
+     "warwickshire.pindarcreative.co.uk/about",
+     "warwickshire.pindarcreative.co.uk/warwickshire_county_map"
+    ],
+    "https://www.warwickshire.gov.uk/directory/58/bus-timetables-finder": []
+   }
+  },
+  "West Berkshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.westberks.gov.uk/article/39037/Journey-Planning-and-Timetables": "403"
+   },
+   "pages": {}
+  },
+  "West Midlands Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.tfwm.org.uk/plan-your-journey/discover-the-west-midlands/local-area-maps/": [
+     "cloudcdn.wmca.org.uk/documents/tfwm/pdf/birmingham_city_centre_20261101.pdf",
+     "tfwm.org.uk/media/0hupsbl2/birmingham-area-map-20270103.pdf",
+     "tfwm.org.uk/media/jn5liaei/wolverhampton-area-map-20261101.pdf",
+     "tfwm.org.uk/media/mjwhw1kv/sandwell-dudley-area-map-20270103.pdf",
+     "tfwm.org.uk/media/px4d2152/coventry-area-map-20261101.pdf",
+     "tfwm.org.uk/media/q1egvghp/wolverhampton-city-centre-20261101.pdf",
+     "tfwm.org.uk/media/sfnnamwo/solihull-area-map-20261101.pdf",
+     "tfwm.org.uk/media/umpd3g1d/coventry-city-centre-20261101.pdf",
+     "tfwm.org.uk/media/yrjffhq2/walsall-area-map-20270103.pdf",
+     "tfwm.org.uk/plan-your-journey/discover-the-west-midlands/local-area-maps"
+    ],
+    "https://www.tfwm.org.uk/plan-your-journey/ways-to-travel/buses-in-the-west-midlands/": [
+     "tfwm.org.uk/plan-your-journey/discover-the-west-midlands/local-area-maps"
+    ]
+   }
+  },
+  "West Northamptonshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.westnorthants.gov.uk/travel/bus-timetables": [
+     "cms.westnorthants.gov.uk/media/29455/download",
+     "cms.westnorthants.gov.uk/media/29456/download",
+     "cms.westnorthants.gov.uk/media/29457/download",
+     "cms.westnorthants.gov.uk/media/29458/download",
+     "cms.westnorthants.gov.uk/media/30103/download",
+     "cms.westnorthants.gov.uk/media/30104/download",
+     "cms.westnorthants.gov.uk/media/30105/download",
+     "cms.westnorthants.gov.uk/media/30106/download",
+     "cms.westnorthants.gov.uk/media/30107/download",
+     "cms.westnorthants.gov.uk/media/30108/download",
+     "westnorthants.gov.uk/about-website/maps",
+     "wnc.activemap.co.uk"
+    ]
+   }
+  },
+  "West Sussex County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.westsussex.gov.uk/roads-and-travel/travel-and-public-transport/bus-travel/": [
+     "westsussex.gov.uk/roads-and-travel/travel-and-public-transport/bus-travel/plan-your-journey/find-a-bus-stop-or-next-buses"
+    ]
+   }
+  },
+  "West Yorkshire Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-09-11",
+   "unread": {
+    "https://www.wymetro.com/buses/bus-maps-and-guides/": "403"
+   },
+   "pages": {}
+  },
+  "West of England Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://travelwest.info/bus/": [
+     "journeyplanner.travelwest.info/explore/public-transport",
+     "travelwest.info/bus/network-maps"
+    ],
+    "https://travelwest.info/bus/network-maps/": [
+     "journeyplanner.travelwest.info/explore/public-transport",
+     "travelwest.info/app/uploads/2026/09/BANES-Local-TG-A5-09.26-1.1-Digital-2.pdf",
+     "travelwest.info/app/uploads/2026/09/Bath-City-Centre-TG-A4-09.2026-1.1-Digital-2.pdf",
+     "travelwest.info/app/uploads/2026/09/Bristol-City-Centre-TG-A4-09.2026-1.1-Digital.pdf",
+     "travelwest.info/app/uploads/2026/09/Keynsham-Local-TG-A5-09.26-1.1-Digital.pdf",
+     "travelwest.info/app/uploads/2026/09/Main-Network-Guide-A3-09.26-1.1-Digital.pdf",
+     "travelwest.info/app/uploads/2026/09/Park-and-Ride-Guide-A4-09.26-1.2-Digital-1.pdf",
+     "travelwest.info/app/uploads/2026/09/Yate-Local-TG-A5-09.26-1.0-Digital.pdf",
+     "travelwest.info/bus/network-maps"
+    ]
+   }
+  },
+  "Westmorland and Furness Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.westmorlandandfurness.gov.uk/parking-streets-and-transport/bus-services": []
+   }
+  },
+  "Wiltshire Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://archive.connectingwiltshire.co.uk/bus/timetables/bus-route-maps/": [
+     "archive.connectingwiltshire.co.uk/bus/timetables",
+     "archive.connectingwiltshire.co.uk/bus/timetables/bus-route-maps",
+     "archive.connectingwiltshire.co.uk/cycle/cycle-maps-and-routes",
+     "archive.connectingwiltshire.co.uk/cycle/cycle-maps-and-routes/cycling-films",
+     "assets.goaheadbus.com/media/cms_page_media/1994/Salisbury_networkmapA3 apr15.pdf",
+     "assets.goaheadbus.com/media/cms_page_media/2014/5/21/salisbury_network_map.pdf",
+     "buscms.com/Thamesdown/uploadedfiles/pdf_timetables/May16/swindon_network_map_may16.pdf",
+     "buscms.com/Thamesdown/uploadedfiles/pdfs/Country_Services_Map_May16_Web.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2014/05/Strategic-bus-routes-in-Wiltshire.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2014/07/Bus_Chippenham_web.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2014/07/outside_swindon_map.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2014/08/Devizes-Bus-Spider-Map.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2015/03/D16434-Bus-Layout-Bradford-CD-v6-ONLINE.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2015/03/Malmesbury-Leaflet_web.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2015/09/Bus_Layout_Melksham.pdf",
+     "connectwiltold.wpengine.com/wp-content/uploads/2016/03/D16921LD-Bus-Trowbridge-2016-ONLINE.pdf"
+    ],
+    "https://www.connectingwiltshire.co.uk/getting-around/bus/bus-timetables-maps/": [
+     "connectingwiltshire.co.uk/getting-around/bus/bus-timetables-maps",
+     "connectingwiltshire.co.uk/getting-around/cycling/cycle-maps-routes",
+     "connectingwiltshire.co.uk/getting-around/cycling/cycle-maps-routes/moutain-bike-routes",
+     "connectingwiltshire.co.uk/getting-around/cycling/cycle-maps-routes/national-cycle-network",
+     "connectingwiltshire.co.uk/getting-around/cycling/cycle-maps-routes/rural-cycling",
+     "connectingwiltshire.co.uk/getting-around/cycling/cycle-maps-routes/staying-safe"
+    ]
+   }
+  },
+  "Wokingham Borough Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.myjourneywokingham.com/bus-travel/": [
+     "myjourneywokingham.com/live-bus-map",
+     "myjourneywokingham.com/media/4518/wokingham-passenger-charter-09022024.pdf",
+     "myjourneywokingham.com/media/4753/wokingham-borough-public-transport-map-guide-2024.pdf",
+     "myjourneywokingham.com/route-maps"
+    ],
+    "https://www.myjourneywokingham.com/bus-travel/local-buses/": [
+     "myjourneywokingham.com/live-bus-map",
+     "myjourneywokingham.com/media/3958/600-bus-timetable-from-5-sep22.pdf",
+     "myjourneywokingham.com/media/4753/wokingham-borough-public-transport-map-guide-2024.pdf",
+     "myjourneywokingham.com/media/4853/154-timetable.pdf",
+     "myjourneywokingham.com/route-maps"
+    ]
+   }
+  },
+  "Worcestershire County Council": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.worcestershire.gov.uk/council-services/travel-and-highways/bus-travel-worcestershire/bus-timetables-and-journey-planning": [
+     "apps.apple.com/gb/app/citymapper-your-transport-app/id469463298",
+     "citymapper.com/birmingham"
+    ]
+   }
+  },
+  "York and North Yorkshire Combined Authority": {
+   "surveyed": "2026-09-11",
+   "readOn": "2026-12-25",
+   "pages": {
+    "https://www.itravelyork.info/bus-route-timetables/york-bus-route-map": [
+     "itravelyork.info/bus-route-timetables/york-bus-route-map",
+     "itravelyork.info/downloads/file/2/york-bus-route-map"
+    ],
+    "https://yorknorthyorks-ca.gov.uk/what-we-do/transport/": [
+     "yorknorthyorks-ca.gov.uk/wp-content/uploads/2025/05/2025-26-BSIP-Delivery-Plan-York-and-North-Yorkshire-CA.pdf"
+    ]
+   }
   }
  }
 }

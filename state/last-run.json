@@ -1,32 +1,42 @@
 {
- "at": "2026-12-23T06:48:19+00:00",
+ "at": "2026-12-25T06:25:07+00:00",
  "dryRun": false,
  "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
  "feedCheck": {
   "accepted": false,
   "baseline": {
-   "operators": 625,
-   "routes": 14790,
-   "trips": 2858853
+   "operators": 630,
+   "routes": 14710,
+   "trips": 2902823
   },
   "falls": {
-   "operators": -0.008,
-   "routes": 0.0054,
-   "trips": -0.0154
+   "operators": 0.0032,
+   "routes": 0.0107,
+   "trips": 0.0801
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
-  "operators": 630,
-  "routes": 14710,
-  "trips": 2902823
+  "operators": 628,
+  "routes": 14553,
+  "trips": 2670178
  },
- "feedVersion": "20261223_045048",
+ "feedEndings": {
+  "asOf": "2026-12-25",
+  "before": null,
+  "days": 28,
+  "dropped": 174,
+  "ending": 332,
+  "routes": 12979,
+  "share": 0.0134
+ },
+ "feedVersion": "20261225_042638",
  "force": false,
  "gate": {
   "none": 3,
-  "publish": 9
+  "publish": 6,
+  "unchanged": 1
  },
  "issues": {},
  "keepersHeld": [],
@@ -36,20 +46,20 @@
   "extract": "england-261215",
   "key": "osm-index-england-261215-b93fd741bb030b1ba",
   "refresh": false,
-  "why": "england-261215 is 8 days old"
+  "why": "england-261215 is 10 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/51267313150",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/51734230105",
  "scope": "12 towns",
  "selected": {
-  "engine": 12,
-  "services": 7
+  "services": 10
  },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-23",
+ "today": "2026-12-25",
  "townsChecked": 12,
+ "unprinted": [],
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
@@ -60,11 +70,9 @@
    "Huntingdon",
    "March",
    "Ramsey",
-   "Soham",
-   "St Ives (Huntingdonshire)",
-   "St Neots",
-   "Whittlesey"
+   "St Neots"
   ],
-  "why": null
+  "why": null,
+  "withdrawFailed": {}
  }
 }
