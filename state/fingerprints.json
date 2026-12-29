@@ -2,9 +2,9 @@
  "_about": "Per town: what its map was last built from, and the fingerprint that decides the next rebuild. Written by pipeline/publish.py on every run; see pipeline/README.md.",
  "towns": {
   "Beaconsfield": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "busPlaces": [
     {
      "places": [
@@ -406,10 +406,10 @@
     -0.65046
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "91eefe92ddf6a2065398d34eb69512b47fa02348c4ff8b3343bf7f5692048806",
+   "fingerprint": "a77812c637b3dd14f810db381c0d9e66ff70407f4eb7f6f4b6ed7f734f730000",
    "kind": "colours",
    "reasons": [
     "services"
@@ -438,15 +438,15 @@
    "why": "no sheets before or now (colours)"
   },
   "Chatteris": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "centre": [
     52.45488,
     0.04729
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -455,20 +455,20 @@
     "T7",
     "ZIP2"
    ],
-   "fingerprint": "3057b07e62b7f5b0f59b69f73b48d03028138ef772f5531432b35ff4c9bdf3ad",
+   "fingerprint": "764fd34a55b8c342a19e8f573f458385f45d821c606e1547e0ae073a064ad7af",
    "kind": "S5",
    "ownStops": 28,
    "published": {
-    "drawnOn": "2026-12-25",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261225_042638",
+    "feed": "20261229_041852",
     "files": {
-     "external-1200.jpg": 100551,
-     "external.jpg": 258122,
-     "external.pdf": 130515,
-     "internal-1200.jpg": 129089,
-     "internal.jpg": 349144,
-     "internal.pdf": 405075,
+     "external-1200.jpg": 100546,
+     "external.jpg": 258153,
+     "external.pdf": 130516,
+     "internal-1200.jpg": 128474,
+     "internal.jpg": 346834,
+     "internal.pdf": 406124,
      "landmarks.json": 3336
     },
     "places": [
@@ -547,8 +547,7 @@
       "colour": "#CCBB44",
       "days": "Mon-Sat",
       "notes": [
-       "via Warboys",
-       "gaps of over two hours"
+       "via Warboys & Fenton End"
       ],
       "operator": "Dews Coaches",
       "route": "302",
@@ -568,10 +567,10 @@
      },
      {
       "colour": "#CC3311",
-      "days": "Mon-Sat",
+      "days": "Mon-Fri",
       "notes": [
        "via Mepal & Sutton",
-       "ZIP3 runs the same way"
+       "also ZIP3 (Mon-Sat)"
       ],
       "operator": "Dews Coaches",
       "route": "ZIP2",
@@ -579,7 +578,7 @@
       "where": "March – Chatteris – Ely"
      }
     ],
-    "version": "b3b93cc9e9b0"
+    "version": "e824138d5621"
    },
    "reachStops": [
     "0500FCHAT001",
@@ -616,15 +615,15 @@
    "why": "redrawn, 4 routes before and 4 now"
   },
   "Great Shelford and Stapleford": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "centre": [
     52.15028,
     0.13935
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -633,20 +632,20 @@
     "7",
     "T3"
    ],
-   "fingerprint": "8457121c030ce0235decf7a51e915af7a232fbd4a5298d4f0d82143d76b47d28",
+   "fingerprint": "2c0d057a21798078e52743aeac9a3c157ea40b104c6049f966755e975b459573",
    "kind": "S5",
    "ownStops": 41,
    "published": {
-    "drawnOn": "2026-12-25",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261225_042638",
+    "feed": "20261229_041852",
     "files": {
-     "external-1200.jpg": 120122,
-     "external.jpg": 308782,
-     "external.pdf": 131359,
-     "internal-1200.jpg": 152766,
-     "internal.jpg": 409456,
-     "internal.pdf": 469069,
+     "external-1200.jpg": 129444,
+     "external.jpg": 332286,
+     "external.pdf": 138928,
+     "internal-1200.jpg": 152656,
+     "internal.jpg": 409307,
+     "internal.pdf": 472960,
      "landmarks.json": 3940
     },
     "places": [
@@ -679,6 +678,18 @@
        "Melbourn",
        "Bassingbourn",
        "Guilden Morden"
+      ],
+      "routes": [
+       "17"
+      ]
+     },
+     {
+      "places": [
+       "Great Shelford",
+       "Hauxton",
+       "Newton",
+       "Fowlmere",
+       "Barley"
       ],
       "routes": [
        "17"
@@ -760,7 +771,7 @@
       "days": "Sun",
       "notes": [
        "via Sawston & Duxford",
-       "morning and evening only"
+       "not on weekdays"
       ],
       "operator": "A2B Bus and Coach",
       "route": "132",
@@ -768,7 +779,7 @@
       "where": "Cambridge – Great Shelford and Stapleford – Saffron Walden"
      }
     ],
-    "version": "d5cd11e8bae7"
+    "version": "94c2dd4e1f05"
    },
    "reachStops": [
     "0500SGRED001",
@@ -817,9 +828,9 @@
    "why": "redrawn, 4 routes before and 4 now"
   },
   "High Wycombe": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "busPlaces": [
     {
      "places": [
@@ -985,6 +996,7 @@
       "Beaconsfield Old Town",
       "Beaconsfield",
       "Tatling End",
+      "New Denham",
       "Uxbridge",
       "Heathrow Airport"
      ],
@@ -1213,7 +1225,11 @@
     {
      "places": [
       "Loudwater",
-      "Uxbridge"
+      "New Denham",
+      "Uxbridge",
+      "Cowley",
+      "West Drayton",
+      "Heathrow Airport"
      ],
      "routes": [
       "M40"
@@ -1485,7 +1501,7 @@
      "days": "Daily",
      "operator": "First Berkshire & The Thames Valley",
      "route": "M40",
-     "where": "High Wycombe – Uxbridge"
+     "where": "High Wycombe – Heathrow Airport"
     },
     {
      "days": "Mon-Fri",
@@ -1505,10 +1521,10 @@
     -0.75622
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "6930fb24a38eaca8fc0a27255a43f4e67a04506896901adb8ea809b6459e7010",
+   "fingerprint": "13b51c9adfa639c5823b5668e302e282acbfd96bd5beaf9d33b0dcf1f8e1ba56",
    "kind": "RED",
    "reasons": [
     "services"
@@ -1566,15 +1582,15 @@
    "why": "no sheets before or now (RED)"
   },
   "Huntingdon": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "centre": [
-    52.3289,
-    -0.18412
+    52.32888,
+    -0.18418
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1591,21 +1607,21 @@
     "X2",
     "X3"
    ],
-   "fingerprint": "79fc4580a7f9dc355185e0c830b1255e946387da1b70daee7ccce43b7f759d3e",
+   "fingerprint": "7e7dc2cfe9e69b075cadc4b07cf412aa0ee282b5e9ecea278a6ebaa8348a16c2",
    "kind": "S5",
    "ownStops": 46,
    "published": {
-    "drawnOn": "2026-12-25",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261225_042638",
+    "feed": "20261229_041852",
     "files": {
-     "external-1200.jpg": 130419,
-     "external.jpg": 328257,
-     "external.pdf": 160607,
-     "internal-1200.jpg": 204900,
-     "internal.jpg": 560202,
-     "internal.pdf": 617249,
-     "landmarks.json": 15218
+     "external-1200.jpg": 130415,
+     "external.jpg": 328249,
+     "external.pdf": 160604,
+     "internal-1200.jpg": 205773,
+     "internal.jpg": 563061,
+     "internal.pdf": 628260,
+     "landmarks.json": 15224
     },
     "places": [
      {
@@ -1790,7 +1806,7 @@
       "days": "Mon-Fri",
       "notes": [
        "via Brampton",
-       "morning and evening only"
+       "gaps of over two hours"
       ],
       "operator": "Dews Coaches",
       "route": "400",
@@ -1824,7 +1840,6 @@
       "colour": "#CC79A7",
       "days": "Daily",
       "notes": [
-       "gaps of over two hours",
        "also AW1X (Mon-Fri)"
       ],
       "operator": "Dews Coaches",
@@ -1833,7 +1848,7 @@
       "where": "Circular via Alconbury Hill"
      }
     ],
-    "version": "38a6b9359c06"
+    "version": "f9464d0b5c58"
    },
    "reachStops": [
     "0500HGODM002",
@@ -1862,6 +1877,7 @@
     "0500HHUNT088",
     "0500HHUNT090",
     "0500HHUNT096",
+    "0500HHUNT099",
     "0500HHUNT100",
     "0500HHUNT113",
     "0500HHUNT114"
@@ -1886,15 +1902,15 @@
    "why": "redrawn, 12 routes before and 12 now"
   },
   "March": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "centre": [
     52.54757,
     0.09578
    ],
-   "changeComing": "2027-01-01",
-   "checkedAt": "2026-12-25",
+   "changeComing": null,
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -1905,21 +1921,21 @@
     "X32",
     "ZIP2"
    ],
-   "fingerprint": "444f46abeb943c0a9e4bfb82f83f7da4f1b3e6723dab175aae0729775a0c0dab",
+   "fingerprint": "97986ab512fc14f037959d011081f67cc73d53ed815fc388223c5e444b672f35",
    "kind": "S5",
    "ownStops": 82,
    "published": {
-    "drawnOn": "2026-12-25",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261225_042638",
+    "feed": "20261229_041852",
     "files": {
-     "external-1200.jpg": 106363,
-     "external.jpg": 270006,
-     "external.pdf": 122688,
-     "internal-1200.jpg": 148155,
-     "internal.jpg": 395310,
-     "internal.pdf": 445577,
-     "landmarks.json": 5753
+     "external-1200.jpg": 106356,
+     "external.jpg": 269998,
+     "external.pdf": 122687,
+     "internal-1200.jpg": 148448,
+     "internal.jpg": 400302,
+     "internal.pdf": 455965,
+     "landmarks.json": 5659
     },
     "places": [
      {
@@ -2056,7 +2072,8 @@
       "colour": "#332288",
       "days": "Mon-Fri",
       "notes": [
-       "via Wimblington & Chatteris"
+       "via Wimblington",
+       "gaps of over two hours"
       ],
       "operator": "Dews Coaches",
       "route": "ZIP2",
@@ -2064,7 +2081,7 @@
       "where": "March – Ely"
      }
     ],
-    "version": "ad238e0275e5"
+    "version": "93f895065eb9"
    },
    "reachStops": [
     "0500FMARC006",
@@ -2095,15 +2112,15 @@
    "why": "redrawn, 6 routes before and 6 now"
   },
   "Ramsey": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "centre": [
     52.45031,
     -0.10797
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -2113,20 +2130,20 @@
     "32",
     "X31"
    ],
-   "fingerprint": "c57a89c3ca5864143f69e5b8b5984291dba5ffd7d66e5109991610de6d0c97c5",
+   "fingerprint": "e88c41258760878ff40b29d97859e21f37f792820f45533b0cc099cae58ffa7f",
    "kind": "S5",
    "ownStops": 18,
    "published": {
-    "drawnOn": "2026-12-25",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261225_042638",
+    "feed": "20261229_041852",
     "files": {
-     "external-1200.jpg": 96943,
-     "external.jpg": 246816,
-     "external.pdf": 120800,
-     "internal-1200.jpg": 121983,
-     "internal.jpg": 328836,
-     "internal.pdf": 393261,
+     "external-1200.jpg": 96942,
+     "external.jpg": 247006,
+     "external.pdf": 120797,
+     "internal-1200.jpg": 121981,
+     "internal.jpg": 328828,
+     "internal.pdf": 393245,
      "landmarks.json": 5085
     },
     "places": [
@@ -2247,7 +2264,7 @@
       "where": "Ramsey – Peterborough"
      }
     ],
-    "version": "e1fdc28c2b4b"
+    "version": "bd720ab802a1"
    },
    "reachStops": [
     "0500HRAMS006",
@@ -2273,17 +2290,17 @@
    "why": "redrawn, 5 routes before and 5 now"
   },
   "Soham": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "centre": [
     52.33541,
     0.33738
    ],
-   "changeComing": "2027-01-01",
-   "checkedAt": "2026-12-25",
+   "changeComing": null,
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
-   "decision": "unchanged",
+   "decision": "publish",
    "drawnRoutes": [
     "112",
     "117",
@@ -2291,20 +2308,20 @@
     "B2",
     "T5"
    ],
-   "fingerprint": "bc0bd889b16563a81ee2479e368c501ec9cde14becaa5631b401b346f2262e44",
+   "fingerprint": "1a5f82d698b30e9decd292ca323eaee5261f0c0172df0b7430d97d616a21958c",
    "kind": "S5",
    "ownStops": 26,
    "published": {
-    "drawnOn": "2026-12-23",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261223_045048",
+    "feed": "20261229_041852",
     "files": {
      "external-1200.jpg": 99276,
-     "external.jpg": 254362,
-     "external.pdf": 106040,
-     "internal-1200.jpg": 136212,
-     "internal.jpg": 363588,
-     "internal.pdf": 434294,
+     "external.jpg": 254395,
+     "external.pdf": 106041,
+     "internal-1200.jpg": 136222,
+     "internal.jpg": 363601,
+     "internal.pdf": 435173,
      "landmarks.json": 2810
     },
     "places": [
@@ -2416,7 +2433,8 @@
       "textOn": "#fff",
       "where": "Ely – Soham – Wicken"
      }
-    ]
+    ],
+    "version": "0fc0991c4f01"
    },
    "reachStops": [
     "0500ESOHA003",
@@ -2445,18 +2463,18 @@
     "Star Cabs|12",
     "Stephensons of Essex|112"
    ],
-   "why": "same sheets"
+   "why": "redrawn, 5 routes before and 5 now"
   },
   "St Ives (Huntingdonshire)": {
-   "builtAt": "2026-12-23",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261223_045048",
+   "builtFeed": "20261229_041852",
    "centre": [
-    52.32292,
-    -0.07074
+    52.32306,
+    -0.07106
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -2471,21 +2489,21 @@
     "A",
     "B"
    ],
-   "fingerprint": "8de814f60ee5eec9493d2694b3a372dd179dd9a0b9ce446b5532d13ad4c69db8",
+   "fingerprint": "b2a1ab8850edb4328f72adadf5cf708ccc7a347f985368f3045148b7c9953f80",
    "kind": "S5",
    "ownStops": 80,
    "published": {
-    "drawnOn": "2026-12-23",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261223_045048",
+    "feed": "20261229_041852",
     "files": {
-     "external-1200.jpg": 124689,
-     "external.jpg": 314025,
-     "external.pdf": 152940,
-     "internal-1200.jpg": 180491,
-     "internal.jpg": 498286,
-     "internal.pdf": 535242,
-     "landmarks.json": 6060
+     "external-1200.jpg": 131784,
+     "external.jpg": 333110,
+     "external.pdf": 159614,
+     "internal-1200.jpg": 183616,
+     "internal.jpg": 505668,
+     "internal.pdf": 555304,
+     "landmarks.json": 6113
     },
     "places": [
      {
@@ -2537,6 +2555,15 @@
        "Hilton",
        "Elsworth",
        "Boxworth"
+      ],
+      "routes": [
+       "69"
+      ]
+     },
+     {
+      "places": [
+       "Papworth Everard",
+       "St Neots"
       ],
       "routes": [
        "69"
@@ -2618,8 +2645,7 @@
       "colour": "#CC3311",
       "days": "Mon-Sat",
       "notes": [
-       "via Fenstanton",
-       "gaps of over two hours"
+       "via Fenstanton & Boxworth End"
       ],
       "operator": "Stephensons of Essex",
       "route": "5A",
@@ -2630,12 +2656,13 @@
       "colour": "#CC79A7",
       "days": "Mon-Fri",
       "notes": [
-       "via Fenstanton & Hilton"
+       "via Fenstanton",
+       "morning and evening only"
       ],
       "operator": "Stephensons of Essex",
       "route": "69",
       "textOn": "#111",
-      "where": "St Ives – Boxworth"
+      "where": "St Ives – Boxworth / St Neots"
      },
      {
       "colour": "#228833",
@@ -2695,9 +2722,11 @@
       "textOn": "#111",
       "where": "Ramsey – St Ives"
      }
-    ]
+    ],
+    "version": "b7a8963f77b7"
    },
    "reachStops": [
+    "0500HFENS005",
     "0500HHEMG001",
     "0500HHEMG003",
     "0500HHEMG004",
@@ -2726,7 +2755,7 @@
     "0500HSTIV074"
    ],
    "reasons": [
-    "engine"
+    "services"
    ],
    "routes": [
     "Dews Coaches|300",
@@ -2743,15 +2772,15 @@
    "why": "redrawn, 10 routes before and 10 now"
   },
   "St Neots": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "centre": [
-    52.2253,
-    -0.25828
+    52.22777,
+    -0.27087
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -2764,21 +2793,21 @@
     "905",
     "C2"
    ],
-   "fingerprint": "3987c10fca8a4ac843404f500fb37c736416e11a7da5b408f5d49762ec7a258a",
+   "fingerprint": "229c69bfb1fe5b542fc17176680119a44fa38b0eb92fe69d8ef64bc7bb40525d",
    "kind": "S5",
    "ownStops": 43,
    "published": {
-    "drawnOn": "2026-12-25",
+    "drawnOn": "2026-12-29",
     "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261225_042638",
+    "feed": "20261229_041852",
     "files": {
-     "external-1200.jpg": 103154,
-     "external.jpg": 264506,
-     "external.pdf": 133557,
-     "internal-1200.jpg": 183869,
-     "internal.jpg": 502785,
-     "internal.pdf": 604563,
-     "landmarks.json": 9114
+     "external-1200.jpg": 102139,
+     "external.jpg": 264450,
+     "external.pdf": 133559,
+     "internal-1200.jpg": 191137,
+     "internal.jpg": 518093,
+     "internal.pdf": 604830,
+     "landmarks.json": 10878
     },
     "places": [
      {
@@ -2927,58 +2956,46 @@
       "where": "Cambridge – St Neots – Bedford"
      }
     ],
-    "version": "9f8a622c4787"
+    "version": "e0604b170385"
    },
    "reachStops": [
+    "0500HSTNS001",
     "0500HSTNS003",
     "0500HSTNS006",
     "0500HSTNS007",
     "0500HSTNS008",
     "0500HSTNS009",
     "0500HSTNS010",
-    "0500HSTNS011",
-    "0500HSTNS014",
     "0500HSTNS015",
-    "0500HSTNS017",
+    "0500HSTNS018",
     "0500HSTNS019",
     "0500HSTNS020",
-    "0500HSTNS023",
-    "0500HSTNS024",
     "0500HSTNS028",
     "0500HSTNS031",
+    "0500HSTNS037",
+    "0500HSTNS040",
+    "0500HSTNS041",
     "0500HSTNS043",
     "0500HSTNS044",
     "0500HSTNS046",
     "0500HSTNS050",
+    "0500HSTNS051",
     "0500HSTNS053",
     "0500HSTNS055",
     "0500HSTNS058",
     "0500HSTNS059",
-    "0500HSTNS061",
     "0500HSTNS062",
     "0500HSTNS063",
     "0500HSTNS064",
     "0500HSTNS066",
-    "0500HSTNS067",
     "0500HSTNS068",
+    "0500HSTNS070",
     "0500HSTNS071",
-    "0500HSTNS072",
-    "0500HSTNS073",
-    "0500HSTNS074",
     "0500HSTNS079",
     "0500HSTNS080",
     "0500HSTNS087",
     "0500HSTNS088",
-    "0500HSTNS089",
-    "0500HSTNS091",
-    "0500HSTNS094",
-    "0500HSTNS097",
-    "0500HSTNS098",
-    "0500HSTNS099",
-    "0500HSTNS103",
-    "0500HSTNS109",
-    "0500HSTNS113",
-    "0500HSTNS114"
+    "0500HSTNS089"
    ],
    "reasons": [
     "services"
@@ -3004,7 +3021,7 @@
     -0.12331
    ],
    "changeComing": null,
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "publish",
    "drawnRoutes": [
@@ -3117,9 +3134,9 @@
    "why": "redrawn, 3 routes before and 3 now"
   },
   "Wisbech": {
-   "builtAt": "2026-12-25",
+   "builtAt": "2026-12-29",
    "builtEngine": "f295b236f98bee7073295a4f538f8f27079afaba",
-   "builtFeed": "20261225_042638",
+   "builtFeed": "20261229_041852",
    "busPlaces": [
     {
      "places": [
@@ -3366,11 +3383,11 @@
     52.66479,
     0.16139
    ],
-   "changeComing": "2027-01-01",
-   "checkedAt": "2026-12-25",
+   "changeComing": "2027-01-05",
+   "checkedAt": "2026-12-29",
    "datedEnd": null,
    "decision": "none",
-   "fingerprint": "8cbc4c4ae37a1d098319ed64d025a6d43724b29ebf03545a4bdd26d7c7b0efbc",
+   "fingerprint": "fed3511ce050b45d8b71c6297b52c220047d9c242d0206a78ad57a9bde9c7d49",
    "kind": "numbers",
    "reasons": [
     "services"

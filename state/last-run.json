@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T15:21:12+00:00",
+ "at": "2026-12-29T05:57:44+00:00",
  "dryRun": false,
  "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
  "feedCheck": {
@@ -11,32 +11,35 @@
   },
   "falls": {
    "operators": 0.0,
-   "routes": 0.0,
-   "trips": 0.0
+   "routes": 0.0087,
+   "trips": 0.1078
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
   "operators": 628,
-  "routes": 14553,
-  "trips": 2670178
+  "routes": 14426,
+  "trips": 2382358
  },
  "feedEndings": {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-29",
   "before": {
    "asOf": "2026-12-25",
    "share": 0.0134
   },
   "days": 28,
-  "dropped": 174,
-  "ending": 332,
-  "routes": 12979,
-  "share": 0.0134
+  "dropped": 128,
+  "ending": 278,
+  "routes": 12916,
+  "share": 0.0099
  },
- "feedVersion": "20261225_042638",
+ "feedVersion": "20261229_041852",
  "force": false,
- "gate": {},
+ "gate": {
+  "none": 3,
+  "publish": 8
+ },
  "issues": {},
  "keepersHeld": [],
  "massHold": false,
@@ -45,24 +48,35 @@
   "extract": "england-261215",
   "key": "osm-index-england-261215-b93fd741bb030b1ba",
   "refresh": false,
-  "why": "england-261215 is 10 days old"
+  "why": "england-261215 is 14 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/51805055045",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/52458938160",
  "scope": "12 towns",
- "selected": {},
+ "selected": {
+  "services": 11
+ },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-25",
+ "today": "2026-12-29",
  "townsChecked": 12,
  "unprinted": [],
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
-  "status": "skipped",
-  "uploaded": [],
-  "why": "no town has new sheets to publish",
+  "status": "done",
+  "uploaded": [
+   "Chatteris",
+   "Great Shelford and Stapleford",
+   "Huntingdon",
+   "March",
+   "Ramsey",
+   "Soham",
+   "St Ives (Huntingdonshire)",
+   "St Neots"
+  ],
+  "why": null,
   "withdrawFailed": {}
  }
 }
