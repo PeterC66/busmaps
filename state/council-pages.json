@@ -40,10 +40,7 @@
   },
   "Bracknell Forest Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-25",
-   "unread": {
-    "https://www.bracknell-forest.gov.uk/roads-parking-and-transport/travel-and-public-transport/buses": "answered, but with a page of almost no links"
-   },
+   "readOn": "2026-12-29",
    "pages": {
     "https://www.bracknell-forest.gov.uk/roads-parking-and-transport/travel-and-public-transport/buses": [
      "bracknell-forest.gov.uk/sites/default/files/2022-03/bf-bus-partnership-enhanced-partnership-plan-and-scheme.pdf",
@@ -73,7 +70,8 @@
    "surveyed": "2026-09-11",
    "readOn": "2026-09-11",
    "unread": {
-    "https://cambridgeshirepeterborough-ca.gov.uk/better-buses/": "503"
+    "https://cambridgeshirepeterborough-ca.gov.uk/better-buses/": "_ssl.c:1018: The handshake operation timed out",
+    "https://transport.cambridgeshirepeterborough-ca.gov.uk/buses/": "_ssl.c:1018: The handshake operation timed out"
    },
    "pages": {
     "https://transport.cambridgeshirepeterborough-ca.gov.uk/buses/": []
@@ -620,6 +618,9 @@
   "Luton Borough Council": {
    "surveyed": "2026-09-11",
    "readOn": "2026-12-29",
+   "unread": {
+    "https://www.luton.gov.uk/parking-streets-transport/travel-transport/buses-minibuses/buses/plan-bus-journey-bus-timetables": "503"
+   },
    "pages": {
     "https://www.luton.gov.uk/parking-streets-transport/travel-transport/buses-minibuses/buses/plan-bus-journey-bus-timetables": [
      "luton.gov.uk/sites/default/files/2026-12/luton-and-dunstable-bus-map.pdf",
