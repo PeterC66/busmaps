@@ -1,18 +1,18 @@
 {
- "at": "2026-12-30T07:16:26+00:00",
+ "at": "2026-12-30T19:02:41+00:00",
  "dryRun": false,
- "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+ "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
  "feedCheck": {
   "accepted": false,
   "baseline": {
    "operators": 628,
-   "routes": 14426,
-   "trips": 2382358
+   "routes": 14444,
+   "trips": 2374414
   },
   "falls": {
    "operators": 0.0,
-   "routes": -0.0012,
-   "trips": 0.0033
+   "routes": 0.0,
+   "trips": 0.0
   },
   "maxFall": 0.2,
   "verdict": "passed"
@@ -25,8 +25,8 @@
  "feedEndings": {
   "asOf": "2026-12-30",
   "before": {
-   "asOf": "2026-12-29",
-   "share": 0.0099
+   "asOf": "2026-12-30",
+   "share": 0.01
   },
   "days": 28,
   "dropped": 129,
@@ -35,14 +35,13 @@
   "share": 0.01
  },
  "feedVersion": "20261230_041934",
- "force": false,
+ "force": true,
  "gate": {
-  "hold": 1,
   "none": 3,
-  "publish": 8
+  "publish": 9
  },
  "issues": {
-  "open": 1
+  "close": 1
  },
  "keepersHeld": [],
  "massHold": false,
@@ -54,11 +53,11 @@
   "why": "england-261215 is 15 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/52699725627",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/52816825663",
  "scope": "12 towns",
  "selected": {
   "engine": 12,
-  "services": 3
+  "force": 12
  },
  "suppressed": [],
  "tilesNotReported": [],
@@ -78,6 +77,7 @@
    "Ramsey",
    "Soham",
    "St Ives (Huntingdonshire)",
+   "St Neots",
    "Whittlesey"
   ],
   "why": null,

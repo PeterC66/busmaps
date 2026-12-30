@@ -3,7 +3,7 @@
  "towns": {
   "Beaconsfield": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "busPlaces": [
     {
@@ -412,6 +412,7 @@
    "fingerprint": "a77812c637b3dd14f810db381c0d9e66ff70407f4eb7f6f4b6ed7f734f730000",
    "kind": "colours",
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -439,7 +440,7 @@
   },
   "Chatteris": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.45488,
@@ -460,14 +461,14 @@
    "ownStops": 28,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 100541,
-     "external.jpg": 258133,
+     "external-1200.jpg": 100543,
+     "external.jpg": 258119,
      "external.pdf": 130359,
-     "internal-1200.jpg": 128476,
-     "internal.jpg": 346790,
+     "internal-1200.jpg": 128479,
+     "internal.jpg": 346784,
      "internal.pdf": 405973,
      "landmarks.json": 3336
     },
@@ -578,7 +579,7 @@
       "where": "March – Chatteris – Ely"
      }
     ],
-    "version": "2867a2f19145"
+    "version": "3fd64ec2f3e4"
    },
    "reachStops": [
     "0500FCHAT001",
@@ -603,6 +604,7 @@
     "0500FCHAT034"
    ],
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -616,7 +618,7 @@
   },
   "Great Shelford and Stapleford": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.15028,
@@ -637,14 +639,14 @@
    "ownStops": 41,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 129454,
-     "external.jpg": 332278,
+     "external-1200.jpg": 129433,
+     "external.jpg": 332256,
      "external.pdf": 138782,
-     "internal-1200.jpg": 152670,
-     "internal.jpg": 409341,
+     "internal-1200.jpg": 152655,
+     "internal.jpg": 409299,
      "internal.pdf": 472798,
      "landmarks.json": 3940
     },
@@ -779,7 +781,7 @@
       "where": "Cambridge – Great Shelford and Stapleford – Saffron Walden"
      }
     ],
-    "version": "a678f392540d"
+    "version": "9aef407a8477"
    },
    "reachStops": [
     "0500SGRED001",
@@ -816,6 +818,7 @@
     "0500SSTAP017"
    ],
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -829,7 +832,7 @@
   },
   "High Wycombe": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "busPlaces": [
     {
@@ -1527,6 +1530,7 @@
    "fingerprint": "13b51c9adfa639c5823b5668e302e282acbfd96bd5beaf9d33b0dcf1f8e1ba56",
    "kind": "RED",
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -1583,7 +1587,7 @@
   },
   "Huntingdon": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.32888,
@@ -1612,15 +1616,15 @@
    "ownStops": 46,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 130419,
-     "external.jpg": 328216,
+     "external-1200.jpg": 130418,
+     "external.jpg": 328200,
      "external.pdf": 160594,
-     "internal-1200.jpg": 204572,
-     "internal.jpg": 559450,
-     "internal.pdf": 625405,
+     "internal-1200.jpg": 204570,
+     "internal.jpg": 559431,
+     "internal.pdf": 625406,
      "landmarks.json": 15224
     },
     "places": [
@@ -1848,7 +1852,7 @@
       "where": "Circular via Alconbury Hill"
      }
     ],
-    "version": "a165155a0a58"
+    "version": "eb9906e39cc8"
    },
    "reachStops": [
     "0500HGODM002",
@@ -1883,6 +1887,7 @@
     "0500HHUNT114"
    ],
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -1903,7 +1908,7 @@
   },
   "March": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.54757,
@@ -1926,15 +1931,15 @@
    "ownStops": 82,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 106367,
-     "external.jpg": 270018,
+     "external-1200.jpg": 106357,
+     "external.jpg": 270000,
      "external.pdf": 122523,
-     "internal-1200.jpg": 148448,
-     "internal.jpg": 400305,
-     "internal.pdf": 455806,
+     "internal-1200.jpg": 148443,
+     "internal.jpg": 400344,
+     "internal.pdf": 455807,
      "landmarks.json": 5659
     },
     "places": [
@@ -2081,7 +2086,7 @@
       "where": "March – Ely"
      }
     ],
-    "version": "b5f02fa75bde"
+    "version": "1a4ffd24befc"
    },
    "reachStops": [
     "0500FMARC006",
@@ -2099,7 +2104,7 @@
     "0500FMARC097"
    ],
    "reasons": [
-    "services",
+    "force",
     "engine"
    ],
    "routes": [
@@ -2114,7 +2119,7 @@
   },
   "Ramsey": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.45031,
@@ -2136,14 +2141,14 @@
    "ownStops": 18,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 96952,
-     "external.jpg": 247008,
+     "external-1200.jpg": 96943,
+     "external.jpg": 246989,
      "external.pdf": 120793,
-     "internal-1200.jpg": 121562,
-     "internal.jpg": 326576,
+     "internal-1200.jpg": 121558,
+     "internal.jpg": 326559,
      "internal.pdf": 392401,
      "landmarks.json": 5085
     },
@@ -2265,7 +2270,7 @@
       "where": "Ramsey – Peterborough"
      }
     ],
-    "version": "b04c9fb05386"
+    "version": "f173aba6c1be"
    },
    "reachStops": [
     "0500HRAMS006",
@@ -2276,6 +2281,7 @@
     "0500HRAMS047"
    ],
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -2292,7 +2298,7 @@
   },
   "Soham": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.33541,
@@ -2314,14 +2320,14 @@
    "ownStops": 26,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 99290,
-     "external.jpg": 254392,
+     "external-1200.jpg": 99280,
+     "external.jpg": 254358,
      "external.pdf": 105871,
-     "internal-1200.jpg": 136220,
-     "internal.jpg": 363595,
+     "internal-1200.jpg": 136218,
+     "internal.jpg": 363577,
      "internal.pdf": 434145,
      "landmarks.json": 2810
     },
@@ -2435,7 +2441,7 @@
       "where": "Ely – Soham – Wicken"
      }
     ],
-    "version": "305618386add"
+    "version": "e0645759e9f1"
    },
    "reachStops": [
     "0500ESOHA003",
@@ -2456,6 +2462,7 @@
     "0500ESOHA031"
    ],
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -2468,7 +2475,7 @@
   },
   "St Ives (Huntingdonshire)": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.32306,
@@ -2495,14 +2502,14 @@
    "ownStops": 80,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 122412,
-     "external.jpg": 309134,
-     "external.pdf": 150305,
-     "internal-1200.jpg": 180020,
-     "internal.jpg": 495508,
+     "external-1200.jpg": 122409,
+     "external.jpg": 309125,
+     "external.pdf": 150302,
+     "internal-1200.jpg": 180011,
+     "internal.jpg": 495484,
      "internal.pdf": 553224,
      "landmarks.json": 6113
     },
@@ -2713,7 +2720,7 @@
       "where": "Ramsey – St Ives"
      }
     ],
-    "version": "057b276dab16"
+    "version": "79cd174cd173"
    },
    "reachStops": [
     "0500HFENS005",
@@ -2745,6 +2752,7 @@
     "0500HSTIV074"
    ],
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -2763,138 +2771,8 @@
   },
   "St Neots": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
-   "busPlaces": [
-    {
-     "places": [
-      "Croxton",
-      "Lower Cambourne",
-      "Cambourne",
-      "Bourn",
-      "Toft",
-      "Cambridge"
-     ],
-     "routes": [
-      "18"
-     ]
-    },
-    {
-     "places": [
-      "Great Paxton",
-      "Offord Darcy",
-      "Offord Cluny",
-      "Buckden"
-     ],
-     "routes": [
-      "65"
-     ]
-    },
-    {
-     "places": [
-      "Little Paxton",
-      "Diddington",
-      "Buckden",
-      "Brampton",
-      "Huntingdon"
-     ],
-     "routes": [
-      "66"
-     ]
-    },
-    {
-     "places": [
-      "Hail Weston",
-      "Staughton Highway",
-      "Stonely",
-      "Kimbolton",
-      "Tilbrook"
-     ],
-     "routes": [
-      "150"
-     ]
-    },
-    {
-     "places": [
-      "Green End",
-      "Lower Cambourne",
-      "Cambourne"
-     ],
-     "routes": [
-      "18A"
-     ]
-    },
-    {
-     "places": [
-      "Cambridge"
-     ],
-     "routes": [
-      "905"
-     ]
-    },
-    {
-     "places": [
-      "Wyboston",
-      "Roxton",
-      "Great Barford",
-      "Bedford"
-     ],
-     "routes": [
-      "905"
-     ]
-    }
-   ],
-   "buses": [
-    {
-     "days": "Mon-Sat",
-     "operator": "Dews Coaches",
-     "route": "150",
-     "where": "St Neots – Tilbrook"
-    },
-    {
-     "days": "Mon-Sat",
-     "operator": "Whippet Coaches",
-     "route": "18",
-     "where": "St Neots – Cambridge"
-    },
-    {
-     "days": "Mon-Sat",
-     "operator": "Whippet Coaches",
-     "route": "18A",
-     "where": "St Neots – Cambourne"
-    },
-    {
-     "days": "Mon-Sat",
-     "operator": "Stephensons of Essex",
-     "route": "61",
-     "where": "St Neots Town Service"
-    },
-    {
-     "days": "Mon-Fri",
-     "operator": "Dews Coaches",
-     "route": "65",
-     "where": "St Neots – Buckden"
-    },
-    {
-     "days": "Mon-Sat",
-     "operator": "Whippet Coaches",
-     "route": "66",
-     "where": "St Neots – Huntingdon"
-    },
-    {
-     "days": "Daily",
-     "operator": "Stagecoach East",
-     "route": "905",
-     "where": "Cambridge – St Neots – Bedford"
-    },
-    {
-     "days": "Thu",
-     "few": true,
-     "operator": "C G Myall & Son",
-     "route": "C2",
-     "where": "Hatley – St Neots"
-    }
-   ],
    "centre": [
     52.22777,
     -0.27087
@@ -2902,7 +2780,7 @@
    "changeComing": null,
    "checkedAt": "2026-12-30",
    "datedEnd": null,
-   "decision": "hold",
+   "decision": "publish",
    "drawnRoutes": [
     "150",
     "18",
@@ -2914,19 +2792,19 @@
     "C2"
    ],
    "fingerprint": "aecafd4fb949212b4086d8746b778d63092df946606c8349e64d9369d54008a8",
-   "kind": "sanity",
+   "kind": "S5",
    "ownStops": 43,
    "published": {
-    "drawnOn": "2026-12-29",
-    "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
-    "feed": "20261229_041852",
+    "drawnOn": "2026-12-30",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
+    "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 102139,
-     "external.jpg": 264450,
-     "external.pdf": 133559,
-     "internal-1200.jpg": 191137,
-     "internal.jpg": 518093,
-     "internal.pdf": 604830,
+     "external-1200.jpg": 107278,
+     "external.jpg": 275912,
+     "external.pdf": 134900,
+     "internal-1200.jpg": 188560,
+     "internal.jpg": 511621,
+     "internal.pdf": 591872,
      "landmarks.json": 10878
     },
     "places": [
@@ -2936,7 +2814,6 @@
       ],
       "routes": [
        "18",
-       "18A",
        "905"
       ]
      },
@@ -2973,6 +2850,14 @@
       ],
       "routes": [
        "150"
+      ]
+     },
+     {
+      "places": [
+       "Cambourne"
+      ],
+      "routes": [
+       "18A"
       ]
      },
      {
@@ -3055,14 +2940,12 @@
      },
      {
       "colour": "#AA3377",
-      "days": "Mon-Fri",
-      "notes": [
-       "a few journeys a day"
-      ],
+      "days": "Mon-Sat",
+      "notes": [],
       "operator": "Whippet Coaches",
       "route": "18A",
       "textOn": "#fff",
-      "where": "St Neots – Cambridge"
+      "where": "St Neots – Cambourne"
      },
      {
       "colour": "#009988",
@@ -3076,7 +2959,7 @@
       "where": "Cambridge – St Neots – Bedford"
      }
     ],
-    "version": "e0604b170385"
+    "version": "57891dbd25a1"
    },
    "reachStops": [
     "0500HSTNS001",
@@ -3118,7 +3001,7 @@
     "0500HSTNS089"
    ],
    "reasons": [
-    "services",
+    "force",
     "engine"
    ],
    "routes": [
@@ -3131,11 +3014,11 @@
     "Whippet Coaches|18A",
     "Whippet Coaches|66"
    ],
-   "why": "no longer drawn (sanity)"
+   "why": "redrawn, 8 routes before and 8 now"
   },
   "Whittlesey": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "centre": [
     52.55771,
@@ -3155,14 +3038,14 @@
    "ownStops": 35,
    "published": {
     "drawnOn": "2026-12-30",
-    "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+    "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
     "feed": "20261230_041934",
     "files": {
-     "external-1200.jpg": 84017,
-     "external.jpg": 214175,
+     "external-1200.jpg": 84015,
+     "external.jpg": 214165,
      "external.pdf": 81303,
-     "internal-1200.jpg": 130903,
-     "internal.jpg": 348145,
+     "internal-1200.jpg": 130900,
+     "internal.jpg": 348132,
      "internal.pdf": 414286,
      "landmarks.json": 3892
     },
@@ -3231,7 +3114,7 @@
       "where": "Whittlesey – March"
      }
     ],
-    "version": "2d777d069cf2"
+    "version": "a8a4718d243d"
    },
    "reachStops": [
     "0500FWHIY003",
@@ -3248,6 +3131,7 @@
     "0500FWHIY066"
    ],
    "reasons": [
+    "force",
     "engine"
    ],
    "routes": [
@@ -3259,7 +3143,7 @@
   },
   "Wisbech": {
    "builtAt": "2026-12-30",
-   "builtEngine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
+   "builtEngine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
    "builtFeed": "20261230_041934",
    "busPlaces": [
     {
@@ -3514,7 +3398,7 @@
    "fingerprint": "593baf47fb088bb2a4b66a805c2e96a9f03d8bc90385e64c7b8bc4aa0c1542ea",
    "kind": "numbers",
    "reasons": [
-    "services",
+    "force",
     "engine"
    ],
    "routes": [
