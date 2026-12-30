@@ -1,7 +1,7 @@
 {
- "at": "2026-12-29T16:09:14+00:00",
+ "at": "2026-12-30T07:16:26+00:00",
  "dryRun": false,
- "engine": "f295b236f98bee7073295a4f538f8f27079afaba",
+ "engine": "9931d472be1419cb5e4d6c4969ef4b2389197ca9",
  "feedCheck": {
   "accepted": false,
   "baseline": {
@@ -11,33 +11,39 @@
   },
   "falls": {
    "operators": 0.0,
-   "routes": 0.0,
-   "trips": 0.0
+   "routes": -0.0012,
+   "trips": 0.0033
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
   "operators": 628,
-  "routes": 14426,
-  "trips": 2382358
+  "routes": 14444,
+  "trips": 2374414
  },
  "feedEndings": {
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "before": {
    "asOf": "2026-12-29",
    "share": 0.0099
   },
   "days": 28,
-  "dropped": 128,
-  "ending": 278,
-  "routes": 12916,
-  "share": 0.0099
+  "dropped": 129,
+  "ending": 281,
+  "routes": 12931,
+  "share": 0.01
  },
- "feedVersion": "20261229_041852",
+ "feedVersion": "20261230_041934",
  "force": false,
- "gate": {},
- "issues": {},
+ "gate": {
+  "hold": 1,
+  "none": 3,
+  "publish": 8
+ },
+ "issues": {
+  "open": 1
+ },
  "keepersHeld": [],
  "massHold": false,
  "nearCopies": {},
@@ -45,24 +51,36 @@
   "extract": "england-261215",
   "key": "osm-index-england-261215-b93fd741bb030b1ba",
   "refresh": false,
-  "why": "england-261215 is 14 days old"
+  "why": "england-261215 is 15 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/52557993109",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/52699725627",
  "scope": "12 towns",
- "selected": {},
+ "selected": {
+  "engine": 12,
+  "services": 3
+ },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-29",
+ "today": "2026-12-30",
  "townsChecked": 12,
  "unprinted": [],
  "upload": {
   "bucket": "busmapsuk01",
   "notLive": [],
-  "status": "skipped",
-  "uploaded": [],
-  "why": "no town has new sheets to publish",
+  "status": "done",
+  "uploaded": [
+   "Chatteris",
+   "Great Shelford and Stapleford",
+   "Huntingdon",
+   "March",
+   "Ramsey",
+   "Soham",
+   "St Ives (Huntingdonshire)",
+   "Whittlesey"
+  ],
+  "why": null,
   "withdrawFailed": {}
  }
 }

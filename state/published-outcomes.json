@@ -37,7 +37,7 @@
    "17 lines to draw and 12 colours in the palette; a sheet never draws two routes in one colour"
   ],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 15,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -71,10 +71,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 13,
+  "secs": 9,
   "sheets": {
-   "external.svg": "89fb1a3866c6457893102d5bc81bd2595498af8348bccab27512fd8f4c2e2591",
-   "internal.svg": "081d94bf55aed6920ab34fee6015eca38884df3500bc5771bd9e389769a21cf5"
+   "external.svg": "af7f052be6af5fc9532d1243d260a02f8bfd5dfbf185b850777ba75c00ce2b5a",
+   "internal.svg": "16f48033993db6f3c940f6b24d4ff90c033317d9691c23a1671133fc35a8689f"
   },
   "t6": [
    "PASS"
@@ -108,10 +108,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 10,
   "sheets": {
-   "external.svg": "b6861216e280b6ede472966826d4e1e91a42663b4723408b545b00a2e1897e2d",
-   "internal.svg": "f22d4d40957e57a0a33a44aade2e7ac2a13f0f0fb2010632781fab1820183454"
+   "external.svg": "a5006ab1ea542e3c82b236087556e7270f45b882ffda5f5643985e69371948cc",
+   "internal.svg": "d02e729b3ca51cd2482ee9e47b94f0659aedfc071f31893cee9164f587b95e4d"
   },
   "t6": [
    "PASS"
@@ -198,7 +198,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 15,
+  "secs": 21,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -252,10 +252,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 15,
+  "secs": 20,
   "sheets": {
-   "external.svg": "51494d9ae874dd03b47e23820a7cf630f2ec228591081bfa9bfcffd08c31e435",
-   "internal.svg": "a212791bd91222049762ebd05e5e8e9ec3e9eceb2074dcb804161462640b84fc"
+   "external.svg": "17aa8b43778fa6a115780ccbbe6a54bafe60afbd748afa1b2c6b0d2bce232567",
+   "internal.svg": "1b7740fc88cf4ed9243a4b9fd7fc039ce496d40d631c78198e242463c343b4e4"
   },
   "t6": [
    "PASS"
@@ -295,10 +295,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 13,
+  "secs": 9,
   "sheets": {
-   "external.svg": "4ce551b49db31d8efec8a6c78dfa1ce24f709098eb8462a758d8baa5287a410f",
-   "internal.svg": "bce53b7f32b1fcc972663bd24cdf258e02f4c24275766f528d3c2b23a8e97f63"
+   "external.svg": "26958692a52c5b25cdd60054684a848d9428361b7563a1d484d116b1fe801263",
+   "internal.svg": "64835308b79d32f1c0eb838053f1a391a4709894a2d99b277c6734e4989b631a"
   },
   "t6": [
    "PASS"
@@ -338,10 +338,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 14,
+  "secs": 9,
   "sheets": {
-   "external.svg": "ede5b0af1555efd52aabc26d545423dd31c04db0ea03a7d8aa68c6fd058ae439",
-   "internal.svg": "6de59749a014d23b14b03bc778085d377557649ccd2e3538259a57b956247d67"
+   "external.svg": "53017fa1db7d9ede73cf5623692118776f3d683e1999246c16352acca4381b63",
+   "internal.svg": "48e857331aeadd3243e051c07d099262decb03ffd6a2dae4c30823f2b70b3b7d"
   },
   "t6": [
    "PASS"
@@ -375,10 +375,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 9,
   "sheets": {
-   "external.svg": "31b907d0b7aa09ae02a55f88e851d36387079de0dffd93ebd4315c4945fc911d",
-   "internal.svg": "9ef75acff3b49c2901648d4a2b1c71480637361a7e808089710457a7b7357a8a"
+   "external.svg": "ffa010dac9f62d3731214da9587f2be4081451bc90212c6377821907d5fb51e6",
+   "internal.svg": "2cb3195d9e4ea2591c737a5d3b7a488b2c1a57b6e1dfb47ed899e0e467206815"
   },
   "t6": [
    "PASS"
@@ -428,10 +428,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 14,
+  "secs": 11,
   "sheets": {
-   "external.svg": "f9817d35cb8646db7137054abe0c6939262b13e2c09fd1b16ca4bdc5ae919c65",
-   "internal.svg": "3c594235a18817c1b999821c39fcc38c113fd21c7508451fb3f50684cabdd8ae"
+   "external.svg": "f23825c7de44d8565b80e83603c9b33baa1a72cf85d08e45b7b26e251e1f505e",
+   "internal.svg": "b4e021ef1fd2e050d92f909bb32c65b92a8880f7e2ad049c02cb3080a0319306"
   },
   "t6": [
    "PASS"
@@ -509,10 +509,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 9,
   "sheets": {
-   "external.svg": "dddcd662a5d271433cb09aa004b25cb74a01141b1d26439a62929a892fba8632",
-   "internal.svg": "fb051687defef2f982053315919a171387cc025872da2bcfb003e4fd1c858ce7"
+   "external.svg": "5ddf65d751c9f8b3d4a2ec740ad79705c70fac0815a25fc61dfcfb9e59eb3e32",
+   "internal.svg": "067027d2aa93c38d9fc3bcdfb9f9c65b7831bc94e85f2c82348160e249f099ec"
   },
   "t6": [
    "PASS"
@@ -556,7 +556,7 @@
    "46 is 2 different buses: Lynx's goes to Kings Lynn; Stagecoach East's goes to March"
   ],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 5,
   "sheets": {},
   "t6": [],
   "tail": ""
