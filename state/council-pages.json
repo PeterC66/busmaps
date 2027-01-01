@@ -832,10 +832,7 @@
   },
   "Rutland County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
-   "unread": {
-    "https://www.rutland.gov.uk/rutland-buses": "403"
-   },
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.rutland.gov.uk/rutland-buses": [
      "rutland.gov.uk/rutland-buses/plan-your-journey"
@@ -1295,10 +1292,7 @@
   },
   "Worcestershire County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
-   "unread": {
-    "https://www.worcestershire.gov.uk/council-services/travel-and-highways/bus-travel-worcestershire/bus-timetables-and-journey-planning": "403"
-   },
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.worcestershire.gov.uk/council-services/travel-and-highways/bus-travel-worcestershire/bus-timetables-and-journey-planning": [
      "apps.apple.com/gb/app/citymapper-your-transport-app/id469463298",
