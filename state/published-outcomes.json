@@ -37,7 +37,7 @@
    "17 lines to draw and 12 colours in the palette; a sheet never draws two routes in one colour"
   ],
   "sanityHard": [],
-  "secs": 16,
+  "secs": 17,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -71,10 +71,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 9,
   "sheets": {
-   "external.svg": "be1a16e82804cb168ad0a5d61a86ce0fe525fe3f583efb6aef990d93262086b7",
-   "internal.svg": "585c309f0216f33acc2683602a87af3b25ed2bafa912c29b338dd1ad709b73b4"
+   "external.svg": "482944d67b0bdb0af7c824572c889f26e4c696806f5241a6dd5153551c630483",
+   "internal.svg": "089bb3dcf0820bbe150be94d25fddede7fdcf9054cceaee429b9168f3ed3d526"
   },
   "t6": [
    "PASS"
@@ -108,10 +108,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 9,
+  "secs": 14,
   "sheets": {
-   "external.svg": "dde6d9ccc312e036f817b512a8121b64432e85caa668a4e9290960af87d73947",
-   "internal.svg": "3ca715d5a093f492489ca3e6d3e9445580c2309c5b6d257731995544d465dc7a"
+   "external.svg": "ad969ed6d05c95b92d5e8247e53230ad23076f14998766c3eca515acc94756c5",
+   "internal.svg": "5ef32748d07e681b15f8a29e72a1cd42cb4c9f0e075a5595ca58db691d3c7dd2"
   },
   "t6": [
    "PASS"
@@ -198,7 +198,7 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 23,
+  "secs": 24,
   "sheets": {},
   "t6": [],
   "tail": ""
@@ -252,10 +252,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 22,
+  "secs": 24,
   "sheets": {
-   "external.svg": "0264574dce82aaf2dd69a11a9ed966b14f4a8abb849cc22a209299c940d6f9fa",
-   "internal.svg": "b106707e00b9797d737e87700c94d2e3c0b0ef4e63f19a82ffaecaba922d6623"
+   "external.svg": "1aa8024a507a92789ccc207884223ad71a56623cdd41ae733b745f6bef7c3820",
+   "internal.svg": "2b5cf81c514627ffa5dd8987a71f21ab252278db9d15b34ae8948973bffb3a2d"
   },
   "t6": [
    "PASS"
@@ -295,10 +295,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 9,
   "sheets": {
-   "external.svg": "8c2f19d1b62d21981f5a033549bb4c0f34b208cc54166d766d6cb033f59d1c1b",
-   "internal.svg": "76a3af7e60bb26c3ec864660ca5bedc8e5c7e8d7a1ef955381ac2ebf4406c3d9"
+   "external.svg": "a0d0d6f4a7510005eb05846dfe6878de8d75ef00f25f87d8f6d149f7f21891e9",
+   "internal.svg": "88c78e68b1099d3c6749cf1a4b09011e7fc0ed5515f9ebace8cf2db966bb462c"
   },
   "t6": [
    "PASS"
@@ -338,10 +338,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 10,
   "sheets": {
-   "external.svg": "48c6205e2727fd7e6ff89fdf62c9c3583bd4c5a4a522ed7f350a867b1478f225",
-   "internal.svg": "d81e57df78f6171d3c24246bbcc6667af25469bfed0b5495de0dd842853ebe8f"
+   "external.svg": "4a3da484c21aebf80349844f4faee2464586f27e4f95fc16b56afe5aa10a549f",
+   "internal.svg": "e7ad9e21c3a310f09f2be7694d29b8fc4c2bd8791421ce52261e69af95514860"
   },
   "t6": [
    "PASS"
@@ -375,10 +375,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 13,
   "sheets": {
-   "external.svg": "7850e52a4c6690188451cc659e3fd27daf1749ecd258801a9773f97281172520",
-   "internal.svg": "9344f3cba22cec94f3403927ff5ae646f117852795c8f8310224a821adcb3144"
+   "external.svg": "a54076555cd8173d72697c9059a2c718d9dc19fbf0910c2515165d6b663e68df",
+   "internal.svg": "8a509c96a20a7310d16875f1f526135a53b6c1a1c89030e8701bc881879d6dba"
   },
   "t6": [
    "PASS"
@@ -393,6 +393,7 @@
    "301": "#E69F00",
    "301S": "#EE6677",
    "301V": "#009988",
+   "301X": "#66CCEE",
    "302": "#AA3377",
    "5A": "#CC3311",
    "69": "#CC79A7",
@@ -428,10 +429,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 11,
+  "secs": 18,
   "sheets": {
-   "external.svg": "247069f62d38bc87df3be74fb9fe3f2c52bce0e3e17e4518733a8600f5755aec",
-   "internal.svg": "fec0ae2818bc3efa5ed8110a187c034829f714baca3f04a9474b72bca80f8f88"
+   "external.svg": "889e18ccf51fb394915526dc6ad9eb85e8a4105db522400698e0b22e3fb560a1",
+   "internal.svg": "1eb9fb337ae1721ec72985d18f82cb89d0436f5995b3fa3391cbbe69e002ec37"
   },
   "t6": [
    "PASS"
@@ -444,7 +445,6 @@
   "colours": {
    "150": "#228833",
    "18": "#4477AA",
-   "18A": "#AA3377",
    "61": "#CCBB44",
    "65": "#CC3311",
    "66": "#CC79A7",
@@ -467,7 +467,6 @@
    "66",
    "C2",
    "150",
-   "18A",
    "905"
   ],
   "kind": "S5",
@@ -475,10 +474,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 21,
+  "secs": 22,
   "sheets": {
-   "external.svg": "0e5ddc77bc08c920fa5c69c7e17384ca0713168b6d4ad46abd3c92c779873779",
-   "internal.svg": "a4d6239c5b2537a9a7857bf5da8c1c938ffb355d98a760a24cdf55d1dfebfea6"
+   "external.svg": "947dffbbc5ccefeb301f5093bf60fd3045a17ba586bbe0bc3345d3463f7f9f7e",
+   "internal.svg": "7f42918edd575da3d1705d0002cb958e52cbca5eb662302fe9290f7a38410dea"
   },
   "t6": [
    "PASS"
@@ -509,10 +508,10 @@
   "missing": [],
   "refused": [],
   "sanityHard": [],
-  "secs": 8,
+  "secs": 11,
   "sheets": {
-   "external.svg": "0060da05a49a31fa75a5aa3f6f52c5829e382919cef2f996fb970233f1a301c9",
-   "internal.svg": "838b4fe60a0665a84fb2b06eb23974fa3aa48f5d5ffc9577a0823e9b54e74b7b"
+   "external.svg": "475febeb3f8712db28c2baaf5457a6fad228b327b19b3ab72dc9e35c61c278f0",
+   "internal.svg": "cdd6c85724dd119ca1920c56734f29e35a5081340d7a09caca88ad06cc381632"
   },
   "t6": [
    "PASS"

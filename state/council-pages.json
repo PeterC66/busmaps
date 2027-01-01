@@ -1,6 +1,6 @@
 {
  "_comment": "Written by site/check_links.py --pages in every build run; its docstring says what each field means.",
- "looked": "2026-12-30",
+ "looked": "2027-01-01",
  "councils": {
   "Bedford Borough Council": {
    "surveyed": "2026-09-11",
@@ -33,14 +33,14 @@
   },
   "Bournemouth, Christchurch and Poole Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.bcpcouncil.gov.uk/roads-and-transport/travel-and-transport/buses/routes-and-operators": []
    }
   },
   "Bracknell Forest Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.bracknell-forest.gov.uk/roads-parking-and-transport/travel-and-public-transport/buses": [
      "bracknell-forest.gov.uk/sites/default/files/2022-03/bf-bus-partnership-enhanced-partnership-plan-and-scheme.pdf",
@@ -53,7 +53,7 @@
   },
   "Brighton and Hove City Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.brighton-hove.gov.uk/travel-and-road-safety/travel-transport-and-road-safety/buses": []
    }
@@ -78,7 +78,7 @@
   },
   "Central Bedfordshire Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.centralbedfordshire.gov.uk/transport-roads-and-parking/public-transport/bus-timetables": [
      "centralbedfordshire.gov.uk/transport-roads-and-parking/public-transport/bus-timetables/bus-maps"
@@ -115,7 +115,7 @@
   },
   "Cheshire West and Chester Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.cheshirewestandchester.gov.uk/residents/transport-and-roads/public-transport/bus-timetables-route-maps": [
      "cheshirewestandchester.gov.uk/asset-library/bus-service-opertors-grant-2023-24.pdf",
@@ -151,14 +151,14 @@
   },
   "Cumberland Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.cumberland.gov.uk/parking-roads-and-transport/bus-services/buses": []
    }
   },
   "Devon County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.traveldevon.info/bus/": [
      "traveldevon.info/bus/interactive-bus-map",
@@ -181,7 +181,7 @@
   },
   "East Midlands Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.eastmidlands-cca.gov.uk/what-we-do/transport/": [
      "democracy.eastmidlands-cca.gov.uk/documents/g155/Public reports pack 29th-Aug-2025 Constitution.pdf"
@@ -202,7 +202,7 @@
   },
   "East Sussex County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.eastsussex.gov.uk/roads-transport/public/buses": [
      "eastsussex.gov.uk/roads-transport/public/journeyplan"
@@ -247,7 +247,7 @@
   },
   "Essex County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.essexhighways.org/getting_around/bus": [
      "essexhighways.org/getting-around/public-rights-of-way/prow-interactive-map",
@@ -310,7 +310,7 @@
   },
   "Gloucestershire County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.gloucestershire.gov.uk/transport/county-bus-network-maps": [
      "gloucestershire.gov.uk/transport-and-travel/bus-network-maps"
@@ -319,7 +319,7 @@
   },
   "Greater Manchester Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://tfgm.com/public-transport/maps": [
      "assets.ctfassets.net/nv7y93idf4jq/4Jwv2MpxuWmqB2jh9FxvCF/d95cf20c7bb5042d768ac9071b7f4a66/High_Frequency_bus_map_web.pdf",
@@ -365,7 +365,7 @@
   },
   "Herefordshire Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.herefordshire.gov.uk/travel-and-transport/public-transport/bus-services/": [
      "herefordshire.gov.uk/media/1emd1b0y/enhanced-partnership-meeting-minutes-26-march-2026.pdf",
@@ -420,7 +420,7 @@
   },
   "Hull City Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://travel.hull.gov.uk/buses": [
      "travel.hull.gov.uk/downloads/download/9/hull-bus-network-map"
@@ -441,7 +441,7 @@
   },
   "Kent County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.kentbusinfo.co.uk/": [],
     "https://www.kentbusinfo.co.uk/search-for-a-timetable": []
@@ -485,7 +485,7 @@
   },
   "Leicester City Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.leicesterbuses.co.uk/timetables-maps": [
      "leicesterbuses.co.uk/s/Leicester-Bus-MG-26-10-26.pdf",
@@ -511,7 +511,7 @@
   },
   "Lincolnshire County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://lincsbus.com/": [
      "citymapper.com/lincolnshire",
@@ -521,7 +521,7 @@
   },
   "Liverpool City Region Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.merseytravel.gov.uk/customer-information/routes-and-maps/": [
      "merseytravel.adidocdn.dev/Content/Bus/Route Maps/MerseyrailNetworkMap.pdf",
@@ -629,7 +629,7 @@
   },
   "Medway Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.medway.gov.uk/downloads/download/254/bus_timetables_and_maps": [
      "medway.gov.uk/download/downloads/id/4093/isle_of_grain_and_hoo_peninsula_bus_network_map.pdf",
@@ -668,14 +668,14 @@
   },
   "Norfolk County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.travelnorfolk.co.uk/bus-routes-and-timetables-2/": []
    }
   },
   "North East Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.nexus.org.uk/bus": []
    }
@@ -703,14 +703,14 @@
   },
   "North Northamptonshire Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.northnorthants.gov.uk/buses-and-transport/bus-timetables": []
    }
   },
   "North Somerset Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://n-somerset.gov.uk/my-services/parking-travel-roads/transport-travel/bus-travel/bus-services-timetables": [
      "n-somerset.gov.uk/sites/default/files/2026-12/North Somerset bus guide.pdf"
@@ -764,7 +764,7 @@
   },
   "Plymouth City Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.plymouth.gov.uk/buses-plymouth": [
      "plymouth.gov.uk/buses-plymouth",
@@ -784,7 +784,7 @@
   },
   "Reading Borough Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.reading.gov.uk/vehicles-roads-and-transport/buses-and-concessionary-travel/buses-in-reading/": []
    }
@@ -833,6 +833,9 @@
   "Rutland County Council": {
    "surveyed": "2026-09-11",
    "readOn": "2026-12-30",
+   "unread": {
+    "https://www.rutland.gov.uk/rutland-buses": "403"
+   },
    "pages": {
     "https://www.rutland.gov.uk/rutland-buses": [
      "rutland.gov.uk/rutland-buses/plan-your-journey"
@@ -842,6 +845,10 @@
   "Shropshire Council": {
    "surveyed": "2026-09-11",
    "readOn": "2026-12-30",
+   "changedOn": "2027-01-01",
+   "changedPages": [
+    "https://next.shropshire.gov.uk/public-transport/travelling-by-bus/bus-services"
+   ],
    "pages": {
     "https://next.shropshire.gov.uk/public-transport/travelling-by-bus/bus-services": [
      "citymapper.com",
@@ -868,7 +875,7 @@
   },
   "Somerset Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://somerset.thinktravel.info/map": [
      "somerset.thinktravel.info/map"
@@ -898,7 +905,7 @@
   },
   "Southampton City Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.southampton.gov.uk/travel-transport/getting-around-southampton/getting-around/public-transport/": [
      "southampton.gov.uk/media/deqdjct3/southampton-bsip-2024-final-approved.pdf",
@@ -908,7 +915,7 @@
   },
   "Southend-on-Sea City Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.southend.gov.uk/public-transport-southend-airport/bus-train-information": [
      "travelessex-production-bucket.s3.eu-west-2.amazonaws.com/cms-assets/busandtrainmaps/southend-map-1722878851.pdf"
@@ -962,7 +969,7 @@
   },
   "Staffordshire County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.staffordshire.gov.uk/Transport/Buses/Plan-your-journey/Plan.aspx": [],
     "https://www.staffordshire.gov.uk/roads-parking-and-transport/public-transport-and-travel-passes/plan-your-journey/stafford-and-stone": [
@@ -976,7 +983,7 @@
   },
   "Stoke-on-Trent City Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.stoke.gov.uk/info/20048/travel": [
      "cartogold.co.uk/stoke/map.html",
@@ -1052,14 +1059,14 @@
   },
   "Swindon Borough Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.swindon.gov.uk/info/20031/roads_parking_and_transport/496/public_transport/2": []
    }
   },
   "Tees Valley Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://teesvalley-ca.gov.uk/travel/bus/": [
      "teesvalley-ca.gov.uk/about/wp-content/uploads/sites/2/2023/07/STP-Main-Report-Design-Jan20-4.pdf",
@@ -1070,7 +1077,7 @@
   },
   "Telford and Wrekin Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.telford.gov.uk/roadworks-transport-and-streets/public-transport/bus-services-and-timetables/": [
      "citymapper.com/news/2632/citymapper-telford-and-wrekins-official-journey-planning-app",
@@ -1103,7 +1110,7 @@
   },
   "Torbay Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.torbay.gov.uk/roads/travel/bus/": []
    }
@@ -1119,7 +1126,7 @@
   },
   "Warrington Borough Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.warrington.gov.uk/bus-timetables": [
      "warrington.gov.uk/sites/default/files/2023-10/31 31A 33 Honiton Way Shopper.pdf",
@@ -1131,7 +1138,7 @@
   },
   "Warwickshire County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://warwickshire.pindarcreative.co.uk/": [
      "warwickshire.pindarcreative.co.uk",
@@ -1151,7 +1158,7 @@
   },
   "West Midlands Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.tfwm.org.uk/plan-your-journey/discover-the-west-midlands/local-area-maps/": [
      "cloudcdn.wmca.org.uk/documents/tfwm/pdf/birmingham_city_centre_20261101.pdf",
@@ -1172,7 +1179,7 @@
   },
   "West Northamptonshire Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.westnorthants.gov.uk/travel/bus-timetables": [
      "cms.westnorthants.gov.uk/media/29455/download",
@@ -1192,7 +1199,7 @@
   },
   "West Sussex County Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.westsussex.gov.uk/roads-and-travel/travel-and-public-transport/bus-travel/": [
      "westsussex.gov.uk/roads-and-travel/travel-and-public-transport/bus-travel/plan-your-journey/find-a-bus-stop-or-next-buses"
@@ -1209,7 +1216,7 @@
   },
   "West of England Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://travelwest.info/bus/": [
      "journeyplanner.travelwest.info/explore/public-transport",
@@ -1230,14 +1237,14 @@
   },
   "Westmorland and Furness Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.westmorlandandfurness.gov.uk/parking-streets-and-transport/bus-services": []
    }
   },
   "Wiltshire Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://archive.connectingwiltshire.co.uk/bus/timetables/bus-route-maps/": [
      "archive.connectingwiltshire.co.uk/bus/timetables",
@@ -1269,7 +1276,7 @@
   },
   "Wokingham Borough Council": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.myjourneywokingham.com/bus-travel/": [
      "myjourneywokingham.com/live-bus-map",
@@ -1289,6 +1296,9 @@
   "Worcestershire County Council": {
    "surveyed": "2026-09-11",
    "readOn": "2026-12-30",
+   "unread": {
+    "https://www.worcestershire.gov.uk/council-services/travel-and-highways/bus-travel-worcestershire/bus-timetables-and-journey-planning": "403"
+   },
    "pages": {
     "https://www.worcestershire.gov.uk/council-services/travel-and-highways/bus-travel-worcestershire/bus-timetables-and-journey-planning": [
      "apps.apple.com/gb/app/citymapper-your-transport-app/id469463298",
@@ -1298,7 +1308,7 @@
   },
   "York and North Yorkshire Combined Authority": {
    "surveyed": "2026-09-11",
-   "readOn": "2026-12-30",
+   "readOn": "2027-01-01",
    "pages": {
     "https://www.itravelyork.info/bus-route-timetables/york-bus-route-map": [
      "itravelyork.info/bus-route-timetables/york-bus-route-map",

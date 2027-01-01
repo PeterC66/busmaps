@@ -1,7 +1,7 @@
 {
- "at": "2026-12-30T19:02:41+00:00",
+ "at": "2027-01-01T05:58:59+00:00",
  "dryRun": false,
- "engine": "e964f117b2cedb5e12181fd4b0b3475da4526ef7",
+ "engine": "8590aa34f464dbdfec688a157f702430bf2149c5",
  "feedCheck": {
   "accepted": false,
   "baseline": {
@@ -10,39 +10,37 @@
    "trips": 2374414
   },
   "falls": {
-   "operators": 0.0,
-   "routes": 0.0,
-   "trips": 0.0
+   "operators": 0.0016,
+   "routes": 0.0052,
+   "trips": 0.1091
   },
   "maxFall": 0.2,
   "verdict": "passed"
  },
  "feedCounts": {
-  "operators": 628,
-  "routes": 14444,
-  "trips": 2374414
+  "operators": 627,
+  "routes": 14369,
+  "trips": 2115274
  },
  "feedEndings": {
-  "asOf": "2026-12-30",
+  "asOf": "2027-01-01",
   "before": {
    "asOf": "2026-12-30",
    "share": 0.01
   },
   "days": 28,
-  "dropped": 129,
-  "ending": 281,
-  "routes": 12931,
-  "share": 0.01
+  "dropped": 88,
+  "ending": 139,
+  "routes": 12870,
+  "share": 0.0068
  },
- "feedVersion": "20261230_041934",
- "force": true,
+ "feedVersion": "20270101_042814",
+ "force": false,
  "gate": {
   "none": 3,
   "publish": 9
  },
- "issues": {
-  "close": 1
- },
+ "issues": {},
  "keepersHeld": [],
  "massHold": false,
  "nearCopies": {},
@@ -50,19 +48,19 @@
   "extract": "england-261215",
   "key": "osm-index-england-261215-b93fd741bb030b1ba",
   "refresh": false,
-  "why": "england-261215 is 15 days old"
+  "why": "england-261215 is 17 days old"
  },
  "released": {},
- "run": "https://github.com/PeterC66/busmaps/actions/runs/52816825663",
+ "run": "https://github.com/PeterC66/busmaps/actions/runs/53096320896",
  "scope": "12 towns",
  "selected": {
   "engine": 12,
-  "force": 12
+  "services": 9
  },
  "suppressed": [],
  "tilesNotReported": [],
  "tilesPlanned": 4,
- "today": "2026-12-30",
+ "today": "2027-01-01",
  "townsChecked": 12,
  "unprinted": [],
  "upload": {
